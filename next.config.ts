@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from 'next-intl/plugin';
+import { AEVIA_BACKEND_HOTES_CSP } from './lib/aeviaBackend';
 
 const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
 
@@ -76,7 +77,9 @@ const nextConfig: NextConfig = {
               // (`region1.google-analytics.com`), d'où le joker : autoriser le
               // script sans autoriser l'envoi donnerait une balise active qui
               // n'envoie rien, et le symptôme serait identique.
-              "connect-src 'self' https://skybot-inbox-production.up.railway.app https://*.google-analytics.com https://*.googletagmanager.com https://*.analytics.google.com",
+              // Backend Inbox (widget webchat) : hôte Railway ET hôte Cloudflare,
+              // voir lib/aeviaBackend.ts. Le widget n'ouvre pas de websocket.
+              `connect-src 'self' ${AEVIA_BACKEND_HOTES_CSP.join(" ")} https://*.google-analytics.com https://*.googletagmanager.com https://*.analytics.google.com`,
               "frame-ancestors 'none'",
               "base-uri 'self'",
               "form-action 'self'",

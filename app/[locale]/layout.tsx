@@ -5,6 +5,7 @@ import { routing } from '@/i18n/routing';
 import { CookieBanner } from '@/components/CookieBanner';
 import { ConsentAwareAnalytics } from '@/components/ConsentAwareAnalytics';
 import { SiteFooter } from '@/components/SiteFooter';
+import { aeviaWebchatApiUrl } from '@/lib/aeviaBackend';
 const BASE = 'https://aevia.services';
 
 const LOCALES = routing.locales as readonly string[];
@@ -101,7 +102,7 @@ export default async function LocaleLayout({
         async
         src="https://inbox.aevia.services/webchat/widget.js"
         data-widget-id="wid_2a6ea934ea6a6404d285e9fc93cb0707"
-        data-api-url="https://skybot-inbox-production.up.railway.app/api/v1"
+        data-api-url={aeviaWebchatApiUrl()}
         data-lang={locale}
       />
     </NextIntlClientProvider>
