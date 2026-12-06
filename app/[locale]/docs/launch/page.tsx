@@ -29,13 +29,13 @@ export async function generateMetadata({
   */
   const canonique = `${BASE}/fr/docs/launch`;
   return {
-    title: "Documentation Aevia Launch — génération de site en 2 h | Aevia",
+    title: "Documentation Aevia Launch — site en ligne sous 48 h | Aevia",
     description:
       "Comment Aevia Launch construit un site professionnel à partir d'un formulaire : thèmes, contenu généré, domaine, Search Console et Analytics branchés.",
     alternates: { canonical: canonique },
     ...(locale === "fr" ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
-      title: "Documentation Aevia Launch — génération de site en 2 h | Aevia",
+      title: "Documentation Aevia Launch — site en ligne sous 48 h | Aevia",
       description:
         "Comment Aevia Launch construit un site professionnel à partir d'un formulaire : thèmes, contenu généré, domaine, Search Console et Analytics branchés.",
       url: canonique,
@@ -108,28 +108,29 @@ export default function DocsLaunchPage() {
           Formules et délais de livraison
         </h2>
         <p className="text-sm leading-relaxed mb-4">
-          Le délai de livraison dépend du niveau de personnalisation de la formule choisie, pas du
-          template en lui-même :
+          Landing, Essentiel et Pro sont en ligne sous 48 heures, à compter du paiement et des
+          informations complètes ; seul le Premium, fait sur mesure, demande 5 à 7 jours. Le nom
+          de domaine, lui, est actif sous 24 à 48 heures selon le registre :
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-4">
             <div className="flex items-baseline justify-between mb-1">
               <span className="font-semibold text-white text-sm">Landing</span>
-              <span className="text-xs text-red-400 font-medium">2 h</span>
+              <span className="text-xs text-red-400 font-medium">48 h</span>
             </div>
             <p className="text-xs text-zinc-400">1 page de conversion sur thème existant.</p>
           </div>
           <div className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-4">
             <div className="flex items-baseline justify-between mb-1">
               <span className="font-semibold text-white text-sm">Essentiel</span>
-              <span className="text-xs text-red-400 font-medium">2 h</span>
+              <span className="text-xs text-red-400 font-medium">48 h</span>
             </div>
             <p className="text-xs text-zinc-400">Site one-page complet sur thème existant.</p>
           </div>
           <div className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-4">
             <div className="flex items-baseline justify-between mb-1">
               <span className="font-semibold text-white text-sm">Pro</span>
-              <span className="text-xs text-red-400 font-medium">24-48 h</span>
+              <span className="text-xs text-red-400 font-medium">48 h</span>
             </div>
             <p className="text-xs text-zinc-400">3 à 5 pages semi sur-mesure sur thème existant.</p>
           </div>
