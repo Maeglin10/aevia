@@ -100,7 +100,7 @@
     "editor_status": "empresário individual (auto-entrepreneur)",
     "director_label": "Diretor de publicação",
     "siren_label": "SIREN",
-    "rcs_value": "RNE (INPI)",
+    "rcs_value": "Registro do Comércio e das Sociedades (RCS) de Bourg-en-Bresse",
     "vat_label": "IVA",
     "vat_value": "IVA não aplicável, art. 293 B do CGI francês",
     "contact_label": "Contato",
@@ -135,7 +135,7 @@
     "items": [
       {
         "q": "Quem está por trás da Aevia?",
-        "a": "Aevia é o nome comercial da Aevia WS, uma empresa individual francesa criada por Valentin Milliand, desenvolvedor full-stack, registrada no Registro nacional de empresas francês (INPI) (SIREN 852 546 225). Não tem qualquer ligação à empresa Aevia do grupo Eiffage, que trabalha em energia e infraestruturas."
+        "a": "Aevia é o nome comercial da Aevia WS, uma empresa individual francesa criada por Valentin Milliand, desenvolvedor full-stack, registrada no Registro do Comércio e das Sociedades (RCS) de Bourg-en-Bresse (SIREN 852 546 225). Não tem qualquer ligação à empresa Aevia do grupo Eiffage, que trabalha em energia e infraestruturas."
       },
       {
         "q": "Quanto custa um site com o Aevia Launch?",
