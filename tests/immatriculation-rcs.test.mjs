@@ -61,3 +61,27 @@ test("la page Mentions légales nomme le RCS de Bourg-en-Bresse, dans chaque lan
     assert.match(trouve[1], /Bourg-en-Bresse/, l);
   }
 });
+
+/* M5 (relecture du 2026-12-07) : UN libellé du registre par langue et par
+   fichier. EN : « Trade and Companies Register (RCS) of Bourg-en-Bresse »
+   partout. PT : les messages sont en portugais du Brésil (« Registro »), les
+   pages légales en portugais d'Europe (« Registo ») — une seule variante dans
+   chaque fichier. */
+test("un seul libellé du registre par langue, dans chaque fichier", () => {
+  const LEGAL = ["cookies", "privacy", "terms"].map((d) =>
+    readFileSync(join(RACINE, "app", "[locale]", "legal", d, "content.ts"), "utf8"),
+  );
+  const en = readFileSync(join(RACINE, "messages", "en.json"), "utf8");
+  for (const t of [...LEGAL, en]) {
+    assert.doesNotMatch(t, /Bourg-en-Bresse Trade (and Companies )?Register/);
+  }
+  assert.equal(en.match(/Trade and Companies Register \(RCS\) of Bourg-en-Bresse/g)?.length, 2);
+  const pt = readFileSync(join(RACINE, "messages", "pt.json"), "utf8");
+  assert.doesNotMatch(pt, /Registo/);
+  assert.equal(pt.match(/Registro do Comércio e das Sociedades \(RCS\) de Bourg-en-Bresse/g)?.length, 2);
+  for (const t of LEGAL) {
+    assert.doesNotMatch(t, /Registo Comercial|Registro do Comércio/);
+  }
+  const blocsPt = LEGAL.join("\n").match(/Registo do Comércio e das Sociedades \(RCS\) de Bourg-en-Bresse/g);
+  assert.equal(blocsPt?.length, 4);
+});
