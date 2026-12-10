@@ -39,6 +39,17 @@ export interface PrivacyContent {
     h35: string; text35: string;
     h36: string; items36: string[];
     h37: string; p37a: string; items37: string[]; p37b: string; note37Strong: string; note37Post: string;
+    // 3.8 — autorisations Google RÉELLEMENT demandées par l'app Aevia Inbox. La liste doit rester
+    // celle de l'écran de consentement (console Google Cloud) : toute portée ajoutée ou retirée
+    // là-bas se répercute ici, dans les cinq langues.
+    h38: string; lead38: string; scopes38: { scope: string; category: string; use: string }[]; note38: string;
+    // 3.9 — mentions exigées par les YouTube API Services Developer Policies (III.A).
+    h39: string;
+    yt: {
+      uses: string; termsLabel: string; privacyPre: string; privacyLabel: string;
+      dataLead: string; dataItems: string[]; use: string; share: string;
+      revokePre: string; revokeLabel: string; revokePost: string; retention: string; contact: string;
+    };
   };
   s4: { heading: string; bases: { title: string; desc: string }[] };
   s5: { heading: string; colCat: string; colDur: string; rows: [string, string][] };
@@ -58,7 +69,7 @@ export interface PrivacyContent {
 }
 
 const fr: PrivacyContent = {
-  lastUpdated: 'Dernière mise à jour : 14 juin 2026',
+  lastUpdated: 'Dernière mise à jour : 10 décembre 2026',
   title: 'Politique de Confidentialité',
   intro:
     'La présente Politique de Confidentialité décrit la manière dont Aevia collecte, utilise, conserve et protège vos données personnelles conformément au Règlement Général sur la Protection des Données (RGPD — Règlement UE 2016/679) et à la loi française Informatique et Libertés.',
@@ -107,9 +118,36 @@ const fr: PrivacyContent = {
     h37: '3.7 Connexion via Google (Google Sign-In)',
     p37a: "Vous pouvez créer votre compte Aevia et vous connecter à l'ensemble des produits Aevia (Inbox, Launch, Security) à l'aide de votre compte Google. Lorsque vous choisissez « Se connecter avec Google », nous accédons uniquement aux données suivantes, avec votre autorisation explicite via l'écran de consentement Google :",
     items37: ['Votre adresse email Google', 'Votre nom et prénom', 'Votre photo de profil Google (le cas échéant)'],
-    p37b: "Ces données sont utilisées exclusivement pour : créer et identifier votre compte Aevia unique, vous authentifier de façon sécurisée, et pré-remplir votre profil. Nous n'accédons à aucune autre donnée de votre compte Google (Gmail, Drive, Contacts, Agenda, etc.) et ne demandons aucun périmètre (scope) sensible ou restreint.",
+    p37b: "Ces données sont utilisées exclusivement pour : créer et identifier votre compte Aevia unique, vous authentifier de façon sécurisée, et pré-remplir votre profil. Nous n'accédons à aucune autre donnée de votre compte Google (Gmail, Drive, Contacts, Agenda, etc.) au titre de cette connexion. Les autorisations Google supplémentaires décrites aux points 3.8 et 3.9 ne sont demandées que si vous décidez de connecter un service Google dans Aevia Inbox.",
     note37Strong: 'Conformité Google API Services User Data Policy : ',
     note37Post: "L'utilisation et le transfert par Aevia des informations reçues des API Google respectent la Google API Services User Data Policy, y compris ses exigences d'utilisation limitée (Limited Use). Les données Google ne sont jamais vendues, ni utilisées à des fins publicitaires, ni transférées à des tiers sauf pour fournir ou améliorer le service, se conformer à la loi, ou avec votre consentement explicite. Aucune donnée Google n'est utilisée pour entraîner des modèles d'IA.",
+    h38: "3.8 Services Google connectés dans Aevia Inbox (autorisations demandées)",
+    lead38: "Dans Aevia Inbox, vous pouvez choisir de connecter certains services Google. Chaque connexion est facultative, lancée par vous depuis la page Intégrations, et passe par l'écran de consentement Google, qui affiche l'autorisation demandée. Voici la liste exacte des autorisations (scopes) que l'application Aevia Inbox demande à Google, et l'usage de chacune :",
+    scopes38: [
+      { scope: "https://www.googleapis.com/auth/calendar.events", category: "sensible", use: "Google Agenda. Lire les événements et les disponibilités de votre agenda principal, et y créer, modifier ou supprimer les rendez-vous pris par vos clients ou par votre agent. Utilisée seulement après que vous avez connecté Google Agenda." },
+      { scope: "https://www.googleapis.com/auth/analytics.readonly", category: "sensible", use: "Google Analytics. Lire, sans jamais les modifier, les statistiques d'audience de vos propriétés Google Analytics pour les afficher dans vos tableaux de bord Aevia. Utilisée seulement après que vous avez connecté Google Analytics." },
+      { scope: "https://www.googleapis.com/auth/youtube.upload", category: "sensible", use: "YouTube. Envoyer sur votre chaîne les vidéos que vous choisissez de publier depuis Aevia, avec le titre, la description et la visibilité que vous avez réglés. Rien n'est envoyé sans une publication que vous avez créée ou programmée." },
+      { scope: "https://www.googleapis.com/auth/youtube.readonly", category: "sensible", use: "YouTube. Lire le nom et l'image de votre chaîne au moment de la connexion, puis l'état de traitement des vidéos que vous avez envoyées depuis Aevia. Nous ne lisons ni votre historique, ni vos abonnements, ni vos playlists." },
+      { scope: "https://www.googleapis.com/auth/webmasters.readonly", category: "non sensible", use: "Google Search Console. Lire, sans les modifier, les données de performance de recherche (requêtes, clics, impressions) des sites que vous avez validés, pour le suivi de votre référencement. Utilisée seulement après que vous avez connecté Search Console." },
+      { scope: "https://www.googleapis.com/auth/drive.file", category: "non sensible", use: "Google Drive. Accéder uniquement aux fichiers que vous sélectionnez vous-même ou que l'application crée. Nous n'avons aucun accès au reste de votre Drive." },
+    ],
+    note38: "Aevia Inbox ne demande aucune autorisation Google de catégorie « restreinte » (restricted). Vous pouvez retirer chaque autorisation à tout moment, en déconnectant le service dans Aevia Inbox (Paramètres > Intégrations) ou depuis la page des autorisations de votre compte Google.",
+    h39: "3.9 Services d'API YouTube (YouTube API Services)",
+    yt: {
+      uses: "La publication de vidéos depuis Aevia Inbox utilise les Services d'API YouTube (YouTube API Services). En connectant votre chaîne YouTube à Aevia, vous acceptez d'être lié par les ",
+      termsLabel: "Conditions d'utilisation de YouTube",
+      privacyPre: "Les données que Google traite à cette occasion sont régies par les ",
+      privacyLabel: "Règles de confidentialité de Google",
+      dataLead: "Données YouTube auxquelles nous accédons et que nous conservons :",
+      dataItems: ["Le nom, l'image et l'identifiant de votre chaîne, lus au moment de la connexion", "L'identifiant et l'état de traitement des vidéos que vous avez envoyées depuis Aevia", "Les jetons d'accès OAuth délivrés par Google, conservés chiffrés"],
+      use: "Ces données servent uniquement à afficher la chaîne connectée dans votre espace, à envoyer les vidéos que vous décidez de publier et à vous indiquer si l'envoi a abouti. Elles ne servent ni à la publicité, ni au profilage, ni à l'entraînement de modèles d'IA.",
+      share: "Elles ne sont ni vendues ni partagées avec des tiers. Y accèdent seulement les utilisateurs de votre compte Aevia, l'administrateur de la plateforme pour la maintenance, et nos sous-traitants d'hébergement listés à la section 6, pour la seule exécution du service. Aevia n'affiche aucune publicité et ne laisse aucun tiers diffuser de contenu à partir de ces données.",
+      revokePre: "Vous pouvez retirer cet accès à tout moment, de deux façons : en déconnectant votre chaîne dans Aevia Inbox (Paramètres > Intégrations), ou depuis la ",
+      revokeLabel: "page des autorisations de votre compte Google",
+      revokePost: " (https://security.google.com/settings/security/permissions).",
+      retention: "Lorsque vous déconnectez votre chaîne dans Aevia, les jetons d'accès sont effacés immédiatement et les autres données YouTube conservées (nom, image et identifiant de la chaîne, identifiants et états des vidéos) sont supprimées dans un délai maximal de 7 jours calendaires. Si vous retirez l'accès depuis votre compte Google, ces données sont supprimées dans un délai maximal de 30 jours calendaires. Vous pouvez aussi demander leur suppression à tout moment : elle est effectuée sous 7 jours calendaires.",
+      contact: "Pour toute question, demande de suppression ou réclamation concernant vos données YouTube : ",
+    },
   },
   s4: {
     heading: '4. Bases légales des traitements (RGPD Art. 6)',
@@ -133,6 +171,7 @@ const fr: PrivacyContent = {
       ['Données de site généré (AeviaLaunch)', 'Livraison + 6 mois (support)'],
       ['Logs techniques', '90 jours'],
       ['Données de prospection (consentement)', '3 ans à compter du dernier contact'],
+      ["Données YouTube (chaîne connectée, vidéos envoyées)", "Jusqu'à la déconnexion de la chaîne, puis suppression sous 7 jours calendaires (30 jours si l'accès est retiré depuis le compte Google)"],
     ],
   },
   s6: {
@@ -147,7 +186,7 @@ const fr: PrivacyContent = {
       { name: 'Groq, Inc.', tag: 'IA — Aevia Inbox', desc: "Inférence de modèles de langage pour les réponses automatiques des agents d'Aevia Inbox (traitement du texte des messages reçus). Les données envoyées à l'API Groq ne sont pas utilisées pour entraîner des modèles.", transfer: 'Transfert international : États-Unis — encadré par les Clauses Contractuelles Types (CCT).', href: 'https://groq.com/privacy-policy/', linkLabel: 'Politique de confidentialité Groq' },
       { name: 'Vercel, Inc.', tag: 'CDN / Front-end', desc: 'Hébergement et distribution des interfaces front-end (Next.js). Vercel agit comme réseau de diffusion de contenu (CDN) avec des nœuds de cache à travers le monde.', transfer: 'Transfert international : États-Unis — Vercel est conforme aux CCT.', href: 'https://vercel.com/legal/privacy-policy', linkLabel: 'Politique de confidentialité Vercel' },
       { name: 'Meta Platforms, Inc.', tag: 'API — Aevia Inbox', desc: "Accès aux API WhatsApp Business, Instagram Messaging et Facebook Messenger pour la réception et l'envoi de messages dans Aevia Inbox. Les messages transitent par l'infrastructure Meta avant d'être reçus par nos serveurs.", transfer: 'Transfert international : États-Unis — Meta opère sous les CCT européennes.', href: 'https://www.facebook.com/privacy/policy', linkLabel: 'Politique de confidentialité Meta' },
-      { name: 'Google LLC', tag: 'Authentification (Google Sign-In)', desc: "Service d'authentification « Se connecter avec Google » (Google OAuth 2.0). Lorsque vous l'utilisez, nous recevons votre email, votre nom et votre photo de profil pour créer et sécuriser votre compte Aevia unique. Aucun périmètre sensible n'est demandé. L'usage des données respecte la Google API Services User Data Policy (Limited Use).", transfer: 'Transfert international : États-Unis — Google opère sous les Clauses Contractuelles Types (CCT).', href: 'https://policies.google.com/privacy', linkLabel: 'Politique de confidentialité Google' },
+      { name: 'Google LLC', tag: 'Authentification (Google Sign-In)', desc: "Service d'authentification « Se connecter avec Google » (Google OAuth 2.0). Lorsque vous l'utilisez, nous recevons votre email, votre nom et votre photo de profil pour créer et sécuriser votre compte Aevia unique. La simple connexion ne demande aucune autorisation sensible ; les autorisations demandées lorsque vous connectez un service Google dans Aevia Inbox (Agenda, Analytics, Search Console, Drive, YouTube) sont détaillées aux points 3.8 et 3.9. L'usage des données respecte la Google API Services User Data Policy (Limited Use).", transfer: 'Transfert international : États-Unis — Google opère sous les Clauses Contractuelles Types (CCT).', href: 'https://policies.google.com/privacy', linkLabel: 'Politique de confidentialité Google' },
       { name: 'Google Analytics 4 — Google Ireland Ltd', tag: 'Statistiques', desc: "Mesure d'audience. Le tag n'est chargé qu'après votre acceptation explicite du bandeau : si vous refusez, aucun cookie de mesure n'est déposé et rien n'est transmis à Google. Si vous acceptez, les cookies _ga et _ga_* sont posés pour 13 mois et les données peuvent être traitées hors de l'Union européenne par Google LLC, sur la base du Data Privacy Framework. L'anonymisation d'IP est activée.", transfer: '', href: 'https://policies.google.com/privacy', linkLabel: 'Politique de confidentialité Google' },
     ],
   },
@@ -212,7 +251,7 @@ const fr: PrivacyContent = {
 };
 
 const en: PrivacyContent = {
-  lastUpdated: 'Last updated: 14 June 2026',
+  lastUpdated: 'Last updated: 10 December 2026',
   title: 'Privacy Policy',
   intro:
     'This Privacy Policy describes how Aevia collects, uses, stores and protects your personal data in accordance with the General Data Protection Regulation (GDPR — EU Regulation 2016/679) and the French Data Protection Act.',
@@ -261,9 +300,36 @@ const en: PrivacyContent = {
     h37: '3.7 Sign in with Google (Google Sign-In)',
     p37a: 'You can create your Aevia account and sign in to all Aevia products (Inbox, Launch, Security) using your Google account. When you choose “Sign in with Google”, we access only the following data, with your explicit authorisation via the Google consent screen:',
     items37: ['Your Google email address', 'Your first and last name', 'Your Google profile picture (if any)'],
-    p37b: 'This data is used exclusively to: create and identify your single Aevia account, authenticate you securely, and pre-fill your profile. We do not access any other data in your Google account (Gmail, Drive, Contacts, Calendar, etc.) and request no sensitive or restricted scope.',
+    p37b: 'This data is used exclusively to: create and identify your single Aevia account, authenticate you securely, and pre-fill your profile. We do not access any other data in your Google account (Gmail, Drive, Contacts, Calendar, etc.) for this sign-in. The additional Google permissions described in sections 3.8 and 3.9 are requested only if you decide to connect a Google service in Aevia Inbox.',
     note37Strong: 'Google API Services User Data Policy compliance: ',
     note37Post: "Aevia's use and transfer of information received from Google APIs adhere to the Google API Services User Data Policy, including its Limited Use requirements. Google data is never sold, used for advertising, or transferred to third parties except to provide or improve the service, comply with the law, or with your explicit consent. No Google data is used to train AI models.",
+    h38: "3.8 Google services connected in Aevia Inbox (permissions requested)",
+    lead38: "In Aevia Inbox you can choose to connect certain Google services. Each connection is optional, started by you from the Integrations page, and goes through the Google consent screen, which shows the permission requested. Here is the exact list of permissions (scopes) the Aevia Inbox application requests from Google, and what each one is used for:",
+    scopes38: [
+      { scope: "https://www.googleapis.com/auth/calendar.events", category: "sensitive", use: "Google Calendar. Read the events and free/busy times of your primary calendar, and create, edit or delete the appointments booked by your customers or by your agent. Used only after you have connected Google Calendar." },
+      { scope: "https://www.googleapis.com/auth/analytics.readonly", category: "sensitive", use: "Google Analytics. Read, never modify, the audience statistics of your Google Analytics properties to display them in your Aevia dashboards. Used only after you have connected Google Analytics." },
+      { scope: "https://www.googleapis.com/auth/youtube.upload", category: "sensitive", use: "YouTube. Upload to your channel the videos you choose to publish from Aevia, with the title, description and visibility you have set. Nothing is uploaded without a post you created or scheduled." },
+      { scope: "https://www.googleapis.com/auth/youtube.readonly", category: "sensitive", use: "YouTube. Read your channel's name and picture when you connect it, then the processing status of the videos you uploaded from Aevia. We do not read your history, your subscriptions or your playlists." },
+      { scope: "https://www.googleapis.com/auth/webmasters.readonly", category: "non-sensitive", use: "Google Search Console. Read, without modifying, the search performance data (queries, clicks, impressions) of the sites you have verified, to track your search visibility. Used only after you have connected Search Console." },
+      { scope: "https://www.googleapis.com/auth/drive.file", category: "non-sensitive", use: "Google Drive. Access only the files you select yourself or that the application creates. We have no access to the rest of your Drive." },
+    ],
+    note38: "Aevia Inbox requests no Google permission in the “restricted” category. You can withdraw each permission at any time, by disconnecting the service in Aevia Inbox (Settings > Integrations) or from the permissions page of your Google account.",
+    h39: "3.9 YouTube API Services",
+    yt: {
+      uses: "Video publishing from Aevia Inbox uses YouTube API Services. By connecting your YouTube channel to Aevia, you agree to be bound by the ",
+      termsLabel: "YouTube Terms of Service",
+      privacyPre: "The data Google processes in this context is governed by the ",
+      privacyLabel: "Google Privacy Policy",
+      dataLead: "YouTube data we access and store:",
+      dataItems: ["Your channel's name, picture and ID, read when you connect it", "The ID and processing status of the videos you uploaded from Aevia", "The OAuth access tokens issued by Google, stored encrypted"],
+      use: "This data is used only to show the connected channel in your workspace, to upload the videos you decide to publish and to tell you whether the upload succeeded. It is not used for advertising, profiling or training AI models.",
+      share: "It is neither sold nor shared with third parties. It is accessed only by the users of your Aevia account, by the platform administrator for maintenance, and by our hosting processors listed in section 6, solely to run the service. Aevia shows no advertising and lets no third party serve content based on this data.",
+      revokePre: "You can withdraw this access at any time, in two ways: by disconnecting your channel in Aevia Inbox (Settings > Integrations), or from the ",
+      revokeLabel: "Google security settings page",
+      revokePost: " (https://security.google.com/settings/security/permissions).",
+      retention: "When you disconnect your channel in Aevia, the access tokens are erased immediately and the other stored YouTube data (channel name, picture and ID, video IDs and statuses) is deleted within 7 calendar days at most. If you withdraw access from your Google account, this data is deleted within 30 calendar days at most. You can also request its deletion at any time: it is carried out within 7 calendar days.",
+      contact: "For any question, deletion request or complaint about your YouTube data: ",
+    },
   },
   s4: {
     heading: '4. Legal bases for processing (GDPR Art. 6)',
@@ -287,6 +353,7 @@ const en: PrivacyContent = {
       ['Generated-site data (AeviaLaunch)', 'Delivery + 6 months (support)'],
       ['Technical logs', '90 days'],
       ['Prospecting data (consent)', '3 years from the last contact'],
+      ["YouTube data (connected channel, uploaded videos)", "Until the channel is disconnected, then deleted within 7 calendar days (30 days if access is withdrawn from the Google account)"],
     ],
   },
   s6: {
@@ -301,7 +368,7 @@ const en: PrivacyContent = {
       { name: 'Groq, Inc.', tag: 'AI — Aevia Inbox', desc: 'Language-model inference for the automatic replies of Aevia Inbox agents (processing of incoming message text). Data sent to the Groq API is not used to train models.', transfer: 'International transfer: United States — framed by Standard Contractual Clauses (SCCs).', href: 'https://groq.com/privacy-policy/', linkLabel: 'Groq Privacy Policy' },
       { name: 'Vercel, Inc.', tag: 'CDN / Front-end', desc: 'Hosting and distribution of the front-end interfaces (Next.js). Vercel acts as a content delivery network (CDN) with cache nodes worldwide.', transfer: 'International transfer: United States — Vercel complies with SCCs.', href: 'https://vercel.com/legal/privacy-policy', linkLabel: 'Vercel Privacy Policy' },
       { name: 'Meta Platforms, Inc.', tag: 'API — Aevia Inbox', desc: 'Access to the WhatsApp Business, Instagram Messaging and Facebook Messenger APIs to receive and send messages in Aevia Inbox. Messages transit through Meta\'s infrastructure before reaching our servers.', transfer: 'International transfer: United States — Meta operates under the European SCCs.', href: 'https://www.facebook.com/privacy/policy', linkLabel: 'Meta Privacy Policy' },
-      { name: 'Google LLC', tag: 'Authentication (Google Sign-In)', desc: '“Sign in with Google” authentication service (Google OAuth 2.0). When you use it, we receive your email, name and profile picture to create and secure your single Aevia account. No sensitive scope is requested. Data use complies with the Google API Services User Data Policy (Limited Use).', transfer: 'International transfer: United States — Google operates under Standard Contractual Clauses (SCCs).', href: 'https://policies.google.com/privacy', linkLabel: 'Google Privacy Policy' },
+      { name: 'Google LLC', tag: 'Authentication (Google Sign-In)', desc: '“Sign in with Google” authentication service (Google OAuth 2.0). When you use it, we receive your email, name and profile picture to create and secure your single Aevia account. Sign-in alone requests no sensitive permission; the permissions requested when you connect a Google service in Aevia Inbox (Calendar, Analytics, Search Console, Drive, YouTube) are detailed in sections 3.8 and 3.9. Data use complies with the Google API Services User Data Policy (Limited Use).', transfer: 'International transfer: United States — Google operates under Standard Contractual Clauses (SCCs).', href: 'https://policies.google.com/privacy', linkLabel: 'Google Privacy Policy' },
       { name: 'Google Analytics 4 — Google Ireland Ltd', tag: 'Statistics', desc: 'Audience measurement. The tag is loaded only after your explicit acceptance of the banner: if you refuse, no measurement cookie is placed and nothing is sent to Google. If you accept, the _ga and _ga_* cookies are placed for 13 months and data may be processed outside the European Union by Google LLC, on the basis of the Data Privacy Framework. IP anonymisation is enabled.', transfer: '', href: 'https://policies.google.com/privacy', linkLabel: 'Google Privacy Policy' },
     ],
   },
@@ -366,7 +433,7 @@ const en: PrivacyContent = {
 };
 
 const es: PrivacyContent = {
-  lastUpdated: 'Última actualización: 14 de junio de 2026',
+  lastUpdated: 'Última actualización: 10 de diciembre de 2026',
   title: 'Política de Privacidad',
   intro:
     'La presente Política de Privacidad describe cómo Aevia recopila, utiliza, conserva y protege sus datos personales de conformidad con el Reglamento General de Protección de Datos (RGPD — Reglamento UE 2016/679) y la ley francesa de Protección de Datos.',
@@ -415,9 +482,36 @@ const es: PrivacyContent = {
     h37: '3.7 Inicio de sesión con Google (Google Sign-In)',
     p37a: 'Puede crear su cuenta Aevia e iniciar sesión en todos los productos Aevia (Inbox, Launch, Security) con su cuenta de Google. Cuando elige «Iniciar sesión con Google», accedemos únicamente a los siguientes datos, con su autorización explícita a través de la pantalla de consentimiento de Google:',
     items37: ['Su dirección de correo de Google', 'Su nombre y apellidos', 'Su foto de perfil de Google (si la hubiera)'],
-    p37b: 'Estos datos se utilizan exclusivamente para: crear e identificar su cuenta Aevia única, autenticarle de forma segura y precompletar su perfil. No accedemos a ningún otro dato de su cuenta de Google (Gmail, Drive, Contactos, Calendario, etc.) ni solicitamos ningún ámbito (scope) sensible o restringido.',
+    p37b: 'Estos datos se utilizan exclusivamente para: crear e identificar su cuenta Aevia única, autenticarle de forma segura y precompletar su perfil. No accedemos a ningún otro dato de su cuenta de Google (Gmail, Drive, Contactos, Calendario, etc.) con motivo de este inicio de sesión. Los permisos adicionales de Google descritos en los apartados 3.8 y 3.9 solo se solicitan si usted decide conectar un servicio de Google en Aevia Inbox.',
     note37Strong: 'Cumplimiento de la Google API Services User Data Policy: ',
     note37Post: 'El uso y la transferencia por parte de Aevia de la información recibida de las API de Google respetan la Google API Services User Data Policy, incluidos sus requisitos de uso limitado (Limited Use). Los datos de Google nunca se venden, ni se utilizan con fines publicitarios, ni se transfieren a terceros salvo para prestar o mejorar el servicio, cumplir con la ley o con su consentimiento explícito. Ningún dato de Google se utiliza para entrenar modelos de IA.',
+    h38: "3.8 Servicios de Google conectados en Aevia Inbox (permisos solicitados)",
+    lead38: "En Aevia Inbox puede optar por conectar determinados servicios de Google. Cada conexión es opcional, la inicia usted desde la página Integraciones y pasa por la pantalla de consentimiento de Google, que muestra el permiso solicitado. Esta es la lista exacta de permisos (scopes) que la aplicación Aevia Inbox solicita a Google y el uso de cada uno:",
+    scopes38: [
+      { scope: "https://www.googleapis.com/auth/calendar.events", category: "sensible", use: "Google Calendar. Leer los eventos y la disponibilidad de su calendario principal, y crear, modificar o eliminar en él las citas reservadas por sus clientes o por su agente. Solo se utiliza después de que usted haya conectado Google Calendar." },
+      { scope: "https://www.googleapis.com/auth/analytics.readonly", category: "sensible", use: "Google Analytics. Leer, sin modificarlas nunca, las estadísticas de audiencia de sus propiedades de Google Analytics para mostrarlas en sus paneles de Aevia. Solo se utiliza después de que usted haya conectado Google Analytics." },
+      { scope: "https://www.googleapis.com/auth/youtube.upload", category: "sensible", use: "YouTube. Subir a su canal los vídeos que usted decide publicar desde Aevia, con el título, la descripción y la visibilidad que haya configurado. No se sube nada sin una publicación que usted haya creado o programado." },
+      { scope: "https://www.googleapis.com/auth/youtube.readonly", category: "sensible", use: "YouTube. Leer el nombre y la imagen de su canal en el momento de la conexión y, después, el estado de procesamiento de los vídeos que usted ha subido desde Aevia. No leemos su historial, sus suscripciones ni sus listas de reproducción." },
+      { scope: "https://www.googleapis.com/auth/webmasters.readonly", category: "no sensible", use: "Google Search Console. Leer, sin modificarlos, los datos de rendimiento en la búsqueda (consultas, clics, impresiones) de los sitios que usted ha verificado, para el seguimiento de su posicionamiento. Solo se utiliza después de que usted haya conectado Search Console." },
+      { scope: "https://www.googleapis.com/auth/drive.file", category: "no sensible", use: "Google Drive. Acceder únicamente a los archivos que usted mismo selecciona o que la aplicación crea. No tenemos ningún acceso al resto de su Drive." },
+    ],
+    note38: "Aevia Inbox no solicita ningún permiso de Google de la categoría «restringida» (restricted). Puede retirar cada permiso en cualquier momento, desconectando el servicio en Aevia Inbox (Ajustes > Integraciones) o desde la página de permisos de su cuenta de Google.",
+    h39: "3.9 Servicios de API de YouTube (YouTube API Services)",
+    yt: {
+      uses: "La publicación de vídeos desde Aevia Inbox utiliza los Servicios de API de YouTube (YouTube API Services). Al conectar su canal de YouTube a Aevia, usted acepta quedar vinculado por los ",
+      termsLabel: "Términos del Servicio de YouTube",
+      privacyPre: "Los datos que Google trata en este contexto se rigen por la ",
+      privacyLabel: "Política de Privacidad de Google",
+      dataLead: "Datos de YouTube a los que accedemos y que conservamos:",
+      dataItems: ["El nombre, la imagen y el identificador de su canal, leídos en el momento de la conexión", "El identificador y el estado de procesamiento de los vídeos que usted ha subido desde Aevia", "Los tokens de acceso OAuth emitidos por Google, conservados cifrados"],
+      use: "Estos datos se utilizan únicamente para mostrar el canal conectado en su espacio, subir los vídeos que usted decide publicar e indicarle si la subida se ha completado. No se utilizan para publicidad, elaboración de perfiles ni entrenamiento de modelos de IA.",
+      share: "No se venden ni se comparten con terceros. Solo acceden a ellos los usuarios de su cuenta de Aevia, el administrador de la plataforma para el mantenimiento y nuestros encargados de alojamiento indicados en la sección 6, exclusivamente para prestar el servicio. Aevia no muestra publicidad ni permite que terceros difundan contenido a partir de estos datos.",
+      revokePre: "Puede retirar este acceso en cualquier momento, de dos maneras: desconectando su canal en Aevia Inbox (Ajustes > Integraciones), o desde la ",
+      revokeLabel: "página de permisos de su cuenta de Google",
+      revokePost: " (https://security.google.com/settings/security/permissions).",
+      retention: "Cuando usted desconecta su canal en Aevia, los tokens de acceso se borran de inmediato y los demás datos de YouTube conservados (nombre, imagen e identificador del canal, identificadores y estados de los vídeos) se eliminan en un plazo máximo de 7 días naturales. Si retira el acceso desde su cuenta de Google, estos datos se eliminan en un plazo máximo de 30 días naturales. También puede solicitar su eliminación en cualquier momento: se realiza en un plazo de 7 días naturales.",
+      contact: "Para cualquier pregunta, solicitud de eliminación o reclamación sobre sus datos de YouTube: ",
+    },
   },
   s4: {
     heading: '4. Bases jurídicas del tratamiento (RGPD Art. 6)',
@@ -441,6 +535,7 @@ const es: PrivacyContent = {
       ['Datos de sitio generado (AeviaLaunch)', 'Entrega + 6 meses (soporte)'],
       ['Registros técnicos', '90 días'],
       ['Datos de prospección (consentimiento)', '3 años desde el último contacto'],
+      ["Datos de YouTube (canal conectado, vídeos subidos)", "Hasta la desconexión del canal y, después, eliminación en 7 días naturales (30 días si el acceso se retira desde la cuenta de Google)"],
     ],
   },
   s6: {
@@ -455,7 +550,7 @@ const es: PrivacyContent = {
       { name: 'Groq, Inc.', tag: 'IA — Aevia Inbox', desc: 'Inferencia de modelos de lenguaje para las respuestas automáticas de los agentes de Aevia Inbox (tratamiento del texto de los mensajes recibidos). Los datos enviados a la API de Groq no se utilizan para entrenar modelos.', transfer: 'Transferencia internacional: Estados Unidos — enmarcada por las Cláusulas Contractuales Tipo (CCT).', href: 'https://groq.com/privacy-policy/', linkLabel: 'Política de privacidad de Groq' },
       { name: 'Vercel, Inc.', tag: 'CDN / Front-end', desc: 'Alojamiento y distribución de las interfaces front-end (Next.js). Vercel actúa como red de distribución de contenidos (CDN) con nodos de caché en todo el mundo.', transfer: 'Transferencia internacional: Estados Unidos — Vercel cumple con las CCT.', href: 'https://vercel.com/legal/privacy-policy', linkLabel: 'Política de privacidad de Vercel' },
       { name: 'Meta Platforms, Inc.', tag: 'API — Aevia Inbox', desc: 'Acceso a las API de WhatsApp Business, Instagram Messaging y Facebook Messenger para recibir y enviar mensajes en Aevia Inbox. Los mensajes transitan por la infraestructura de Meta antes de llegar a nuestros servidores.', transfer: 'Transferencia internacional: Estados Unidos — Meta opera bajo las CCT europeas.', href: 'https://www.facebook.com/privacy/policy', linkLabel: 'Política de privacidad de Meta' },
-      { name: 'Google LLC', tag: 'Autenticación (Google Sign-In)', desc: 'Servicio de autenticación «Iniciar sesión con Google» (Google OAuth 2.0). Cuando lo utiliza, recibimos su correo, su nombre y su foto de perfil para crear y proteger su cuenta Aevia única. No se solicita ningún ámbito sensible. El uso de los datos respeta la Google API Services User Data Policy (Limited Use).', transfer: 'Transferencia internacional: Estados Unidos — Google opera bajo las Cláusulas Contractuales Tipo (CCT).', href: 'https://policies.google.com/privacy', linkLabel: 'Política de privacidad de Google' },
+      { name: 'Google LLC', tag: 'Autenticación (Google Sign-In)', desc: 'Servicio de autenticación «Iniciar sesión con Google» (Google OAuth 2.0). Cuando lo utiliza, recibimos su correo, su nombre y su foto de perfil para crear y proteger su cuenta Aevia única. El simple inicio de sesión no solicita ningún permiso sensible; los permisos solicitados cuando usted conecta un servicio de Google en Aevia Inbox (Calendar, Analytics, Search Console, Drive, YouTube) se detallan en los apartados 3.8 y 3.9. El uso de los datos respeta la Google API Services User Data Policy (Limited Use).', transfer: 'Transferencia internacional: Estados Unidos — Google opera bajo las Cláusulas Contractuales Tipo (CCT).', href: 'https://policies.google.com/privacy', linkLabel: 'Política de privacidad de Google' },
       { name: 'Google Analytics 4 — Google Ireland Ltd', tag: 'Estadísticas', desc: 'Medición de audiencia. La etiqueta solo se carga tras su aceptación explícita del banner: si la rechaza, no se deposita ninguna cookie de medición y no se transmite nada a Google. Si la acepta, las cookies _ga y _ga_* se colocan durante 13 meses y los datos pueden tratarse fuera de la Unión Europea por Google LLC, sobre la base del Data Privacy Framework. La anonimización de IP está activada.', transfer: '', href: 'https://policies.google.com/privacy', linkLabel: 'Política de privacidad de Google' },
     ],
   },
@@ -520,7 +615,7 @@ const es: PrivacyContent = {
 };
 
 const de: PrivacyContent = {
-  lastUpdated: 'Zuletzt aktualisiert: 14. Juni 2026',
+  lastUpdated: 'Zuletzt aktualisiert: 10. Dezember 2026',
   title: 'Datenschutzerklärung',
   intro:
     'Diese Datenschutzerklärung beschreibt, wie Aevia Ihre personenbezogenen Daten gemäß der Datenschutz-Grundverordnung (DSGVO — Verordnung EU 2016/679) und dem französischen Datenschutzgesetz erhebt, verwendet, speichert und schützt.',
@@ -569,9 +664,36 @@ const de: PrivacyContent = {
     h37: '3.7 Anmeldung mit Google (Google Sign-In)',
     p37a: 'Sie können Ihr Aevia-Konto erstellen und sich bei allen Aevia-Produkten (Inbox, Launch, Security) mit Ihrem Google-Konto anmelden. Wenn Sie „Mit Google anmelden“ wählen, greifen wir mit Ihrer ausdrücklichen Zustimmung über den Google-Einwilligungsbildschirm nur auf folgende Daten zu:',
     items37: ['Ihre Google-E-Mail-Adresse', 'Ihren Vor- und Nachnamen', 'Ihr Google-Profilbild (falls vorhanden)'],
-    p37b: 'Diese Daten werden ausschließlich verwendet, um: Ihr eindeutiges Aevia-Konto zu erstellen und zu identifizieren, Sie sicher zu authentifizieren und Ihr Profil vorauszufüllen. Wir greifen auf keine anderen Daten Ihres Google-Kontos zu (Gmail, Drive, Kontakte, Kalender usw.) und fordern keinen sensiblen oder eingeschränkten Bereich (Scope) an.',
+    p37b: 'Diese Daten werden ausschließlich verwendet, um: Ihr eindeutiges Aevia-Konto zu erstellen und zu identifizieren, Sie sicher zu authentifizieren und Ihr Profil vorauszufüllen. Wir greifen auf keine anderen Daten Ihres Google-Kontos zu (Gmail, Drive, Kontakte, Kalender usw.) im Rahmen dieser Anmeldung. Die in den Abschnitten 3.8 und 3.9 beschriebenen zusätzlichen Google-Berechtigungen werden nur angefordert, wenn Sie sich entscheiden, einen Google-Dienst in Aevia Inbox zu verbinden.',
     note37Strong: 'Einhaltung der Google API Services User Data Policy: ',
     note37Post: 'Die Verwendung und Weitergabe der von den Google-APIs erhaltenen Informationen durch Aevia entspricht der Google API Services User Data Policy, einschließlich ihrer Limited-Use-Anforderungen. Google-Daten werden niemals verkauft, zu Werbezwecken verwendet oder an Dritte weitergegeben, außer zur Bereitstellung oder Verbesserung des Dienstes, zur Einhaltung des Gesetzes oder mit Ihrer ausdrücklichen Zustimmung. Es werden keine Google-Daten zum Training von KI-Modellen verwendet.',
+    h38: "3.8 In Aevia Inbox verbundene Google-Dienste (angeforderte Berechtigungen)",
+    lead38: "In Aevia Inbox können Sie bestimmte Google-Dienste verbinden. Jede Verbindung ist freiwillig, wird von Ihnen auf der Seite Integrationen gestartet und läuft über den Google-Zustimmungsbildschirm, der die angeforderte Berechtigung anzeigt. Dies ist die genaue Liste der Berechtigungen (Scopes), die die Anwendung Aevia Inbox bei Google anfordert, und der Zweck jeder einzelnen:",
+    scopes38: [
+      { scope: "https://www.googleapis.com/auth/calendar.events", category: "sensibel", use: "Google Kalender. Termine und Verfügbarkeiten Ihres Hauptkalenders lesen sowie die von Ihren Kunden oder Ihrem Agenten gebuchten Termine darin anlegen, ändern oder löschen. Wird nur verwendet, nachdem Sie Google Kalender verbunden haben." },
+      { scope: "https://www.googleapis.com/auth/analytics.readonly", category: "sensibel", use: "Google Analytics. Die Besucherstatistiken Ihrer Google-Analytics-Properties lesen, niemals ändern, um sie in Ihren Aevia-Dashboards anzuzeigen. Wird nur verwendet, nachdem Sie Google Analytics verbunden haben." },
+      { scope: "https://www.googleapis.com/auth/youtube.upload", category: "sensibel", use: "YouTube. Die Videos, die Sie aus Aevia veröffentlichen möchten, mit dem von Ihnen festgelegten Titel, der Beschreibung und der Sichtbarkeit auf Ihren Kanal hochladen. Ohne einen von Ihnen erstellten oder geplanten Beitrag wird nichts hochgeladen." },
+      { scope: "https://www.googleapis.com/auth/youtube.readonly", category: "sensibel", use: "YouTube. Name und Bild Ihres Kanals beim Verbinden lesen, anschließend den Verarbeitungsstatus der Videos, die Sie aus Aevia hochgeladen haben. Wir lesen weder Ihren Verlauf noch Ihre Abonnements oder Playlists." },
+      { scope: "https://www.googleapis.com/auth/webmasters.readonly", category: "nicht sensibel", use: "Google Search Console. Die Suchleistungsdaten (Suchanfragen, Klicks, Impressionen) der von Ihnen bestätigten Websites lesen, ohne sie zu ändern, um Ihre Sichtbarkeit in der Suche zu verfolgen. Wird nur verwendet, nachdem Sie die Search Console verbunden haben." },
+      { scope: "https://www.googleapis.com/auth/drive.file", category: "nicht sensibel", use: "Google Drive. Zugriff ausschließlich auf die Dateien, die Sie selbst auswählen oder die die Anwendung erstellt. Auf den Rest Ihres Drive haben wir keinen Zugriff." },
+    ],
+    note38: "Aevia Inbox fordert keine Google-Berechtigung der Kategorie „eingeschränkt“ (restricted) an. Sie können jede Berechtigung jederzeit widerrufen, indem Sie den Dienst in Aevia Inbox trennen (Einstellungen > Integrationen) oder über die Berechtigungsseite Ihres Google-Kontos.",
+    h39: "3.9 YouTube-API-Dienste (YouTube API Services)",
+    yt: {
+      uses: "Die Veröffentlichung von Videos aus Aevia Inbox nutzt die YouTube-API-Dienste (YouTube API Services). Indem Sie Ihren YouTube-Kanal mit Aevia verbinden, akzeptieren Sie die ",
+      termsLabel: "YouTube-Nutzungsbedingungen",
+      privacyPre: "Für die Daten, die Google in diesem Zusammenhang verarbeitet, gilt die ",
+      privacyLabel: "Datenschutzerklärung von Google",
+      dataLead: "YouTube-Daten, auf die wir zugreifen und die wir speichern:",
+      dataItems: ["Name, Bild und ID Ihres Kanals, beim Verbinden gelesen", "ID und Verarbeitungsstatus der Videos, die Sie aus Aevia hochgeladen haben", "Die von Google ausgestellten OAuth-Zugriffstoken, verschlüsselt gespeichert"],
+      use: "Diese Daten dienen ausschließlich dazu, den verbundenen Kanal in Ihrem Bereich anzuzeigen, die Videos hochzuladen, die Sie veröffentlichen möchten, und Ihnen mitzuteilen, ob der Upload erfolgreich war. Sie werden weder für Werbung noch für Profilbildung oder das Training von KI-Modellen verwendet.",
+      share: "Sie werden weder verkauft noch an Dritte weitergegeben. Zugriff haben nur die Nutzer Ihres Aevia-Kontos, der Plattformadministrator zu Wartungszwecken und unsere in Abschnitt 6 genannten Hosting-Auftragsverarbeiter, ausschließlich zur Erbringung des Dienstes. Aevia zeigt keine Werbung und lässt keine Dritten Inhalte auf Grundlage dieser Daten ausspielen.",
+      revokePre: "Sie können diesen Zugriff jederzeit auf zwei Wegen widerrufen: indem Sie Ihren Kanal in Aevia Inbox trennen (Einstellungen > Integrationen) oder über die ",
+      revokeLabel: "Berechtigungsseite Ihres Google-Kontos",
+      revokePost: " (https://security.google.com/settings/security/permissions).",
+      retention: "Wenn Sie Ihren Kanal in Aevia trennen, werden die Zugriffstoken sofort gelöscht und die übrigen gespeicherten YouTube-Daten (Name, Bild und ID des Kanals, IDs und Status der Videos) innerhalb von höchstens 7 Kalendertagen gelöscht. Wenn Sie den Zugriff über Ihr Google-Konto widerrufen, werden diese Daten innerhalb von höchstens 30 Kalendertagen gelöscht. Sie können die Löschung auch jederzeit verlangen: Sie erfolgt innerhalb von 7 Kalendertagen.",
+      contact: "Bei Fragen, Löschanträgen oder Beschwerden zu Ihren YouTube-Daten: ",
+    },
   },
   s4: {
     heading: '4. Rechtsgrundlagen der Verarbeitung (DSGVO Art. 6)',
@@ -595,6 +717,7 @@ const de: PrivacyContent = {
       ['Daten der generierten Website (AeviaLaunch)', 'Lieferung + 6 Monate (Support)'],
       ['Technische Protokolle', '90 Tage'],
       ['Akquisedaten (Einwilligung)', '3 Jahre ab dem letzten Kontakt'],
+      ["YouTube-Daten (verbundener Kanal, hochgeladene Videos)", "Bis zur Trennung des Kanals, danach Löschung innerhalb von 7 Kalendertagen (30 Tage, wenn der Zugriff über das Google-Konto widerrufen wird)"],
     ],
   },
   s6: {
@@ -609,7 +732,7 @@ const de: PrivacyContent = {
       { name: 'Groq, Inc.', tag: 'KI — Aevia Inbox', desc: 'Sprachmodell-Inferenz für die automatischen Antworten der Aevia-Inbox-Agenten (Verarbeitung des Textes eingehender Nachrichten). An die Groq-API gesendete Daten werden nicht zum Training von Modellen verwendet.', transfer: 'Internationale Übermittlung: USA — abgesichert durch Standardvertragsklauseln (SVK).', href: 'https://groq.com/privacy-policy/', linkLabel: 'Datenschutzerklärung von Groq' },
       { name: 'Vercel, Inc.', tag: 'CDN / Front-end', desc: 'Hosting und Auslieferung der Front-end-Oberflächen (Next.js). Vercel fungiert als Content-Delivery-Network (CDN) mit Cache-Knoten weltweit.', transfer: 'Internationale Übermittlung: USA — Vercel entspricht den SVK.', href: 'https://vercel.com/legal/privacy-policy', linkLabel: 'Datenschutzerklärung von Vercel' },
       { name: 'Meta Platforms, Inc.', tag: 'API — Aevia Inbox', desc: 'Zugriff auf die APIs von WhatsApp Business, Instagram Messaging und Facebook Messenger zum Empfangen und Senden von Nachrichten in Aevia Inbox. Die Nachrichten laufen über die Meta-Infrastruktur, bevor sie unsere Server erreichen.', transfer: 'Internationale Übermittlung: USA — Meta arbeitet unter den europäischen SVK.', href: 'https://www.facebook.com/privacy/policy', linkLabel: 'Datenschutzerklärung von Meta' },
-      { name: 'Google LLC', tag: 'Authentifizierung (Google Sign-In)', desc: 'Authentifizierungsdienst „Mit Google anmelden“ (Google OAuth 2.0). Bei der Nutzung erhalten wir Ihre E-Mail, Ihren Namen und Ihr Profilbild, um Ihr eindeutiges Aevia-Konto zu erstellen und zu sichern. Es wird kein sensibler Bereich angefordert. Die Datennutzung entspricht der Google API Services User Data Policy (Limited Use).', transfer: 'Internationale Übermittlung: USA — Google arbeitet unter Standardvertragsklauseln (SVK).', href: 'https://policies.google.com/privacy', linkLabel: 'Datenschutzerklärung von Google' },
+      { name: 'Google LLC', tag: 'Authentifizierung (Google Sign-In)', desc: 'Authentifizierungsdienst „Mit Google anmelden“ (Google OAuth 2.0). Bei der Nutzung erhalten wir Ihre E-Mail, Ihren Namen und Ihr Profilbild, um Ihr eindeutiges Aevia-Konto zu erstellen und zu sichern. Die bloße Anmeldung fordert keine sensible Berechtigung an; die Berechtigungen, die angefordert werden, wenn Sie einen Google-Dienst in Aevia Inbox verbinden (Kalender, Analytics, Search Console, Drive, YouTube), sind in den Abschnitten 3.8 und 3.9 aufgeführt. Die Datennutzung entspricht der Google API Services User Data Policy (Limited Use).', transfer: 'Internationale Übermittlung: USA — Google arbeitet unter Standardvertragsklauseln (SVK).', href: 'https://policies.google.com/privacy', linkLabel: 'Datenschutzerklärung von Google' },
       { name: 'Google Analytics 4 — Google Ireland Ltd', tag: 'Statistiken', desc: 'Reichweitenmessung. Das Tag wird erst nach Ihrer ausdrücklichen Annahme des Banners geladen: Wenn Sie ablehnen, wird kein Mess-Cookie gesetzt und nichts an Google übermittelt. Wenn Sie zustimmen, werden die Cookies _ga und _ga_* für 13 Monate gesetzt und die Daten können von Google LLC außerhalb der Europäischen Union auf Grundlage des Data Privacy Framework verarbeitet werden. Die IP-Anonymisierung ist aktiviert.', transfer: '', href: 'https://policies.google.com/privacy', linkLabel: 'Datenschutzerklärung von Google' },
     ],
   },
@@ -674,7 +797,7 @@ const de: PrivacyContent = {
 };
 
 const pt: PrivacyContent = {
-  lastUpdated: 'Última atualização: 14 de junho de 2026',
+  lastUpdated: 'Última atualização: 10 de dezembro de 2026',
   title: 'Política de Privacidade',
   intro:
     'A presente Política de Privacidade descreve como a Aevia recolhe, utiliza, conserva e protege os seus dados pessoais em conformidade com o Regulamento Geral sobre a Proteção de Dados (RGPD — Regulamento UE 2016/679) e a lei francesa de Proteção de Dados.',
@@ -723,9 +846,36 @@ const pt: PrivacyContent = {
     h37: '3.7 Início de sessão com o Google (Google Sign-In)',
     p37a: 'Pode criar a sua conta Aevia e iniciar sessão em todos os produtos Aevia (Inbox, Launch, Security) com a sua conta Google. Quando escolhe «Iniciar sessão com o Google», acedemos apenas aos seguintes dados, com a sua autorização explícita através do ecrã de consentimento do Google:',
     items37: ['O seu endereço de e-mail do Google', 'O seu nome e apelido', 'A sua foto de perfil do Google (se aplicável)'],
-    p37b: 'Estes dados são utilizados exclusivamente para: criar e identificar a sua conta Aevia única, autenticá-lo de forma segura e pré-preencher o seu perfil. Não acedemos a nenhum outro dado da sua conta Google (Gmail, Drive, Contactos, Calendário, etc.) nem solicitamos qualquer âmbito (scope) sensível ou restrito.',
+    p37b: 'Estes dados são utilizados exclusivamente para: criar e identificar a sua conta Aevia única, autenticá-lo de forma segura e pré-preencher o seu perfil. Não acedemos a nenhum outro dado da sua conta Google (Gmail, Drive, Contactos, Calendário, etc.) no âmbito deste início de sessão. As autorizações adicionais do Google descritas nos pontos 3.8 e 3.9 só são solicitadas se decidir ligar um serviço Google no Aevia Inbox.',
     note37Strong: 'Conformidade com a Google API Services User Data Policy: ',
     note37Post: 'A utilização e a transferência pela Aevia das informações recebidas das APIs do Google respeitam a Google API Services User Data Policy, incluindo os seus requisitos de utilização limitada (Limited Use). Os dados do Google nunca são vendidos, nem utilizados para fins publicitários, nem transferidos para terceiros, exceto para fornecer ou melhorar o serviço, cumprir a lei, ou com o seu consentimento explícito. Nenhum dado do Google é utilizado para treinar modelos de IA.',
+    h38: "3.8 Serviços Google ligados no Aevia Inbox (autorizações solicitadas)",
+    lead38: "No Aevia Inbox, pode optar por ligar determinados serviços Google. Cada ligação é facultativa, iniciada por si na página Integrações, e passa pelo ecrã de consentimento do Google, que mostra a autorização solicitada. Eis a lista exata das autorizações (scopes) que a aplicação Aevia Inbox solicita ao Google e a utilização de cada uma:",
+    scopes38: [
+      { scope: "https://www.googleapis.com/auth/calendar.events", category: "sensível", use: "Google Calendar. Ler os eventos e a disponibilidade do seu calendário principal e nele criar, alterar ou eliminar as marcações feitas pelos seus clientes ou pelo seu agente. Utilizada apenas depois de ligar o Google Calendar." },
+      { scope: "https://www.googleapis.com/auth/analytics.readonly", category: "sensível", use: "Google Analytics. Ler, sem nunca as alterar, as estatísticas de audiência das suas propriedades do Google Analytics para as apresentar nos seus painéis Aevia. Utilizada apenas depois de ligar o Google Analytics." },
+      { scope: "https://www.googleapis.com/auth/youtube.upload", category: "sensível", use: "YouTube. Enviar para o seu canal os vídeos que decide publicar a partir da Aevia, com o título, a descrição e a visibilidade que definiu. Nada é enviado sem uma publicação que tenha criado ou agendado." },
+      { scope: "https://www.googleapis.com/auth/youtube.readonly", category: "sensível", use: "YouTube. Ler o nome e a imagem do seu canal no momento da ligação e, depois, o estado de processamento dos vídeos que enviou a partir da Aevia. Não lemos o seu histórico, as suas subscrições nem as suas listas de reprodução." },
+      { scope: "https://www.googleapis.com/auth/webmasters.readonly", category: "não sensível", use: "Google Search Console. Ler, sem os alterar, os dados de desempenho na pesquisa (consultas, cliques, impressões) dos sites que validou, para acompanhar o seu posicionamento. Utilizada apenas depois de ligar a Search Console." },
+      { scope: "https://www.googleapis.com/auth/drive.file", category: "não sensível", use: "Google Drive. Aceder apenas aos ficheiros que o próprio seleciona ou que a aplicação cria. Não temos qualquer acesso ao resto do seu Drive." },
+    ],
+    note38: "O Aevia Inbox não solicita nenhuma autorização Google da categoria «restrita» (restricted). Pode retirar cada autorização a qualquer momento, desligando o serviço no Aevia Inbox (Definições > Integrações) ou na página de autorizações da sua conta Google.",
+    h39: "3.9 Serviços de API do YouTube (YouTube API Services)",
+    yt: {
+      uses: "A publicação de vídeos a partir do Aevia Inbox utiliza os Serviços de API do YouTube (YouTube API Services). Ao ligar o seu canal do YouTube à Aevia, aceita ficar vinculado aos ",
+      termsLabel: "Termos de Utilização do YouTube",
+      privacyPre: "Os dados que o Google trata neste contexto regem-se pela ",
+      privacyLabel: "Política de Privacidade do Google",
+      dataLead: "Dados do YouTube a que acedemos e que conservamos:",
+      dataItems: ["O nome, a imagem e o identificador do seu canal, lidos no momento da ligação", "O identificador e o estado de processamento dos vídeos que enviou a partir da Aevia", "Os tokens de acesso OAuth emitidos pelo Google, conservados cifrados"],
+      use: "Estes dados servem apenas para mostrar o canal ligado no seu espaço, enviar os vídeos que decide publicar e indicar-lhe se o envio foi concluído. Não são utilizados para publicidade, definição de perfis nem treino de modelos de IA.",
+      share: "Não são vendidos nem partilhados com terceiros. Só lhes acedem os utilizadores da sua conta Aevia, o administrador da plataforma para manutenção e os nossos subcontratantes de alojamento indicados na secção 6, exclusivamente para a prestação do serviço. A Aevia não apresenta publicidade nem permite que terceiros difundam conteúdo com base nestes dados.",
+      revokePre: "Pode retirar este acesso a qualquer momento, de duas formas: desligando o seu canal no Aevia Inbox (Definições > Integrações), ou na ",
+      revokeLabel: "página de autorizações da sua conta Google",
+      revokePost: " (https://security.google.com/settings/security/permissions).",
+      retention: "Quando desliga o seu canal na Aevia, os tokens de acesso são apagados de imediato e os restantes dados do YouTube conservados (nome, imagem e identificador do canal, identificadores e estados dos vídeos) são eliminados no prazo máximo de 7 dias de calendário. Se retirar o acesso a partir da sua conta Google, estes dados são eliminados no prazo máximo de 30 dias de calendário. Pode também pedir a sua eliminação a qualquer momento: é efetuada no prazo de 7 dias de calendário.",
+      contact: "Para qualquer questão, pedido de eliminação ou reclamação sobre os seus dados do YouTube: ",
+    },
   },
   s4: {
     heading: '4. Bases jurídicas dos tratamentos (RGPD Art. 6)',
@@ -749,6 +899,7 @@ const pt: PrivacyContent = {
       ['Dados de site gerado (AeviaLaunch)', 'Entrega + 6 meses (suporte)'],
       ['Registos técnicos', '90 dias'],
       ['Dados de prospeção (consentimento)', '3 anos a contar do último contacto'],
+      ["Dados do YouTube (canal ligado, vídeos enviados)", "Até o canal ser desligado e, depois, eliminação em 7 dias de calendário (30 dias se o acesso for retirado na conta Google)"],
     ],
   },
   s6: {
@@ -763,7 +914,7 @@ const pt: PrivacyContent = {
       { name: 'Groq, Inc.', tag: 'IA — Aevia Inbox', desc: 'Inferência de modelos de linguagem para as respostas automáticas dos agentes do Aevia Inbox (tratamento do texto das mensagens recebidas). Os dados enviados para a API da Groq não são utilizados para treinar modelos.', transfer: 'Transferência internacional: Estados Unidos — enquadrada pelas Cláusulas Contratuais-Tipo (CCT).', href: 'https://groq.com/privacy-policy/', linkLabel: 'Política de privacidade da Groq' },
       { name: 'Vercel, Inc.', tag: 'CDN / Front-end', desc: 'Alojamento e distribuição das interfaces front-end (Next.js). A Vercel atua como rede de distribuição de conteúdos (CDN) com nós de cache em todo o mundo.', transfer: 'Transferência internacional: Estados Unidos — a Vercel cumpre as CCT.', href: 'https://vercel.com/legal/privacy-policy', linkLabel: 'Política de privacidade da Vercel' },
       { name: 'Meta Platforms, Inc.', tag: 'API — Aevia Inbox', desc: 'Acesso às APIs do WhatsApp Business, Instagram Messaging e Facebook Messenger para receber e enviar mensagens no Aevia Inbox. As mensagens transitam pela infraestrutura da Meta antes de chegarem aos nossos servidores.', transfer: 'Transferência internacional: Estados Unidos — a Meta opera sob as CCT europeias.', href: 'https://www.facebook.com/privacy/policy', linkLabel: 'Política de privacidade da Meta' },
-      { name: 'Google LLC', tag: 'Autenticação (Google Sign-In)', desc: 'Serviço de autenticação «Iniciar sessão com o Google» (Google OAuth 2.0). Quando o utiliza, recebemos o seu e-mail, o seu nome e a sua foto de perfil para criar e proteger a sua conta Aevia única. Não é solicitado nenhum âmbito sensível. A utilização dos dados respeita a Google API Services User Data Policy (Limited Use).', transfer: 'Transferência internacional: Estados Unidos — o Google opera sob Cláusulas Contratuais-Tipo (CCT).', href: 'https://policies.google.com/privacy', linkLabel: 'Política de privacidade da Google' },
+      { name: 'Google LLC', tag: 'Autenticação (Google Sign-In)', desc: 'Serviço de autenticação «Iniciar sessão com o Google» (Google OAuth 2.0). Quando o utiliza, recebemos o seu e-mail, o seu nome e a sua foto de perfil para criar e proteger a sua conta Aevia única. O simples início de sessão não solicita nenhuma autorização sensível; as autorizações solicitadas quando liga um serviço Google no Aevia Inbox (Calendar, Analytics, Search Console, Drive, YouTube) estão detalhadas nos pontos 3.8 e 3.9. A utilização dos dados respeita a Google API Services User Data Policy (Limited Use).', transfer: 'Transferência internacional: Estados Unidos — o Google opera sob Cláusulas Contratuais-Tipo (CCT).', href: 'https://policies.google.com/privacy', linkLabel: 'Política de privacidade da Google' },
       { name: 'Google Analytics 4 — Google Ireland Ltd', tag: 'Estatísticas', desc: 'Medição de audiência. A tag só é carregada após a sua aceitação explícita do banner: se recusar, nenhum cookie de medição é colocado e nada é transmitido ao Google. Se aceitar, os cookies _ga e _ga_* são colocados durante 13 meses e os dados podem ser tratados fora da União Europeia pela Google LLC, com base no Data Privacy Framework. A anonimização de IP está ativada.', transfer: '', href: 'https://policies.google.com/privacy', linkLabel: 'Política de privacidade da Google' },
     ],
   },

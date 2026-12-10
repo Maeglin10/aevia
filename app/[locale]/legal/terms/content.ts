@@ -51,7 +51,12 @@ export interface TermsContent {
     h52: string; p52: string; items52: string[];
     h53: string; p53: string; items53: string[];
   };
-  s6: { heading: string; lead: string; items: string[] };
+  s6: {
+    heading: string; lead: string; items: string[];
+    // Clause exigée par les YouTube API Services Developer Policies (III.A.1) : lien visible
+    // vers les Conditions d'utilisation de YouTube, et acceptation de celles-ci.
+    youtube: { pre: string; label: string; mid: string; privacyLabel: string; post: string };
+  };
   s7: { heading: string; lead: string; items: string[]; note: string };
   s8: {
     heading: string;
@@ -74,7 +79,7 @@ export interface TermsContent {
 }
 
 const fr: TermsContent = {
-  lastUpdated: 'Dernière mise à jour : 19 avril 2026',
+  lastUpdated: 'Dernière mise à jour : 10 décembre 2026',
   title: "Conditions Générales d'Utilisation et de Vente",
   intro:
     "Les présentes Conditions Générales d'Utilisation et de Vente (CGU/CGV) régissent l'accès et l'utilisation des services proposés par Aevia ainsi que les relations commerciales entre Aevia et ses clients. En accédant à nos services, vous acceptez sans réserve les présentes conditions.",
@@ -179,6 +184,7 @@ const fr: TermsContent = {
     heading: '6. Obligations et responsabilités du Client',
     lead: "Le Client s'engage à utiliser les services d'Aevia dans le respect des lois et réglementations applicables, notamment :",
     items: ["Ne pas utiliser les services à des fins illicites, frauduleuses ou contraires à l'ordre public", "Respecter les conditions d'utilisation des plateformes tierces (Meta WhatsApp Business, Instagram, Facebook Messenger) et ne transmettre des messages qu'à des contacts ayant donné leur consentement", "Respecter la législation applicable en matière de protection des données (RGPD) vis-à-vis de ses propres clients finaux dans le cadre d'Aevia Inbox", "Ne pas soumettre à AeviaSecurity des URLs ou domaines dont il n'est pas propriétaire ou qu'il n'est pas autorisé à auditer", 'Fournir des informations exactes et complètes pour la prestation AeviaLaunch et garantir disposer des droits sur les contenus transmis (textes, images, logos)', 'Ne pas tenter de contourner les limitations techniques ou de sécurité des services', "Ne pas revendre, louer ou sous-licencier l'accès aux services sans accord écrit préalable"],
+    youtube: { pre: "Services d'API YouTube : la publication de vidéos depuis Aevia Inbox utilise les Services d'API YouTube. En connectant une chaîne YouTube à Aevia, le Client accepte d'être lié par les ", label: "Conditions d'utilisation de YouTube", mid: " (https://www.youtube.com/t/terms). Les données traitées par Google à cette occasion relèvent des ", privacyLabel: "Règles de confidentialité de Google", post: "." },
   },
   s7: {
     heading: '7. Utilisations interdites',
@@ -254,7 +260,7 @@ const fr: TermsContent = {
 };
 
 const en: TermsContent = {
-  lastUpdated: 'Last updated: 19 April 2026',
+  lastUpdated: 'Last updated: 10 December 2026',
   title: 'Terms of Use and Sale',
   intro:
     'These Terms of Use and Sale govern access to and use of the services offered by Aevia, as well as the commercial relationship between Aevia and its clients. By accessing our services, you accept these terms without reservation.',
@@ -358,6 +364,7 @@ const en: TermsContent = {
     heading: '6. Client obligations and responsibilities',
     lead: 'The Client undertakes to use Aevia\'s services in compliance with applicable laws and regulations, notably:',
     items: ['Not using the services for unlawful, fraudulent or public-order-breaching purposes', 'Complying with the terms of third-party platforms (Meta WhatsApp Business, Instagram, Facebook Messenger) and only sending messages to contacts who have given their consent', 'Complying with applicable data-protection law (GDPR) towards their own end customers within Aevia Inbox', 'Not submitting to AeviaSecurity URLs or domains they do not own or are not authorised to audit', 'Providing accurate, complete information for the AeviaLaunch service and warranting that they hold the rights to the content transmitted (text, images, logos)', 'Not attempting to circumvent the technical or security limitations of the services', 'Not reselling, renting or sublicensing access to the services without prior written agreement'],
+    youtube: { pre: "YouTube API Services: video publishing from Aevia Inbox uses YouTube API Services. By connecting a YouTube channel to Aevia, the Client agrees to be bound by the ", label: "YouTube Terms of Service", mid: " (https://www.youtube.com/t/terms). The data processed by Google in this context is governed by the ", privacyLabel: "Google Privacy Policy", post: "." },
   },
   s7: {
     heading: '7. Prohibited uses',
@@ -433,7 +440,7 @@ const en: TermsContent = {
 };
 
 const es: TermsContent = {
-  lastUpdated: 'Última actualización: 19 de abril de 2026',
+  lastUpdated: 'Última actualización: 10 de diciembre de 2026',
   title: 'Condiciones Generales de Uso y de Venta',
   intro:
     'Las presentes Condiciones Generales de Uso y de Venta regulan el acceso y el uso de los servicios ofrecidos por Aevia, así como la relación comercial entre Aevia y sus clientes. Al acceder a nuestros servicios, usted acepta sin reservas las presentes condiciones.',
@@ -537,6 +544,7 @@ const es: TermsContent = {
     heading: '6. Obligaciones y responsabilidades del Cliente',
     lead: 'El Cliente se compromete a utilizar los servicios de Aevia respetando las leyes y normativas aplicables, en particular:',
     items: ['No utilizar los servicios con fines ilícitos, fraudulentos o contrarios al orden público', 'Respetar las condiciones de uso de las plataformas de terceros (Meta WhatsApp Business, Instagram, Facebook Messenger) y enviar mensajes únicamente a contactos que hayan dado su consentimiento', 'Respetar la legislación aplicable en materia de protección de datos (RGPD) frente a sus propios clientes finales en el marco de Aevia Inbox', 'No enviar a AeviaSecurity URL o dominios de los que no sea propietario o no esté autorizado a auditar', 'Facilitar información exacta y completa para la prestación AeviaLaunch y garantizar que dispone de los derechos sobre los contenidos transmitidos (textos, imágenes, logotipos)', 'No intentar eludir las limitaciones técnicas o de seguridad de los servicios', 'No revender, alquilar ni sublicenciar el acceso a los servicios sin acuerdo previo por escrito'],
+    youtube: { pre: "Servicios de API de YouTube: la publicación de vídeos desde Aevia Inbox utiliza los Servicios de API de YouTube. Al conectar un canal de YouTube a Aevia, el Cliente acepta quedar vinculado por los ", label: "Términos del Servicio de YouTube", mid: " (https://www.youtube.com/t/terms). Los datos tratados por Google en este contexto se rigen por la ", privacyLabel: "Política de Privacidad de Google", post: "." },
   },
   s7: {
     heading: '7. Usos prohibidos',
@@ -612,7 +620,7 @@ const es: TermsContent = {
 };
 
 const de: TermsContent = {
-  lastUpdated: 'Zuletzt aktualisiert: 19. April 2026',
+  lastUpdated: 'Zuletzt aktualisiert: 10. Dezember 2026',
   title: 'Allgemeine Nutzungs- und Verkaufsbedingungen',
   intro:
     'Diese Allgemeinen Nutzungs- und Verkaufsbedingungen regeln den Zugang zu und die Nutzung der von Aevia angebotenen Dienste sowie die Geschäftsbeziehung zwischen Aevia und seinen Kunden. Mit dem Zugriff auf unsere Dienste akzeptieren Sie diese Bedingungen vorbehaltlos.',
@@ -716,6 +724,7 @@ const de: TermsContent = {
     heading: '6. Pflichten und Verantwortlichkeiten des Kunden',
     lead: 'Der Kunde verpflichtet sich, die Dienste von Aevia unter Einhaltung der geltenden Gesetze und Vorschriften zu nutzen, insbesondere:',
     items: ['die Dienste nicht für rechtswidrige, betrügerische oder die öffentliche Ordnung verletzende Zwecke zu nutzen', 'die Nutzungsbedingungen der Drittplattformen (Meta WhatsApp Business, Instagram, Facebook Messenger) einzuhalten und Nachrichten nur an Kontakte zu senden, die ihre Einwilligung erteilt haben', 'die geltenden Datenschutzvorschriften (DSGVO) gegenüber seinen eigenen Endkunden im Rahmen von Aevia Inbox einzuhalten', 'AeviaSecurity keine URLs oder Domains zu übermitteln, deren Eigentümer er nicht ist oder zu deren Audit er nicht berechtigt ist', 'genaue und vollständige Angaben für die AeviaLaunch-Leistung zu machen und zu gewährleisten, dass er über die Rechte an den übermittelten Inhalten verfügt (Texte, Bilder, Logos)', 'nicht zu versuchen, die technischen oder Sicherheitsbeschränkungen der Dienste zu umgehen', 'den Zugang zu den Diensten nicht ohne vorherige schriftliche Vereinbarung weiterzuverkaufen, zu vermieten oder unterzulizenzieren'],
+    youtube: { pre: "YouTube-API-Dienste: Die Veröffentlichung von Videos aus Aevia Inbox nutzt die YouTube-API-Dienste. Mit dem Verbinden eines YouTube-Kanals mit Aevia erklärt sich der Kunde mit den ", label: "YouTube-Nutzungsbedingungen", mid: " (https://www.youtube.com/t/terms) einverstanden. Für die von Google in diesem Zusammenhang verarbeiteten Daten gilt die ", privacyLabel: "Datenschutzerklärung von Google", post: "." },
   },
   s7: {
     heading: '7. Verbotene Nutzungen',
@@ -791,7 +800,7 @@ const de: TermsContent = {
 };
 
 const pt: TermsContent = {
-  lastUpdated: 'Última atualização: 19 de abril de 2026',
+  lastUpdated: 'Última atualização: 10 de dezembro de 2026',
   title: 'Condições Gerais de Utilização e de Venda',
   intro:
     'As presentes Condições Gerais de Utilização e de Venda regem o acesso e a utilização dos serviços propostos pela Aevia, bem como a relação comercial entre a Aevia e os seus clientes. Ao aceder aos nossos serviços, aceita sem reservas as presentes condições.',
@@ -895,6 +904,7 @@ const pt: TermsContent = {
     heading: '6. Obrigações e responsabilidades do Cliente',
     lead: 'O Cliente compromete-se a utilizar os serviços da Aevia respeitando as leis e regulamentos aplicáveis, nomeadamente:',
     items: ['Não utilizar os serviços para fins ilícitos, fraudulentos ou contrários à ordem pública', 'Respeitar as condições de utilização das plataformas de terceiros (Meta WhatsApp Business, Instagram, Facebook Messenger) e enviar mensagens apenas a contactos que tenham dado o seu consentimento', 'Respeitar a legislação aplicável em matéria de proteção de dados (RGPD) perante os seus próprios clientes finais no âmbito da Aevia Inbox', 'Não submeter à AeviaSecurity URL ou domínios de que não seja proprietário ou que não esteja autorizado a auditar', 'Fornecer informações exatas e completas para a prestação AeviaLaunch e garantir que dispõe dos direitos sobre os conteúdos transmitidos (textos, imagens, logótipos)', 'Não tentar contornar as limitações técnicas ou de segurança dos serviços', 'Não revender, alugar ou sublicenciar o acesso aos serviços sem acordo prévio por escrito'],
+    youtube: { pre: "Serviços de API do YouTube: a publicação de vídeos a partir do Aevia Inbox utiliza os Serviços de API do YouTube. Ao ligar um canal do YouTube à Aevia, o Cliente aceita ficar vinculado aos ", label: "Termos de Utilização do YouTube", mid: " (https://www.youtube.com/t/terms). Os dados tratados pelo Google neste contexto regem-se pela ", privacyLabel: "Política de Privacidade do Google", post: "." },
   },
   s7: {
     heading: '7. Utilizações proibidas',
