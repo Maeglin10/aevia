@@ -183,6 +183,16 @@ export default function TermsPage() {
         <h2 className={H2}>{c.s6.heading}</h2>
         <p className={P}>{c.s6.lead}</p>
         <ul className="list-disc list-inside text-sm text-zinc-400 space-y-1.5 ml-2 mb-4">{c.s6.items.map((i) => <li key={i}>{i}</li>)}</ul>
+        {/* Clause YouTube : un vrai lien, pas une URL en texte — les YouTube API
+            Services Developer Policies (III.A.1) demandent d'AFFICHER un lien
+            vers les conditions de YouTube. */}
+        <p id="youtube-api-services" className={NOTE}>
+          {c.s6.youtube.pre}
+          <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer" className="text-red-400 hover:text-red-300 transition-colors">{c.s6.youtube.label}</a>
+          {c.s6.youtube.mid}
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-red-400 hover:text-red-300 transition-colors">{c.s6.youtube.privacyLabel}</a>
+          {c.s6.youtube.post}
+        </p>
       </section>
 
       {/* 7. Utilisations interdites */}

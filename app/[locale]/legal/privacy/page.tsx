@@ -143,6 +143,53 @@ export default function PrivacyPage() {
           <strong className="text-zinc-300">{c.s3.note37Strong}</strong>
           {c.s3.note37Post}
         </p>
+
+        {/* 3.8 — la liste EXACTE des autorisations Google de l'app Aevia Inbox.
+            Elle doit rester celle de l'écran de consentement (console Google
+            Cloud) : la vérification OAuth compare les deux. */}
+        <h3 id="google-scopes" className="text-base font-semibold text-white mb-2 mt-8">{c.s3.h38}</h3>
+        <p className="text-sm leading-relaxed mb-3">{c.s3.lead38}</p>
+        <ul className="text-sm text-zinc-400 space-y-3 mb-3">
+          {c.s3.scopes38.map((s) => (
+            <li key={s.scope}>
+              <code className="text-xs text-zinc-300 break-all">{s.scope}</code>{" "}
+              <span className="text-xs text-zinc-500">({s.category})</span>
+              <br />
+              {s.use}
+            </li>
+          ))}
+        </ul>
+        <p className="text-sm leading-relaxed text-zinc-400 mb-3">{c.s3.note38}</p>
+
+        {/* 3.9 — mentions exigées par les YouTube API Services Developer
+            Policies, III.A : usage des services, liens vers les conditions de
+            YouTube et les règles de Google, données lues et gardées, partage,
+            révocation (Aevia ET page Google), suppression, contact. */}
+        <h3 id="youtube-api-services" className="text-base font-semibold text-white mb-2 mt-8">{c.s3.h39}</h3>
+        <p className="text-sm leading-relaxed mb-3">
+          {c.s3.yt.uses}
+          <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer" className="text-red-400 hover:text-red-300 transition-colors">{c.s3.yt.termsLabel}</a>
+          {" (https://www.youtube.com/t/terms). "}
+          {c.s3.yt.privacyPre}
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-red-400 hover:text-red-300 transition-colors">{c.s3.yt.privacyLabel}</a>
+          {" (https://policies.google.com/privacy)."}
+        </p>
+        <p className="text-sm leading-relaxed mb-2">{c.s3.yt.dataLead}</p>
+        <ul className="list-disc list-inside text-sm text-zinc-400 space-y-1 mb-3 ml-2">
+          {c.s3.yt.dataItems.map((it) => <li key={it}>{it}</li>)}
+        </ul>
+        <p className="text-sm leading-relaxed mb-3">{c.s3.yt.use}</p>
+        <p className="text-sm leading-relaxed mb-3">{c.s3.yt.share}</p>
+        <p className="text-sm leading-relaxed mb-3">
+          {c.s3.yt.revokePre}
+          <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener noreferrer" className="text-red-400 hover:text-red-300 transition-colors">{c.s3.yt.revokeLabel}</a>
+          {c.s3.yt.revokePost}
+        </p>
+        <p className="text-sm leading-relaxed mb-3">{c.s3.yt.retention}</p>
+        <p className="text-sm leading-relaxed">
+          {c.s3.yt.contact}
+          <a href="mailto:privacy@aevia.services" className="text-red-400 hover:text-red-300 transition-colors">privacy@aevia.services</a>.
+        </p>
       </section>
 
       {/* 4. Bases légales */}
