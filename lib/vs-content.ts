@@ -538,6 +538,15 @@ export const VS_PAGES: VsEntry[] = [
   },
 ];
 
+/**
+ * La canonique d'une page comparative : sa propre URL quand la langue a son
+ * texte, sinon celle de la version française qu'elle affiche en repli.
+ */
+export function canoniqueVs(slug: string, locale: string, languesAvecTexte: string[]): string {
+  const langue = languesAvecTexte.includes(locale) ? locale : "fr";
+  return `https://aevia.services/${langue}/vs/${slug}`;
+}
+
 export function getVsEntry(slug: string): VsEntry | undefined {
   return VS_PAGES.find((e) => e.slug === slug);
 }
