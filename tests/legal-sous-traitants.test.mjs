@@ -44,3 +44,20 @@ for (const [langue, c] of Object.entries(PRIVACY_CONTENT)) {
     for (const n of ABSENTS) assert.ok(!texte.includes(n), `${n} ne doit pas être listé (${langue})`);
   });
 }
+
+/*
+  Railway : l'infrastructure de calcul est dans l'UE (europe-west4, Pays-Bas)
+  depuis le 2026-11-24, vérifié sur Railway le 13/12/2026. La politique
+  disait « située aux États-Unis » : faux. Railway Corp. reste une société
+  américaine, donc la clause de transfert (CCT) et la liste s7 la gardent.
+*/
+for (const [langue, c] of Object.entries(PRIVACY_CONTENT)) {
+  test(`${langue} : Railway héberge dans l'UE (Pays-Bas), clause de transfert maintenue`, () => {
+    const r = c.s6.processors.find((x) => x.name.startsWith("Railway"));
+    assert.ok(r, `Railway absent (${langue})`);
+    assert.match(r.desc, /europe-west4/);
+    assert.doesNotMatch(r.desc, /États-Unis|United States|Estados Unidos|USA/);
+    assert.match(r.transfer, /CCT|SCC|SVK/);
+    assert.ok(c.s7.p1a.includes("Railway"), `Railway absent de s7 (${langue})`);
+  });
+}
