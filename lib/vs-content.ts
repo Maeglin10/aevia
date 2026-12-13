@@ -119,7 +119,7 @@ const INBOX_TARIFS: PricingLine[] = [
 ];
 
 const INBOX_CANAUX =
-  "Téléphone (ligne IA dédiée), WhatsApp, Instagram, email et chat de votre site — tous ouverts aujourd'hui, dans une seule boîte";
+  "Téléphone (ligne IA dédiée), WhatsApp, Instagram, Messenger, email et chat de votre site — tous ouverts aujourd'hui, dans une seule boîte";
 
 const INBOX_TARIF_ENTREE =
   "À partir de 79 €/mois (Starter), IA et voix incluses, + 100 € de mise en service unique";
@@ -142,7 +142,7 @@ const INBOX_TARIFS_EN: PricingLine[] = [
 ];
 
 const INBOX_CANAUX_EN =
-  "Phone (dedicated AI line), WhatsApp, Instagram, email and your website chat — all live today, in a single inbox";
+  "Phone (dedicated AI line), WhatsApp, Instagram, Messenger, email and your website chat — all live today, in a single inbox";
 
 const INBOX_TARIF_ENTREE_EN =
   "From €79/month (Starter), AI and voice included, + a one-time €100 setup fee";
@@ -499,7 +499,7 @@ export const VS_PAGES: VsEntry[] = [
         positioningTitle: "Qui est fait pour qui",
         positioningAeviaLabel: "Aevia Inbox",
         positioningAevia:
-          "Aevia Inbox est un produit dédié à un seul usage : centraliser le contact client (webchat, email, téléphone) et le confier à une IA. Pas de modules marketing/vente à côté, pas de frais d'onboarding, pas de minimum de sièges.",
+          "Aevia Inbox est un produit dédié à un seul usage : centraliser le contact client (téléphone, WhatsApp, Instagram, Messenger, email, chat du site) et le confier à une IA. Pas de modules marketing/vente à côté, une mise en service unique de 100 €, pas de minimum de sièges.",
         positioningCompetitorLabel: "HubSpot Service Hub",
         positioningCompetitor:
           "HubSpot Service Hub n'est qu'une brique de l'écosystème HubSpot (marketing, vente, CMS, service). Il est pertinent surtout pour les entreprises déjà investies dans le CRM HubSpot et qui veulent que le support vive dans le même système que leurs contacts et pipelines commerciaux.",
@@ -518,7 +518,7 @@ export const VS_PAGES: VsEntry[] = [
         chooseAeviaTitle: "Choisissez Aevia si…",
         chooseAeviaPoints: [
           "Vous voulez une inbox IA autonome sans acheter (ou sans avoir déjà) tout l'écosystème CRM HubSpot",
-          "Vous voulez éviter les frais d'onboarding de 1 500 à 3 500 $ et le minimum de 10 sièges en Enterprise",
+          "Vous préférez une mise en service unique de 100 € aux frais d'onboarding de 1 500 à 3 500 $, et pas de minimum de 10 sièges comme en Enterprise",
           "Vous voulez un canal voix disponible aujourd'hui plutôt qu'en bêta",
         ],
         chooseCompetitorTitle: "Choisissez HubSpot si…",
@@ -570,7 +570,7 @@ export const VS_PAGES: VsEntry[] = [
         positioningTitle: "Who each tool is built for",
         positioningAeviaLabel: "Aevia Inbox",
         positioningAevia:
-          "Aevia Inbox is a product built for one job: bringing customer contact (web chat, email, phone) into one place and handing it to AI. No marketing or sales modules on the side, no onboarding fees, no seat minimum.",
+          "Aevia Inbox is a product built for one job: bringing customer contact (phone, WhatsApp, Instagram, Messenger, email, website chat) into one place and handing it to AI. No marketing or sales modules on the side, a one-time €100 setup fee, no seat minimum.",
         positioningCompetitorLabel: "HubSpot Service Hub",
         positioningCompetitor:
           "HubSpot Service Hub is just one building block of the HubSpot ecosystem (marketing, sales, CMS, service). It makes the most sense for companies already invested in the HubSpot CRM that want support to live in the same system as their contacts and sales pipelines.",
@@ -589,7 +589,7 @@ export const VS_PAGES: VsEntry[] = [
         chooseAeviaTitle: "Choose Aevia if…",
         chooseAeviaPoints: [
           "You want an autonomous AI inbox without buying into (or already running) the whole HubSpot CRM ecosystem",
-          "You want to avoid $1,500 to $3,500 in onboarding fees and the 10-seat minimum on Enterprise",
+          "You prefer a one-time €100 setup fee to $1,500 to $3,500 in onboarding fees, and no 10-seat minimum as on Enterprise",
           "You want a voice channel available today rather than in beta",
         ],
         chooseCompetitorTitle: "Choose HubSpot if…",

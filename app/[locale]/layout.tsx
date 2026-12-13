@@ -69,7 +69,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       title,
       description,
     },
-    twitter: { card: 'summary_large_image', title, description, creator: '@aeviaio' },
+    // Pas de `creator` : le compte X qui figurait ici n'est pas à Aevia (relevé le 13/12).
+    twitter: { card: 'summary_large_image', title, description },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-video-preview': -1, 'max-image-preview': 'large', 'max-snippet': -1 } },
     alternates: {
       canonical: url,

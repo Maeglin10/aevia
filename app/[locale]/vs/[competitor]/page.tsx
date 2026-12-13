@@ -26,6 +26,12 @@ export default function VsPage({
   // langue de la page au lieu de laisser le middleware la deviner.
   const libelles = VS_LIBELLES[entry.copy[lang] ? lang : "fr"];
   const contact = `/${locale}/contact`;
+  /*
+    « Voir les tarifs Aevia » menait au formulaire de contact (relevé le
+    13/12) : le bouton promettait des prix et livrait un formulaire. Il mène
+    à la page Tarifs d'Inbox, dans la langue de la page.
+  */
+  const tarifs = `https://inbox.aevia.services/${lang}/pricing`;
 
   return (
     <div className="min-h-screen">
@@ -52,13 +58,13 @@ export default function VsPage({
             {copy.subtitle}
           </p>
           <div className="flex flex-wrap items-center gap-4">
-            <Link
-              href={contact}
+            <a
+              href={tarifs}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-inbox hover:bg-inbox-dark text-white text-sm font-semibold transition-colors"
             >
               {copy.ctaPrimary}
               <ArrowRight size={16} />
-            </Link>
+            </a>
             <Link
               href={contact}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-zinc-700 text-zinc-300 text-sm font-semibold hover:border-zinc-500 hover:text-white transition-colors"
