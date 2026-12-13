@@ -1,4 +1,5 @@
 import { BLOG_POSTS } from '@/lib/blog-posts'
+import { sectionsLlms } from '@/lib/offre-fondateur'
 
 /**
  * llms-full.txt — the long-form companion to llms.txt.
@@ -65,14 +66,15 @@ Service client par IA disponible 24h/24. Deux briques pilotées par le même cer
 
 1. **Voix** — une ligne téléphonique dédiée où un agent IA répond aux appels : il comprend la demande, vérifie les disponibilités en temps réel, prend la réservation ou la commande, la crée réellement en base et synchronise le calendrier. Pour une commande, il ne propose que les plats de la carte renseignée, relit le récapitulatif au client avant de valider, enregistre le numéro de l'appelant et peut envoyer un SMS de confirmation (numéros français) ; il n'encaisse pas. Quand la caisse du restaurant est reliée à HubRise, la commande peut y être transmise (connecteur HubRise en cours de validation par HubRise). C'est la brique la plus aboutie : ce n'est pas un simple répondeur, l'action est réalisée de bout en bout.
 
-2. **Messagerie unifiée** — WhatsApp Business, Instagram DM, Facebook Messenger et email centralisés dans une inbox unique, avec réponses automatiques par IA, prise de commande, qualification de leads et transfert vers un humain quand nécessaire.
+2. **Messagerie unifiée** — WhatsApp Business, Instagram DM, Facebook Messenger, email et chat du site centralisés dans une inbox unique, avec réponses automatiques par IA, prise de commande, qualification de leads et transfert vers un humain quand nécessaire.
 
 Autres caractéristiques :
 - Multilingue : l'agent répond à chaque client dans sa langue.
-- Intégrations : HubRise (caisses / restauration), Shopify, Google Calendar.
+- Intégrations : HubRise (caisses / restauration), Shopify (suivi de commande, stock et politiques lus par l'agent ; formule Business ; application Shopify App Store en préparation), Google Agenda, Apple Agenda (iCloud).
+- Zone : partout dans le monde, à distance ; facturation en euros, ou en dollars hors zone euro pour le même montant. La ligne téléphonique IA dépend des numéros disponibles dans le pays.
 
 Tarification modulable — le client choisit son mode, le prix par palier est identique, seul le quota inclus (messages et minutes d'appel) change :
-- **Mode Messages seuls** : WhatsApp + Instagram + email.
+- **Mode Messages seuls** : WhatsApp + Instagram + Messenger + email + chat du site.
 - **Mode Voix seule** : ligne téléphonique IA dédiée.
 - **Mode Messages + Voix** : les deux.
 
@@ -150,7 +152,7 @@ export const dynamic = 'force-static'
 export const revalidate = 3600
 
 export function GET(): Response {
-  const body = [PREAMBLE, corpus(), '---', FOOTER].join('\n\n')
+  const body = [PREAMBLE, sectionsLlms(), '---', corpus(), '---', FOOTER].join('\n\n')
   return new Response(body, {
     headers: {
       'Content-Type': 'text/plain; charset=utf-8',

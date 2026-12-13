@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getVsEntry, type Locale } from "@/lib/vs-content";
+import { canoniqueVs, getVsEntry, VS_LIBELLES, type Locale } from "@/lib/vs-content";
 
 const BASE = "https://aevia.services";
 
@@ -12,9 +12,16 @@ export async function generateMetadata({
   const entry = getVsEntry(competitor);
   const lang: Locale = locale === "en" ? "en" : "fr";
   const copy = entry?.copy[lang] ?? entry?.copy.fr;
-  if (!entry || !copy) return { title: "Comparatif introuvable" };
+  if (!entry || !copy) return { title: VS_LIBELLES[lang].introuvable };
 
-  const url = `${BASE}/${locale}/vs/${competitor}`;
+  /*
+    Une langue sans texte propre sert le texte FRANÇAIS (repli de la page).
+    Mesuré le 2026-12-13 : /en, /es, /de et /pt/vs/<concurrent> rendaient la
+    page française, chacune avec SA canonique et `index, follow` — quatre
+    duplicata par comparatif, déclarés en anglais, espagnol… Ils désignent
+    désormais la version qui existe vraiment. Test : tests/vs-canonique.test.mjs.
+  */
+  const url = canoniqueVs(competitor, locale, Object.keys(entry.copy));
   return {
     title: copy.metaTitle,
     description: copy.metaDescription,

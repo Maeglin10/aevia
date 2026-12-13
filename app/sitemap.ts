@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next'
 import { routing } from '@/i18n/routing'
 import { VS_PAGES } from '@/lib/vs-content'
 import { BLOG_POSTS, blogIndexLocales, localesForPost } from '@/lib/blog-posts'
+import { LANGUES_OFFRE, DATE_ANNONCE, urlOffre } from '@/lib/offre-fondateur'
 
 const BASE = 'https://aevia.services'
 
@@ -41,7 +42,9 @@ const BASE = 'https://aevia.services'
 // prix corrigés dans les articles et les comparatifs.
 // 20/11 : articles en allemand et en portugais (Brésil), habillage du blog
 // traduit, liens « par besoin » vers les pages dans la langue du lecteur.
-const DERNIERE_REFONTE = '2026-11-20'
+// 13/12 : offre Commerce fondateur sur l'accueil et le pied de page, bloc
+// « e-commerce et messagerie », comparatifs corrigés (HubSpot, liens Tarifs).
+const DERNIERE_REFONTE = '2026-12-13'
 
 function newestContentDate(): Date {
   const newest = BLOG_POSTS.reduce(
@@ -175,6 +178,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...vsPages,
     ...docsPages,
     ...legalPages,
+    // Offre « Commerce fondateur » (2026-12-13), cinq langues.
+    ...LANGUES_OFFRE.map((locale) => ({
+      url: urlOffre(locale),
+      lastModified: new Date(DATE_ANNONCE),
+      changeFrequency: 'monthly' as const,
+      priority: 0.85,
+      alternates: {
+        languages: Object.fromEntries(LANGUES_OFFRE.map((l) => [l, urlOffre(l)])),
+      },
+    })),
     // Une page contact par langue (2026-11-24) — /contact n'existait qu'en français.
     ...routing.locales.map((locale) => ({
       url: `${BASE}/${locale}/contact`,
