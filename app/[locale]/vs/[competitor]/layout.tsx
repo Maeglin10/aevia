@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { canoniqueVs, getVsEntry, type Locale } from "@/lib/vs-content";
+import { canoniqueVs, getVsEntry, VS_LIBELLES, type Locale } from "@/lib/vs-content";
 
 const BASE = "https://aevia.services";
 
@@ -12,7 +12,7 @@ export async function generateMetadata({
   const entry = getVsEntry(competitor);
   const lang: Locale = locale === "en" ? "en" : "fr";
   const copy = entry?.copy[lang] ?? entry?.copy.fr;
-  if (!entry || !copy) return { title: "Comparatif introuvable" };
+  if (!entry || !copy) return { title: VS_LIBELLES[lang].introuvable };
 
   /*
     Une langue sans texte propre sert le texte FRANÇAIS (repli de la page).

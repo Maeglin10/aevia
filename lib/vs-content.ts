@@ -124,6 +124,47 @@ const INBOX_CANAUX =
 const INBOX_TARIF_ENTREE =
   "À partir de 79 €/mois (Starter), IA et voix incluses, + 100 € de mise en service unique";
 
+/*
+  La même grille, en anglais : mêmes formules, mêmes montants, même devise
+  (euro ; dollars hors zone euro, comme l'annonce messages/en.json). Aucun
+  chiffre n'est propre à cette version — tests/vs-anglais.test.mjs vérifie,
+  champ par champ, que chaque nombre de `en` est celui de `fr`. Un prix qui
+  change change donc ici ET au-dessus, sinon le test tombe.
+*/
+const INBOX_TARIFS_LIBELLE_EN = "Aevia Inbox — same amount in US dollars outside the euro zone";
+
+const INBOX_TARIFS_EN: PricingLine[] = [
+  { plan: "Starter", price: "€79/month", note: "1 user · 2,000 messages, or 200 voice min, or 1,000 messages + 100 min" },
+  { plan: "Growth", price: "€99/month", note: "3 users · 4,000 messages, or 400 min, or 2,000 messages + 200 min" },
+  { plan: "Pro", price: "€199/month", note: "5 users · 8,000 messages, or 800 min, or 4,000 messages + 400 min" },
+  { plan: "Business", price: "€399/month", note: "15 users · 16,000 messages, or 1,600 min, or 8,000 messages + 800 min" },
+  { plan: "Scale", price: "€999/month", note: "Unlimited users · 40,000 messages, or 4,000 min, or 20,000 messages + 2,000 min" },
+];
+
+const INBOX_CANAUX_EN =
+  "Phone (dedicated AI line), WhatsApp, Instagram, email and your website chat — all live today, in a single inbox";
+
+const INBOX_TARIF_ENTREE_EN =
+  "From €79/month (Starter), AI and voice included, + a one-time €100 setup fee";
+
+/**
+ * Libellés de la page comparative qui ne dépendent pas du concurrent. Ils
+ * étaient écrits en dur, en français, dans le JSX : une page /en affichait
+ * donc une phrase française sous un texte anglais.
+ */
+export const VS_LIBELLES: Record<Locale, { avertissement: string; introuvable: string }> = {
+  fr: {
+    avertissement:
+      "Les tarifs et fonctionnalités de tiers évoluent régulièrement ; vérifiez toujours l'offre actuelle du fournisseur avant de prendre une décision.",
+    introuvable: "Comparatif introuvable",
+  },
+  en: {
+    avertissement:
+      "Third-party pricing and features change regularly; always check the vendor's current offer before making a decision.",
+    introuvable: "Comparison not found",
+  },
+};
+
 export interface VsEntry {
   slug: string;
   competitorName: string;
@@ -210,6 +251,76 @@ export const VS_PAGES: VsEntry[] = [
         ctaBody: "On configure votre agent avec vos vrais canaux, votre agenda et vos process — pas une démo générique.",
         ctaButton: "Discuter de votre besoin",
       },
+      en: {
+        metaTitle: "Aevia vs Intercom — an honest comparison (channels, AI, 2026 pricing) | Aevia",
+        metaDescription:
+          "Intercom or Aevia Inbox for customer support? A factual comparison of channels, AI agents (Fin vs Aevia's agents), voice and pricing checked in July 2026.",
+        badge: "Comparison · Aevia vs Intercom",
+        h1A: "Aevia Inbox or",
+        h1Highlight: "Intercom",
+        h1B: "?",
+        subtitle:
+          "Two tools built for two different audiences. Here is a factual comparison — no mudslinging — to help you choose.",
+        ctaPrimary: "See Aevia pricing",
+        ctaSecondary: "Talk to us about your needs",
+
+        positioningTitle: "Who each tool is built for",
+        positioningAeviaLabel: "Aevia Inbox",
+        positioningAevia:
+          "Aevia Inbox is built for small businesses without a dedicated support team: a single AI agent answers web chat, email and phone calls in place of a human, with ready-made business workflows (bookings, lead qualification). No complex ticketing, no per-role seat management.",
+        positioningCompetitorLabel: "Intercom",
+        positioningCompetitor:
+          "Intercom is a mature customer support platform designed for dedicated support teams, from scale-ups to enterprises. Its live chat and helpdesk heritage, plus its Fin AI agent — one of the most advanced on the market — make it a benchmark for organizations handling a high volume of tickets with several human agents.",
+
+        tableTitle: "Feature comparison",
+        tableSubtitle: "Checked against intercom.com/pricing and the product documentation in July 2026.",
+        tableRows: [
+          { label: "Channels", aevia: INBOX_CANAUX_EN, competitor: "Live chat, email and in-app included; SMS, WhatsApp and phone as usage-based add-ons" },
+          { label: "AI agent", aevia: "Role-based autonomous agents (front desk, qualification, closing) across every channel, included in the subscription", competitor: "Fin AI Agent — a mature autonomous resolution agent, billed separately at $0.99 per resolution" },
+          { label: "AI voice / phone", aevia: "Native voice agent in production: real-time availability, bookings synced to your calendar, orders sent to your POS (HubRise)", competitor: "Fin Voice exists but is reserved for customers working with Intercom's sales team — no self-serve option at the time of checking" },
+          { label: "Starting price", aevia: INBOX_TARIF_ENTREE_EN, competitor: "From roughly $29-39/seat/month (Essential), plus $0.99 per Fin resolution on top" },
+          { label: "Setup complexity", aevia: "A single account, no per-role seat management, preconfigured business workflows", competitor: "A full ticketing system to configure (routing, team inboxes, automations) — designed for an assisted onboarding" },
+        ],
+
+        chooseTitle: "How to choose",
+        chooseAeviaTitle: "Choose Aevia if…",
+        chooseAeviaPoints: [
+          "You're a small business with no dedicated support team and want an AI agent handling web chat, email and phone from day one",
+          "You want a voice agent that can take a booking or an order directly, not just answer FAQs",
+          "You prefer an all-inclusive price over per-seat pricing plus per-resolution billing that climbs with volume",
+        ],
+        chooseCompetitorTitle: "Choose Intercom if…",
+        chooseCompetitorPoints: [
+          "You run a support team with several human agents and need a real ticketing system (routing, SLAs, shared inboxes)",
+          "You want the most battle-tested AI resolution agent on the market and are fine with per-resolution billing",
+          "You need enterprise-grade compliance and features (HIPAA, SSO, multibrand), available on the Expert plan",
+        ],
+
+        pricingTitle: "Verified pricing",
+        pricingSubtitle: "Public prices observed in July 2026 — confirm before quoting, SaaS pricing changes often.",
+        pricingAeviaLabel: INBOX_TARIFS_LIBELLE_EN,
+        pricingAevia: INBOX_TARIFS_EN,
+        pricingCompetitorLabel: "Intercom",
+        pricingCompetitor: [
+          { plan: "Essential", price: "≈ $29-39/seat/month", note: "annual / monthly billing, 1 seat minimum" },
+          { plan: "Advanced", price: "≈ $85-99/seat/month", note: "+ 20 free Lite seats" },
+          { plan: "Expert", price: "≈ $132-139/seat/month", note: "+ 50 free Lite seats, SSO, HIPAA" },
+        ],
+        pricingNote:
+          "On every Intercom plan, Fin AI Agent is billed on top: $0.99 per resolution. Aevia plans include a quota of messages and/or voice minutes, with no per-resolution billing.",
+
+        gapTitle: "What Aevia doesn't do (yet)",
+        gapBody:
+          "Intercom offers a true multi-agent ticketing system with routing, SLAs and team inboxes — Aevia Inbox isn't meant to replace an enterprise helpdesk. Aevia Inbox also has no in-product (in-app) messenger and no inbound SMS channel: if your support runs through those, Intercom is the better fit.",
+
+        sourcesNote:
+          "Sources checked: intercom.com/pricing, intercom.com/help (Fin AI Agent, Fin Voice), web search, July 2026.",
+        lastVerified: "Verified in July 2026",
+
+        ctaTitle: "Want to see Aevia Inbox in action?",
+        ctaBody: "We set up your agent with your real channels, your calendar and your processes — not a generic demo.",
+        ctaButton: "Talk to us about your needs",
+      },
     },
   },
 
@@ -290,6 +401,77 @@ export const VS_PAGES: VsEntry[] = [
         ctaTitle: "Envie de voir Aevia Inbox en action ?",
         ctaBody: "On configure votre agent avec vos vrais canaux, votre agenda et vos process — pas une démo générique.",
         ctaButton: "Discuter de votre besoin",
+      },
+      en: {
+        metaTitle: "Aevia vs Zendesk — an honest comparison (channels, AI, 2026 pricing) | Aevia",
+        metaDescription:
+          "Zendesk or Aevia Inbox? A factual comparison of channels, AI agents, voice and pricing checked in July 2026 — no mudslinging.",
+        badge: "Comparison · Aevia vs Zendesk",
+        h1A: "Aevia Inbox or",
+        h1Highlight: "Zendesk",
+        h1B: "?",
+        subtitle:
+          "Zendesk is a benchmark for enterprise ticketing. Here's where Aevia takes a different approach, without overselling either one.",
+        ctaPrimary: "See Aevia pricing",
+        ctaSecondary: "Talk to us about your needs",
+
+        positioningTitle: "Who each tool is built for",
+        positioningAeviaLabel: "Aevia Inbox",
+        positioningAevia:
+          "Aevia Inbox targets small businesses that want AI to handle customer contact end to end — web chat, email, phone — without building a ticketing operation. Pricing is a flat plan, with no separate AI add-on to switch on.",
+        positioningCompetitorLabel: "Zendesk",
+        positioningCompetitor:
+          "Zendesk is the ticketing backbone of many support teams, from small businesses to large enterprises. Its suite keeps adding AI agents and a copilot, but the tool is still designed first and foremost for teams of human agents organized by queues, SLAs and roles.",
+
+        tableTitle: "Feature comparison",
+        tableSubtitle: "Checked against zendesk.com/pricing and the Zendesk help center in July 2026.",
+        tableRows: [
+          { label: "Channels", aevia: INBOX_CANAUX_EN, competitor: "Email, chat, messaging and voice (Zendesk Talk) included from the Suite plans" },
+          { label: "AI agent", aevia: "Role-based autonomous agents included in the plan, across every channel", competitor: "“AI Agents” included from Suite Team; Copilot as an add-on (~€50/agent/month)" },
+          { label: "AI voice / phone", aevia: "Native voice agent in production: real-time availability, bookings synced to your calendar, orders sent to your POS", competitor: "Voice AI agents announced for Zendesk Talk, but in an Early Access Program (EAP) — requires Zendesk Voice plus the Advanced AI add-on, not generally available at the time of checking" },
+          { label: "Starting price", aevia: INBOX_TARIF_ENTREE_EN, competitor: "From €19/agent/month (Support Team, no AI); AI from €55/agent/month (Suite Team)" },
+          { label: "Setup complexity", aevia: "A single account, no per-agent or per-role management, preconfigured business workflows", competitor: "Queues, routing and SLAs to configure — a tool built for a rollout led by an admin" },
+        ],
+
+        chooseTitle: "How to choose",
+        chooseAeviaTitle: "Choose Aevia if…",
+        chooseAeviaPoints: [
+          "You don't have a support team organized into queues and SLAs, and want AI to handle conversations directly",
+          "You want voice AI available today, not in early access reserved for large accounts",
+          "You prefer a flat plan over per-seat pricing plus a separate Copilot add-on",
+        ],
+        chooseCompetitorTitle: "Choose Zendesk if…",
+        chooseCompetitorPoints: [
+          "You run a structured support team with several agents, SLAs and a need for detailed reporting",
+          "You want proven enterprise ticketing, with AI layered on top over time",
+          "You're willing to wait for voice AI agents to reach general availability (currently in EAP)",
+        ],
+
+        pricingTitle: "Verified pricing",
+        pricingSubtitle: "Public prices observed in July 2026 — confirm before quoting.",
+        pricingAeviaLabel: INBOX_TARIFS_LIBELLE_EN,
+        pricingAevia: INBOX_TARIFS_EN,
+        pricingCompetitorLabel: "Zendesk",
+        pricingCompetitor: [
+          { plan: "Support Team", price: "€19/agent/month", note: "basic ticketing, no AI" },
+          { plan: "Suite Team", price: "€55/agent/month", note: "AI Agents included" },
+          { plan: "Suite Professional", price: "€115/agent/month", note: "IVR, skills-based routing" },
+          { plan: "Suite Enterprise + Copilot", price: "Custom quote", note: "generative voice AI for the phone" },
+        ],
+        pricingNote:
+          "Zendesk charges per human agent, so the total cost depends on the size of your team. Aevia charges a flat plan that doesn't depend on the number of human agents (since there are none to manage).",
+
+        gapTitle: "What Aevia doesn't do (yet)",
+        gapBody:
+          "Zendesk offers a complete enterprise ticketing system (SLAs, skills-based routing, advanced reporting) that Aevia Inbox doesn't try to replicate. If your team has several human agents organized into queues, with response-time commitments to track and measure, Zendesk remains the tool built for that.",
+
+        sourcesNote:
+          "Sources checked: zendesk.com/pricing, zendesk.fr/pricing, support.zendesk.com (Announcing voice AI agents — EAP), web search, July 2026.",
+        lastVerified: "Verified in July 2026",
+
+        ctaTitle: "Want to see Aevia Inbox in action?",
+        ctaBody: "We set up your agent with your real channels, your calendar and your processes — not a generic demo.",
+        ctaButton: "Talk to us about your needs",
       },
     },
   },
@@ -372,6 +554,77 @@ export const VS_PAGES: VsEntry[] = [
         ctaBody: "On configure votre agent avec vos vrais canaux, votre agenda et vos process — pas une démo générique.",
         ctaButton: "Discuter de votre besoin",
       },
+      en: {
+        metaTitle: "Aevia vs HubSpot Service Hub — an honest comparison (2026 pricing) | Aevia",
+        metaDescription:
+          "HubSpot Service Hub or Aevia Inbox? A factual comparison of channels, Breeze AI, voice and pricing checked in July 2026.",
+        badge: "Comparison · Aevia vs HubSpot",
+        h1A: "Aevia Inbox or",
+        h1Highlight: "HubSpot",
+        h1B: "?",
+        subtitle:
+          "HubSpot is a full CRM; Aevia is a dedicated AI inbox. A factual comparison so you can choose based on what you actually need.",
+        ctaPrimary: "See Aevia pricing",
+        ctaSecondary: "Talk to us about your needs",
+
+        positioningTitle: "Who each tool is built for",
+        positioningAeviaLabel: "Aevia Inbox",
+        positioningAevia:
+          "Aevia Inbox is a product built for one job: bringing customer contact (web chat, email, phone) into one place and handing it to AI. No marketing or sales modules on the side, no onboarding fees, no seat minimum.",
+        positioningCompetitorLabel: "HubSpot Service Hub",
+        positioningCompetitor:
+          "HubSpot Service Hub is just one building block of the HubSpot ecosystem (marketing, sales, CMS, service). It makes the most sense for companies already invested in the HubSpot CRM that want support to live in the same system as their contacts and sales pipelines.",
+
+        tableTitle: "Feature comparison",
+        tableSubtitle: "Checked against hubspot.com/pricing/service in July 2026.",
+        tableRows: [
+          { label: "Channels", aevia: INBOX_CANAUX_EN, competitor: "Live chat, email, WhatsApp (capped at 1,000 messages/month), Messenger, phone (minutes capped per tier)" },
+          { label: "AI agent", aevia: "Role-based autonomous agents included in the plan, across every channel", competitor: "Breeze Customer Agent — billed per resolved conversation ($0.50, 50 credits) on top of the Pro/Enterprise seat" },
+          { label: "AI voice / phone", aevia: "Native voice agent in production: real-time availability, bookings synced to your calendar, orders sent to your POS", competitor: "A voice channel for Breeze Customer Agent was announced in beta at the time of checking — not yet generally available" },
+          { label: "Starting price", aevia: INBOX_TARIF_ENTREE_EN, competitor: "Free (2 users, no advanced AI); AI requires the Professional plan, from $90/seat/month plus onboarding fees" },
+          { label: "Setup complexity", aevia: "A single account, no CRM objects to model, preconfigured business workflows", competitor: "A full CRM object model to configure; onboarding fees from $1,500 (Pro) to $3,500 (Enterprise), 10-seat minimum on Enterprise" },
+        ],
+
+        chooseTitle: "How to choose",
+        chooseAeviaTitle: "Choose Aevia if…",
+        chooseAeviaPoints: [
+          "You want an autonomous AI inbox without buying into (or already running) the whole HubSpot CRM ecosystem",
+          "You want to avoid $1,500 to $3,500 in onboarding fees and the 10-seat minimum on Enterprise",
+          "You want a voice channel available today rather than in beta",
+        ],
+        chooseCompetitorTitle: "Choose HubSpot if…",
+        chooseCompetitorPoints: [
+          "You already use (or plan to use) HubSpot Marketing/Sales Hub and want everything in the same CRM",
+          "You need rich CRM modeling (pipelines, custom properties, cross-team marketing/sales/service reporting)",
+          "Onboarding costs and per-agent seat pricing aren't a constraint for your organization",
+        ],
+
+        pricingTitle: "Verified pricing",
+        pricingSubtitle: "Public prices observed in July 2026 — confirm before quoting.",
+        pricingAeviaLabel: INBOX_TARIFS_LIBELLE_EN,
+        pricingAevia: INBOX_TARIFS_EN,
+        pricingCompetitorLabel: "HubSpot Service Hub",
+        pricingCompetitor: [
+          { plan: "Free", price: "$0/month", note: "2 users, no advanced AI" },
+          { plan: "Starter", price: "≈ $15/seat/month", note: "promo observed at $7-9/seat/month" },
+          { plan: "Professional", price: "≈ $90/seat/month", note: "+ $1,500 onboarding" },
+          { plan: "Enterprise", price: "≈ $150/seat/month", note: "10-seat minimum + $3,500 onboarding" },
+        ],
+        pricingNote:
+          "The listed HubSpot Service Hub price excludes the other Hubs (Marketing, Sales) often needed to get full value from the CRM. Aevia's pricing is standalone and complete from the entry plan.",
+
+        gapTitle: "What Aevia doesn't do (yet)",
+        gapBody:
+          "Aevia is not a CRM: no sales pipelines, no marketing modules, no cross-hub reporting. If your needs go beyond customer contact (managing a complex sales pipeline, marketing automation), HubSpot remains more complete.",
+
+        sourcesNote:
+          "Sources checked: hubspot.com/pricing/service, knowledge.hubspot.com (Breeze), web search, July 2026.",
+        lastVerified: "Verified in July 2026",
+
+        ctaTitle: "Want to see Aevia Inbox in action?",
+        ctaBody: "We set up your agent with your real channels, your calendar and your processes — not a generic demo.",
+        ctaButton: "Talk to us about your needs",
+      },
     },
   },
 
@@ -453,6 +706,77 @@ export const VS_PAGES: VsEntry[] = [
         ctaBody: "On configure votre agent avec vos vrais canaux, votre agenda et vos process — pas une démo générique.",
         ctaButton: "Discuter de votre besoin",
       },
+      en: {
+        metaTitle: "Aevia vs Manychat — an honest comparison (channels, AI, 2026 pricing) | Aevia",
+        metaDescription:
+          "Manychat or Aevia Inbox? A factual comparison: marketing automation vs an AI support agent, channels, voice and pricing checked in July 2026.",
+        badge: "Comparison · Aevia vs Manychat",
+        h1A: "Aevia Inbox or",
+        h1Highlight: "Manychat",
+        h1B: "?",
+        subtitle:
+          "Two tools that overlap on Instagram/WhatsApp but solve different problems: marketing automation vs AI customer support.",
+        ctaPrimary: "See Aevia pricing",
+        ctaSecondary: "Talk to us about your needs",
+
+        positioningTitle: "Who each tool is built for",
+        positioningAeviaLabel: "Aevia Inbox",
+        positioningAevia:
+          "Aevia Inbox is built for inbound customer contact — answering, qualifying, booking, taking orders — with an autonomous AI agent, including on the phone. Pricing doesn't depend on how many contacts you reach.",
+        positioningCompetitorLabel: "Manychat",
+        positioningCompetitor:
+          "Manychat is a marketing automation tool built around Instagram, WhatsApp and Messenger: message broadcasts, nurturing sequences and lead capture through visual flows (a scenario builder). It's a growth and marketing tool first, a support tool second.",
+
+        tableTitle: "Feature comparison",
+        tableSubtitle: "Checked against manychat.com/pricing and help.manychat.com in July 2026.",
+        tableRows: [
+          { label: "Channels", aevia: INBOX_CANAUX_EN, competitor: "Instagram, Messenger, WhatsApp, SMS, Telegram, TikTok, email — all available today, no voice/phone" },
+          { label: "AI agent", aevia: "Role-based autonomous agents included in the plan, across every channel", competitor: "Visual flow automation (scenarios/keywords) by default; conversational AI behavior through the “Manychat AI” add-on (+$29/month)" },
+          { label: "AI voice / phone", aevia: "Native voice agent in production: real-time availability, bookings synced to your calendar, orders sent to your POS", competitor: "No voice/phone features at the time of checking" },
+          { label: "Starting price", aevia: `${INBOX_TARIF_ENTREE_EN}; price independent of your number of contacts`, competitor: "Free (25 active contacts); Essential from $14/month (250 contacts) — the price climbs with your number of active contacts" },
+          { label: "Setup complexity", aevia: "A single account, preconfigured business workflows (bookings, qualification)", competitor: "A flow builder you set up yourself (drag and drop) — quick to start, but advanced scenarios take time" },
+        ],
+
+        chooseTitle: "How to choose",
+        chooseAeviaTitle: "Choose Aevia if…",
+        chooseAeviaPoints: [
+          "You need a voice/phone channel — Manychat doesn't offer one",
+          "You want an autonomous AI agent by default, instead of building scenarios and paying for a separate AI add-on",
+          "You don't want your bill to grow with your number of active contacts",
+        ],
+        chooseCompetitorTitle: "Choose Manychat if…",
+        chooseCompetitorPoints: [
+          "Your priority is marketing broadcasts and lead capture on Instagram/WhatsApp/Messenger, not support",
+          "You want fine-grained visual control over every conversation scenario (flow builder)",
+          "You need TikTok or Telegram, which Aevia Inbox doesn't cover",
+        ],
+
+        pricingTitle: "Verified pricing",
+        pricingSubtitle: "Public prices observed in July 2026 — confirm before quoting.",
+        pricingAeviaLabel: INBOX_TARIFS_LIBELLE_EN,
+        pricingAevia: INBOX_TARIFS_EN,
+        pricingCompetitorLabel: "Manychat",
+        pricingCompetitor: [
+          { plan: "Free", price: "$0/month", note: "25 active contacts, 2 channels max" },
+          { plan: "Essential", price: "from $14/month", note: "250 active contacts" },
+          { plan: "Pro", price: "from $29/month", note: "2,500 contacts, WhatsApp included, AI add-on +$29/month" },
+          { plan: "Business", price: "from $69/month", note: "7,500 contacts, all channels" },
+        ],
+        pricingNote:
+          "Manychat charges by “active contacts”: your bill grows automatically with your audience. Aevia charges a fixed plan per volume tier (messages or voice minutes), independent of your number of contacts.",
+
+        gapTitle: "What Aevia doesn't do (yet)",
+        gapBody:
+          "Manychat also covers SMS, Telegram and TikTok, which Aevia Inbox doesn't offer, and can broadcast campaigns and marketing sequences to an entire audience — Aevia Inbox answers inbound messages; it doesn't do broadcasts. If multichannel marketing broadcasts are your #1 priority, Manychat has a real lead.",
+
+        sourcesNote:
+          "Sources checked: manychat.com/pricing, help.manychat.com (choosing a plan), web search, July 2026.",
+        lastVerified: "Verified in July 2026",
+
+        ctaTitle: "Want to see Aevia Inbox in action?",
+        ctaBody: "We set up your agent with your real channels, your calendar and your processes — not a generic demo.",
+        ctaButton: "Talk to us about your needs",
+      },
     },
   },
 
@@ -533,6 +857,77 @@ export const VS_PAGES: VsEntry[] = [
         ctaTitle: "Envie de voir Aevia Inbox en action ?",
         ctaBody: "On configure votre agent avec vos vrais canaux, votre agenda et vos process — pas une démo générique.",
         ctaButton: "Discuter de votre besoin",
+      },
+      en: {
+        metaTitle: "Aevia vs Respond.io — an honest comparison (channels, AI, 2026 pricing) | Aevia",
+        metaDescription:
+          "Respond.io or Aevia Inbox? A factual comparison of channels, AI agents (voice included) and pricing checked in July 2026.",
+        badge: "Comparison · Aevia vs Respond.io",
+        h1A: "Aevia Inbox or",
+        h1Highlight: "Respond.io",
+        h1B: "?",
+        subtitle:
+          "On paper, Aevia's closest competitor: multichannel messaging plus AI. Here's where each one has a genuine edge.",
+        ctaPrimary: "See Aevia pricing",
+        ctaSecondary: "Talk to us about your needs",
+
+        positioningTitle: "Who each tool is built for",
+        positioningAeviaLabel: "Aevia Inbox",
+        positioningAevia:
+          "Aevia Inbox targets small service businesses (bookings, order taking, qualification) that want an AI agent able to act — not just reply — with a real connection to their calendar and point of sale.",
+        positioningCompetitorLabel: "Respond.io",
+        positioningCompetitor:
+          "Respond.io is a multichannel messaging platform built for high-volume B2C teams (WhatsApp, Instagram, Messenger, SMS, Telegram, Viber, LINE). In 2026 it added a voice AI agent — a real step forward that brings it closer to Aevia on this specific front.",
+
+        tableTitle: "Feature comparison",
+        tableSubtitle: "Checked against respond.io/pricing and respond.io/help in July 2026.",
+        tableRows: [
+          { label: "Channels", aevia: INBOX_CANAUX_EN, competitor: "WhatsApp, Instagram, Messenger, SMS, Telegram, email, Viber, LINE — all available today" },
+          { label: "AI agent", aevia: "Role-based autonomous agents included in the plan, across every channel, from the entry tier", competitor: "AI Agents with CRM/API actions from the Growth plan ($159/month); AI Prompts/Assist on every plan" },
+          { label: "AI voice / phone", aevia: "Native voice agent: real-time availability, bookings synced to your calendar, orders sent to your POS — every minute counted against your plan's quota", competitor: "A real Voice AI Agent, available from the Advanced plan ($279/month), 32 languages (ElevenLabs) — but each call is capped at 3 minutes and a human can't take over mid-call" },
+          { label: "Starting price", aevia: INBOX_TARIF_ENTREE_EN, competitor: "From $79/month (Starter, no AI agents); AI agents from $159/month (Growth), voice from $279/month (Advanced)" },
+          { label: "Setup complexity", aevia: "A single account, preconfigured business workflows (bookings, qualification)", competitor: "A workflow and AI-action builder to configure — more flexible, but more setup required" },
+        ],
+
+        chooseTitle: "How to choose",
+        chooseAeviaTitle: "Choose Aevia if…",
+        chooseAeviaPoints: [
+          "You want a voice AI agent from the entry plan, without moving up to the $279/month plan",
+          "Your calls regularly run past 3 minutes (detailed bookings, complex orders) — Respond.io caps every AI call at 3 minutes",
+          "You want voice natively connected to a business system (calendar, point of sale) rather than a general-purpose voice agent",
+        ],
+        chooseCompetitorTitle: "Choose Respond.io if…",
+        chooseCompetitorPoints: [
+          "You need Telegram, Viber, LINE or SMS — Aevia Inbox doesn't offer them",
+          "You handle a high volume of contacts and want pricing with unlimited active contacts rather than feature-based tiers",
+          "A 3-minute cap per AI call works for your use case (quick support rather than detailed bookings)",
+        ],
+
+        pricingTitle: "Verified pricing",
+        pricingSubtitle: "Public prices observed in July 2026 — confirm before quoting.",
+        pricingAeviaLabel: INBOX_TARIFS_LIBELLE_EN,
+        pricingAevia: INBOX_TARIFS_EN,
+        pricingCompetitorLabel: "Respond.io",
+        pricingCompetitor: [
+          { plan: "Starter", price: "$79/month", note: "unlimited active contacts, no AI agents" },
+          { plan: "Growth", price: "$159/month", note: "AI Agents included" },
+          { plan: "Advanced", price: "$279/month", note: "Voice AI Agent included, calls capped at 3 min" },
+          { plan: "Enterprise", price: "Custom quote", note: "unlimited users and API" },
+        ],
+        pricingNote:
+          "At Respond.io, voice AI is only available from $279/month. At Aevia, voice is included from the entry plan at €79/month (200 minutes on voice only).",
+
+        gapTitle: "What Aevia doesn't do (yet)",
+        gapBody:
+          "Respond.io covers eight messaging channels today, including Telegram, Viber, LINE and SMS, which Aevia Inbox doesn't offer, with unlimited-contact pricing. On breadth of channel coverage, Respond.io has a real, verifiable lead.",
+
+        sourcesNote:
+          "Sources checked: respond.io/pricing, respond.io/help (AI Agent Actions, Handle Calls), respond.io/blog (Voice AI Agents), web search, July 2026.",
+        lastVerified: "Verified in July 2026",
+
+        ctaTitle: "Want to see Aevia Inbox in action?",
+        ctaBody: "We set up your agent with your real channels, your calendar and your processes — not a generic demo.",
+        ctaButton: "Talk to us about your needs",
       },
     },
   },
