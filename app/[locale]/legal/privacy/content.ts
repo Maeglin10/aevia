@@ -50,6 +50,26 @@ export interface PrivacyContent {
       dataLead: string; dataItems: string[]; use: string; share: string;
       revokePre: string; revokeLabel: string; revokePost: string; retention: string; contact: string;
     };
+    // 3.10 à 3.14 (2026-12-13) — clauses lues par les revues TikTok, Shopify, Amazon,
+    // Mercado Libre, LinkedIn et Microsoft, et fournisseurs d'IA. Chaque engagement
+    // (délai, effacement, révocation) est celui que le code d'Aevia Inbox applique
+    // réellement : tests/legal-plateformes.test.mjs garde qu'aucun délai non tenu n'y entre.
+    h310: string;
+    ai: { lead: string; items: string[]; noTraining: string };
+    h311: string;
+    tiktok: {
+      intro: string; dataLead: string; dataItems: string[]; content: string; use: string;
+      revoke: string; privacyPre: string; privacyLabel: string;
+    };
+    h312: string;
+    shopify: {
+      intro: string; services: string; dataLead: string; dataItems: string[]; use: string;
+      transfers: string; noContact: string; deletion: string; contact: string;
+    };
+    h313: string;
+    marketplaces: { intro: string; dataItems: string[]; use: string; sharing: string; deletion: string };
+    h314: string;
+    linkedinMicrosoft: { items: string[] };
   };
   s4: { heading: string; bases: { title: string; desc: string }[] };
   s5: { heading: string; colCat: string; colDur: string; rows: [string, string][] };
@@ -59,6 +79,12 @@ export interface PrivacyContent {
     heading: string; lead: string; rights: { title: string; desc: string }[];
     exerciseTitle: string; exerciseP1a: string; exerciseP1b: string; exerciseP1c: string;
     complaintA: string; complaintCnil: string; complaintB: string;
+    // Instructions de suppression exigées par Meta (Platform Terms §3.d, §4.b) : ouvertes
+    // à toute personne, avec la page de suivi servie par Inbox (`/<langue>/data-deletion`).
+    metaDeletion: {
+      heading: string; lead: string; steps: string[];
+      statusPre: string; statusUrl: string; statusPost: string; emailPre: string;
+    };
   };
   s9: { heading: string; p1a: string; p1strong: string; p1b: string; p2a: string; p2subject: string };
   s10: { heading: string; p1: string; p2a: string; p2link: string };
@@ -69,7 +95,7 @@ export interface PrivacyContent {
 }
 
 const fr: PrivacyContent = {
-  lastUpdated: 'Dernière mise à jour : 10 décembre 2026',
+  lastUpdated: 'Dernière mise à jour : 13 décembre 2026',
   title: 'Politique de Confidentialité',
   intro:
     'La présente Politique de Confidentialité décrit la manière dont Aevia collecte, utilise, conserve et protège vos données personnelles conformément au Règlement Général sur la Protection des Données (RGPD — Règlement UE 2016/679) et à la loi française Informatique et Libertés.',
@@ -148,6 +174,69 @@ const fr: PrivacyContent = {
       retention: "Lorsque vous déconnectez votre chaîne dans Aevia, les jetons d'accès sont effacés immédiatement et les autres données YouTube conservées (nom, image et identifiant de la chaîne, identifiants et états des vidéos) sont supprimées dans un délai maximal de 7 jours calendaires. Si vous retirez l'accès depuis votre compte Google, ces données sont supprimées dans un délai maximal de 30 jours calendaires. Vous pouvez aussi demander leur suppression à tout moment : elle est effectuée sous 7 jours calendaires.",
       contact: "Pour toute question, demande de suppression ou réclamation concernant vos données YouTube : ",
     },
+    h310: "3.10 Intelligence artificielle : fournisseurs et absence d'entraînement",
+    ai: {
+      lead: "Certaines fonctions d'Aevia Inbox s'appuient sur des fournisseurs d'intelligence artificielle. Chacun ne reçoit que les données nécessaires à la fonction que vous utilisez :",
+      items: [
+        "Anthropic (API Claude) : rédaction des réponses de l'agent, filtrage de sécurité des messages entrants, extraction du texte des documents importés dans votre base de connaissances",
+        "OpenAI : transcription des messages vocaux, indexation de votre base de connaissances et analyse des conversations pour vos rapports",
+        "Google (API Gemini) : agent vocal en direct, qui traite l'audio des appels, et synthèse vocale",
+        "Groq : génération de contenus et réponses automatiques de certains agents",
+      ],
+      noTraining: "Aevia n'utilise jamais les données reçues des plateformes connectées (Google, Meta, TikTok, Shopify, Amazon, Mercado Libre, LinkedIn, Microsoft) ni celles des marchands pour entraîner ou améliorer un modèle d'intelligence artificielle, le sien ou celui d'un tiers. Ces données ne sont transmises à un fournisseur d'IA que pour exécuter la fonction demandée, et ne servent ni à la publicité ni au profilage. Les conditions des API d'Anthropic et d'OpenAI excluent l'usage des données soumises pour entraîner leurs modèles.",
+    },
+    h311: "3.11 TikTok",
+    tiktok: {
+      intro: "Si vous connectez un compte TikTok dans Aevia Inbox (connexion facultative, lancée par vous depuis la page Intégrations), Aevia utilise TikTok Login Kit et l'API de publication de contenus de TikTok, avec l'autorisation que vous donnez sur l'écran de consentement de TikTok.",
+      dataLead: "Données TikTok auxquelles nous accédons et que nous conservons :",
+      dataItems: [
+        "L'identifiant de votre compte TikTok (open_id)",
+        "Votre nom affiché et votre avatar, lus au moment de la connexion pour afficher le compte connecté",
+        "Les jetons d'accès délivrés par TikTok, conservés chiffrés",
+      ],
+      content: "Contenus envoyés à TikTok : uniquement les vidéos que vous choisissez d'envoyer depuis Aevia. Chaque vidéo arrive en brouillon dans la boîte de réception TikTok du créateur, qui règle la légende et la visibilité puis publie lui-même depuis l'application TikTok. Aevia ne publie pas directement sur votre compte.",
+      use: "Ces données servent uniquement à afficher le compte connecté et à envoyer les vidéos que vous avez choisies. Elles ne sont ni vendues, ni utilisées pour la publicité, le profilage ou l'entraînement de modèles d'IA.",
+      revoke: "Lorsque vous déconnectez TikTok dans Aevia Inbox (Paramètres > Intégrations), nous demandons à TikTok de révoquer le jeton d'accès, puis nous effaçons immédiatement nos jetons ainsi que l'identifiant, le nom et l'avatar du compte. Vous pouvez aussi retirer l'accès d'Aevia depuis les réglages des autorisations d'applications de votre compte TikTok.",
+      privacyPre: "Les données que TikTok traite de son côté sont régies par la ",
+      privacyLabel: "Politique de confidentialité de TikTok",
+    },
+    h312: "3.12 Shopify (application Aevia pour les boutiques)",
+    shopify: {
+      intro: "Si vous installez l'application Aevia sur votre boutique Shopify, c'est vous, le marchand, qui activez l'intégration. Aevia agit alors en qualité de sous-traitant pour votre compte.",
+      services: "Service fourni : un agent de discussion sur votre boutique, qui répond aux questions de vos clients sur leurs commandes (suivi, statut), vos produits et vos politiques (retours, livraison), et transmet à un membre de votre équipe ce qu'il ne peut pas traiter. L'agent ne rembourse, n'annule ni ne modifie aucune commande.",
+      dataLead: "Données de la boutique que nous lisons, en lecture seule et selon les autorisations que vous accordez à l'installation :",
+      dataItems: [
+        "Les commandes, lues à la demande à partir de leur numéro, après vérification que l'e-mail ou le téléphone donné par le client correspond à celui de la commande",
+        "L'identifiant, l'e-mail et le téléphone du client concerné, pour ce seul motif : le service client",
+        "Les produits, les stocks et les politiques de la boutique, pour répondre aux questions courantes",
+        "Les conversations et contacts du chat de votre boutique, que vous gérez dans Aevia comme ceux de vos autres canaux",
+      ],
+      use: "Ces données servent uniquement à fournir ce service à votre boutique. Elles ne sont jamais vendues, ni utilisées pour la publicité, le marketing ou l'entraînement de modèles d'IA. Hors conversations du chat, aucune donnée client Shopify n'est stockée durablement : les commandes sont lues au moment de la question.",
+      transfers: "Transferts : les faits nécessaires à la réponse (par exemple le statut d'une commande) sont transmis à notre fournisseur d'IA (point 3.10) ; les données sont hébergées par nos sous-traitants listés à la section 6, liés par contrat, avec une base de données située dans l'Union européenne. Aucun autre tiers n'y a accès.",
+      noContact: "Aevia ne contacte jamais de sa propre initiative les clients de votre boutique : l'agent répond seulement aux personnes qui lui écrivent. Tout autre envoi à vos clients relève de vous et du consentement que vous avez recueilli auprès d'eux.",
+      deletion: "Effacement : à la désinstallation de l'application, le jeton d'accès à votre boutique est effacé immédiatement. Shopify nous envoie ensuite, 48 heures après la désinstallation, une demande d'effacement (webhook shop/redact) : dès sa réception, nous effaçons les commandes et produits Shopify enregistrés, la configuration de l'intégration, et les conversations, contacts et fichiers du chat de la boutique. Seule exception : si ce chat sert aussi un autre site que vous gardez sur Aevia, ses conversations restent dans votre compte Aevia ; vous pouvez les supprimer vous-même ou nous en demander l'effacement. Les demandes d'effacement de vos clients transmises par Shopify (customers/redact) effacent leurs commandes, contacts, conversations et messages enregistrés chez vous.",
+      contact: "Pour toute question sur les données de votre boutique : ",
+    },
+    h313: "3.13 Amazon et Mercado Libre",
+    marketplaces: {
+      intro: "Si vous connectez votre compte vendeur Amazon (Selling Partner API) ou Mercado Libre, Aevia lit, avec votre autorisation, les données nécessaires pour répondre à vos acheteurs :",
+      dataItems: [
+        "Données de vendeur : identifiant du compte vendeur, place de marché, annonces, prix et stocks",
+        "Données de commande et d'acheteur : numéro, articles, montant et statut des commandes, nom de l'acheteur lorsque la plateforme le fournit, et les messages que vos acheteurs vous adressent",
+      ],
+      use: "Ces données servent uniquement à répondre aux questions de vos acheteurs et à suivre leurs commandes. Elles ne sont jamais utilisées à des fins marketing ou publicitaires, ni pour cibler les clients d'Amazon ou de Mercado Libre, ni agrégées entre vendeurs : les données de chaque vendeur restent cloisonnées dans son propre compte Aevia. Lorsque l'agent répond automatiquement, il s'appuie sur les fournisseurs d'IA du point 3.10.",
+      sharing: "Partage : uniquement avec les sous-traitants nécessaires au service (hébergement, base de données, fournisseur d'IA), listés au point 3.10 et à la section 6 et liés par contrat. Aucune vente, aucun autre destinataire.",
+      deletion: "Suppression : les données d'acheteur sont conservées dans votre compte Aevia tant que vous utilisez l'intégration. Vous, ou tout acheteur concerné, pouvez en demander la suppression à tout moment à privacy@aevia.services ; nous l'effectuons dans le délai indiqué à la section 8.",
+    },
+    h314: "3.14 LinkedIn et Microsoft",
+    linkedinMicrosoft: {
+      items: [
+        "LinkedIn : si vous connectez LinkedIn, Aevia reçoit votre identifiant, votre nom, votre adresse e-mail et votre photo de profil, ainsi que l'autorisation de publier en votre nom les publications que vous créez dans Aevia",
+        "Microsoft : si vous connectez une boîte Outlook ou Microsoft 365, Aevia reçoit un accès à cette boîte (jeton conservé chiffré) pour y lire vos e-mails entrants et envoyer vos réponses depuis Aevia Inbox",
+        "Ces données ne servent qu'à ces fonctions : elles ne sont jamais vendues, ni utilisées pour la publicité, le profilage ou l'entraînement de modèles d'IA",
+        "Suppression : sur simple demande à privacy@aevia.services, nous supprimons les données reçues de LinkedIn ou de Microsoft (jetons, profil, e-mails synchronisés) sans attendre la fin de votre contrat ; à la fermeture de votre compte Aevia, la même demande couvre toutes les données reçues de Microsoft. Vous pouvez aussi retirer l'accès d'Aevia à tout moment depuis les réglages de votre compte LinkedIn ou Microsoft",
+      ],
+    },
   },
   s4: {
     heading: '4. Bases légales des traitements (RGPD Art. 6)',
@@ -184,6 +273,8 @@ const fr: PrivacyContent = {
       { name: 'Neon, Inc.', tag: 'Base de données', desc: 'Base de données PostgreSQL gérée où sont stockées les données applicatives (comptes, conversations, contacts, historique des messages). Les données sont hébergées dans l\'Union européenne (région de Francfort, Allemagne).', transfer: 'Localisation : Union européenne — aucun transfert hors UE pour la base de données principale.', href: 'https://neon.tech/privacy-policy', linkLabel: 'Politique de confidentialité Neon' },
       { name: 'Upstash, Inc.', tag: "Cache / file d'attente", desc: 'Cache et file d\'attente de messages éphémère (Redis) accélérant le traitement des conversations. Les données n\'y sont conservées que de façon transitoire, le temps du traitement.', transfer: 'Transfert international : hors Union européenne — encadré par les Clauses Contractuelles Types (CCT).', href: 'https://upstash.com/trust/privacy.pdf', linkLabel: 'Politique de confidentialité Upstash' },
       { name: 'Groq, Inc.', tag: 'IA — Aevia Inbox', desc: "Inférence de modèles de langage pour les réponses automatiques des agents d'Aevia Inbox (traitement du texte des messages reçus). Les données envoyées à l'API Groq ne sont pas utilisées pour entraîner des modèles.", transfer: 'Transfert international : États-Unis — encadré par les Clauses Contractuelles Types (CCT).', href: 'https://groq.com/privacy-policy/', linkLabel: 'Politique de confidentialité Groq' },
+      { name: 'OpenAI', tag: 'IA — Aevia Inbox', desc: "Transcription des messages vocaux, indexation de la base de connaissances et analyse des conversations pour les rapports d'Aevia Inbox, lorsque ces fonctions sont utilisées. Les données soumises à l'API OpenAI ne sont pas utilisées pour entraîner ses modèles.", transfer: 'Transfert international : États-Unis — encadré par les Clauses Contractuelles Types (CCT).', href: 'https://openai.com/policies/privacy-policy/', linkLabel: 'Politique de confidentialité OpenAI' },
+      { name: 'Google LLC — API Gemini', tag: 'IA — Aevia Inbox', desc: "Agent vocal en direct d'Aevia Inbox, qui traite l'audio des appels, et synthèse vocale.", transfer: 'Transfert international : États-Unis — Google opère sous les Clauses Contractuelles Types (CCT).', href: 'https://policies.google.com/privacy', linkLabel: 'Politique de confidentialité Google' },
       { name: 'Vercel, Inc.', tag: 'CDN / Front-end', desc: 'Hébergement et distribution des interfaces front-end (Next.js). Vercel agit comme réseau de diffusion de contenu (CDN) avec des nœuds de cache à travers le monde.', transfer: 'Transfert international : États-Unis — Vercel est conforme aux CCT.', href: 'https://vercel.com/legal/privacy-policy', linkLabel: 'Politique de confidentialité Vercel' },
       { name: 'Meta Platforms, Inc.', tag: 'API — Aevia Inbox', desc: "Accès aux API WhatsApp Business, Instagram Messaging et Facebook Messenger pour la réception et l'envoi de messages dans Aevia Inbox. Les messages transitent par l'infrastructure Meta avant d'être reçus par nos serveurs.", transfer: 'Transfert international : États-Unis — Meta opère sous les CCT européennes.', href: 'https://www.facebook.com/privacy/policy', linkLabel: 'Politique de confidentialité Meta' },
       { name: 'Google LLC', tag: 'Authentification (Google Sign-In)', desc: "Service d'authentification « Se connecter avec Google » (Google OAuth 2.0). Lorsque vous l'utilisez, nous recevons votre email, votre nom et votre photo de profil pour créer et sécuriser votre compte Aevia unique. La simple connexion ne demande aucune autorisation sensible ; les autorisations demandées lorsque vous connectez un service Google dans Aevia Inbox (Agenda, Analytics, Search Console, Drive, YouTube) sont détaillées aux points 3.8 et 3.9. L'usage des données respecte la Google API Services User Data Policy (Limited Use).", transfer: 'Transfert international : États-Unis — Google opère sous les Clauses Contractuelles Types (CCT).', href: 'https://policies.google.com/privacy', linkLabel: 'Politique de confidentialité Google' },
@@ -192,7 +283,7 @@ const fr: PrivacyContent = {
   },
   s7: {
     heading: '7. Transferts de données hors Union européenne',
-    p1a: 'Certains de nos sous-traitants (Stripe, Anthropic, Groq, Railway, Upstash, Vercel, Meta) sont établis aux États-Unis. Ces transferts sont encadrés par des ',
+    p1a: 'Certains de nos sous-traitants (Stripe, Anthropic, OpenAI, Google, Groq, Railway, Upstash, Vercel, Meta) sont établis aux États-Unis. Ces transferts sont encadrés par des ',
     p1cct: 'Clauses Contractuelles Types (CCT)',
     p1b: " adoptées par la Commission européenne conformément à l'article 46 du RGPD, garantissant un niveau de protection équivalent à celui offert au sein de l'Espace économique européen. Notre base de données principale (Neon) est en revanche hébergée dans l'Union européenne (Francfort), sans transfert hors UE.",
     p2a: 'Pour obtenir une copie des garanties mises en place ou plus d\'informations sur ces transferts, vous pouvez nous contacter à privacy@aevia.services.',
@@ -215,6 +306,19 @@ const fr: PrivacyContent = {
     complaintA: 'Si vous estimez que vos droits ne sont pas respectés, vous avez le droit d\'introduire une réclamation auprès de la ',
     complaintCnil: "Commission Nationale de l'Informatique et des Libertés (CNIL)",
     complaintB: ' — 3 Place de Fontenoy, 75007 Paris — www.cnil.fr.',
+    metaDeletion: {
+      heading: 'Supprimer vos données reçues de Facebook ou Instagram',
+      lead: "Toute personne, cliente d'Aevia ou non (par exemple parce qu'elle a écrit à un commerçant qui utilise Aevia Inbox), peut demander la suppression des données qu'Aevia détient à partir de son compte Facebook ou Instagram :",
+      steps: [
+        "Depuis Facebook ou Instagram : Paramètres › Applications et sites web › Aevia › Supprimer, en demandant la suppression des données. Meta nous transmet alors une demande signée, dont nous vérifions la signature avant toute action.",
+        "Ce qui est effacé : les jetons d'accès et l'accès aux Pages et comptes connectés sont révoqués ; les profils et identifiants rattachés à votre identifiant Meta sont effacés ; le contenu de vos conversations Facebook et Instagram avec les commerçants utilisant Aevia est vidé, et la fiche contact est anonymisée si elle ne porte aucun autre canal.",
+        "Retrait de l'application sans demande de suppression : seuls les accès et les jetons sont révoqués ; vos conversations sont conservées.",
+      ],
+      statusPre: 'Suivi : Meta vous remet un code de confirmation et un lien vers notre page de suivi, ',
+      statusUrl: 'https://inbox.aevia.services/fr/data-deletion',
+      statusPost: ", qui indique l'état de la demande (reçue, terminée, reprise manuelle) à partir de ce code, sans afficher aucune donnée personnelle.",
+      emailPre: 'Vous pouvez aussi faire la demande par e-mail, en indiquant si possible votre code de confirmation : ',
+    },
   },
   s9: {
     heading: '9. Accord de traitement des données (DPA)',
@@ -251,7 +355,7 @@ const fr: PrivacyContent = {
 };
 
 const en: PrivacyContent = {
-  lastUpdated: 'Last updated: 10 December 2026',
+  lastUpdated: 'Last updated: 13 December 2026',
   title: 'Privacy Policy',
   intro:
     'This Privacy Policy describes how Aevia collects, uses, stores and protects your personal data in accordance with the General Data Protection Regulation (GDPR — EU Regulation 2016/679) and the French Data Protection Act.',
@@ -330,6 +434,69 @@ const en: PrivacyContent = {
       retention: "When you disconnect your channel in Aevia, the access tokens are erased immediately and the other stored YouTube data (channel name, picture and ID, video IDs and statuses) is deleted within 7 calendar days at most. If you withdraw access from your Google account, this data is deleted within 30 calendar days at most. You can also request its deletion at any time: it is carried out within 7 calendar days.",
       contact: "For any question, deletion request or complaint about your YouTube data: ",
     },
+    h310: "3.10 Artificial intelligence: providers and no model training",
+    ai: {
+      lead: "Some Aevia Inbox features rely on artificial intelligence providers. Each one receives only the data needed for the feature you use:",
+      items: [
+        "Anthropic (Claude API): drafting the agent's replies, security filtering of incoming messages, extracting text from documents imported into your knowledge base",
+        "OpenAI: transcription of voice messages, indexing of your knowledge base and analysis of conversations for your reports",
+        "Google (Gemini API): the live voice agent, which processes call audio, and speech synthesis",
+        "Groq: content generation and automatic replies of some agents",
+      ],
+      noTraining: "Aevia never uses data received from connected platforms (Google, Meta, TikTok, Shopify, Amazon, Mercado Libre, LinkedIn, Microsoft) or from merchants to train or improve any artificial intelligence model, whether its own or a third party's. This data is sent to an AI provider only to perform the feature requested, and is never used for advertising or profiling. The API terms of Anthropic and OpenAI exclude the use of submitted data to train their models.",
+    },
+    h311: "3.11 TikTok",
+    tiktok: {
+      intro: "If you connect a TikTok account in Aevia Inbox (optional, started by you from the Integrations page), Aevia uses TikTok Login Kit and TikTok's Content Posting API, with the permission you grant on TikTok's consent screen.",
+      dataLead: "TikTok data we access and store:",
+      dataItems: [
+        "Your TikTok account identifier (open_id)",
+        "Your display name and avatar, read when you connect, to show the connected account",
+        "The access tokens issued by TikTok, stored encrypted",
+      ],
+      content: "Content sent to TikTok: only the videos you choose to send from Aevia. Each video lands as a draft in the creator's TikTok inbox; the creator sets the caption and visibility and publishes it from the TikTok app. Aevia does not post directly to your account.",
+      use: "This data is used only to show the connected account and to send the videos you chose. It is never sold, nor used for advertising, profiling or training AI models.",
+      revoke: "When you disconnect TikTok in Aevia Inbox (Settings > Integrations), we ask TikTok to revoke the access token, then immediately erase our tokens and the account's identifier, name and avatar. You can also remove Aevia's access from the app permission settings of your TikTok account.",
+      privacyPre: "Data that TikTok processes on its side is governed by the ",
+      privacyLabel: "TikTok Privacy Policy",
+    },
+    h312: "3.12 Shopify (the Aevia app for stores)",
+    shopify: {
+      intro: "If you install the Aevia app on your Shopify store, you, the merchant, turn the integration on. Aevia then acts as a processor on your behalf.",
+      services: "Service provided: a chat agent on your store that answers your customers' questions about their orders (tracking, status), your products and your policies (returns, shipping), and hands over to a member of your team whatever it cannot handle. The agent never refunds, cancels or changes an order.",
+      dataLead: "Store data we read, read-only and within the permissions you grant at installation:",
+      dataItems: [
+        "Orders, read on demand from their number, after checking that the email or phone given by the customer matches the order",
+        "The identifier, email and phone of the customer concerned, for this sole purpose: customer service",
+        "The store's products, inventory and policies, to answer common questions",
+        "The conversations and contacts of your store chat, which you manage in Aevia like those of your other channels",
+      ],
+      use: "This data is used only to provide this service to your store. It is never sold, nor used for advertising, marketing or training AI models. Apart from chat conversations, no Shopify customer data is stored long-term: orders are read at the time of the question.",
+      transfers: "Transfers: the facts needed for a reply (for example an order's status) are sent to our AI provider (point 3.10); the data is hosted by our processors listed in section 6, bound by contract, with a database located in the European Union. No other third party has access.",
+      noContact: "Aevia never contacts your store's customers on its own initiative: the agent only answers people who write to it. Any other message to your customers is yours to send, based on the consent you collected from them.",
+      deletion: "Erasure: when the app is uninstalled, the access token to your store is erased immediately. Shopify then sends us, 48 hours after uninstallation, an erasure request (shop/redact webhook): as soon as it arrives, we erase the stored Shopify orders and products, the integration's configuration, and the conversations, contacts and files of the store chat. One exception: if this chat also serves another website you keep on Aevia, its conversations stay in your Aevia account; you can delete them yourself or ask us to erase them. Erasure requests from your customers forwarded by Shopify (customers/redact) erase their orders, contacts, conversations and messages stored in your account.",
+      contact: "For any question about your store's data: ",
+    },
+    h313: "3.13 Amazon and Mercado Libre",
+    marketplaces: {
+      intro: "If you connect your Amazon seller account (Selling Partner API) or your Mercado Libre account, Aevia reads, with your permission, the data needed to answer your buyers:",
+      dataItems: [
+        "Seller data: seller account identifier, marketplace, listings, prices and inventory",
+        "Order and buyer data: order number, items, amount and status, the buyer's name where the platform provides it, and the messages your buyers send you",
+      ],
+      use: "This data is used only to answer your buyers' questions and track their orders. It is never used for marketing or advertising, nor to target Amazon or Mercado Libre customers, nor aggregated across sellers: each seller's data stays isolated in that seller's own Aevia account. When the agent replies automatically, it relies on the AI providers listed in point 3.10.",
+      sharing: "Sharing: only with the processors needed for the service (hosting, database, AI provider), listed in point 3.10 and section 6 and bound by contract. No sale, no other recipient.",
+      deletion: "Deletion: buyer data is kept in your Aevia account for as long as you use the integration. You, or any buyer concerned, can ask for its deletion at any time at privacy@aevia.services; we carry it out within the time limit stated in section 8.",
+    },
+    h314: "3.14 LinkedIn and Microsoft",
+    linkedinMicrosoft: {
+      items: [
+        "LinkedIn: if you connect LinkedIn, Aevia receives your identifier, name, email address and profile picture, and permission to publish on your behalf the posts you create in Aevia",
+        "Microsoft: if you connect an Outlook or Microsoft 365 mailbox, Aevia receives access to that mailbox (token stored encrypted) to read your incoming emails and send your replies from Aevia Inbox",
+        "This data is used only for these features: it is never sold, nor used for advertising, profiling or training AI models",
+        "Deletion: on simple request to privacy@aevia.services, we delete the data received from LinkedIn or Microsoft (tokens, profile, synced emails) without waiting for the end of your contract; when you close your Aevia account, the same request covers all data received from Microsoft. You can also remove Aevia's access at any time from your LinkedIn or Microsoft account settings",
+      ],
+    },
   },
   s4: {
     heading: '4. Legal bases for processing (GDPR Art. 6)',
@@ -366,7 +533,9 @@ const en: PrivacyContent = {
       { name: 'Neon, Inc.', tag: 'Database', desc: 'Managed PostgreSQL database storing application data (accounts, conversations, contacts, message history). The data is hosted in the European Union (Frankfurt region, Germany).', transfer: 'Location: European Union — no transfer outside the EU for the main database.', href: 'https://neon.tech/privacy-policy', linkLabel: 'Neon Privacy Policy' },
       { name: 'Upstash, Inc.', tag: 'Cache / queue', desc: 'Ephemeral cache and message queue (Redis) speeding up conversation processing. Data is kept there only transiently, for the duration of processing.', transfer: 'International transfer: outside the European Union — framed by Standard Contractual Clauses (SCCs).', href: 'https://upstash.com/trust/privacy.pdf', linkLabel: 'Upstash Privacy Policy' },
       { name: 'Groq, Inc.', tag: 'AI — Aevia Inbox', desc: 'Language-model inference for the automatic replies of Aevia Inbox agents (processing of incoming message text). Data sent to the Groq API is not used to train models.', transfer: 'International transfer: United States — framed by Standard Contractual Clauses (SCCs).', href: 'https://groq.com/privacy-policy/', linkLabel: 'Groq Privacy Policy' },
-      { name: 'Vercel, Inc.', tag: 'CDN / Front-end', desc: 'Hosting and distribution of the front-end interfaces (Next.js). Vercel acts as a content delivery network (CDN) with cache nodes worldwide.', transfer: 'International transfer: United States — Vercel complies with SCCs.', href: 'https://vercel.com/legal/privacy-policy', linkLabel: 'Vercel Privacy Policy' },
+      { name: 'OpenAI', tag: 'AI — Aevia Inbox', desc: 'Transcription of voice messages, indexing of the knowledge base and analysis of conversations for Aevia Inbox reports, when these features are used. Data submitted to the OpenAI API is not used to train its models.', transfer: 'International transfer: United States — framed by Standard Contractual Clauses (SCCs).', href: 'https://openai.com/policies/privacy-policy/', linkLabel: 'OpenAI Privacy Policy' },
+      { name: 'Google LLC — Gemini API', tag: 'AI — Aevia Inbox', desc: 'The Aevia Inbox live voice agent, which processes call audio, and speech synthesis.', transfer: 'International transfer: United States — Google operates under Standard Contractual Clauses (SCCs).', href: 'https://policies.google.com/privacy', linkLabel: 'Google Privacy Policy' },
+      { name: 'Vercel, Inc.', tag: 'CDN / Front-end', desc: 'Hosting and distributionof the front-end interfaces (Next.js). Vercel acts as a content delivery network (CDN) with cache nodes worldwide.', transfer: 'International transfer: United States — Vercel complies with SCCs.', href: 'https://vercel.com/legal/privacy-policy', linkLabel: 'Vercel Privacy Policy' },
       { name: 'Meta Platforms, Inc.', tag: 'API — Aevia Inbox', desc: 'Access to the WhatsApp Business, Instagram Messaging and Facebook Messenger APIs to receive and send messages in Aevia Inbox. Messages transit through Meta\'s infrastructure before reaching our servers.', transfer: 'International transfer: United States — Meta operates under the European SCCs.', href: 'https://www.facebook.com/privacy/policy', linkLabel: 'Meta Privacy Policy' },
       { name: 'Google LLC', tag: 'Authentication (Google Sign-In)', desc: '“Sign in with Google” authentication service (Google OAuth 2.0). When you use it, we receive your email, name and profile picture to create and secure your single Aevia account. Sign-in alone requests no sensitive permission; the permissions requested when you connect a Google service in Aevia Inbox (Calendar, Analytics, Search Console, Drive, YouTube) are detailed in sections 3.8 and 3.9. Data use complies with the Google API Services User Data Policy (Limited Use).', transfer: 'International transfer: United States — Google operates under Standard Contractual Clauses (SCCs).', href: 'https://policies.google.com/privacy', linkLabel: 'Google Privacy Policy' },
       { name: 'Google Analytics 4 — Google Ireland Ltd', tag: 'Statistics', desc: 'Audience measurement. The tag is loaded only after your explicit acceptance of the banner: if you refuse, no measurement cookie is placed and nothing is sent to Google. If you accept, the _ga and _ga_* cookies are placed for 13 months and data may be processed outside the European Union by Google LLC, on the basis of the Data Privacy Framework. IP anonymisation is enabled.', transfer: '', href: 'https://policies.google.com/privacy', linkLabel: 'Google Privacy Policy' },
@@ -374,7 +543,7 @@ const en: PrivacyContent = {
   },
   s7: {
     heading: '7. Data transfers outside the European Union',
-    p1a: 'Some of our processors (Stripe, Anthropic, Groq, Railway, Upstash, Vercel, Meta) are established in the United States. These transfers are framed by ',
+    p1a: 'Some of our processors (Stripe, Anthropic, OpenAI, Google, Groq, Railway, Upstash, Vercel, Meta) are established in the United States. These transfers are framed by ',
     p1cct: 'Standard Contractual Clauses (SCCs)',
     p1b: ' adopted by the European Commission in accordance with Article 46 of the GDPR, guaranteeing a level of protection equivalent to that offered within the European Economic Area. Our main database (Neon), by contrast, is hosted in the European Union (Frankfurt), with no transfer outside the EU.',
     p2a: 'To obtain a copy of the safeguards in place or more information about these transfers, you can contact us at privacy@aevia.services.',
@@ -397,6 +566,19 @@ const en: PrivacyContent = {
     complaintA: 'If you consider that your rights are not respected, you have the right to lodge a complaint with the ',
     complaintCnil: 'French Data Protection Authority (CNIL)',
     complaintB: ' — 3 Place de Fontenoy, 75007 Paris — www.cnil.fr.',
+    metaDeletion: {
+      heading: 'Deleting your data received from Facebook or Instagram',
+      lead: "Anyone, whether an Aevia customer or not (for example because they wrote to a business that uses Aevia Inbox), can ask for the deletion of the data Aevia holds from their Facebook or Instagram account:",
+      steps: [
+        "From Facebook or Instagram: Settings › Apps and websites › Aevia › Remove, and request deletion of your data. Meta then sends us a signed request, whose signature we verify before taking any action.",
+        "What is erased: access tokens and access to the connected Pages and accounts are revoked; the profiles and identifiers linked to your Meta ID are erased; the content of your Facebook and Instagram conversations with businesses using Aevia is emptied, and the contact record is anonymised if it carries no other channel.",
+        "Removing the app without a deletion request: only access and tokens are revoked; your conversations are kept.",
+      ],
+      statusPre: 'Tracking: Meta gives you a confirmation code and a link to our status page, ',
+      statusUrl: 'https://inbox.aevia.services/en/data-deletion',
+      statusPost: ', which shows the status of the request (received, completed, manual follow-up) from that code, without displaying any personal data.',
+      emailPre: 'You can also make the request by email, quoting your confirmation code if you have one: ',
+    },
   },
   s9: {
     heading: '9. Data Processing Agreement (DPA)',
@@ -433,7 +615,7 @@ const en: PrivacyContent = {
 };
 
 const es: PrivacyContent = {
-  lastUpdated: 'Última actualización: 10 de diciembre de 2026',
+  lastUpdated: 'Última actualización: 13 de diciembre de 2026',
   title: 'Política de Privacidad',
   intro:
     'La presente Política de Privacidad describe cómo Aevia recopila, utiliza, conserva y protege sus datos personales de conformidad con el Reglamento General de Protección de Datos (RGPD — Reglamento UE 2016/679) y la ley francesa de Protección de Datos.',
@@ -512,6 +694,69 @@ const es: PrivacyContent = {
       retention: "Cuando usted desconecta su canal en Aevia, los tokens de acceso se borran de inmediato y los demás datos de YouTube conservados (nombre, imagen e identificador del canal, identificadores y estados de los vídeos) se eliminan en un plazo máximo de 7 días naturales. Si retira el acceso desde su cuenta de Google, estos datos se eliminan en un plazo máximo de 30 días naturales. También puede solicitar su eliminación en cualquier momento: se realiza en un plazo de 7 días naturales.",
       contact: "Para cualquier pregunta, solicitud de eliminación o reclamación sobre sus datos de YouTube: ",
     },
+    h310: "3.10 Inteligencia artificial: proveedores y ausencia de entrenamiento",
+    ai: {
+      lead: "Algunas funciones de Aevia Inbox se apoyan en proveedores de inteligencia artificial. Cada uno recibe solo los datos necesarios para la función que usted utiliza:",
+      items: [
+        "Anthropic (API Claude): redacción de las respuestas del agente, filtrado de seguridad de los mensajes entrantes, extracción del texto de los documentos importados en su base de conocimientos",
+        "OpenAI: transcripción de los mensajes de voz, indexación de su base de conocimientos y análisis de las conversaciones para sus informes",
+        "Google (API Gemini): agente de voz en directo, que trata el audio de las llamadas, y síntesis de voz",
+        "Groq: generación de contenidos y respuestas automáticas de algunos agentes",
+      ],
+      noTraining: "Aevia nunca utiliza los datos recibidos de las plataformas conectadas (Google, Meta, TikTok, Shopify, Amazon, Mercado Libre, LinkedIn, Microsoft) ni los de los comerciantes para entrenar o mejorar un modelo de inteligencia artificial, propio o de un tercero. Estos datos solo se transmiten a un proveedor de IA para ejecutar la función solicitada, y no se usan para publicidad ni para elaboración de perfiles. Las condiciones de las API de Anthropic y de OpenAI excluyen el uso de los datos enviados para entrenar sus modelos.",
+    },
+    h311: "3.11 TikTok",
+    tiktok: {
+      intro: "Si conecta una cuenta de TikTok en Aevia Inbox (conexión opcional, iniciada por usted desde la página Integraciones), Aevia utiliza TikTok Login Kit y la API de publicación de contenidos de TikTok, con la autorización que usted otorga en la pantalla de consentimiento de TikTok.",
+      dataLead: "Datos de TikTok a los que accedemos y que conservamos:",
+      dataItems: [
+        "El identificador de su cuenta de TikTok (open_id)",
+        "Su nombre visible y su avatar, leídos en el momento de la conexión para mostrar la cuenta conectada",
+        "Los tokens de acceso emitidos por TikTok, conservados cifrados",
+      ],
+      content: "Contenidos enviados a TikTok: únicamente los vídeos que usted decide enviar desde Aevia. Cada vídeo llega como borrador a la bandeja de entrada de TikTok del creador, que ajusta el texto y la visibilidad y lo publica él mismo desde la aplicación TikTok. Aevia no publica directamente en su cuenta.",
+      use: "Estos datos sirven únicamente para mostrar la cuenta conectada y enviar los vídeos que usted ha elegido. No se venden ni se utilizan para publicidad, elaboración de perfiles o entrenamiento de modelos de IA.",
+      revoke: "Cuando desconecta TikTok en Aevia Inbox (Ajustes > Integraciones), pedimos a TikTok que revoque el token de acceso y borramos de inmediato nuestros tokens, así como el identificador, el nombre y el avatar de la cuenta. También puede retirar el acceso de Aevia desde los ajustes de permisos de aplicaciones de su cuenta de TikTok.",
+      privacyPre: "Los datos que TikTok trata por su parte se rigen por la ",
+      privacyLabel: "Política de privacidad de TikTok",
+    },
+    h312: "3.12 Shopify (la aplicación Aevia para tiendas)",
+    shopify: {
+      intro: "Si instala la aplicación Aevia en su tienda Shopify, es usted, el comerciante, quien activa la integración. Aevia actúa entonces como encargado del tratamiento por cuenta suya.",
+      services: "Servicio prestado: un agente de chat en su tienda, que responde a las preguntas de sus clientes sobre sus pedidos (seguimiento, estado), sus productos y sus políticas (devoluciones, envíos), y transfiere a un miembro de su equipo lo que no puede resolver. El agente nunca reembolsa, cancela ni modifica un pedido.",
+      dataLead: "Datos de la tienda que leemos, en modo de solo lectura y según los permisos que usted concede en la instalación:",
+      dataItems: [
+        "Los pedidos, leídos a petición a partir de su número, tras comprobar que el correo o el teléfono indicado por el cliente coincide con el del pedido",
+        "El identificador, el correo y el teléfono del cliente afectado, con un único fin: la atención al cliente",
+        "Los productos, el inventario y las políticas de la tienda, para responder a las preguntas habituales",
+        "Las conversaciones y contactos del chat de su tienda, que usted gestiona en Aevia como los de sus demás canales",
+      ],
+      use: "Estos datos sirven únicamente para prestar este servicio a su tienda. Nunca se venden ni se utilizan para publicidad, marketing o entrenamiento de modelos de IA. Salvo las conversaciones del chat, ningún dato de clientes de Shopify se almacena de forma duradera: los pedidos se leen en el momento de la pregunta.",
+      transfers: "Transferencias: los datos necesarios para la respuesta (por ejemplo, el estado de un pedido) se transmiten a nuestro proveedor de IA (punto 3.10); los datos están alojados por nuestros encargados del tratamiento enumerados en la sección 6, vinculados por contrato, con una base de datos situada en la Unión Europea. Ningún otro tercero tiene acceso.",
+      noContact: "Aevia nunca contacta por iniciativa propia a los clientes de su tienda: el agente solo responde a las personas que le escriben. Cualquier otro envío a sus clientes le corresponde a usted, con el consentimiento que haya obtenido de ellos.",
+      deletion: "Supresión: al desinstalar la aplicación, el token de acceso a su tienda se borra de inmediato. Shopify nos envía después, 48 horas tras la desinstalación, una solicitud de supresión (webhook shop/redact): en cuanto la recibimos, borramos los pedidos y productos de Shopify registrados, la configuración de la integración y las conversaciones, contactos y archivos del chat de la tienda. Única excepción: si ese chat también sirve a otro sitio que usted mantiene en Aevia, sus conversaciones permanecen en su cuenta de Aevia; puede borrarlas usted mismo o pedirnos su supresión. Las solicitudes de supresión de sus clientes transmitidas por Shopify (customers/redact) borran sus pedidos, contactos, conversaciones y mensajes registrados en su cuenta.",
+      contact: "Para cualquier pregunta sobre los datos de su tienda: ",
+    },
+    h313: "3.13 Amazon y Mercado Libre",
+    marketplaces: {
+      intro: "Si conecta su cuenta de vendedor de Amazon (Selling Partner API) o de Mercado Libre, Aevia lee, con su autorización, los datos necesarios para responder a sus compradores:",
+      dataItems: [
+        "Datos del vendedor: identificador de la cuenta de vendedor, marketplace, publicaciones, precios e inventario",
+        "Datos de pedidos y compradores: número, artículos, importe y estado de los pedidos, nombre del comprador cuando la plataforma lo proporciona, y los mensajes que sus compradores le envían",
+      ],
+      use: "Estos datos sirven únicamente para responder a las preguntas de sus compradores y hacer el seguimiento de sus pedidos. Nunca se utilizan con fines de marketing o publicidad, ni para dirigirse a los clientes de Amazon o de Mercado Libre, ni se agregan entre vendedores: los datos de cada vendedor permanecen aislados en su propia cuenta de Aevia. Cuando el agente responde automáticamente, se apoya en los proveedores de IA del punto 3.10.",
+      sharing: "Comunicación: solo a los encargados del tratamiento necesarios para el servicio (alojamiento, base de datos, proveedor de IA), enumerados en el punto 3.10 y en la sección 6 y vinculados por contrato. Ninguna venta, ningún otro destinatario.",
+      deletion: "Supresión: los datos de los compradores se conservan en su cuenta de Aevia mientras utilice la integración. Usted, o cualquier comprador afectado, puede solicitar su supresión en cualquier momento en privacy@aevia.services; la realizamos en el plazo indicado en la sección 8.",
+    },
+    h314: "3.14 LinkedIn y Microsoft",
+    linkedinMicrosoft: {
+      items: [
+        "LinkedIn: si conecta LinkedIn, Aevia recibe su identificador, su nombre, su dirección de correo y su foto de perfil, así como la autorización para publicar en su nombre las publicaciones que usted crea en Aevia",
+        "Microsoft: si conecta un buzón de Outlook o Microsoft 365, Aevia recibe un acceso a ese buzón (token conservado cifrado) para leer sus correos entrantes y enviar sus respuestas desde Aevia Inbox",
+        "Estos datos solo sirven para esas funciones: nunca se venden ni se utilizan para publicidad, elaboración de perfiles o entrenamiento de modelos de IA",
+        "Supresión: con una simple solicitud a privacy@aevia.services, suprimimos los datos recibidos de LinkedIn o de Microsoft (tokens, perfil, correos sincronizados) sin esperar al final de su contrato; al cerrar su cuenta de Aevia, la misma solicitud cubre todos los datos recibidos de Microsoft. También puede retirar el acceso de Aevia en cualquier momento desde los ajustes de su cuenta de LinkedIn o de Microsoft",
+      ],
+    },
   },
   s4: {
     heading: '4. Bases jurídicas del tratamiento (RGPD Art. 6)',
@@ -548,6 +793,8 @@ const es: PrivacyContent = {
       { name: 'Neon, Inc.', tag: 'Base de datos', desc: 'Base de datos PostgreSQL gestionada donde se almacenan los datos de la aplicación (cuentas, conversaciones, contactos, historial de mensajes). Los datos se alojan en la Unión Europea (región de Fráncfort, Alemania).', transfer: 'Ubicación: Unión Europea — sin transferencia fuera de la UE para la base de datos principal.', href: 'https://neon.tech/privacy-policy', linkLabel: 'Política de privacidad de Neon' },
       { name: 'Upstash, Inc.', tag: 'Caché / cola', desc: 'Caché y cola de mensajes efímera (Redis) que acelera el tratamiento de las conversaciones. Los datos solo se conservan de forma transitoria, durante el tratamiento.', transfer: 'Transferencia internacional: fuera de la Unión Europea — enmarcada por las Cláusulas Contractuales Tipo (CCT).', href: 'https://upstash.com/trust/privacy.pdf', linkLabel: 'Política de privacidad de Upstash' },
       { name: 'Groq, Inc.', tag: 'IA — Aevia Inbox', desc: 'Inferencia de modelos de lenguaje para las respuestas automáticas de los agentes de Aevia Inbox (tratamiento del texto de los mensajes recibidos). Los datos enviados a la API de Groq no se utilizan para entrenar modelos.', transfer: 'Transferencia internacional: Estados Unidos — enmarcada por las Cláusulas Contractuales Tipo (CCT).', href: 'https://groq.com/privacy-policy/', linkLabel: 'Política de privacidad de Groq' },
+      { name: 'OpenAI', tag: 'IA — Aevia Inbox', desc: 'Transcripción de los mensajes de voz, indexación de la base de conocimientos y análisis de las conversaciones para los informes de Aevia Inbox, cuando se utilizan estas funciones. Los datos enviados a la API de OpenAI no se utilizan para entrenar sus modelos.', transfer: 'Transferencia internacional: Estados Unidos — enmarcada por Cláusulas Contractuales Tipo (CCT).', href: 'https://openai.com/policies/privacy-policy/', linkLabel: 'Política de privacidad de OpenAI' },
+      { name: 'Google LLC — API Gemini', tag: 'IA — Aevia Inbox', desc: 'Agente de voz en directo de Aevia Inbox, que trata el audio de las llamadas, y síntesis de voz.', transfer: 'Transferencia internacional: Estados Unidos — Google opera bajo Cláusulas Contractuales Tipo (CCT).', href: 'https://policies.google.com/privacy', linkLabel: 'Política de privacidad de Google' },
       { name: 'Vercel, Inc.', tag: 'CDN / Front-end', desc: 'Alojamiento y distribución de las interfaces front-end (Next.js). Vercel actúa como red de distribución de contenidos (CDN) con nodos de caché en todo el mundo.', transfer: 'Transferencia internacional: Estados Unidos — Vercel cumple con las CCT.', href: 'https://vercel.com/legal/privacy-policy', linkLabel: 'Política de privacidad de Vercel' },
       { name: 'Meta Platforms, Inc.', tag: 'API — Aevia Inbox', desc: 'Acceso a las API de WhatsApp Business, Instagram Messaging y Facebook Messenger para recibir y enviar mensajes en Aevia Inbox. Los mensajes transitan por la infraestructura de Meta antes de llegar a nuestros servidores.', transfer: 'Transferencia internacional: Estados Unidos — Meta opera bajo las CCT europeas.', href: 'https://www.facebook.com/privacy/policy', linkLabel: 'Política de privacidad de Meta' },
       { name: 'Google LLC', tag: 'Autenticación (Google Sign-In)', desc: 'Servicio de autenticación «Iniciar sesión con Google» (Google OAuth 2.0). Cuando lo utiliza, recibimos su correo, su nombre y su foto de perfil para crear y proteger su cuenta Aevia única. El simple inicio de sesión no solicita ningún permiso sensible; los permisos solicitados cuando usted conecta un servicio de Google en Aevia Inbox (Calendar, Analytics, Search Console, Drive, YouTube) se detallan en los apartados 3.8 y 3.9. El uso de los datos respeta la Google API Services User Data Policy (Limited Use).', transfer: 'Transferencia internacional: Estados Unidos — Google opera bajo las Cláusulas Contractuales Tipo (CCT).', href: 'https://policies.google.com/privacy', linkLabel: 'Política de privacidad de Google' },
@@ -556,7 +803,7 @@ const es: PrivacyContent = {
   },
   s7: {
     heading: '7. Transferencias de datos fuera de la Unión Europea',
-    p1a: 'Algunos de nuestros encargados del tratamiento (Stripe, Anthropic, Groq, Railway, Upstash, Vercel, Meta) están establecidos en Estados Unidos. Estas transferencias se enmarcan en las ',
+    p1a: 'Algunos de nuestros encargados del tratamiento (Stripe, Anthropic, OpenAI, Google, Groq, Railway, Upstash, Vercel, Meta) están establecidos en Estados Unidos. Estas transferencias se enmarcan en las ',
     p1cct: 'Cláusulas Contractuales Tipo (CCT)',
     p1b: ' adoptadas por la Comisión Europea de conformidad con el artículo 46 del RGPD, que garantizan un nivel de protección equivalente al ofrecido dentro del Espacio Económico Europeo. Nuestra base de datos principal (Neon), en cambio, está alojada en la Unión Europea (Fráncfort), sin transferencia fuera de la UE.',
     p2a: 'Para obtener una copia de las garantías establecidas o más información sobre estas transferencias, puede contactarnos en privacy@aevia.services.',
@@ -579,6 +826,19 @@ const es: PrivacyContent = {
     complaintA: 'Si considera que sus derechos no se respetan, tiene derecho a presentar una reclamación ante la ',
     complaintCnil: 'Autoridad Francesa de Protección de Datos (CNIL)',
     complaintB: ' — 3 Place de Fontenoy, 75007 París — www.cnil.fr.',
+    metaDeletion: {
+      heading: 'Suprimir sus datos recibidos de Facebook o Instagram',
+      lead: "Cualquier persona, sea o no cliente de Aevia (por ejemplo, porque escribió a un comercio que utiliza Aevia Inbox), puede solicitar la supresión de los datos que Aevia conserva a partir de su cuenta de Facebook o Instagram:",
+      steps: [
+        "Desde Facebook o Instagram: Configuración › Aplicaciones y sitios web › Aevia › Eliminar, solicitando la supresión de los datos. Meta nos transmite entonces una solicitud firmada, cuya firma verificamos antes de cualquier acción.",
+        "Qué se borra: se revocan los tokens de acceso y el acceso a las Páginas y cuentas conectadas; se borran los perfiles e identificadores vinculados a su identificador de Meta; se vacía el contenido de sus conversaciones de Facebook e Instagram con los comercios que utilizan Aevia, y la ficha de contacto se anonimiza si no tiene ningún otro canal.",
+        "Retirada de la aplicación sin solicitud de supresión: solo se revocan los accesos y los tokens; sus conversaciones se conservan.",
+      ],
+      statusPre: 'Seguimiento: Meta le entrega un código de confirmación y un enlace a nuestra página de seguimiento, ',
+      statusUrl: 'https://inbox.aevia.services/es/data-deletion',
+      statusPost: ', que indica el estado de la solicitud (recibida, terminada, revisión manual) a partir de ese código, sin mostrar ningún dato personal.',
+      emailPre: 'También puede hacer la solicitud por correo, indicando si es posible su código de confirmación: ',
+    },
   },
   s9: {
     heading: '9. Acuerdo de tratamiento de datos (DPA)',
@@ -615,7 +875,7 @@ const es: PrivacyContent = {
 };
 
 const de: PrivacyContent = {
-  lastUpdated: 'Zuletzt aktualisiert: 10. Dezember 2026',
+  lastUpdated: 'Zuletzt aktualisiert: 13. Dezember 2026',
   title: 'Datenschutzerklärung',
   intro:
     'Diese Datenschutzerklärung beschreibt, wie Aevia Ihre personenbezogenen Daten gemäß der Datenschutz-Grundverordnung (DSGVO — Verordnung EU 2016/679) und dem französischen Datenschutzgesetz erhebt, verwendet, speichert und schützt.',
@@ -694,6 +954,69 @@ const de: PrivacyContent = {
       retention: "Wenn Sie Ihren Kanal in Aevia trennen, werden die Zugriffstoken sofort gelöscht und die übrigen gespeicherten YouTube-Daten (Name, Bild und ID des Kanals, IDs und Status der Videos) innerhalb von höchstens 7 Kalendertagen gelöscht. Wenn Sie den Zugriff über Ihr Google-Konto widerrufen, werden diese Daten innerhalb von höchstens 30 Kalendertagen gelöscht. Sie können die Löschung auch jederzeit verlangen: Sie erfolgt innerhalb von 7 Kalendertagen.",
       contact: "Bei Fragen, Löschanträgen oder Beschwerden zu Ihren YouTube-Daten: ",
     },
+    h310: "3.10 Künstliche Intelligenz: Anbieter und kein Modelltraining",
+    ai: {
+      lead: "Einige Funktionen von Aevia Inbox nutzen Anbieter künstlicher Intelligenz. Jeder erhält nur die Daten, die für die von Ihnen genutzte Funktion erforderlich sind:",
+      items: [
+        "Anthropic (Claude-API): Verfassen der Antworten des Agenten, Sicherheitsfilterung eingehender Nachrichten, Textextraktion aus Dokumenten, die in Ihre Wissensdatenbank importiert werden",
+        "OpenAI: Transkription von Sprachnachrichten, Indexierung Ihrer Wissensdatenbank und Analyse von Gesprächen für Ihre Berichte",
+        "Google (Gemini-API): Live-Sprachagent, der den Ton der Anrufe verarbeitet, und Sprachsynthese",
+        "Groq: Erstellung von Inhalten und automatische Antworten einiger Agenten",
+      ],
+      noTraining: "Aevia verwendet Daten, die von verbundenen Plattformen (Google, Meta, TikTok, Shopify, Amazon, Mercado Libre, LinkedIn, Microsoft) oder von Händlern stammen, niemals, um ein Modell künstlicher Intelligenz zu trainieren oder zu verbessern – weder ein eigenes noch das eines Dritten. Diese Daten werden nur zur Ausführung der angeforderten Funktion an einen KI-Anbieter übermittelt und weder für Werbung noch für Profilbildung verwendet. Die API-Bedingungen von Anthropic und OpenAI schließen die Nutzung übermittelter Daten zum Training ihrer Modelle aus.",
+    },
+    h311: "3.11 TikTok",
+    tiktok: {
+      intro: "Wenn Sie in Aevia Inbox ein TikTok-Konto verbinden (optional, von Ihnen über die Seite Integrationen gestartet), nutzt Aevia TikTok Login Kit und die Content-Posting-API von TikTok, mit der Berechtigung, die Sie auf dem Zustimmungsbildschirm von TikTok erteilen.",
+      dataLead: "TikTok-Daten, auf die wir zugreifen und die wir speichern:",
+      dataItems: [
+        "Die Kennung Ihres TikTok-Kontos (open_id)",
+        "Ihr Anzeigename und Ihr Avatar, beim Verbinden gelesen, um das verbundene Konto anzuzeigen",
+        "Die von TikTok ausgestellten Zugriffstoken, verschlüsselt gespeichert",
+      ],
+      content: "An TikTok gesendete Inhalte: nur die Videos, die Sie aus Aevia senden möchten. Jedes Video landet als Entwurf im TikTok-Posteingang des Creators, der Beschreibung und Sichtbarkeit festlegt und es selbst in der TikTok-App veröffentlicht. Aevia veröffentlicht nicht direkt in Ihrem Konto.",
+      use: "Diese Daten dienen ausschließlich dazu, das verbundene Konto anzuzeigen und die von Ihnen gewählten Videos zu senden. Sie werden weder verkauft noch für Werbung, Profilbildung oder das Training von KI-Modellen verwendet.",
+      revoke: "Wenn Sie TikTok in Aevia Inbox trennen (Einstellungen > Integrationen), bitten wir TikTok, das Zugriffstoken zu widerrufen, und löschen sofort unsere Token sowie Kennung, Namen und Avatar des Kontos. Sie können den Zugriff von Aevia auch in den App-Berechtigungseinstellungen Ihres TikTok-Kontos entziehen.",
+      privacyPre: "Die Daten, die TikTok seinerseits verarbeitet, unterliegen der ",
+      privacyLabel: "Datenschutzrichtlinie von TikTok",
+    },
+    h312: "3.12 Shopify (die Aevia-App für Shops)",
+    shopify: {
+      intro: "Wenn Sie die Aevia-App in Ihrem Shopify-Shop installieren, aktivieren Sie als Händler die Integration. Aevia handelt dann als Auftragsverarbeiter in Ihrem Auftrag.",
+      services: "Erbrachter Dienst: ein Chat-Agent in Ihrem Shop, der die Fragen Ihrer Kunden zu ihren Bestellungen (Sendungsverfolgung, Status), Ihren Produkten und Ihren Richtlinien (Rückgabe, Versand) beantwortet und an ein Mitglied Ihres Teams weitergibt, was er nicht bearbeiten kann. Der Agent erstattet, storniert oder ändert niemals eine Bestellung.",
+      dataLead: "Shop-Daten, die wir lesen, nur lesend und im Rahmen der Berechtigungen, die Sie bei der Installation erteilen:",
+      dataItems: [
+        "Bestellungen, bei Bedarf anhand ihrer Nummer gelesen, nachdem geprüft wurde, dass die vom Kunden angegebene E-Mail-Adresse oder Telefonnummer mit der Bestellung übereinstimmt",
+        "Kennung, E-Mail-Adresse und Telefonnummer des betreffenden Kunden, ausschließlich für den Kundenservice",
+        "Produkte, Lagerbestände und Richtlinien des Shops, um häufige Fragen zu beantworten",
+        "Die Gespräche und Kontakte des Chats Ihres Shops, die Sie in Aevia wie die Ihrer anderen Kanäle verwalten",
+      ],
+      use: "Diese Daten dienen ausschließlich der Erbringung dieses Dienstes für Ihren Shop. Sie werden niemals verkauft oder für Werbung, Marketing oder das Training von KI-Modellen verwendet. Abgesehen von den Chat-Gesprächen werden keine Shopify-Kundendaten dauerhaft gespeichert: Bestellungen werden zum Zeitpunkt der Frage gelesen.",
+      transfers: "Übermittlungen: Die für eine Antwort nötigen Angaben (zum Beispiel der Status einer Bestellung) werden an unseren KI-Anbieter übermittelt (Punkt 3.10); die Daten werden von unseren in Abschnitt 6 aufgeführten, vertraglich gebundenen Auftragsverarbeitern gehostet, mit einer Datenbank in der Europäischen Union. Kein anderer Dritter hat Zugriff.",
+      noContact: "Aevia kontaktiert die Kunden Ihres Shops niemals aus eigener Initiative: Der Agent antwortet nur Personen, die ihm schreiben. Jede andere Nachricht an Ihre Kunden liegt bei Ihnen und beruht auf der Einwilligung, die Sie von ihnen eingeholt haben.",
+      deletion: "Löschung: Bei der Deinstallation der App wird das Zugriffstoken für Ihren Shop sofort gelöscht. Shopify sendet uns anschließend, 48 Stunden nach der Deinstallation, eine Löschanfrage (Webhook shop/redact): Sobald sie eingeht, löschen wir die gespeicherten Shopify-Bestellungen und -Produkte, die Konfiguration der Integration sowie die Gespräche, Kontakte und Dateien des Shop-Chats. Einzige Ausnahme: Wenn dieser Chat auch eine andere Website bedient, die Sie bei Aevia behalten, bleiben deren Gespräche in Ihrem Aevia-Konto; Sie können sie selbst löschen oder uns um ihre Löschung bitten. Von Shopify weitergeleitete Löschanfragen Ihrer Kunden (customers/redact) löschen deren in Ihrem Konto gespeicherte Bestellungen, Kontakte, Gespräche und Nachrichten.",
+      contact: "Bei Fragen zu den Daten Ihres Shops: ",
+    },
+    h313: "3.13 Amazon und Mercado Libre",
+    marketplaces: {
+      intro: "Wenn Sie Ihr Amazon-Verkäuferkonto (Selling Partner API) oder Ihr Mercado-Libre-Konto verbinden, liest Aevia mit Ihrer Erlaubnis die Daten, die zur Beantwortung Ihrer Käufer erforderlich sind:",
+      dataItems: [
+        "Verkäuferdaten: Kennung des Verkäuferkontos, Marktplatz, Angebote, Preise und Lagerbestände",
+        "Bestell- und Käuferdaten: Nummer, Artikel, Betrag und Status der Bestellungen, Name des Käufers, sofern die Plattform ihn bereitstellt, und die Nachrichten, die Ihre Käufer Ihnen senden",
+      ],
+      use: "Diese Daten dienen ausschließlich dazu, die Fragen Ihrer Käufer zu beantworten und ihre Bestellungen zu verfolgen. Sie werden niemals für Marketing oder Werbung verwendet, nicht zur gezielten Ansprache von Amazon- oder Mercado-Libre-Kunden genutzt und nicht verkäuferübergreifend zusammengeführt: Die Daten jedes Verkäufers bleiben in seinem eigenen Aevia-Konto getrennt. Antwortet der Agent automatisch, stützt er sich auf die KI-Anbieter aus Punkt 3.10.",
+      sharing: "Weitergabe: nur an die für den Dienst erforderlichen Auftragsverarbeiter (Hosting, Datenbank, KI-Anbieter), aufgeführt in Punkt 3.10 und Abschnitt 6 und vertraglich gebunden. Kein Verkauf, keine weiteren Empfänger.",
+      deletion: "Löschung: Käuferdaten werden in Ihrem Aevia-Konto aufbewahrt, solange Sie die Integration nutzen. Sie oder jeder betroffene Käufer können ihre Löschung jederzeit unter privacy@aevia.services beantragen; wir führen sie innerhalb der in Abschnitt 8 genannten Frist durch.",
+    },
+    h314: "3.14 LinkedIn und Microsoft",
+    linkedinMicrosoft: {
+      items: [
+        "LinkedIn: Wenn Sie LinkedIn verbinden, erhält Aevia Ihre Kennung, Ihren Namen, Ihre E-Mail-Adresse und Ihr Profilbild sowie die Berechtigung, die von Ihnen in Aevia erstellten Beiträge in Ihrem Namen zu veröffentlichen",
+        "Microsoft: Wenn Sie ein Outlook- oder Microsoft-365-Postfach verbinden, erhält Aevia Zugriff auf dieses Postfach (Token verschlüsselt gespeichert), um Ihre eingehenden E-Mails zu lesen und Ihre Antworten aus Aevia Inbox zu senden",
+        "Diese Daten dienen nur diesen Funktionen: Sie werden niemals verkauft oder für Werbung, Profilbildung oder das Training von KI-Modellen verwendet",
+        "Löschung: Auf einfache Anfrage an privacy@aevia.services löschen wir die von LinkedIn oder Microsoft erhaltenen Daten (Token, Profil, synchronisierte E-Mails), ohne das Ende Ihres Vertrags abzuwarten; bei der Schließung Ihres Aevia-Kontos umfasst dieselbe Anfrage alle von Microsoft erhaltenen Daten. Sie können den Zugriff von Aevia außerdem jederzeit in den Einstellungen Ihres LinkedIn- oder Microsoft-Kontos entziehen",
+      ],
+    },
   },
   s4: {
     heading: '4. Rechtsgrundlagen der Verarbeitung (DSGVO Art. 6)',
@@ -730,7 +1053,9 @@ const de: PrivacyContent = {
       { name: 'Neon, Inc.', tag: 'Datenbank', desc: 'Verwaltete PostgreSQL-Datenbank, in der die Anwendungsdaten (Konten, Konversationen, Kontakte, Nachrichtenverlauf) gespeichert werden. Die Daten werden in der Europäischen Union (Region Frankfurt, Deutschland) gehostet.', transfer: 'Standort: Europäische Union — keine Übermittlung außerhalb der EU für die Hauptdatenbank.', href: 'https://neon.tech/privacy-policy', linkLabel: 'Datenschutzerklärung von Neon' },
       { name: 'Upstash, Inc.', tag: 'Cache / Warteschlange', desc: 'Flüchtiger Cache und Nachrichtenwarteschlange (Redis) zur Beschleunigung der Konversationsverarbeitung. Die Daten werden dort nur vorübergehend, für die Dauer der Verarbeitung, gespeichert.', transfer: 'Internationale Übermittlung: außerhalb der Europäischen Union — abgesichert durch Standardvertragsklauseln (SVK).', href: 'https://upstash.com/trust/privacy.pdf', linkLabel: 'Datenschutzerklärung von Upstash' },
       { name: 'Groq, Inc.', tag: 'KI — Aevia Inbox', desc: 'Sprachmodell-Inferenz für die automatischen Antworten der Aevia-Inbox-Agenten (Verarbeitung des Textes eingehender Nachrichten). An die Groq-API gesendete Daten werden nicht zum Training von Modellen verwendet.', transfer: 'Internationale Übermittlung: USA — abgesichert durch Standardvertragsklauseln (SVK).', href: 'https://groq.com/privacy-policy/', linkLabel: 'Datenschutzerklärung von Groq' },
-      { name: 'Vercel, Inc.', tag: 'CDN / Front-end', desc: 'Hosting und Auslieferung der Front-end-Oberflächen (Next.js). Vercel fungiert als Content-Delivery-Network (CDN) mit Cache-Knoten weltweit.', transfer: 'Internationale Übermittlung: USA — Vercel entspricht den SVK.', href: 'https://vercel.com/legal/privacy-policy', linkLabel: 'Datenschutzerklärung von Vercel' },
+      { name: 'OpenAI', tag: 'KI — Aevia Inbox', desc: 'Transkription von Sprachnachrichten, Indexierung der Wissensdatenbank und Analyse von Gesprächen für die Berichte von Aevia Inbox, wenn diese Funktionen genutzt werden. An die OpenAI-API übermittelte Daten werden nicht zum Training ihrer Modelle verwendet.', transfer: 'Internationale Übermittlung: USA — abgesichert durch Standardvertragsklauseln (SCC).', href: 'https://openai.com/policies/privacy-policy/', linkLabel: 'Datenschutzerklärung von OpenAI' },
+      { name: 'Google LLC — Gemini-API', tag: 'KI — Aevia Inbox', desc: 'Live-Sprachagent von Aevia Inbox, der den Ton der Anrufe verarbeitet, und Sprachsynthese.', transfer: 'Internationale Übermittlung: USA — Google arbeitet auf Grundlage von Standardvertragsklauseln (SCC).', href: 'https://policies.google.com/privacy', linkLabel: 'Datenschutzerklärung von Google' },
+      { name: 'Vercel, Inc.', tag: 'CDN / Front-end', desc: 'Hosting und Auslieferungder Front-end-Oberflächen (Next.js). Vercel fungiert als Content-Delivery-Network (CDN) mit Cache-Knoten weltweit.', transfer: 'Internationale Übermittlung: USA — Vercel entspricht den SVK.', href: 'https://vercel.com/legal/privacy-policy', linkLabel: 'Datenschutzerklärung von Vercel' },
       { name: 'Meta Platforms, Inc.', tag: 'API — Aevia Inbox', desc: 'Zugriff auf die APIs von WhatsApp Business, Instagram Messaging und Facebook Messenger zum Empfangen und Senden von Nachrichten in Aevia Inbox. Die Nachrichten laufen über die Meta-Infrastruktur, bevor sie unsere Server erreichen.', transfer: 'Internationale Übermittlung: USA — Meta arbeitet unter den europäischen SVK.', href: 'https://www.facebook.com/privacy/policy', linkLabel: 'Datenschutzerklärung von Meta' },
       { name: 'Google LLC', tag: 'Authentifizierung (Google Sign-In)', desc: 'Authentifizierungsdienst „Mit Google anmelden“ (Google OAuth 2.0). Bei der Nutzung erhalten wir Ihre E-Mail, Ihren Namen und Ihr Profilbild, um Ihr eindeutiges Aevia-Konto zu erstellen und zu sichern. Die bloße Anmeldung fordert keine sensible Berechtigung an; die Berechtigungen, die angefordert werden, wenn Sie einen Google-Dienst in Aevia Inbox verbinden (Kalender, Analytics, Search Console, Drive, YouTube), sind in den Abschnitten 3.8 und 3.9 aufgeführt. Die Datennutzung entspricht der Google API Services User Data Policy (Limited Use).', transfer: 'Internationale Übermittlung: USA — Google arbeitet unter Standardvertragsklauseln (SVK).', href: 'https://policies.google.com/privacy', linkLabel: 'Datenschutzerklärung von Google' },
       { name: 'Google Analytics 4 — Google Ireland Ltd', tag: 'Statistiken', desc: 'Reichweitenmessung. Das Tag wird erst nach Ihrer ausdrücklichen Annahme des Banners geladen: Wenn Sie ablehnen, wird kein Mess-Cookie gesetzt und nichts an Google übermittelt. Wenn Sie zustimmen, werden die Cookies _ga und _ga_* für 13 Monate gesetzt und die Daten können von Google LLC außerhalb der Europäischen Union auf Grundlage des Data Privacy Framework verarbeitet werden. Die IP-Anonymisierung ist aktiviert.', transfer: '', href: 'https://policies.google.com/privacy', linkLabel: 'Datenschutzerklärung von Google' },
@@ -738,7 +1063,7 @@ const de: PrivacyContent = {
   },
   s7: {
     heading: '7. Datenübermittlungen außerhalb der Europäischen Union',
-    p1a: 'Einige unserer Auftragsverarbeiter (Stripe, Anthropic, Groq, Railway, Upstash, Vercel, Meta) sind in den USA ansässig. Diese Übermittlungen sind durch ',
+    p1a: 'Einige unserer Auftragsverarbeiter (Stripe, Anthropic, OpenAI, Google, Groq, Railway, Upstash, Vercel, Meta) sind in den USA ansässig. Diese Übermittlungen sind durch ',
     p1cct: 'Standardvertragsklauseln (SVK)',
     p1b: ' abgesichert, die von der Europäischen Kommission gemäß Artikel 46 DSGVO angenommen wurden und ein Schutzniveau gewährleisten, das dem im Europäischen Wirtschaftsraum gebotenen entspricht. Unsere Hauptdatenbank (Neon) wird hingegen in der Europäischen Union (Frankfurt) gehostet, ohne Übermittlung außerhalb der EU.',
     p2a: 'Um eine Kopie der getroffenen Garantien oder weitere Informationen zu diesen Übermittlungen zu erhalten, können Sie uns unter privacy@aevia.services kontaktieren.',
@@ -761,6 +1086,19 @@ const de: PrivacyContent = {
     complaintA: 'Wenn Sie der Ansicht sind, dass Ihre Rechte nicht gewahrt werden, haben Sie das Recht, eine Beschwerde bei der ',
     complaintCnil: 'französischen Datenschutzbehörde (CNIL)',
     complaintB: ' einzureichen — 3 Place de Fontenoy, 75007 Paris — www.cnil.fr.',
+    metaDeletion: {
+      heading: 'Löschung Ihrer von Facebook oder Instagram erhaltenen Daten',
+      lead: "Jede Person, ob Kunde von Aevia oder nicht (zum Beispiel, weil sie einem Unternehmen geschrieben hat, das Aevia Inbox nutzt), kann die Löschung der Daten beantragen, die Aevia aus ihrem Facebook- oder Instagram-Konto besitzt:",
+      steps: [
+        "Über Facebook oder Instagram: Einstellungen › Apps und Websites › Aevia › Entfernen, und dabei die Löschung der Daten beantragen. Meta übermittelt uns dann eine signierte Anfrage, deren Signatur wir vor jeder Maßnahme prüfen.",
+        "Was gelöscht wird: Zugriffstoken und der Zugriff auf die verbundenen Seiten und Konten werden widerrufen; die mit Ihrer Meta-Kennung verknüpften Profile und Kennungen werden gelöscht; der Inhalt Ihrer Facebook- und Instagram-Gespräche mit Unternehmen, die Aevia nutzen, wird geleert, und der Kontakteintrag wird anonymisiert, wenn er keinen anderen Kanal enthält.",
+        "Entfernen der App ohne Löschanfrage: Nur Zugriffe und Token werden widerrufen; Ihre Gespräche bleiben erhalten.",
+      ],
+      statusPre: 'Nachverfolgung: Meta gibt Ihnen einen Bestätigungscode und einen Link zu unserer Statusseite (auf Englisch), ',
+      statusUrl: 'https://inbox.aevia.services/en/data-deletion',
+      statusPost: ', die den Stand der Anfrage (eingegangen, abgeschlossen, manuelle Bearbeitung) anhand dieses Codes anzeigt, ohne personenbezogene Daten darzustellen.',
+      emailPre: 'Sie können die Anfrage auch per E-Mail stellen und dabei nach Möglichkeit Ihren Bestätigungscode angeben: ',
+    },
   },
   s9: {
     heading: '9. Auftragsverarbeitungsvertrag (AVV)',
@@ -797,7 +1135,7 @@ const de: PrivacyContent = {
 };
 
 const pt: PrivacyContent = {
-  lastUpdated: 'Última atualização: 10 de dezembro de 2026',
+  lastUpdated: 'Última atualização: 13 de dezembro de 2026',
   title: 'Política de Privacidade',
   intro:
     'A presente Política de Privacidade descreve como a Aevia recolhe, utiliza, conserva e protege os seus dados pessoais em conformidade com o Regulamento Geral sobre a Proteção de Dados (RGPD — Regulamento UE 2016/679) e a lei francesa de Proteção de Dados.',
@@ -876,6 +1214,69 @@ const pt: PrivacyContent = {
       retention: "Quando desliga o seu canal na Aevia, os tokens de acesso são apagados de imediato e os restantes dados do YouTube conservados (nome, imagem e identificador do canal, identificadores e estados dos vídeos) são eliminados no prazo máximo de 7 dias de calendário. Se retirar o acesso a partir da sua conta Google, estes dados são eliminados no prazo máximo de 30 dias de calendário. Pode também pedir a sua eliminação a qualquer momento: é efetuada no prazo de 7 dias de calendário.",
       contact: "Para qualquer questão, pedido de eliminação ou reclamação sobre os seus dados do YouTube: ",
     },
+    h310: "3.10 Inteligência artificial: fornecedores e ausência de treino",
+    ai: {
+      lead: "Algumas funções do Aevia Inbox recorrem a fornecedores de inteligência artificial. Cada um recebe apenas os dados necessários à função que utiliza:",
+      items: [
+        "Anthropic (API Claude): redação das respostas do agente, filtragem de segurança das mensagens recebidas, extração do texto dos documentos importados para a sua base de conhecimento",
+        "OpenAI: transcrição das mensagens de voz, indexação da sua base de conhecimento e análise das conversas para os seus relatórios",
+        "Google (API Gemini): agente de voz em direto, que trata o áudio das chamadas, e síntese de voz",
+        "Groq: geração de conteúdos e respostas automáticas de alguns agentes",
+      ],
+      noTraining: "A Aevia nunca utiliza os dados recebidos das plataformas ligadas (Google, Meta, TikTok, Shopify, Amazon, Mercado Libre, LinkedIn, Microsoft) nem os dos comerciantes para treinar ou melhorar um modelo de inteligência artificial, próprio ou de terceiros. Estes dados só são transmitidos a um fornecedor de IA para executar a função pedida, e não são usados para publicidade nem para definição de perfis. As condições das API da Anthropic e da OpenAI excluem a utilização dos dados enviados para treinar os seus modelos.",
+    },
+    h311: "3.11 TikTok",
+    tiktok: {
+      intro: "Se ligar uma conta TikTok no Aevia Inbox (ligação facultativa, iniciada por si na página Integrações), a Aevia utiliza o TikTok Login Kit e a API de publicação de conteúdos do TikTok, com a autorização que concede no ecrã de consentimento do TikTok.",
+      dataLead: "Dados do TikTok a que acedemos e que conservamos:",
+      dataItems: [
+        "O identificador da sua conta TikTok (open_id)",
+        "O seu nome de apresentação e o seu avatar, lidos no momento da ligação para mostrar a conta ligada",
+        "Os tokens de acesso emitidos pelo TikTok, conservados cifrados",
+      ],
+      content: "Conteúdos enviados ao TikTok: apenas os vídeos que decide enviar a partir da Aevia. Cada vídeo chega como rascunho à caixa de entrada TikTok do criador, que define a legenda e a visibilidade e o publica ele próprio na aplicação TikTok. A Aevia não publica diretamente na sua conta.",
+      use: "Estes dados servem apenas para mostrar a conta ligada e enviar os vídeos que escolheu. Não são vendidos nem utilizados para publicidade, definição de perfis ou treino de modelos de IA.",
+      revoke: "Quando desliga o TikTok no Aevia Inbox (Definições > Integrações), pedimos ao TikTok que revogue o token de acesso e apagamos de imediato os nossos tokens, bem como o identificador, o nome e o avatar da conta. Também pode retirar o acesso da Aevia nas definições de permissões de aplicações da sua conta TikTok.",
+      privacyPre: "Os dados que o TikTok trata do seu lado regem-se pela ",
+      privacyLabel: "Política de Privacidade do TikTok",
+    },
+    h312: "3.12 Shopify (a aplicação Aevia para lojas)",
+    shopify: {
+      intro: "Se instalar a aplicação Aevia na sua loja Shopify, é o comerciante quem ativa a integração. A Aevia atua então como subcontratante por sua conta.",
+      services: "Serviço prestado: um agente de conversa na sua loja, que responde às perguntas dos seus clientes sobre as encomendas (seguimento, estado), os seus produtos e as suas políticas (devoluções, envios), e passa a um membro da sua equipa o que não consegue tratar. O agente nunca reembolsa, cancela nem altera uma encomenda.",
+      dataLead: "Dados da loja que lemos, apenas em leitura e dentro das autorizações que concede na instalação:",
+      dataItems: [
+        "As encomendas, lidas a pedido a partir do seu número, depois de verificar que o e-mail ou o telefone indicado pelo cliente corresponde ao da encomenda",
+        "O identificador, o e-mail e o telefone do cliente em causa, para um único fim: o apoio ao cliente",
+        "Os produtos, os stocks e as políticas da loja, para responder às perguntas habituais",
+        "As conversas e contactos do chat da sua loja, que gere na Aevia como os dos seus outros canais",
+      ],
+      use: "Estes dados servem apenas para prestar este serviço à sua loja. Nunca são vendidos nem utilizados para publicidade, marketing ou treino de modelos de IA. Fora das conversas do chat, nenhum dado de clientes Shopify é armazenado de forma duradoura: as encomendas são lidas no momento da pergunta.",
+      transfers: "Transferências: os factos necessários à resposta (por exemplo, o estado de uma encomenda) são transmitidos ao nosso fornecedor de IA (ponto 3.10); os dados são alojados pelos nossos subcontratantes indicados na secção 6, vinculados por contrato, com uma base de dados situada na União Europeia. Nenhum outro terceiro tem acesso.",
+      noContact: "A Aevia nunca contacta por iniciativa própria os clientes da sua loja: o agente responde apenas às pessoas que lhe escrevem. Qualquer outro envio aos seus clientes cabe a si, com base no consentimento que obteve deles.",
+      deletion: "Eliminação: ao desinstalar a aplicação, o token de acesso à sua loja é apagado de imediato. A Shopify envia-nos depois, 48 horas após a desinstalação, um pedido de eliminação (webhook shop/redact): assim que o recebemos, apagamos as encomendas e produtos Shopify registados, a configuração da integração e as conversas, contactos e ficheiros do chat da loja. Única exceção: se esse chat servir também outro site que mantém na Aevia, as suas conversas ficam na sua conta Aevia; pode apagá-las ou pedir-nos a sua eliminação. Os pedidos de eliminação dos seus clientes transmitidos pela Shopify (customers/redact) apagam as encomendas, contactos, conversas e mensagens deles registados na sua conta.",
+      contact: "Para qualquer questão sobre os dados da sua loja: ",
+    },
+    h313: "3.13 Amazon e Mercado Libre",
+    marketplaces: {
+      intro: "Se ligar a sua conta de vendedor Amazon (Selling Partner API) ou Mercado Libre, a Aevia lê, com a sua autorização, os dados necessários para responder aos seus compradores:",
+      dataItems: [
+        "Dados do vendedor: identificador da conta de vendedor, marketplace, anúncios, preços e stocks",
+        "Dados de encomendas e de compradores: número, artigos, montante e estado das encomendas, nome do comprador quando a plataforma o fornece, e as mensagens que os seus compradores lhe enviam",
+      ],
+      use: "Estes dados servem apenas para responder às perguntas dos seus compradores e acompanhar as encomendas. Nunca são utilizados para fins de marketing ou publicidade, nem para visar os clientes da Amazon ou do Mercado Libre, nem agregados entre vendedores: os dados de cada vendedor ficam isolados na sua própria conta Aevia. Quando o agente responde automaticamente, recorre aos fornecedores de IA do ponto 3.10.",
+      sharing: "Partilha: apenas com os subcontratantes necessários ao serviço (alojamento, base de dados, fornecedor de IA), indicados no ponto 3.10 e na secção 6 e vinculados por contrato. Nenhuma venda, nenhum outro destinatário.",
+      deletion: "Eliminação: os dados dos compradores são conservados na sua conta Aevia enquanto utilizar a integração. O vendedor, ou qualquer comprador em causa, pode pedir a sua eliminação a qualquer momento através de privacy@aevia.services; efetuamo-la no prazo indicado na secção 8.",
+    },
+    h314: "3.14 LinkedIn e Microsoft",
+    linkedinMicrosoft: {
+      items: [
+        "LinkedIn: se ligar o LinkedIn, a Aevia recebe o seu identificador, o seu nome, o seu endereço de e-mail e a sua fotografia de perfil, bem como a autorização para publicar em seu nome as publicações que cria na Aevia",
+        "Microsoft: se ligar uma caixa de correio Outlook ou Microsoft 365, a Aevia recebe um acesso a essa caixa (token conservado cifrado) para ler os seus e-mails recebidos e enviar as suas respostas a partir do Aevia Inbox",
+        "Estes dados servem apenas para essas funções: nunca são vendidos nem utilizados para publicidade, definição de perfis ou treino de modelos de IA",
+        "Eliminação: mediante simples pedido para privacy@aevia.services, eliminamos os dados recebidos do LinkedIn ou da Microsoft (tokens, perfil, e-mails sincronizados) sem esperar pelo fim do seu contrato; ao encerrar a sua conta Aevia, o mesmo pedido abrange todos os dados recebidos da Microsoft. Também pode retirar o acesso da Aevia a qualquer momento nas definições da sua conta LinkedIn ou Microsoft",
+      ],
+    },
   },
   s4: {
     heading: '4. Bases jurídicas dos tratamentos (RGPD Art. 6)',
@@ -912,6 +1313,8 @@ const pt: PrivacyContent = {
       { name: 'Neon, Inc.', tag: 'Base de dados', desc: 'Base de dados PostgreSQL gerida onde são armazenados os dados da aplicação (contas, conversas, contactos, histórico de mensagens). Os dados são alojados na União Europeia (região de Frankfurt, Alemanha).', transfer: 'Localização: União Europeia — sem transferência para fora da UE para a base de dados principal.', href: 'https://neon.tech/privacy-policy', linkLabel: 'Política de privacidade da Neon' },
       { name: 'Upstash, Inc.', tag: 'Cache / fila', desc: 'Cache e fila de mensagens efémera (Redis) que acelera o tratamento das conversas. Os dados são conservados apenas de forma transitória, durante o tratamento.', transfer: 'Transferência internacional: fora da União Europeia — enquadrada pelas Cláusulas Contratuais-Tipo (CCT).', href: 'https://upstash.com/trust/privacy.pdf', linkLabel: 'Política de privacidade da Upstash' },
       { name: 'Groq, Inc.', tag: 'IA — Aevia Inbox', desc: 'Inferência de modelos de linguagem para as respostas automáticas dos agentes do Aevia Inbox (tratamento do texto das mensagens recebidas). Os dados enviados para a API da Groq não são utilizados para treinar modelos.', transfer: 'Transferência internacional: Estados Unidos — enquadrada pelas Cláusulas Contratuais-Tipo (CCT).', href: 'https://groq.com/privacy-policy/', linkLabel: 'Política de privacidade da Groq' },
+      { name: 'OpenAI', tag: 'IA — Aevia Inbox', desc: 'Transcrição das mensagens de voz, indexação da base de conhecimento e análise das conversas para os relatórios do Aevia Inbox, quando estas funções são utilizadas. Os dados enviados à API da OpenAI não são utilizados para treinar os seus modelos.', transfer: 'Transferência internacional: Estados Unidos — enquadrada por Cláusulas Contratuais-Tipo (CCT).', href: 'https://openai.com/policies/privacy-policy/', linkLabel: 'Política de privacidade da OpenAI' },
+      { name: 'Google LLC — API Gemini', tag: 'IA — Aevia Inbox', desc: 'Agente de voz em direto do Aevia Inbox, que trata o áudio das chamadas, e síntese de voz.', transfer: 'Transferência internacional: Estados Unidos — a Google opera ao abrigo de Cláusulas Contratuais-Tipo (CCT).', href: 'https://policies.google.com/privacy', linkLabel: 'Política de privacidade da Google' },
       { name: 'Vercel, Inc.', tag: 'CDN / Front-end', desc: 'Alojamento e distribuição das interfaces front-end (Next.js). A Vercel atua como rede de distribuição de conteúdos (CDN) com nós de cache em todo o mundo.', transfer: 'Transferência internacional: Estados Unidos — a Vercel cumpre as CCT.', href: 'https://vercel.com/legal/privacy-policy', linkLabel: 'Política de privacidade da Vercel' },
       { name: 'Meta Platforms, Inc.', tag: 'API — Aevia Inbox', desc: 'Acesso às APIs do WhatsApp Business, Instagram Messaging e Facebook Messenger para receber e enviar mensagens no Aevia Inbox. As mensagens transitam pela infraestrutura da Meta antes de chegarem aos nossos servidores.', transfer: 'Transferência internacional: Estados Unidos — a Meta opera sob as CCT europeias.', href: 'https://www.facebook.com/privacy/policy', linkLabel: 'Política de privacidade da Meta' },
       { name: 'Google LLC', tag: 'Autenticação (Google Sign-In)', desc: 'Serviço de autenticação «Iniciar sessão com o Google» (Google OAuth 2.0). Quando o utiliza, recebemos o seu e-mail, o seu nome e a sua foto de perfil para criar e proteger a sua conta Aevia única. O simples início de sessão não solicita nenhuma autorização sensível; as autorizações solicitadas quando liga um serviço Google no Aevia Inbox (Calendar, Analytics, Search Console, Drive, YouTube) estão detalhadas nos pontos 3.8 e 3.9. A utilização dos dados respeita a Google API Services User Data Policy (Limited Use).', transfer: 'Transferência internacional: Estados Unidos — o Google opera sob Cláusulas Contratuais-Tipo (CCT).', href: 'https://policies.google.com/privacy', linkLabel: 'Política de privacidade da Google' },
@@ -920,7 +1323,7 @@ const pt: PrivacyContent = {
   },
   s7: {
     heading: '7. Transferências de dados para fora da União Europeia',
-    p1a: 'Alguns dos nossos subcontratantes (Stripe, Anthropic, Groq, Railway, Upstash, Vercel, Meta) estão estabelecidos nos Estados Unidos. Estas transferências são enquadradas por ',
+    p1a: 'Alguns dos nossos subcontratantes (Stripe, Anthropic, OpenAI, Google, Groq, Railway, Upstash, Vercel, Meta) estão estabelecidos nos Estados Unidos. Estas transferências são enquadradas por ',
     p1cct: 'Cláusulas Contratuais-Tipo (CCT)',
     p1b: ' adotadas pela Comissão Europeia em conformidade com o artigo 46.º do RGPD, garantindo um nível de proteção equivalente ao oferecido no Espaço Económico Europeu. A nossa base de dados principal (Neon), por outro lado, está alojada na União Europeia (Frankfurt), sem transferência para fora da UE.',
     p2a: 'Para obter uma cópia das garantias implementadas ou mais informações sobre estas transferências, pode contactar-nos em privacy@aevia.services.',
@@ -943,6 +1346,19 @@ const pt: PrivacyContent = {
     complaintA: 'Se considerar que os seus direitos não são respeitados, tem o direito de apresentar uma reclamação junto da ',
     complaintCnil: 'Autoridade Francesa de Proteção de Dados (CNIL)',
     complaintB: ' — 3 Place de Fontenoy, 75007 Paris — www.cnil.fr.',
+    metaDeletion: {
+      heading: 'Eliminar os seus dados recebidos do Facebook ou do Instagram',
+      lead: "Qualquer pessoa, cliente da Aevia ou não (por exemplo, porque escreveu a um comerciante que utiliza o Aevia Inbox), pode pedir a eliminação dos dados que a Aevia detém a partir da sua conta Facebook ou Instagram:",
+      steps: [
+        "A partir do Facebook ou do Instagram: Definições › Aplicações e sites › Aevia › Remover, pedindo a eliminação dos dados. A Meta transmite-nos então um pedido assinado, cuja assinatura verificamos antes de qualquer ação.",
+        "O que é apagado: os tokens de acesso e o acesso às Páginas e contas ligadas são revogados; os perfis e identificadores associados ao seu identificador Meta são apagados; o conteúdo das suas conversas do Facebook e do Instagram com os comerciantes que utilizam a Aevia é esvaziado, e a ficha de contacto é anonimizada se não tiver nenhum outro canal.",
+        "Remoção da aplicação sem pedido de eliminação: apenas os acessos e os tokens são revogados; as suas conversas são conservadas.",
+      ],
+      statusPre: 'Acompanhamento: a Meta entrega-lhe um código de confirmação e uma ligação para a nossa página de acompanhamento, ',
+      statusUrl: 'https://inbox.aevia.services/pt/data-deletion',
+      statusPost: ', que indica o estado do pedido (recebido, concluído, retoma manual) a partir desse código, sem mostrar nenhum dado pessoal.',
+      emailPre: 'Também pode fazer o pedido por e-mail, indicando se possível o seu código de confirmação: ',
+    },
   },
   s9: {
     heading: '9. Acordo de tratamento de dados (DPA)',
