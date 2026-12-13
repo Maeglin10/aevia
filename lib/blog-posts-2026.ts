@@ -2,6 +2,9 @@ import type { BlogPost } from "./blog-posts";
 import { AVIS_GOOGLE } from "./articles-1126/avis-google";
 import { COMMANDE_WHATSAPP } from "./articles-1126/commande-whatsapp";
 import { ALLERGENES } from "./articles-1126/allergenes";
+import { ASSISTANT_WHATSAPP_RESTAURANT } from "./articles-1213/assistant-whatsapp-restaurant";
+import { CHATBOT_SHOPIFY } from "./articles-1213/chatbot-shopify";
+import { INSTAGRAM_BOUTIQUE } from "./articles-1213/instagram-boutique";
 
 /**
  * Articles added from August 2026 onward.
@@ -4637,4 +4640,8 @@ Calcula medio día para definir la lista de motivos y sus duraciones, las reglas
   AVIS_GOOGLE,
   COMMANDE_WHATSAPP,
   ALLERGENES,
+  // Pages piliers du 13/12/2026 (lib/articles-1213/) : requêtes où Aevia veut être cité.
+  ASSISTANT_WHATSAPP_RESTAURANT,
+  CHATBOT_SHOPIFY,
+  INSTAGRAM_BOUTIQUE,
 ];
