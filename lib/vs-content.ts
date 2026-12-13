@@ -931,6 +931,167 @@ export const VS_PAGES: VsEntry[] = [
       },
     },
   },
+
+  // ── 6. Trengo ────────────────────────────────────────────────────────────
+  /*
+    Relevé EN DIRECT le 13/12/2026 (WebFetch) : trengo.com/pricing (grille en
+    euros, prix annuel/mensuel, add-ons), trengo.com/products/ai-voice-agent,
+    help.trengo.com « how to configure and set up an AI agent for voice »
+    (mis à jour le 10/11/2026 : 0,40 €/minute, canal Trengo Voice requis).
+    Non écrit sur la page tarifs : ce que Boost et Pro incluent exactement en
+    AI Agent (des icônes, pas de texte) — on le dit tel quel. Non décrits
+    pour l'agent vocal : réservation, prise de commande, plafond de durée.
+  */
+  {
+    slug: "trengo",
+    competitorName: "Trengo",
+    accentFrom: "from-inbox",
+    accentTo: "to-inbox-dark",
+    copy: {
+      fr: {
+        metaTitle: "Aevia vs Trengo — comparatif honnête (canaux, IA, voix, prix 2026) | Aevia",
+        metaDescription:
+          "Trengo ou Aevia Inbox ? Comparatif factuel des canaux, de l'agent IA, de la voix et des tarifs vérifiés le 13 décembre 2026.",
+        badge: "Comparatif · Aevia vs Trengo",
+        h1A: "Aevia Inbox ou",
+        h1Highlight: "Trengo",
+        h1B: "?",
+        subtitle:
+          "Deux boîtes multicanales avec IA et voix. L'une est faite pour une équipe qui répond à plusieurs, l'autre pour un agent qui répond seul.",
+        ctaPrimary: "Voir les tarifs Aevia",
+        ctaSecondary: "Discuter de votre besoin",
+
+        positioningTitle: "Qui est fait pour qui",
+        positioningAeviaLabel: "Aevia Inbox",
+        positioningAevia:
+          "Aevia Inbox s'adresse aux petites structures orientées service (réservation, prise de commande, qualification) qui veulent qu'un agent IA réponde lui-même sur tous les canaux, téléphone compris, avec un lien vers l'agenda et le point de vente. La voix est comprise dans le forfait.",
+        positioningCompetitorLabel: "Trengo",
+        positioningCompetitor:
+          "Trengo est une boîte de réception partagée multicanale (email, WhatsApp, Instagram, Messenger, chat, SMS, TikTok) pensée pour des équipes de service client qui répondent à plusieurs. L'IA (AI Agent, AI Journeys) et la voix s'ajoutent par-dessus, dont un agent vocal IA récent qui répond aux appels entrants et passe la main à un humain.",
+
+        tableTitle: "Comparatif fonctionnel",
+        tableSubtitle: "Vérifié sur trengo.com/pricing, la page produit de l'agent vocal et help.trengo.com le 13 décembre 2026.",
+        tableRows: [
+          { label: "Canaux", aevia: INBOX_CANAUX, competitor: "Email, WhatsApp (API officielle, incluse dans toutes les formules), Instagram, Messenger, chat du site, SMS, TikTok ; téléphone via l'add-on Voice" },
+          { label: "Agent IA", aevia: "Agents autonomes par rôle inclus dans le forfait, sur tous les canaux", competitor: "AI Agent : « Playground only » sur Base ; chaque conversation traitée par l'IA ajoute 0,30 € (0,25 € en annuel) — la page tarifs ne dit pas en toutes lettres ce que Boost et Pro incluent" },
+          { label: "Voix / téléphone IA", aevia: "Agent vocal natif en production : disponibilité en temps réel, réservation avec sync calendrier, commande envoyée au POS — chaque minute décomptée du quota de la formule", competitor: "Agent vocal IA (marqué « New ») : répond aux appels entrants, FAQ, qualification, routage, passe la main à un humain, 70+ langues annoncées. Nécessite l'add-on Voice (59 €/mois) et coûte 0,40 €/minute ; réservation et prise de commande non décrites" },
+          { label: "Tarif d'entrée", aevia: INBOX_TARIF_ENTREE, competitor: "119 €/mois en annuel (149 € en mensuel), formule Base : 3 utilisateurs, 1 200 conversations par an" },
+          { label: "Complexité de mise en place", aevia: "Compte unique, workflows métiers préconfigurés (réservation, qualification)", competitor: "Boîte partagée d'équipe avec utilisateurs, règles et parcours IA à configurer ; essai gratuit proposé" },
+        ],
+
+        chooseTitle: "Comment choisir",
+        chooseAeviaTitle: "Choisissez Aevia si…",
+        chooseAeviaPoints: [
+          "Vous voulez la voix comprise dans le forfait, plutôt qu'un add-on à 59 €/mois plus 0,40 € par minute d'agent IA",
+          "Vous voulez un agent vocal qui prend une réservation ou une commande, relié à l'agenda et au point de vente",
+          "Vous êtes une petite structure : la formule d'entrée Aevia est à 79 €/mois, contre 119 €/mois en annuel chez Trengo",
+        ],
+        chooseCompetitorTitle: "Choisissez Trengo si…",
+        chooseCompetitorPoints: [
+          "Plusieurs personnes répondent aux clients et ont besoin d'une vraie boîte partagée (jusqu'à 20 utilisateurs inclus en Pro)",
+          "Vous avez besoin du SMS, de TikTok ou de diffusions WhatsApp (add-on), qu'Aevia Inbox ne propose pas",
+          "Votre agent vocal doit surtout répondre aux questions et router les appels, dans plus de 70 langues",
+        ],
+
+        pricingTitle: "Tarifs vérifiés",
+        pricingSubtitle: "Prix publics constatés sur trengo.com le 13 décembre 2026 — à reconfirmer avant devis.",
+        pricingAeviaLabel: INBOX_TARIFS_LIBELLE,
+        pricingAevia: INBOX_TARIFS,
+        pricingCompetitorLabel: "Trengo",
+        pricingCompetitor: [
+          { plan: "Base", price: "119 €/mois", note: "en annuel (149 € en mensuel) · 3 utilisateurs · 1 200 conversations par an" },
+          { plan: "Boost", price: "299 €/mois", note: "en annuel (349 € en mensuel) · 10 utilisateurs · 6 000 conversations par an" },
+          { plan: "Pro", price: "499 €/mois", note: "en annuel (599 € en mensuel) · 20 utilisateurs · 18 000 conversations par an" },
+          { plan: "Enterprise", price: "Sur devis", note: "prix non public" },
+        ],
+        pricingNote:
+          "Chez Trengo, plusieurs postes s'ajoutent à la formule : conversations supplémentaires (18 € les 100, 15 € en annuel), supplément IA de 0,30 € par conversation (0,25 € en annuel), add-on Voice à 59 €/mois, puis 0,40 € par minute d'agent vocal IA et le coût des appels selon le pays. Chez Aevia, IA et voix sont dans le forfait, dans la limite du quota.",
+
+        gapTitle: "Ce qu'Aevia ne fait pas (encore)",
+        gapBody:
+          "Trengo couvre le SMS et TikTok, qu'Aevia Inbox ne propose pas, sait diffuser des messages WhatsApp en masse (add-on) et est conçu pour une équipe nombreuse qui répond à plusieurs dans une même boîte, avec des parcours IA à construire. Son agent vocal annonce plus de 70 langues. Si votre priorité est une équipe support multicanale plutôt qu'un agent qui agit seul, Trengo est plus adapté.",
+
+        sourcesNote:
+          "Sources vérifiées le 13 décembre 2026 : trengo.com/pricing, trengo.com/products/ai-voice-agent, help.trengo.com (configurer un AI Agent pour la voix, article mis à jour le 10 novembre 2026)",
+        lastVerified: "Vérifié le 13 décembre 2026",
+
+        ctaTitle: "Envie de voir Aevia Inbox en action ?",
+        ctaBody: "On configure votre agent avec vos vrais canaux, votre agenda et vos process — pas une démo générique.",
+        ctaButton: "Discuter de votre besoin",
+      },
+      en: {
+        metaTitle: "Aevia vs Trengo — an honest comparison (channels, AI, voice, 2026 pricing) | Aevia",
+        metaDescription:
+          "Trengo or Aevia Inbox? A factual comparison of channels, AI agent, voice and pricing checked on December 13, 2026.",
+        badge: "Comparison · Aevia vs Trengo",
+        h1A: "Aevia Inbox or",
+        h1Highlight: "Trengo",
+        h1B: "?",
+        subtitle:
+          "Two multichannel inboxes with AI and voice. One is built for a team answering together, the other for an agent that answers on its own.",
+        ctaPrimary: "See Aevia pricing",
+        ctaSecondary: "Talk to us about your needs",
+
+        positioningTitle: "Who each tool is built for",
+        positioningAeviaLabel: "Aevia Inbox",
+        positioningAevia:
+          "Aevia Inbox targets small service businesses (bookings, order taking, qualification) that want an AI agent to answer on its own across every channel, phone included, connected to their calendar and point of sale. Voice is included in the plan.",
+        positioningCompetitorLabel: "Trengo",
+        positioningCompetitor:
+          "Trengo is a shared multichannel inbox (email, WhatsApp, Instagram, Messenger, live chat, SMS, TikTok) built for customer service teams that answer together. AI (AI Agent, AI Journeys) and voice sit on top, including a recent voice AI agent that answers inbound calls and hands off to a human.",
+
+        tableTitle: "Feature comparison",
+        tableSubtitle: "Checked against trengo.com/pricing, the voice agent product page and help.trengo.com on December 13, 2026.",
+        tableRows: [
+          { label: "Channels", aevia: INBOX_CANAUX_EN, competitor: "Email, WhatsApp (official API, included on every plan), Instagram, Messenger, website chat, SMS, TikTok; phone through the Voice add-on" },
+          { label: "AI agent", aevia: "Role-based autonomous agents included in the plan, across every channel", competitor: "AI Agent: “Playground only” on Base; each conversation handled by AI adds €0.30 (€0.25 billed annually) — the pricing page doesn't spell out in words what Boost and Pro include" },
+          { label: "AI voice / phone", aevia: "Native voice agent in production: real-time availability, bookings synced to your calendar, orders sent to your POS — every minute counted against your plan's quota", competitor: "Voice AI agent (labeled “New”): answers inbound calls, FAQs, qualification, routing, hands off to a human, 70+ languages advertised. Requires the Voice add-on (€59/month) and costs €0.40/minute; bookings and order taking are not described" },
+          { label: "Starting price", aevia: INBOX_TARIF_ENTREE_EN, competitor: "€119/month billed annually (€149 monthly), Base plan: 3 users, 1,200 conversations per year" },
+          { label: "Setup complexity", aevia: "A single account, preconfigured business workflows (bookings, qualification)", competitor: "A shared team inbox with users, rules and AI journeys to configure; free trial offered" },
+        ],
+
+        chooseTitle: "How to choose",
+        chooseAeviaTitle: "Choose Aevia if…",
+        chooseAeviaPoints: [
+          "You want voice included in your plan, rather than a €59/month add-on plus €0.40 per minute of AI agent",
+          "You want a voice agent that takes a booking or an order, connected to your calendar and point of sale",
+          "You're a small business: Aevia's entry plan is €79/month, versus €119/month billed annually at Trengo",
+        ],
+        chooseCompetitorTitle: "Choose Trengo if…",
+        chooseCompetitorPoints: [
+          "Several people answer customers and need a true shared inbox (up to 20 users included on Pro)",
+          "You need SMS, TikTok or WhatsApp broadcasts (add-on), which Aevia Inbox doesn't offer",
+          "Your voice agent mainly needs to answer questions and route calls, in more than 70 languages",
+        ],
+
+        pricingTitle: "Verified pricing",
+        pricingSubtitle: "Public prices observed on trengo.com on December 13, 2026 — confirm before quoting.",
+        pricingAeviaLabel: INBOX_TARIFS_LIBELLE_EN,
+        pricingAevia: INBOX_TARIFS_EN,
+        pricingCompetitorLabel: "Trengo",
+        pricingCompetitor: [
+          { plan: "Base", price: "€119/month", note: "billed annually (€149 monthly) · 3 users · 1,200 conversations per year" },
+          { plan: "Boost", price: "€299/month", note: "billed annually (€349 monthly) · 10 users · 6,000 conversations per year" },
+          { plan: "Pro", price: "€499/month", note: "billed annually (€599 monthly) · 20 users · 18,000 conversations per year" },
+          { plan: "Enterprise", price: "Custom quote", note: "price not public" },
+        ],
+        pricingNote:
+          "At Trengo, several items add up on top of the plan: extra conversations (€18 per 100, €15 billed annually), an AI surcharge of €0.30 per conversation (€0.25 billed annually), the Voice add-on at €59/month, then €0.40 per minute of voice AI agent plus call costs by country. At Aevia, AI and voice are included in the plan, up to its quota.",
+
+        gapTitle: "What Aevia doesn't do (yet)",
+        gapBody:
+          "Trengo covers SMS and TikTok, which Aevia Inbox doesn't offer, can send WhatsApp broadcasts (add-on), and is designed for larger teams answering together in one inbox, with AI journeys to build. Its voice agent advertises more than 70 languages. If your priority is a multichannel support team rather than an agent that acts on its own, Trengo is the better fit.",
+
+        sourcesNote:
+          "Sources checked on December 13, 2026: trengo.com/pricing, trengo.com/products/ai-voice-agent, help.trengo.com (how to configure an AI Agent for voice, article updated November 10, 2026)",
+        lastVerified: "Verified on December 13, 2026",
+
+        ctaTitle: "Want to see Aevia Inbox in action?",
+        ctaBody: "We set up your agent with your real channels, your calendar and your processes — not a generic demo.",
+        ctaButton: "Talk to us about your needs",
+      },
+    },
+  },
 ];
 
 /**
