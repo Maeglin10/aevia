@@ -6,6 +6,7 @@ import { HomeFaq } from "@/components/HomeFaq";
 import { HomeProductsSchema } from "@/components/HomeProductsSchema";
 import { HeroRotation } from "@/components/HeroRotation";
 import { BESOINS } from "@/lib/besoins";
+import { TEXTES_OFFRE, TEXTES_PRET, CHEMIN_OFFRE, estLangueOffre, urlTarifsInbox } from "@/lib/offre-fondateur";
 
 /*
   Choisis sur l'intention commerciale, pas sur la date : prix, métier, ville.
@@ -13,6 +14,14 @@ import { BESOINS } from "@/lib/besoins";
   trois services y sont représentés.
 */
 const SLUGS_EN_AVANT = [
+  /*
+    13/12 — les trois pages piliers (WhatsApp restaurant, Shopify, Instagram
+    boutique) : les requêtes où l'on veut être cité par les IA. En tête, pour
+    qu'un robot qui ne lit que l'accueil les atteigne en un saut.
+  */
+  "assistant-ia-whatsapp-restaurant",
+  "chatbot-ia-shopify",
+  "repondre-automatiquement-instagram-boutique",
   "prise-commande-telephone-ia-restaurant",
   "combien-coute-site-internet-professionnel-2026",
   "audit-securite-site-web",
@@ -73,6 +82,9 @@ export default function Home() {
   const bs = useTranslations("needs");
   const langue = useLocale();
   const besoins = bs.raw("items") as { product: string; label: string; desc: string }[];
+  const langueOffre = estLangueOffre(langue) ? langue : "fr";
+  const offre = TEXTES_OFFRE[langueOffre];
+  const pret = TEXTES_PRET[langueOffre];
 
   /*
     Couleurs des boutons : chaque produit garde SA couleur, mais assez sombre
@@ -327,6 +339,55 @@ export default function Home() {
               );
             })}
           </div>
+        </div>
+      </section>
+
+      {/* ── Offre Commerce fondateur (13/12) ─────────────────────────────
+          Annonce publique de l'offre des CGV Inbox (art. 6), rendue dans le
+          HTML serveur : la page la plus explorée du hub mène à la page dédiée
+          en un saut. Faits et sources : lib/offre-fondateur.ts. */}
+      <section className="px-6 pt-4 pb-8" aria-labelledby="offre-fondateur-titre">
+        <div className="mx-auto max-w-5xl rounded-2xl border border-inbox/30 bg-inbox/[0.06] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-5">
+          <div className="flex-1">
+            <h2 id="offre-fondateur-titre" className="text-xl sm:text-2xl font-bold text-white mb-2 text-balance">{offre.bandeauTitre}</h2>
+            <p className="text-zinc-300 text-sm sm:text-base leading-relaxed">{offre.bandeauTexte}</p>
+          </div>
+          <Link
+            href={`/${langueOffre}/${CHEMIN_OFFRE}`}
+            className="inline-flex shrink-0 items-center gap-2 px-6 py-3 rounded-full bg-inbox hover:bg-inbox-dark text-white text-sm font-semibold transition-colors"
+          >
+            {offre.bandeauBouton} <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </section>
+
+      {/* ── E-commerce et messagerie : ce qui marche aujourd'hui (13/12) ───
+          Chaque ligne a été vérifiée dans le code de l'Inbox (origin/main) :
+          canaux WhatsApp, Instagram, Messenger, e-mail, chat ; support
+          boutique Shopify (suivi, stock, politiques) ; remboursements
+          transmis à un humain ; app Shopify App Store en préparation. */}
+      <section className="px-6 py-16" aria-labelledby="pret-titre">
+        <div className="mx-auto max-w-5xl">
+          <h2 id="pret-titre" className="font-display text-2xl sm:text-3xl font-bold text-white mb-3 tracking-tight text-balance">{pret.titre}</h2>
+          <p className="text-zinc-400 max-w-2xl mb-8 text-pretty">{pret.sousTitre}</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {[
+              { titre: pret.ecommerceTitre, lignes: pret.ecommerce },
+              { titre: pret.messagerieTitre, lignes: pret.messagerie },
+            ].map((bloc) => (
+              <div key={bloc.titre} className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6">
+                <h3 className="text-white font-bold text-lg mb-4">{bloc.titre}</h3>
+                <ul className="space-y-2.5">
+                  {bloc.lignes.map((ligne) => (
+                    <li key={ligne} className="text-zinc-300 text-sm leading-relaxed">{ligne}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <a href={urlTarifsInbox(langueOffre)} className="inline-flex items-center gap-2 mt-6 text-sm font-semibold text-inbox-light hover:text-white">
+            {pret.lien} <ArrowRight className="w-4 h-4" />
+          </a>
         </div>
       </section>
 

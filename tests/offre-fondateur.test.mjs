@@ -1,0 +1,152 @@
+/*
+  Offre « Commerce fondateur » (13/12/2026) : une annonce publique qui
+  reprend la clause de l'article 6 des CGV d'Inbox. Une offre publiée qui
+  dérive du contrat est une promesse fausse ; ces tests figent les faits.
+
+  - Chaque langue porte exactement les nombres du français (pas un de plus).
+  - Aucun prix de formule ne change : ceux de la page sont ceux des
+    comparatifs (`INBOX_TARIFS`), source unique.
+  - Les mots qui disent « un seul avantage » et « non cumulable » sont là.
+  - Les pages, le plan de site, le pied de page et llms.txt y mènent.
+  - Le comparatif HubSpot ne prétend plus « pas de frais d'onboarding ».
+*/
+import "./charger-ts.mjs";
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const O = await import("../lib/offre-fondateur.ts");
+const { LIEN_PIED_OFFRE } = await import("../lib/offre-fondateur-lien.ts");
+const { VS_PAGES } = await import("../lib/vs-content.ts");
+
+const lire = (chemin) => readFileSync(new URL(`../${chemin}`, import.meta.url), "utf8");
+
+/**
+ * Tous les nombres d'un texte, séparateurs de milliers retirés (2 000, 2,000,
+ * 2.000 → 2000). Un séparateur n'est accepté que suivi de trois chiffres : une
+ * énumération « 199, 399 » reste deux nombres.
+ */
+function nombres(valeur) {
+  const texte = JSON.stringify(valeur);
+  return (texte.match(/\d+(?:[ .,  ]\d{3}(?!\d))*/g) ?? [])
+    .map((n) => n.replace(/[ .,  ]/g, ""))
+    .sort();
+}
+
+test("les cinq langues existent et portent les mêmes nombres que le français", () => {
+  assert.deepEqual([...O.LANGUES_OFFRE], ["fr", "en", "es", "de", "pt"]);
+  const ref = nombres(O.TEXTES_OFFRE.fr);
+  for (const l of O.LANGUES_OFFRE) {
+    // Les dates s'écrivent en lettres : seul le jour et l'année restent.
+    assert.deepEqual(nombres(O.TEXTES_OFFRE[l]), ref, `nombres de ${l}`);
+  }
+});
+
+test("les faits chiffrés sont ceux de la clause et de la décision", () => {
+  assert.deepEqual(
+    { ...O.FAITS_OFFRE },
+    {
+      garantieJours: 30,
+      garantieStandardJours: 14,
+      placesParVille: 10,
+      prixGarantiMois: 12,
+      miseEnServiceEur: 100,
+      launchEssentielEur: 599,
+      maintenanceLaunchEurMois: 20,
+    },
+  );
+  const fr = JSON.stringify(O.TEXTES_OFFRE.fr);
+  for (const attendu of ["30 jours", "14 jours", "10 places", "12 mois", "100 €", "599 €", "20 €/mois"]) {
+    assert.ok(fr.includes(attendu), `le français dit « ${attendu} »`);
+  }
+});
+
+test("les prix affichés sont ceux de la grille des comparatifs (aucun prix ne change)", () => {
+  const grille = VS_PAGES[0].copy.fr.pricingAevia;
+  const page = O.TEXTES_OFFRE.fr.formules;
+  assert.deepEqual(
+    page.map((f) => [f.plan, f.prix, f.note]),
+    grille.map((g) => [g.plan, g.price, g.note]),
+  );
+  const en = O.TEXTES_OFFRE.en.formules;
+  const grilleEn = VS_PAGES[0].copy.en.pricingAevia;
+  assert.deepEqual(en.map((f) => [f.plan, f.prix, f.note]), grilleEn.map((g) => [g.plan, g.price, g.note]));
+});
+
+test("un seul avantage, non cumulable, non convertible — dans chaque langue", () => {
+  const motifs = {
+    fr: [/un seul/i, /ne se cumulent pas/i, /argent/i],
+    en: [/only one/i, /cannot be combined/i, /cash/i],
+    es: [/solo una/i, /no son acumulables/i, /dinero/i],
+    de: [/nur einen/i, /nicht kombinierbar/i, /geld/i],
+    pt: [/só uma/i, /não são cumulativas/i, /dinheiro/i],
+  };
+  for (const [l, liste] of Object.entries(motifs)) {
+    const t = JSON.stringify(O.TEXTES_OFFRE[l]);
+    for (const m of liste) assert.match(t, m, `${l} : ${m}`);
+  }
+});
+
+test("le JSON-LD est une Offer datée, bornée, rattachée à l'organisation, avec sa FAQ", () => {
+  for (const l of O.LANGUES_OFFRE) {
+    const g = O.jsonLdOffre(l)["@graph"];
+    const offre = g.find((n) => n["@type"] === "Offer");
+    const faq = g.find((n) => n["@type"] === "FAQPage");
+    assert.equal(offre.validFrom, "2026-12-13");
+    assert.equal(offre.availability, "https://schema.org/LimitedAvailability");
+    assert.equal(offre.seller["@id"], "https://aevia.services/#organization");
+    assert.equal(offre.url, `https://aevia.services/${l}/founder-offer`);
+    assert.equal(offre.priceSpecification.minPrice, 79);
+    assert.equal(offre.priceSpecification.maxPrice, 999);
+    assert.equal(faq.mainEntity.length, O.TEXTES_OFFRE[l].faq.length);
+  }
+});
+
+test("la page est un composant serveur, avec canonique, hreflang et JSON-LD", () => {
+  const page = lire("app/[locale]/founder-offer/page.tsx");
+  assert.doesNotMatch(page, /^"use client"/m);
+  assert.match(page, /canonical: urlOffre\(locale\)/);
+  assert.match(page, /application\/ld\+json/);
+  assert.match(page, /"x-default": urlOffre\("fr"\)/);
+});
+
+test("accueil, pied de page, plan de site et llms.txt mènent à l'offre", () => {
+  assert.match(lire("app/[locale]/page.tsx"), /CHEMIN_OFFRE/);
+  assert.match(lire("components/SiteFooter.tsx"), /founder-offer/);
+  assert.match(lire("app/sitemap.ts"), /urlOffre\(locale\)/);
+  assert.match(lire("app/llms.txt/route.ts"), /sectionsLlms\(\)/);
+  assert.match(lire("app/llms-full.txt/route.ts"), /sectionsLlms\(\)/);
+  for (const l of O.LANGUES_OFFRE) assert.equal(LIEN_PIED_OFFRE[l], O.TEXTES_OFFRE[l].lienPied);
+  const llms = O.sectionsLlms();
+  assert.match(llms, /Commerce fondateur/);
+  assert.match(llms, /30 jours/);
+  assert.match(llms, /en préparation/);
+});
+
+test("Shopify App Store : jamais annoncée comme publiée", () => {
+  const tout = JSON.stringify([O.TEXTES_OFFRE, O.TEXTES_PRET]) + O.sectionsLlms();
+  assert.doesNotMatch(tout, /disponible sur le Shopify App Store|available on the Shopify App Store|publiée sur le Shopify/i);
+  for (const l of O.LANGUES_OFFRE) assert.match(O.TEXTES_PRET[l].ecommerce.join(" "), /Shopify App Store/);
+});
+
+test("comparatif HubSpot : la mise en service de 100 € est dite, plus de « pas de frais d'onboarding »", () => {
+  const hubspot = VS_PAGES.find((p) => p.slug === "hubspot");
+  const fr = JSON.stringify(hubspot.copy.fr);
+  const en = JSON.stringify(hubspot.copy.en);
+  assert.doesNotMatch(fr, /pas de frais d'onboarding/i);
+  assert.doesNotMatch(en, /no onboarding fees/i);
+  assert.match(hubspot.copy.fr.positioningAevia, /100 €/);
+  assert.match(hubspot.copy.en.positioningAevia, /€100/);
+});
+
+test("le bouton « Voir les tarifs Aevia » mène à la page Tarifs, pas au contact", () => {
+  const page = lire("app/[locale]/vs/[competitor]/page.tsx");
+  assert.match(page, /const tarifs = `https:\/\/inbox\.aevia\.services\/\$\{lang\}\/pricing`/);
+  assert.match(page, /href=\{tarifs\}[\s\S]{0,300}\{copy\.ctaPrimary\}/);
+});
+
+test("aucune mention d'aevia.io ni du compte @aeviaio", () => {
+  for (const f of ["app/[locale]/layout.tsx", "app/layout.tsx", "app/llms.txt/route.ts", "app/llms-full.txt/route.ts", "lib/offre-fondateur.ts"]) {
+    assert.doesNotMatch(lire(f), /aevia\.io\b|@aeviaio|@aevia_io/, f);
+  }
+});

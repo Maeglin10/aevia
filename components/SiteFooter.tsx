@@ -1,6 +1,7 @@
 "use client";
 
 import { liensProduitsPied } from "@/lib/besoins";
+import { LIEN_PIED_OFFRE } from "@/lib/offre-fondateur-lien";
 import { Fragment } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
@@ -99,6 +100,13 @@ export function SiteFooter() {
             </Link>
             <Link href="/contact" className="text-sm transition-colors hover:text-white">
               {f("contact")}
+            </Link>
+            {/* 13/12 : l'offre Commerce fondateur, liée depuis chaque page. */}
+            <Link
+              href={`/${LIEN_PIED_OFFRE[langue] ? langue : "fr"}/founder-offer`}
+              className="text-sm transition-colors hover:text-white"
+            >
+              {LIEN_PIED_OFFRE[langue] ?? LIEN_PIED_OFFRE.fr}
             </Link>
             <a
               href="https://linkedin.com/in/valentin-milliand"
