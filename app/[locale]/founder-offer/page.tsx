@@ -105,7 +105,7 @@ export default async function PageOffreFondateur({ params }: { params: Promise<{
       <section className="px-6 pb-14">
         <div className="mx-auto max-w-4xl">
           <h2 className="text-2xl font-bold text-white mb-6">{t.avantagesTitre}</h2>
-          <ol className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <ol className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {t.avantages.map((a, i) => (
               <li key={a.titre} className="rounded-2xl border border-inbox/30 bg-inbox/[0.04] p-6">
                 <span aria-hidden className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-inbox/15 text-inbox-light text-sm font-bold mb-4">

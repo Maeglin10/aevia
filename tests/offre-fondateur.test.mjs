@@ -49,16 +49,36 @@ test("les faits chiffrés sont ceux de la clause et de la décision", () => {
       garantieJours: 30,
       garantieStandardJours: 14,
       placesParVille: 10,
-      prixGarantiMois: 12,
       miseEnServiceEur: 100,
       launchEssentielEur: 599,
       maintenanceLaunchEurMois: 20,
     },
   );
   const fr = JSON.stringify(O.TEXTES_OFFRE.fr);
-  for (const attendu of ["30 jours", "14 jours", "10 places", "12 mois", "100 €", "599 €", "20 €/mois"]) {
+  for (const attendu of ["30 jours", "14 jours", "10 places", "100 €", "599 €", "20 €/mois"]) {
     assert.ok(fr.includes(attendu), `le français dit « ${attendu} »`);
   }
+});
+
+/*
+  Le « prix garanti 12 mois » n'est pas dans l'article 6 des CGV et n'a pas
+  reçu de feu vert : retiré le 13/12/2026. L'offre publique = l'article 6.
+  Ce test interdit son retour dans la page, le JSON-LD, llms et les articles.
+*/
+test("aucun « prix garanti 12 mois » : l'offre publique s'en tient à l'article 6", () => {
+  const promesse = /\b12\s*(mois|months|meses|Monate)\b|douze mois|twelve months|price lock|locked for|Preisgarantie|garantierter Gründerpreis|prix fondateur garanti|precio fundador|preço de fundador/i;
+  const textes = {
+    offre: JSON.stringify(O.TEXTES_OFFRE),
+    jsonLd: JSON.stringify(O.LANGUES_OFFRE.map((l) => O.jsonLdOffre(l))),
+    llmsSections: O.sectionsLlms(),
+    llms: lire("app/llms.txt/route.ts"),
+    llmsFull: lire("app/llms-full.txt/route.ts"),
+    whatsapp: lire("lib/articles-1213/assistant-whatsapp-restaurant.ts").replace(/\/\*[\s\S]*?\*\//g, ""),
+    shopify: lire("lib/articles-1213/chatbot-shopify.ts"),
+    instagram: lire("lib/articles-1213/instagram-boutique.ts"),
+  };
+  for (const [nom, t] of Object.entries(textes)) assert.doesNotMatch(t, promesse, nom);
+  for (const l of O.LANGUES_OFFRE) assert.equal(O.TEXTES_OFFRE[l].avantages.length, 2, l);
 });
 
 test("les prix affichés sont ceux de la grille des comparatifs (aucun prix ne change)", () => {

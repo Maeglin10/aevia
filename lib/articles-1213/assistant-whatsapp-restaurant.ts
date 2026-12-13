@@ -21,7 +21,8 @@ import type { BlogPost } from "../blog-posts";
     jours suivant le premier paiement ; UN avantage au choix : mise en
     service offerte OU site Aevia Launch jusqu'à Essentiel, livré après la
     garantie ; ni cumulable ni convertible) + décision du 2026-11-20 (10
-    places par ville et par segment, prix fondateur garanti 12 mois) ;
+    places par ville et par segment). PAS de prix garanti 12 mois : absent
+    des CGV, retiré le 13/12/2026 ;
   - canaux (téléphone, WhatsApp, Instagram, Messenger, e-mail, chat du site) :
     skybot-inbox origin/main (connecteur Meta, webhooks Messenger, OAuth
     facebook-pages, Gmail/Microsoft/IMAP, webchat, voix) ;
@@ -109,7 +110,6 @@ Aevia ouvre aux premiers commerces une offre écrite dans les conditions génér
 
 - **Garantie portée à 30 jours** suivant le premier paiement, aux mêmes conditions que la garantie de 14 jours.
 - **Un avantage au choix** : la mise en service offerte (100 €), ou un site Aevia Launch offert jusqu'à la formule Essentiel, livré une fois la garantie écoulée.
-- **Prix fondateur garanti 12 mois**.
 - **10 places par ville et par secteur** : une fois prises, l'offre s'arrête.
 
 Les avantages ne se cumulent pas et ne s'échangent pas contre de l'argent. Les conditions complètes sont sur [la page de l'offre](/fr/founder-offer).
@@ -140,7 +140,7 @@ Les avantages ne se cumulent pas et ne s'échangent pas contre de l'argent. Les 
     },
     {
       q: "Qu'est-ce que l'offre « Commerce fondateur » ?",
-      a: "Une offre réservée aux premiers commerces, 10 places par ville et par secteur : garantie de 30 jours, prix fondateur garanti 12 mois, et au choix la mise en service offerte ou un site Aevia Launch jusqu'à la formule Essentiel.",
+      a: "Une offre réservée aux premiers commerces, 10 places par ville et par secteur : garantie de 30 jours et, au choix, la mise en service offerte ou un site Aevia Launch jusqu'à la formule Essentiel.",
     },
     {
       q: "Aevia fonctionne-t-il hors de France ?",
@@ -223,7 +223,6 @@ Aevia opens to its first businesses an offer written into the Aevia Inbox terms 
 
 - **Guarantee extended to 30 days** after the first payment, on the same terms as the 14-day guarantee.
 - **One benefit of your choice**: free setup (€100), or a free Aevia Launch website up to the Essentiel plan, delivered once the guarantee period is over.
-- **Founder price guaranteed for 12 months**.
 - **10 places per city and per sector**: once they are taken, the offer ends.
 
 The benefits cannot be combined and cannot be exchanged for cash. The full terms are on [the offer page](/en/founder-offer).
@@ -254,7 +253,7 @@ The benefits cannot be combined and cannot be exchanged for cash. The full terms
         },
         {
           q: "What is the “Commerce fondateur” offer?",
-          a: "An offer reserved for the first businesses, 10 places per city and per sector: a 30-day guarantee, a founder price guaranteed for 12 months, and either free setup or an Aevia Launch website up to the Essentiel plan.",
+          a: "An offer reserved for the first businesses, 10 places per city and per sector: a 30-day guarantee and either free setup or an Aevia Launch website up to the Essentiel plan.",
         },
         {
           q: "Does Aevia work outside France?",
@@ -337,7 +336,6 @@ Aevia abre a sus primeros comercios una oferta escrita en las condiciones genera
 
 - **Garantía ampliada a 30 días** tras el primer pago, en las mismas condiciones que la garantía de 14 días.
 - **Una ventaja a elegir**: la puesta en marcha gratuita (100 €), o una web Aevia Launch gratuita hasta el plan Essentiel, entregada una vez terminado el periodo de garantía.
-- **Precio fundador garantizado durante 12 meses**.
 - **10 plazas por ciudad y por sector**: cuando se ocupan, la oferta termina.
 
 Las ventajas no se acumulan ni se cambian por dinero. Las condiciones completas están en [la página de la oferta](/es/founder-offer).
@@ -368,7 +366,7 @@ Las ventajas no se acumulan ni se cambian por dinero. Las condiciones completas 
         },
         {
           q: "¿Qué es la oferta «Commerce fondateur»?",
-          a: "Una oferta reservada a los primeros comercios, 10 plazas por ciudad y por sector: garantía de 30 días, precio fundador garantizado durante 12 meses y, a elegir, la puesta en marcha gratuita o una web Aevia Launch hasta el plan Essentiel.",
+          a: "Una oferta reservada a los primeros comercios, 10 plazas por ciudad y por sector: garantía de 30 días y, a elegir, la puesta en marcha gratuita o una web Aevia Launch hasta el plan Essentiel.",
         },
         {
           q: "¿Aevia funciona fuera de Francia?",
@@ -451,7 +449,6 @@ Aevia öffnet seinen ersten Betrieben ein Angebot, das in den Allgemeinen Gesch�
 
 - **Garantie verlängert auf 30 Tage** nach der ersten Zahlung, zu denselben Bedingungen wie die 14-Tage-Garantie.
 - **Ein Vorteil nach Wahl**: kostenlose Einrichtung (100 €) oder eine kostenlose Aevia-Launch-Website bis zum Tarif Essentiel, geliefert nach Ablauf der Garantiezeit.
-- **Gründerpreis für 12 Monate garantiert**.
 - **10 Plätze pro Stadt und Branche**: Sind sie vergeben, endet das Angebot.
 
 Die Vorteile sind nicht kombinierbar und nicht in Geld umtauschbar. Die vollständigen Bedingungen stehen auf [der Angebotsseite](/de/founder-offer).
@@ -482,7 +479,7 @@ Die Vorteile sind nicht kombinierbar und nicht in Geld umtauschbar. Die vollstä
         },
         {
           q: "Was ist das Angebot „Commerce fondateur“?",
-          a: "Ein Angebot für die ersten Betriebe, 10 Plätze pro Stadt und Branche: 30 Tage Garantie, ein für 12 Monate garantierter Gründerpreis und nach Wahl die kostenlose Einrichtung oder eine Aevia-Launch-Website bis zum Tarif Essentiel.",
+          a: "Ein Angebot für die ersten Betriebe, 10 Plätze pro Stadt und Branche: 30 Tage Garantie und nach Wahl die kostenlose Einrichtung oder eine Aevia-Launch-Website bis zum Tarif Essentiel.",
         },
         {
           q: "Funktioniert Aevia auch außerhalb Frankreichs?",
@@ -565,7 +562,6 @@ A Aevia abre aos seus primeiros comércios uma oferta escrita nas condições ge
 
 - **Garantia ampliada para 30 dias** após o primeiro pagamento, nas mesmas condições da garantia de 14 dias.
 - **Uma vantagem à sua escolha**: a implantação gratuita (100 €), ou um site Aevia Launch gratuito até o plano Essentiel, entregue depois do período de garantia.
-- **Preço de fundador garantido por 12 meses**.
 - **10 vagas por cidade e por setor**: quando acabam, a oferta termina.
 
 As vantagens não são cumulativas e não podem ser trocadas por dinheiro. As condições completas estão na [página da oferta](/pt/founder-offer).
@@ -596,7 +592,7 @@ As vantagens não são cumulativas e não podem ser trocadas por dinheiro. As co
         },
         {
           q: "O que é a oferta “Commerce fondateur”?",
-          a: "Uma oferta reservada aos primeiros comércios, 10 vagas por cidade e por setor: garantia de 30 dias, preço de fundador garantido por 12 meses e, à sua escolha, a implantação gratuita ou um site Aevia Launch até o plano Essentiel.",
+          a: "Uma oferta reservada aos primeiros comércios, 10 vagas por cidade e por setor: garantia de 30 dias e, à sua escolha, a implantação gratuita ou um site Aevia Launch até o plano Essentiel.",
         },
         {
           q: "A Aevia funciona fora da França?",
