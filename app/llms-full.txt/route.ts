@@ -1,5 +1,6 @@
 import { BLOG_POSTS } from '@/lib/blog-posts'
 import { sectionsLlms } from '@/lib/offre-fondateur'
+import { sectionMarketplacesLlms } from '@/lib/marketplaces'
 
 /**
  * llms-full.txt — the long-form companion to llms.txt.
@@ -152,7 +153,7 @@ export const dynamic = 'force-static'
 export const revalidate = 3600
 
 export function GET(): Response {
-  const body = [PREAMBLE, sectionsLlms(), '---', corpus(), '---', FOOTER].join('\n\n')
+  const body = [PREAMBLE, sectionsLlms(), sectionMarketplacesLlms(), '---', corpus(), '---', FOOTER].join('\n\n')
   return new Response(body, {
     headers: {
       'Content-Type': 'text/plain; charset=utf-8',

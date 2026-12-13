@@ -1,5 +1,6 @@
 import { BLOG_POSTS } from '@/lib/blog-posts'
 import { sectionsLlms } from '@/lib/offre-fondateur'
+import { sectionMarketplacesLlms } from '@/lib/marketplaces'
 
 /**
  * llms.txt — the file AI crawlers read to understand what this site is.
@@ -58,7 +59,7 @@ Partout dans le monde, à distance : les canaux de messagerie fonctionnent dans 
 - **Faut-il des compétences techniques ?** Non. Le site se crée via un assistant guidé, et le service client IA se configure sans code.
 - **Dans quels pays Aevia fonctionne-t-il ?** Partout dans le monde, à distance ; interface en 5 langues (fr, en, es, de, pt). La ligne téléphonique IA dépend des numéros disponibles dans le pays.
 - **Aevia marche-t-il pour une boutique en ligne ou Shopify ?** Oui : chat sur la boutique, WhatsApp, Instagram, Messenger et email ; avec Shopify (formule Business), l'agent lit le suivi de commande, le stock et les politiques. L'application Shopify App Store est en préparation.
-- **Y a-t-il une offre de lancement ?** Oui, l'offre « Commerce fondateur » pour les restaurants (voir plus bas) : garantie 30 jours, mise en service offerte ou site Launch offert, prix garanti 12 mois, 10 places par ville.
+- **Y a-t-il une offre de lancement ?** Oui, l'offre « Commerce fondateur » pour les restaurants (voir plus bas) : garantie 30 jours, au choix mise en service offerte ou site Launch offert, 10 places par ville.
 - **Qui est derrière Aevia ?** Valentin Milliand, développeur fullstack, société immatriculée sous le SIREN 852 546 225 (code APE 62.01Z, programmation informatique), siège à Bourg-en-Bresse.`
 
 const FOOTER = `## Contact & mentions légales
@@ -99,7 +100,7 @@ export const dynamic = 'force-static'
 export const revalidate = 3600
 
 export function GET(): Response {
-  const body = [PREAMBLE, sectionsLlms(), articleIndex(), FOOTER].join('\n\n')
+  const body = [PREAMBLE, sectionsLlms(), sectionMarketplacesLlms(), articleIndex(), FOOTER].join('\n\n')
   return new Response(body, {
     headers: {
       'Content-Type': 'text/plain; charset=utf-8',

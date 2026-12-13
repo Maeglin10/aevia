@@ -14,8 +14,11 @@
       « dans la limite des places annoncées ».
   - Décision de Valentin du 2026-11-20 (mémoire
     project-decisions-paliers-prospection-2026-11-20) : 10 places par ville
-    et par segment, prix fondateur garanti 12 mois. Annonce publique pour les
-    restaurants demandée le 13/12/2026.
+    et par segment. Annonce publique pour les restaurants demandée le
+    13/12/2026.
+  - PAS de « prix garanti 12 mois » : absent de l'article 6 des CGV et sans
+    feu vert explicite, retiré le 13/12/2026. L'offre publique = l'article 6,
+    rien de plus ; le test le garde.
   - Prix inchangés : `INBOX_TARIFS` (lib/vs-content.ts), mise en service
     100 € (page Tarifs d'Inbox), Launch Essentiel 599 € et maintenance
     20 €/mois (llms.txt de Launch, lu le 13/12/2026).
@@ -36,7 +39,6 @@ export const FAITS_OFFRE = {
   garantieJours: 30,
   garantieStandardJours: 14,
   placesParVille: 10,
-  prixGarantiMois: 12,
   miseEnServiceEur: 100,
   launchEssentielEur: 599,
   maintenanceLaunchEurMois: 20,
@@ -91,11 +93,11 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
   fr: {
     titreMeta: "Offre Commerce fondateur pour les restaurants — Aevia Inbox",
     descriptionMeta:
-      "Restaurants : 10 places par ville. Garantie 30 jours satisfait ou remboursé, au choix la mise en service offerte (100 €) ou un site Aevia Launch offert, prix garanti 12 mois. Prix des formules inchangés, dès 79 €/mois.",
+      "Restaurants : 10 places par ville. Garantie 30 jours satisfait ou remboursé, au choix la mise en service offerte (100 €) ou un site Aevia Launch offert. Prix des formules inchangés, dès 79 €/mois.",
     badge: "Offre Commerce fondateur · restaurants",
     h1: "Offre Commerce fondateur pour les restaurants",
     intro:
-      "Aevia Inbox répond à vos clients au téléphone, sur WhatsApp, Instagram, Messenger, par e-mail et sur le chat de votre site, jour et nuit. Pour les premiers restaurants qui nous font confiance, nous ajoutons trois engagements écrits. Les prix des formules ne changent pas.",
+      "Aevia Inbox répond à vos clients au téléphone, sur WhatsApp, Instagram, Messenger, par e-mail et sur le chat de votre site, jour et nuit. Pour les premiers restaurants qui nous font confiance, nous ajoutons deux engagements écrits. Les prix des formules ne changent pas.",
     dateLabel: "Annoncée le 13 décembre 2026",
     avantagesTitre: "Ce que vous obtenez",
     avantages: [
@@ -107,10 +109,6 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
       {
         titre: "Un avantage au choix",
         texte: "Vous choisissez à la souscription l'un des deux avantages ci-dessous. Un seul.",
-      },
-      {
-        titre: "Votre prix garanti 12 mois",
-        texte: "Le prix mensuel de votre formule reste le même pendant les 12 mois qui suivent votre souscription.",
       },
     ],
     choixTitre: "Les deux avantages possibles",
@@ -168,11 +166,11 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
     faq: [
       {
         q: "Qu'est-ce que l'offre Commerce fondateur d'Aevia ?",
-        a: "Une offre pour les premiers restaurants clients d'Aevia Inbox : garantie satisfait ou remboursé portée à 30 jours après le premier paiement, un avantage au choix (mise en service de 100 € offerte, ou site Aevia Launch offert jusqu'à la formule Essentiel) et prix de la formule garanti 12 mois. Limitée à 10 places par ville et par secteur.",
+        a: "Une offre pour les premiers restaurants clients d'Aevia Inbox : garantie satisfait ou remboursé portée à 30 jours après le premier paiement, un avantage au choix (mise en service de 100 € offerte, ou site Aevia Launch offert jusqu'à la formule Essentiel). Limitée à 10 places par ville et par secteur.",
       },
       {
         q: "Les prix sont-ils différents avec cette offre ?",
-        a: "Non. Les formules restent à 79, 99, 199, 399 et 999 € par mois. L'offre ajoute une garantie plus longue, un avantage et un prix garanti 12 mois.",
+        a: "Non. Les formules restent à 79, 99, 199, 399 et 999 € par mois. L'offre ajoute une garantie plus longue et un avantage au choix.",
       },
       {
         q: "Peut-on avoir la mise en service offerte et le site offert ?",
@@ -193,7 +191,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
     ],
     bandeauTitre: "Restaurants : l'offre Commerce fondateur est ouverte",
     bandeauTexte:
-      "30 jours satisfait ou remboursé, la mise en service offerte ou un site Aevia Launch offert, et votre prix garanti 12 mois. 10 places par ville.",
+      "30 jours satisfait ou remboursé, et au choix la mise en service offerte ou un site Aevia Launch offert. 10 places par ville.",
     bandeauBouton: "Voir l'offre",
     lienPied: "Offre fondateur (restaurants)",
     nomOffre: "Offre Commerce fondateur — Aevia Inbox pour les restaurants",
@@ -202,11 +200,11 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
   en: {
     titreMeta: "Founding Business offer for restaurants — Aevia Inbox",
     descriptionMeta:
-      "Restaurants: 10 places per city. 30-day money-back guarantee, your choice of free setup (€100) or a free Aevia Launch website, and your price locked for 12 months. Plan prices unchanged, from €79/month.",
+      "Restaurants: 10 places per city. 30-day money-back guarantee, your choice of free setup (€100) or a free Aevia Launch website. Plan prices unchanged, from €79/month.",
     badge: "Founding Business offer · restaurants",
     h1: "Founding Business offer for restaurants",
     intro:
-      "Aevia Inbox answers your customers on the phone, on WhatsApp, Instagram, Messenger, by email and on your website chat, day and night. For the first restaurants that trust us, we add three written commitments. Plan prices do not change.",
+      "Aevia Inbox answers your customers on the phone, on WhatsApp, Instagram, Messenger, by email and on your website chat, day and night. For the first restaurants that trust us, we add two written commitments. Plan prices do not change.",
     dateLabel: "Announced on 13 December 2026",
     avantagesTitre: "What you get",
     avantages: [
@@ -218,10 +216,6 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
       {
         titre: "One benefit of your choice",
         texte: "When you subscribe, you pick one of the two benefits below. Only one.",
-      },
-      {
-        titre: "Your price locked for 12 months",
-        texte: "The monthly price of your plan stays the same for the 12 months after you subscribe.",
       },
     ],
     choixTitre: "The two possible benefits",
@@ -279,11 +273,11 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
     faq: [
       {
         q: "What is Aevia's Founding Business offer?",
-        a: "An offer for the first restaurants that use Aevia Inbox: a money-back guarantee extended to 30 days after the first payment, one benefit of your choice (free €100 setup, or a free Aevia Launch website up to the Essentiel plan) and your plan price locked for 12 months. Limited to 10 places per city and per line of business.",
+        a: "An offer for the first restaurants that use Aevia Inbox: a money-back guarantee extended to 30 days after the first payment, one benefit of your choice (free €100 setup, or a free Aevia Launch website up to the Essentiel plan). Limited to 10 places per city and per line of business.",
       },
       {
         q: "Are prices different with this offer?",
-        a: "No. Plans stay at €79, €99, €199, €399 and €999 per month. The offer adds a longer guarantee, one benefit and a price locked for 12 months.",
+        a: "No. Plans stay at €79, €99, €199, €399 and €999 per month. The offer adds a longer guarantee and one benefit of your choice.",
       },
       {
         q: "Can I get both the free setup and the free website?",
@@ -304,7 +298,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
     ],
     bandeauTitre: "Restaurants: the Founding Business offer is open",
     bandeauTexte:
-      "30-day money-back guarantee, free setup or a free Aevia Launch website, and your price locked for 12 months. 10 places per city.",
+      "30-day money-back guarantee, plus your choice of free setup or a free Aevia Launch website. 10 places per city.",
     bandeauBouton: "See the offer",
     lienPied: "Founding offer (restaurants)",
     nomOffre: "Founding Business offer — Aevia Inbox for restaurants",
@@ -313,11 +307,11 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
   es: {
     titreMeta: "Oferta Comercio fundador para restaurantes — Aevia Inbox",
     descriptionMeta:
-      "Restaurantes: 10 plazas por ciudad. Garantía de devolución de 30 días, a elegir la puesta en marcha gratis (100 €) o una web Aevia Launch gratis, y precio garantizado 12 meses. Precios de los planes sin cambios, desde 79 €/mes.",
+      "Restaurantes: 10 plazas por ciudad. Garantía de devolución de 30 días, a elegir la puesta en marcha gratis (100 €) o una web Aevia Launch gratis. Precios de los planes sin cambios, desde 79 €/mes.",
     badge: "Oferta Comercio fundador · restaurantes",
     h1: "Oferta Comercio fundador para restaurantes",
     intro:
-      "Aevia Inbox responde a tus clientes por teléfono, WhatsApp, Instagram, Messenger, correo electrónico y el chat de tu web, de día y de noche. Para los primeros restaurantes que confían en nosotros, añadimos tres compromisos por escrito. Los precios de los planes no cambian.",
+      "Aevia Inbox responde a tus clientes por teléfono, WhatsApp, Instagram, Messenger, correo electrónico y el chat de tu web, de día y de noche. Para los primeros restaurantes que confían en nosotros, añadimos dos compromisos por escrito. Los precios de los planes no cambian.",
     dateLabel: "Anunciada el 13 de diciembre de 2026",
     avantagesTitre: "Lo que obtienes",
     avantages: [
@@ -329,10 +323,6 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
       {
         titre: "Una ventaja a elegir",
         texte: "Al contratar, eliges una de las dos ventajas siguientes. Solo una.",
-      },
-      {
-        titre: "Tu precio garantizado 12 meses",
-        texte: "El precio mensual de tu plan no cambia durante los 12 meses siguientes a la contratación.",
       },
     ],
     choixTitre: "Las dos ventajas posibles",
@@ -390,11 +380,11 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
     faq: [
       {
         q: "¿Qué es la oferta Comercio fundador de Aevia?",
-        a: "Una oferta para los primeros restaurantes clientes de Aevia Inbox: garantía de devolución ampliada a 30 días tras el primer pago, una ventaja a elegir (puesta en marcha de 100 € gratis, o una web Aevia Launch gratis hasta el plan Essentiel) y precio del plan garantizado 12 meses. Limitada a 10 plazas por ciudad y por sector.",
+        a: "Una oferta para los primeros restaurantes clientes de Aevia Inbox: garantía de devolución ampliada a 30 días tras el primer pago, una ventaja a elegir (puesta en marcha de 100 € gratis, o una web Aevia Launch gratis hasta el plan Essentiel). Limitada a 10 plazas por ciudad y por sector.",
       },
       {
         q: "¿Cambian los precios con esta oferta?",
-        a: "No. Los planes siguen costando 79, 99, 199, 399 y 999 € al mes. La oferta añade una garantía más larga, una ventaja y un precio garantizado 12 meses.",
+        a: "No. Los planes siguen costando 79, 99, 199, 399 y 999 € al mes. La oferta añade una garantía más larga y una ventaja a elegir.",
       },
       {
         q: "¿Se pueden tener la puesta en marcha gratis y la web gratis?",
@@ -415,7 +405,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
     ],
     bandeauTitre: "Restaurantes: la oferta Comercio fundador está abierta",
     bandeauTexte:
-      "30 días de garantía de devolución, puesta en marcha gratis o una web Aevia Launch gratis, y tu precio garantizado 12 meses. 10 plazas por ciudad.",
+      "30 días de garantía de devolución y, a elegir, puesta en marcha gratis o una web Aevia Launch gratis. 10 plazas por ciudad.",
     bandeauBouton: "Ver la oferta",
     lienPied: "Oferta fundador (restaurantes)",
     nomOffre: "Oferta Comercio fundador — Aevia Inbox para restaurantes",
@@ -424,11 +414,11 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
   de: {
     titreMeta: "Gründerangebot für Restaurants — Aevia Inbox",
     descriptionMeta:
-      "Restaurants: 10 Plätze pro Stadt. 30 Tage Geld-zurück-Garantie, wahlweise kostenlose Einrichtung (100 €) oder eine kostenlose Aevia-Launch-Website, Preisgarantie für 12 Monate. Tarifpreise unverändert, ab 79 €/Monat.",
+      "Restaurants: 10 Plätze pro Stadt. 30 Tage Geld-zurück-Garantie, wahlweise kostenlose Einrichtung (100 €) oder eine kostenlose Aevia-Launch-Website. Tarifpreise unverändert, ab 79 €/Monat.",
     badge: "Gründerangebot · Restaurants",
     h1: "Gründerangebot für Restaurants",
     intro:
-      "Aevia Inbox antwortet Ihren Gästen am Telefon, auf WhatsApp, Instagram, Messenger, per E-Mail und im Chat Ihrer Website, Tag und Nacht. Für die ersten Restaurants, die uns vertrauen, geben wir drei schriftliche Zusagen. Die Tarifpreise ändern sich nicht.",
+      "Aevia Inbox antwortet Ihren Gästen am Telefon, auf WhatsApp, Instagram, Messenger, per E-Mail und im Chat Ihrer Website, Tag und Nacht. Für die ersten Restaurants, die uns vertrauen, geben wir zwei schriftliche Zusagen. Die Tarifpreise ändern sich nicht.",
     dateLabel: "Angekündigt am 13. Dezember 2026",
     avantagesTitre: "Was Sie bekommen",
     avantages: [
@@ -440,10 +430,6 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
       {
         titre: "Ein Vorteil nach Wahl",
         texte: "Beim Abschluss wählen Sie einen der beiden folgenden Vorteile. Nur einen.",
-      },
-      {
-        titre: "Ihr Preis für 12 Monate garantiert",
-        texte: "Der Monatspreis Ihres Tarifs bleibt in den 12 Monaten nach Abschluss gleich.",
       },
     ],
     choixTitre: "Die beiden möglichen Vorteile",
@@ -501,11 +487,11 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
     faq: [
       {
         q: "Was ist das Gründerangebot von Aevia?",
-        a: "Ein Angebot für die ersten Restaurants, die Aevia Inbox nutzen: Geld-zurück-Garantie auf 30 Tage nach der ersten Zahlung verlängert, ein Vorteil nach Wahl (kostenlose Einrichtung im Wert von 100 € oder eine kostenlose Aevia-Launch-Website bis zum Tarif Essentiel) und Tarifpreis für 12 Monate garantiert. Begrenzt auf 10 Plätze pro Stadt und Branche.",
+        a: "Ein Angebot für die ersten Restaurants, die Aevia Inbox nutzen: Geld-zurück-Garantie auf 30 Tage nach der ersten Zahlung verlängert, ein Vorteil nach Wahl (kostenlose Einrichtung im Wert von 100 € oder eine kostenlose Aevia-Launch-Website bis zum Tarif Essentiel). Begrenzt auf 10 Plätze pro Stadt und Branche.",
       },
       {
         q: "Sind die Preise mit diesem Angebot anders?",
-        a: "Nein. Die Tarife kosten weiterhin 79, 99, 199, 399 und 999 € pro Monat. Das Angebot ergänzt eine längere Garantie, einen Vorteil und eine Preisgarantie für 12 Monate.",
+        a: "Nein. Die Tarife kosten weiterhin 79, 99, 199, 399 und 999 € pro Monat. Das Angebot ergänzt eine längere Garantie und einen Vorteil nach Wahl.",
       },
       {
         q: "Kann man die kostenlose Einrichtung und die kostenlose Website bekommen?",
@@ -526,7 +512,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
     ],
     bandeauTitre: "Restaurants: Das Gründerangebot ist geöffnet",
     bandeauTexte:
-      "30 Tage Geld-zurück-Garantie, kostenlose Einrichtung oder eine kostenlose Aevia-Launch-Website, und Ihr Preis für 12 Monate garantiert. 10 Plätze pro Stadt.",
+      "30 Tage Geld-zurück-Garantie und wahlweise kostenlose Einrichtung oder eine kostenlose Aevia-Launch-Website. 10 Plätze pro Stadt.",
     bandeauBouton: "Zum Angebot",
     lienPied: "Gründerangebot (Restaurants)",
     nomOffre: "Gründerangebot — Aevia Inbox für Restaurants",
@@ -535,11 +521,11 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
   pt: {
     titreMeta: "Oferta Comércio fundador para restaurantes — Aevia Inbox",
     descriptionMeta:
-      "Restaurantes: 10 vagas por cidade. Garantia de 30 dias com reembolso, à escolha a implantação grátis (100 €) ou um site Aevia Launch grátis, e preço garantido por 12 meses. Preços dos planos inalterados, a partir de 79 €/mês.",
+      "Restaurantes: 10 vagas por cidade. Garantia de 30 dias com reembolso, à escolha a implantação grátis (100 €) ou um site Aevia Launch grátis. Preços dos planos inalterados, a partir de 79 €/mês.",
     badge: "Oferta Comércio fundador · restaurantes",
     h1: "Oferta Comércio fundador para restaurantes",
     intro:
-      "O Aevia Inbox responde aos seus clientes por telefone, WhatsApp, Instagram, Messenger, e-mail e no chat do seu site, dia e noite. Para os primeiros restaurantes que confiam em nós, acrescentamos três compromissos por escrito. Os preços dos planos não mudam.",
+      "O Aevia Inbox responde aos seus clientes por telefone, WhatsApp, Instagram, Messenger, e-mail e no chat do seu site, dia e noite. Para os primeiros restaurantes que confiam em nós, acrescentamos dois compromissos por escrito. Os preços dos planos não mudam.",
     dateLabel: "Anunciada em 13 de dezembro de 2026",
     avantagesTitre: "O que você recebe",
     avantages: [
@@ -551,10 +537,6 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
       {
         titre: "Uma vantagem à sua escolha",
         texte: "Na assinatura, você escolhe uma das duas vantagens abaixo. Só uma.",
-      },
-      {
-        titre: "Seu preço garantido por 12 meses",
-        texte: "O preço mensal do seu plano continua o mesmo durante os 12 meses após a assinatura.",
       },
     ],
     choixTitre: "As duas vantagens possíveis",
@@ -612,11 +594,11 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
     faq: [
       {
         q: "O que é a oferta Comércio fundador da Aevia?",
-        a: "Uma oferta para os primeiros restaurantes clientes do Aevia Inbox: garantia com reembolso ampliada para 30 dias após o primeiro pagamento, uma vantagem à escolha (implantação de 100 € grátis, ou um site Aevia Launch grátis até o plano Essentiel) e preço do plano garantido por 12 meses. Limitada a 10 vagas por cidade e por setor.",
+        a: "Uma oferta para os primeiros restaurantes clientes do Aevia Inbox: garantia com reembolso ampliada para 30 dias após o primeiro pagamento, uma vantagem à escolha (implantação de 100 € grátis, ou um site Aevia Launch grátis até o plano Essentiel). Limitada a 10 vagas por cidade e por setor.",
       },
       {
         q: "Os preços mudam com esta oferta?",
-        a: "Não. Os planos continuam custando 79, 99, 199, 399 e 999 € por mês. A oferta acrescenta uma garantia mais longa, uma vantagem e um preço garantido por 12 meses.",
+        a: "Não. Os planos continuam custando 79, 99, 199, 399 e 999 € por mês. A oferta acrescenta uma garantia mais longa e uma vantagem à escolha.",
       },
       {
         q: "Dá para ter a implantação grátis e o site grátis?",
@@ -637,7 +619,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
     ],
     bandeauTitre: "Restaurantes: a oferta Comércio fundador está aberta",
     bandeauTexte:
-      "30 dias de garantia com reembolso, implantação grátis ou um site Aevia Launch grátis, e seu preço garantido por 12 meses. 10 vagas por cidade.",
+      "30 dias de garantia com reembolso e, à escolha, implantação grátis ou um site Aevia Launch grátis. 10 vagas por cidade.",
     bandeauBouton: "Ver a oferta",
     lienPied: "Oferta fundador (restaurantes)",
     nomOffre: "Oferta Comércio fundador — Aevia Inbox para restaurantes",
@@ -822,7 +804,6 @@ Page : ${urlOffre("fr")} (aussi en anglais, espagnol, allemand, portugais du Br�
 
 - Garantie satisfait ou remboursé portée de ${f.garantieStandardJours} à ${f.garantieJours} jours calendaires suivant le premier paiement, sans justification ; chaque demande est traitée par une personne d'Aevia.
 - Un seul avantage au choix, à la souscription : la mise en service offerte (${f.miseEnServiceEur} €), OU un site Aevia Launch offert jusqu'à la formule Essentiel incluse (${f.launchEssentielEur} €), livré une fois la garantie écoulée sans demande de remboursement (domaine, maintenance à ${f.maintenanceLaunchEurMois} €/mois et options aux conditions de Launch). Avantages ni cumulables ni convertibles en argent.
-- Prix de la formule garanti ${f.prixGarantiMois} mois.
 - ${f.placesParVille} places par ville et par secteur d'activité ; annonce destinée aux restaurants de tous les pays.
 - Les prix des formules ne changent pas : Starter 79 €, Growth 99 €, Pro 199 €, Business 399 €, Scale 999 € par mois (même montant en dollars hors zone euro).
 - Pour en profiter : écrire à valentinmilliand@aevia.services ou appeler le +33 7 43 75 19 80 en mentionnant « Commerce fondateur ».

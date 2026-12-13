@@ -3,6 +3,7 @@ import { routing } from '@/i18n/routing'
 import { VS_PAGES } from '@/lib/vs-content'
 import { BLOG_POSTS, blogIndexLocales, localesForPost } from '@/lib/blog-posts'
 import { LANGUES_OFFRE, DATE_ANNONCE, urlOffre } from '@/lib/offre-fondateur'
+import { DATE_MARKETPLACES, urlMarketplaces } from '@/lib/marketplaces'
 
 const BASE = 'https://aevia.services'
 
@@ -186,6 +187,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
       alternates: {
         languages: Object.fromEntries(LANGUES_OFFRE.map((l) => [l, urlOffre(l)])),
+      },
+    })),
+    // Amazon et Mercado Libre (2026-12-13), cinq langues.
+    ...LANGUES_OFFRE.map((locale) => ({
+      url: urlMarketplaces(locale),
+      lastModified: new Date(DATE_MARKETPLACES),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+      alternates: {
+        languages: Object.fromEntries(LANGUES_OFFRE.map((l) => [l, urlMarketplaces(l)])),
       },
     })),
     // Une page contact par langue (2026-11-24) — /contact n'existait qu'en français.

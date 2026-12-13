@@ -77,7 +77,7 @@ Pour le pas à pas de la vérification sur WhatsApp, voir [notre article sur l'a
 
 La connexion Shopify est incluse dans la formule Business : 399 € par mois, 16 000 messages en messages seuls, 15 utilisateurs, sans engagement, plus 100 € de mise en service unique. Les formules Starter (79 €), Growth (99 €) et Pro (199 €) répondent à partir de vos conditions écrites, sans lire les commandes. Hors zone euro, le même montant est facturé en dollars. Le détail est sur la [page Tarifs](https://inbox.aevia.services/fr/pricing).
 
-Les premiers commerces peuvent aussi profiter de l'offre « Commerce fondateur » : garantie de 30 jours, prix fondateur garanti 12 mois, et au choix la mise en service offerte ou un site Aevia Launch. Les conditions sont sur [la page de l'offre](/fr/founder-offer).
+Les premiers commerces peuvent aussi profiter de l'offre « Commerce fondateur » : garantie de 30 jours et, au choix, la mise en service offerte ou un site Aevia Launch. Les conditions sont sur [la page de l'offre](/fr/founder-offer).
 
 ## Cinq questions à poser à un éditeur
 
@@ -163,7 +163,7 @@ For the step-by-step verification on WhatsApp, see [our article on an online sto
 
 The Shopify connection is included in the Business plan: €399 per month, 16,000 messages on the messages-only option, 15 users, no commitment, plus a one-time €100 setup fee. The Starter (€79), Growth (€99) and Pro (€199) plans answer from your written terms, without reading orders. Outside the euro zone, the same amount is billed in US dollars. Details are on the [Pricing page](https://inbox.aevia.services/en/pricing).
 
-The first businesses can also benefit from the “Commerce fondateur” (founding business) offer: a 30-day guarantee, a founder price guaranteed for 12 months, and either free setup or an Aevia Launch website. The terms are on [the offer page](/en/founder-offer).
+The first businesses can also benefit from the “Commerce fondateur” (founding business) offer: a 30-day guarantee and either free setup or an Aevia Launch website. The terms are on [the offer page](/en/founder-offer).
 
 ## Five questions to ask a vendor
 
@@ -249,7 +249,7 @@ Para el paso a paso de la verificación en WhatsApp, consulta [nuestro artículo
 
 La conexión con Shopify está incluida en el plan Business: 399 € al mes, 16.000 mensajes en la opción solo mensajes, 15 usuarios, sin permanencia, más una cuota única de puesta en marcha de 100 €. Los planes Starter (79 €), Growth (99 €) y Pro (199 €) responden a partir de tus condiciones escritas, sin leer los pedidos. Fuera de la zona euro, se factura el mismo importe en dólares. El detalle está en la [página de precios](https://inbox.aevia.services/es/pricing).
 
-Los primeros comercios también pueden aprovechar la oferta «Commerce fondateur» (comercio fundador): garantía de 30 días, precio fundador garantizado durante 12 meses y, a elegir, la puesta en marcha gratuita o una web Aevia Launch. Las condiciones están en [la página de la oferta](/es/founder-offer).
+Los primeros comercios también pueden aprovechar la oferta «Commerce fondateur» (comercio fundador): garantía de 30 días y, a elegir, la puesta en marcha gratuita o una web Aevia Launch. Las condiciones están en [la página de la oferta](/es/founder-offer).
 
 ## Cinco preguntas para un proveedor
 
@@ -335,7 +335,7 @@ Die Prüfung Schritt für Schritt auf WhatsApp beschreibt [unser Artikel über d
 
 Die Shopify-Anbindung ist im Tarif Business enthalten: 399 € pro Monat, 16.000 Nachrichten in der Variante nur Nachrichten, 15 Nutzer, ohne Mindestlaufzeit, zuzüglich einer einmaligen Einrichtungsgebühr von 100 €. Die Tarife Starter (79 €), Growth (99 €) und Pro (199 €) antworten auf Grundlage Ihrer schriftlichen Bedingungen, ohne Bestellungen zu lesen. Außerhalb der Eurozone wird derselbe Betrag in US-Dollar berechnet. Details stehen auf der [Preisseite](https://inbox.aevia.services/en/pricing).
 
-Die ersten Betriebe können außerdem das Angebot „Commerce fondateur“ (Gründungsbetrieb) nutzen: 30 Tage Garantie, ein für 12 Monate garantierter Gründerpreis und nach Wahl die kostenlose Einrichtung oder eine Aevia-Launch-Website. Die Bedingungen stehen auf [der Angebotsseite](/de/founder-offer).
+Die ersten Betriebe können außerdem das Angebot „Commerce fondateur“ (Gründungsbetrieb) nutzen: 30 Tage Garantie und nach Wahl die kostenlose Einrichtung oder eine Aevia-Launch-Website. Die Bedingungen stehen auf [der Angebotsseite](/de/founder-offer).
 
 ## Fünf Fragen an einen Anbieter
 
@@ -421,7 +421,7 @@ Para o passo a passo da verificação no WhatsApp, veja [nosso artigo sobre o ag
 
 A conexão com a Shopify está incluída no plano Business: 399 € por mês, 16.000 mensagens na opção só mensagens, 15 usuários, sem fidelidade, mais uma taxa única de implantação de 100 €. Os planos Starter (79 €), Growth (99 €) e Pro (199 €) respondem a partir das suas condições escritas, sem ler os pedidos. Fora da zona do euro, o mesmo valor é cobrado em dólares. Os detalhes estão na [página de preços](https://inbox.aevia.services/pt-br/pricing).
 
-Os primeiros comércios também podem aproveitar a oferta “Commerce fondateur” (comércio fundador): garantia de 30 dias, preço de fundador garantido por 12 meses e, à sua escolha, a implantação gratuita ou um site Aevia Launch. As condições estão na [página da oferta](/pt/founder-offer).
+Os primeiros comércios também podem aproveitar a oferta “Commerce fondateur” (comércio fundador): garantia de 30 dias e, à sua escolha, a implantação gratuita ou um site Aevia Launch. As condições estão na [página da oferta](/pt/founder-offer).
 
 ## Cinco perguntas para um fornecedor
 
