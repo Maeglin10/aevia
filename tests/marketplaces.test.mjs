@@ -2,7 +2,9 @@
   Page « Amazon & Mercado Libre » (13/12/2026), lue par les revues
   d'application d'Amazon et de Mercado Libre. Elle ne doit dire que ce que
   le module fait (skybot-inbox, branche marketplace/2026-12-13) :
-  - statut « en cours de validation », jamais « disponible » ;
+  - statut « en préparation, soumission aux plateformes à venir » (arbitrage
+    du 14/12/2026 : rien n'est soumis), jamais « disponible » ni « en cours de
+    validation » ;
   - aucun prix ;
   - réclamations et remboursements = une personne, l'IA ne rembourse jamais ;
   - Amazon : aucune donnée personnelle d'acheteur, aucune réponse automatique ;
@@ -18,11 +20,11 @@ const { LANGUES_OFFRE } = await import("../lib/offre-fondateur.ts");
 const lire = (chemin) => readFileSync(new URL(`../${chemin}`, import.meta.url), "utf8");
 
 const MOTS = {
-  fr: { statut: /en cours de validation/i, rembourse: /ne rembourse jamais/i, pii: /sans aucune donnée personnelle/i, auto: /pas de réponse automatique pour Amazon/i, defaut: /désactivé par défaut/i },
-  en: { statut: /pending validation/i, rembourse: /never refunds/i, pii: /no personal data/i, auto: /no automatic replies for Amazon/i, defaut: /off by default/i },
-  es: { statut: /en proceso de validación/i, rembourse: /nunca reembolsa/i, pii: /sin ningún dato personal/i, auto: /no ofrece respuestas automáticas para Amazon/i, defaut: /desactivado por defecto/i },
-  de: { statut: /Prüfung durch die Plattformen läuft/i, rembourse: /erstattet nie/i, pii: /ohne personenbezogene Daten/i, auto: /keine automatischen Antworten/i, defaut: /standardmäßig aus/i },
-  pt: { statut: /em validação/i, rembourse: /nunca reembolsa/i, pii: /sem nenhum dado pessoal/i, auto: /não oferece resposta automática para a Amazon/i, defaut: /vem desativado/i },
+  fr: { statut: /en préparation — soumission aux plateformes à venir/i, rembourse: /ne rembourse jamais/i, pii: /sans aucune donnée personnelle/i, auto: /pas de réponse automatique pour Amazon/i, defaut: /désactivé par défaut/i },
+  en: { statut: /in preparation — submission to the platforms to come/i, rembourse: /never refunds/i, pii: /no personal data/i, auto: /no automatic replies for Amazon/i, defaut: /off by default/i },
+  es: { statut: /en preparación — envío a las plataformas próximamente/i, rembourse: /nunca reembolsa/i, pii: /sin ningún dato personal/i, auto: /no ofrece respuestas automáticas para Amazon/i, defaut: /desactivado por defecto/i },
+  de: { statut: /in Vorbereitung — Einreichung bei den Plattformen folgt/i, rembourse: /erstattet nie/i, pii: /ohne personenbezogene Daten/i, auto: /keine automatischen Antworten/i, defaut: /standardmäßig aus/i },
+  pt: { statut: /em preparação — envio às plataformas em breve/i, rembourse: /nunca reembolsa/i, pii: /sem nenhum dado pessoal/i, auto: /não oferece resposta automática para a Amazon/i, defaut: /vem desativado/i },
 };
 
 for (const l of LANGUES_OFFRE) {
@@ -32,6 +34,10 @@ for (const l of LANGUES_OFFRE) {
     for (const [nom, motif] of Object.entries(MOTS[l])) assert.match(tout, motif, `${l} : ${nom}`);
     // Jamais « disponible » ni un prix.
     assert.doesNotMatch(tout, /disponible|available|verfügbar|disponível/i, `${l} : annonce une disponibilité`);
+    // Rien n'est soumis : ni « en cours de validation » ni « en revue ».
+    assert.doesNotMatch(tout, /en cours de validation|pending validation|being reviewed|en revisión|en proceso de validación|geprüft|em análise|em validação/i, `${l} : prétend une soumission`);
+    assert.ok(t.titreMeta.length <= 60, `${l} : titre ${t.titreMeta.length} car.`);
+    assert.ok(t.descriptionMeta.length <= 155, `${l} : description ${t.descriptionMeta.length} car.`);
     assert.doesNotMatch(tout, /€|\$|\bUSD\b|\bEUR\b|\/mois|\/month|\/mes|\/Monat|\/mês/, `${l} : prix`);
     assert.equal(t.ml.length, 4);
     assert.equal(t.amazon.length, 4);
@@ -69,7 +75,8 @@ test("plan de site et llms mènent à la page", () => {
   assert.match(lire("app/llms.txt/route.ts"), /sectionMarketplacesLlms\(\)/);
   assert.match(lire("app/llms-full.txt/route.ts"), /sectionMarketplacesLlms\(\)/);
   const llms = M.sectionMarketplacesLlms();
-  assert.match(llms, /en cours de validation/);
+  assert.match(llms, /en préparation/);
+  assert.doesNotMatch(llms, /en cours de validation/);
   assert.match(llms, /ne rembourse jamais/);
   assert.doesNotMatch(llms, /disponible/i);
 });
