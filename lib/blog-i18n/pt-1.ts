@@ -76,7 +76,7 @@ Uma ferramenta como o **Google PageSpeed Insights** mostra em 30 segundos a pont
 
 ## Por onde começar, na prática?
 
-O **Aevia Launch** oferece uma biblioteca com mais de 100 templates por setor, pensados para desempenho e conversão — restaurantes, consultoria, e-commerce, beleza, imóveis e muitos outros. Cada template é mobile-first e personalizável; o site fica no ar em até 48 horas nos planos Landing, Essentiel e Pro (5 a 7 dias para um site Premium sob medida).
+O **Aevia Launch** oferece uma biblioteca com 365 modelos de site organizados por profissão, pensados para desempenho e conversão — restaurantes, consultoria, e-commerce, beleza, imóveis e muitos outros. Cada template é mobile-first e personalizável; o site fica no ar em até 48 horas nos planos Landing, Essentiel e Pro (5 a 7 dias para um site Premium sob medida).
 
 A melhor abordagem: filtre primeiro pelo setor de atividade, depois pelo estilo visual. Você vai reduzir a sua seleção a 3-5 candidatos sérios, em vez de se perder em uma galeria com várias centenas de opções.`,
   },

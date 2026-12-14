@@ -41,12 +41,12 @@ Site principal : https://aevia.services — Interface en français, anglais, esp
 
 URL : https://launch.aevia.services
 
-Service de création de sites web, sans compétences techniques. Délais de mise en ligne : sous 48 heures pour Landing, Essentiel et Pro, sous 5 à 7 jours pour Premium sur mesure, à compter du paiement et de la réception des informations complètes. L'utilisateur choisit un thème adapté à son secteur (plus de 100 thèmes : restaurant, coach, artisan, e-commerce, vitrine, santé, immobilier, etc.), renseigne ses informations via un assistant guidé, et reçoit un site prêt à l'emploi.
+Service de création de sites web, sans compétences techniques. Délais de mise en ligne : sous 48 heures pour Landing, Essentiel et Pro, sous 5 à 7 jours pour Premium sur mesure, à compter du paiement et de la réception des informations complètes. L'utilisateur choisit un modèle adapté à son métier (365 modèles : restaurant, coach, artisan, e-commerce, vitrine, santé, immobilier, etc.), renseigne ses informations via un assistant guidé, et reçoit un site prêt à l'emploi.
 
 Caractéristiques :
 - Hébergement inclus.
 - Optimisé SEO dès la livraison : sitemap, données structurées schema.org, balises meta, mobile-first.
-- Plus de 100 thèmes sectoriels, tous responsives.
+- 365 modèles de sites classés par métier (catalogue d'Aevia Launch, relevé le 14 décembre 2026), tous responsives.
 - Prise de commande en ligne pour restaurants via HubRise (connecteur en cours de validation par HubRise ; compatible caisses comme Popina).
 
 Tarifs (paiement unique) :

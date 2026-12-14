@@ -123,7 +123,7 @@ Un outil comme **Google PageSpeed Insights** vous donnera en 30 secondes le scor
 
 ## Par où commencer concrètement ?
 
-**Aevia Launch** propose une bibliothèque de plus de 100 templates sectoriels pensés pour la performance et la conversion — restauration, conseil, e-commerce, beauté, immobilier, et bien d'autres. Chaque template est mobile-first et personnalisable ; le site est en ligne sous 48 heures avec les formules Landing, Essentiel et Pro (5 à 7 jours pour un site Premium sur mesure).
+**Aevia Launch** propose une bibliothèque de 365 modèles de sites classés par métier, pensés pour la performance et la conversion — restauration, conseil, e-commerce, beauté, immobilier, et bien d'autres. Chaque template est mobile-first et personnalisable ; le site est en ligne sous 48 heures avec les formules Landing, Essentiel et Pro (5 à 7 jours pour un site Premium sur mesure).
 
 La meilleure approche : filtrez par secteur d'activité d'abord, puis par style visuel. Vous réduirez votre sélection à 3-5 candidats sérieux au lieu de vous perdre dans une galerie de plusieurs centaines d'options.`,
     i18n: {
@@ -202,7 +202,7 @@ A tool like **Google PageSpeed Insights** will give you a template's performance
 
 ## Where to actually start
 
-**Aevia Launch** offers a library of over 100 sector templates built for performance and conversion — food, consulting, e-commerce, beauty, real estate and many more. Each template is mobile-first and customizable; the site goes live within 48 hours on the Landing, Essentiel and Pro plans (5 to 7 days for a custom Premium site).
+**Aevia Launch** offers a library of 365 website templates sorted by trade, built for performance and conversion — food, consulting, e-commerce, beauty, real estate and many more. Each template is mobile-first and customizable; the site goes live within 48 hours on the Landing, Essentiel and Pro plans (5 to 7 days for a custom Premium site).
 
 The best approach: filter by sector first, then by visual style. You will narrow your shortlist to 3-5 serious candidates instead of getting lost in a gallery of hundreds.`,
       },
@@ -281,7 +281,7 @@ Una herramienta como **Google PageSpeed Insights** te dará en 30 segundos la pu
 
 ## Por dónde empezar en concreto
 
-**Aevia Launch** ofrece una biblioteca de más de 100 plantillas sectoriales pensadas para el rendimiento y la conversión — restauración, consultoría, e-commerce, belleza, inmobiliaria y muchas más. Cada plantilla es mobile-first y personalizable; la web está en línea en menos de 48 horas con los planes Landing, Essentiel y Pro (de 5 a 7 días para una web Premium a medida).
+**Aevia Launch** ofrece una biblioteca de 365 plantillas de web clasificadas por oficio, pensadas para el rendimiento y la conversión — restauración, consultoría, e-commerce, belleza, inmobiliaria y muchas más. Cada plantilla es mobile-first y personalizable; la web está en línea en menos de 48 horas con los planes Landing, Essentiel y Pro (de 5 a 7 días para una web Premium a medida).
 
 El mejor enfoque: filtra primero por sector, luego por estilo visual. Reducirás tu selección a 3-5 candidatas serias en lugar de perderte en una galería de cientos de opciones.`,
       },
