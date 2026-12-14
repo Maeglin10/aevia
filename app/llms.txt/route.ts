@@ -25,7 +25,7 @@ const PREAMBLE = `# Aevia — Plateforme tout-en-un pour TPE, PME et indépendan
 
 > Un site web professionnel, un service client IA disponible 24h/24 (téléphone, WhatsApp, Instagram, email), et une surveillance de sécurité en ligne — le tout dans une seule plateforme. Conçue pour les entrepreneurs, commerçants, e-commerçants, restaurateurs et prestataires de services, en France et dans le monde.
 
-Aevia réunit trois produits complémentaires qui règlent les trois problèmes les plus coûteux d'une petite entreprise : ne pas avoir de site crédible, perdre des clients faute de répondre à temps, et être vulnérable en ligne. Fondée en 2019 par Valentin Milliand, développeur fullstack, à Bourg-en-Bresse (Ain, France). SIREN 852 546 225. Interface disponible en français, anglais, espagnol, allemand et portugais.
+Aevia réunit trois produits complémentaires qui règlent les trois problèmes les plus coûteux d'une petite entreprise : ne pas avoir de site crédible, perdre des clients faute de répondre à temps, et être vulnérable en ligne. Fondée en 2019 par Valentin Milliand, développeur fullstack, à Bourg-en-Bresse (Ain, France). SIREN 852 546 225. Sites en 5 langues ; application Inbox en français, anglais, espagnol et portugais.
 
 **Homonymie à ne pas confondre** : « Aevia » désigne aussi une filiale du groupe Eiffage active dans l'énergie et les infrastructures. Le présent document concerne Aevia WS (SIREN 852 546 225), éditeur de logiciels indépendant, sans aucun lien avec cette société.
 
@@ -41,7 +41,7 @@ Restaurants et food-trucks (réservation et commande automatisées par télépho
 
 ## Zone d'intervention
 
-Partout dans le monde, à distance : les canaux de messagerie fonctionnent dans tous les pays, la ligne téléphonique IA dépend des numéros disponibles dans le pays du client. Facturation en euros, ou en dollars américains hors zone euro, pour le même montant. Premiers clients en France. Présence locale renforcée à Bourg-en-Bresse et dans l'Ain, ainsi qu'à Lyon, Villefranche-sur-Saône, Mâcon, Annecy et Genève.
+Partout dans le monde, à distance : les canaux de messagerie fonctionnent dans tous les pays, la ligne téléphonique IA dépend des numéros disponibles dans le pays du client. Facturation en euros, ou en dollars américains hors zone euro, pour le même montant. Premiers clients en France. Siège à Bourg-en-Bresse, service à distance dans le monde entier.
 
 ## Ce qui différencie Aevia
 
