@@ -35,6 +35,9 @@ import type { BlogPost } from "../blog-posts";
 export const ASSISTANT_WHATSAPP_RESTAURANT: BlogPost = {
   slug: "assistant-ia-whatsapp-restaurant",
   title: "Assistant IA WhatsApp pour restaurant : ce qu'il doit faire, ce qu'il ne doit jamais faire, et ce que ça coûte",
+  metaTitle: "Assistant IA WhatsApp pour restaurant : rôle, limites, prix",
+  metaDescription:
+    "Ce qu'un assistant IA WhatsApp doit faire pour un restaurant, ce qu'il ne doit jamais faire, et ce qu'il coûte vraiment.",
   excerpt:
     "Réservations, commandes à emporter, horaires, allergènes : ce qu'un assistant IA branché sur le WhatsApp d'un restaurant peut prendre seul, ce qu'il doit toujours passer à l'équipe, les règles de WhatsApp à connaître, les prix d'Aevia Inbox et l'offre « Commerce fondateur » ouverte aux premiers restaurants.",
   date: "2026-12-13",
@@ -150,6 +153,9 @@ Les avantages ne se cumulent pas et ne s'échangent pas contre de l'argent. Les 
   i18n: {
     en: {
       title: "AI WhatsApp assistant for restaurants: what it must do, what it must never do, and what it costs",
+      metaTitle: "AI WhatsApp assistant for restaurants: role, limits, cost",
+      metaDescription:
+        "What an AI WhatsApp assistant must do for a restaurant, what it must never do, and what it really costs.",
       excerpt:
         "Bookings, takeaway orders, opening hours, allergens: what an AI assistant connected to a restaurant's WhatsApp can handle alone, what it must always pass to the team, the WhatsApp rules to know, Aevia Inbox pricing and the “Commerce fondateur” (founding business) offer open to the first restaurants.",
       category: "CRM & Support",
@@ -263,6 +269,9 @@ The benefits cannot be combined and cannot be exchanged for cash. The full terms
     },
     es: {
       title: "Asistente IA de WhatsApp para restaurantes: qué debe hacer, qué no debe hacer nunca y cuánto cuesta",
+      metaTitle: "Asistente IA de WhatsApp para restaurantes: tareas y precio",
+      metaDescription:
+        "Qué debe hacer un asistente IA de WhatsApp para un restaurante, qué no debe hacer nunca y cuánto cuesta de verdad.",
       excerpt:
         "Reservas, pedidos para llevar, horarios, alérgenos: lo que un asistente IA conectado al WhatsApp de un restaurante puede resolver solo, lo que siempre debe pasar al equipo, las reglas de WhatsApp que hay que conocer, los precios de Aevia Inbox y la oferta «Commerce fondateur» (comercio fundador) abierta a los primeros restaurantes.",
       category: "CRM y Soporte",
@@ -376,6 +385,9 @@ Las ventajas no se acumulan ni se cambian por dinero. Las condiciones completas 
     },
     de: {
       title: "KI-Assistent für WhatsApp im Restaurant: was er tun muss, was er nie tun darf und was er kostet",
+      metaTitle: "WhatsApp-KI-Assistent fürs Restaurant: Aufgaben und Kosten",
+      metaDescription:
+        "Was ein KI-Assistent auf WhatsApp für ein Restaurant tun muss, was er nie tun darf und was er wirklich kostet.",
       excerpt:
         "Reservierungen, Bestellungen zum Mitnehmen, Öffnungszeiten, Allergene: was ein KI-Assistent am WhatsApp eines Restaurants allein erledigen kann, was er immer an das Team weitergeben muss, die WhatsApp-Regeln, die Preise von Aevia Inbox und das Angebot „Commerce fondateur“ (Gründungsbetrieb) für die ersten Restaurants.",
       category: "CRM & Support",
@@ -489,6 +501,9 @@ Die Vorteile sind nicht kombinierbar und nicht in Geld umtauschbar. Die vollstä
     },
     pt: {
       title: "Assistente de IA no WhatsApp para restaurantes: o que ele deve fazer, o que nunca deve fazer e quanto custa",
+      metaTitle: "Assistente de IA no WhatsApp para restaurante: papel e preço",
+      metaDescription:
+        "O que um assistente de IA no WhatsApp deve fazer por um restaurante, o que nunca deve fazer e quanto custa de verdade.",
       excerpt:
         "Reservas, pedidos para viagem, horários, alérgenos: o que um assistente de IA conectado ao WhatsApp de um restaurante resolve sozinho, o que ele sempre deve passar para a equipe, as regras do WhatsApp, os preços do Aevia Inbox e a oferta “Commerce fondateur” (comércio fundador) aberta aos primeiros restaurantes.",
       category: "CRM e Suporte",

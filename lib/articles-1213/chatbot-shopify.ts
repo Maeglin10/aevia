@@ -29,6 +29,9 @@ import type { BlogPost } from "../blog-posts";
 export const CHATBOT_SHOPIFY: BlogPost = {
   slug: "chatbot-ia-shopify",
   title: "Chatbot IA pour Shopify : les critères pour bien choisir, et ce qu'Aevia fait aujourd'hui",
+  metaTitle: "Chatbot IA pour Shopify : bien choisir, ce qu'Aevia fait",
+  metaDescription:
+    "Les critères pour choisir un chatbot IA Shopify : stock et délais lus en direct, suivi de commande vérifié, retours confiés à une personne.",
   excerpt:
     "Un chatbot IA sur une boutique Shopify doit répondre juste sur le stock, les délais et le suivi de commande, sans jamais livrer la commande d'un client à un autre. Les critères pour choisir, les questions à poser à un éditeur, et ce que fait réellement Aevia Inbox avec Shopify.",
   date: "2026-12-13",
@@ -117,6 +120,9 @@ Pour organiser le service client autour de l'agent, voir aussi [notre guide pour
   i18n: {
     en: {
       title: "AI chatbot for Shopify: how to choose well, and what Aevia does today",
+      metaTitle: "AI chatbot for Shopify: how to choose, and what Aevia does",
+      metaDescription:
+        "How to choose an AI chatbot for Shopify: live stock and delivery times, verified order tracking, returns handed to a person.",
       excerpt:
         "An AI chatbot on a Shopify store must answer correctly about stock, delivery times and order tracking, without ever handing one customer's order to someone else. The criteria for choosing, the questions to ask a vendor, and what Aevia Inbox really does with Shopify.",
       category: "CRM & Support",
@@ -203,6 +209,9 @@ To organise customer service around the agent, see also [our guide to running yo
     },
     es: {
       title: "Chatbot con IA para Shopify: los criterios para elegir bien y lo que Aevia hace hoy",
+      metaTitle: "Chatbot con IA para Shopify: cómo elegir y qué hace Aevia",
+      metaDescription:
+        "Cómo elegir un chatbot con IA para Shopify: stock y plazos leídos en directo, seguimiento de pedido verificado, devoluciones a una persona.",
       excerpt:
         "Un chatbot con IA en una tienda Shopify debe responder con exactitud sobre el stock, los plazos y el seguimiento del pedido, sin entregar nunca el pedido de un cliente a otro. Los criterios para elegir, las preguntas que hacer a un proveedor y lo que Aevia Inbox hace realmente con Shopify.",
       category: "CRM y Soporte",
@@ -289,6 +298,9 @@ Para organizar la atención al cliente alrededor del agente, consulta también [
     },
     de: {
       title: "KI-Chatbot für Shopify: Kriterien für die richtige Wahl, und was Aevia heute macht",
+      metaTitle: "KI-Chatbot für Shopify: richtig wählen, was Aevia macht",
+      metaDescription:
+        "So wählen Sie einen KI-Chatbot für Shopify: Bestand und Lieferzeiten live, geprüfte Sendungsverfolgung, Rücksendungen an einen Menschen.",
       excerpt:
         "Ein KI-Chatbot in einem Shopify-Shop muss korrekt über Bestand, Lieferzeiten und Sendungsverfolgung antworten, ohne jemals die Bestellung eines Kunden an einen anderen herauszugeben. Die Kriterien für die Wahl, die Fragen an einen Anbieter, und was Aevia Inbox mit Shopify wirklich macht.",
       category: "CRM & Support",
@@ -375,6 +387,9 @@ Wie Sie den Kundenservice um den Agenten herum organisieren, lesen Sie in [unser
     },
     pt: {
       title: "Chatbot com IA para Shopify: os critérios para escolher bem e o que a Aevia faz hoje",
+      metaTitle: "Chatbot com IA para Shopify: como escolher, o que Aevia faz",
+      metaDescription:
+        "Como escolher um chatbot com IA para Shopify: estoque e prazos lidos ao vivo, rastreio de pedido verificado, devoluções para uma pessoa.",
       excerpt:
         "Um chatbot com IA em uma loja Shopify precisa responder com precisão sobre estoque, prazos e rastreamento do pedido, sem nunca entregar o pedido de um cliente a outra pessoa. Os critérios para escolher, as perguntas para fazer a um fornecedor e o que o Aevia Inbox realmente faz com a Shopify.",
       category: "CRM e Suporte",

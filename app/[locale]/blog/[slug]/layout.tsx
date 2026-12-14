@@ -32,15 +32,19 @@ export async function generateMetadata({
   const hasOwnTranslation = translated.includes(locale);
   const canonical = hasOwnTranslation ? url : `${BASE}/fr/blog/${slug}`;
 
+  // Point 14 : <title> ≤ 60 et description ≤ 155 caractères quand l'article
+  // en fournit (metaTitle / metaDescription), sinon le titre et l'extrait.
+  const titreMeta = post.metaTitle ?? post.title;
+  const descriptionMeta = post.metaDescription ?? post.excerpt;
   return {
-    title: post.title,
-    description: post.excerpt,
+    title: titreMeta,
+    description: descriptionMeta,
     alternates: { canonical, languages },
     robots: hasOwnTranslation ? undefined : { index: false, follow: true },
     openGraph: {
       type: "article",
-      title: post.title,
-      description: post.excerpt,
+      title: titreMeta,
+      description: descriptionMeta,
       url: canonical,
       // La langue de ce qui est affiché : un article réservé au public
       // français reste `fr_FR` même ouvert sous /es.
@@ -52,8 +56,8 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
-      description: post.excerpt,
+      title: titreMeta,
+      description: descriptionMeta,
     },
   };
 }

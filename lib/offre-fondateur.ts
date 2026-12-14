@@ -99,7 +99,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
   fr: {
     titreMeta: "Offre Commerce fondateur pour les restaurants — Aevia Inbox",
     descriptionMeta:
-      "Restaurants : 10 places par ville. Garantie 30 jours satisfait ou remboursé, au choix la mise en service offerte (100 €) ou un site Aevia Launch offert. Prix des formules inchangés, dès 79 €/mois.",
+      "Restaurants : 10 places par ville. 30 jours satisfait ou remboursé, mise en service (100 €) ou site Aevia Launch offert. Prix inchangés, dès 79 €/mois.",
     badge: "Offre Commerce fondateur · restaurants",
     h1: "Offre Commerce fondateur pour les restaurants",
     intro:
@@ -206,7 +206,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
   en: {
     titreMeta: "Founding Business offer for restaurants — Aevia Inbox",
     descriptionMeta:
-      "Restaurants: 10 places per city. 30-day money-back guarantee, your choice of free setup (€100) or a free Aevia Launch website. Plan prices unchanged, from €79/month.",
+      "Restaurants: 10 places per city. 30-day money-back guarantee, plus free setup (€100) or a free Aevia Launch website. Same prices, from €79/month.",
     badge: "Founding Business offer · restaurants",
     h1: "Founding Business offer for restaurants",
     intro:
@@ -313,7 +313,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
   es: {
     titreMeta: "Oferta Comercio fundador para restaurantes — Aevia Inbox",
     descriptionMeta:
-      "Restaurantes: 10 plazas por ciudad. Garantía de devolución de 30 días, a elegir la puesta en marcha gratis (100 €) o una web Aevia Launch gratis. Precios de los planes sin cambios, desde 79 €/mes.",
+      "Restaurantes: 10 plazas por ciudad. 30 días de garantía, puesta en marcha (100 €) o web Aevia Launch gratis. Mismos precios, desde 79 €/mes.",
     badge: "Oferta Comercio fundador · restaurantes",
     h1: "Oferta Comercio fundador para restaurantes",
     intro:
@@ -420,7 +420,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
   de: {
     titreMeta: "Gründerangebot für Restaurants — Aevia Inbox",
     descriptionMeta:
-      "Restaurants: 10 Plätze pro Stadt. 30 Tage Geld-zurück-Garantie, wahlweise kostenlose Einrichtung (100 €) oder eine kostenlose Aevia-Launch-Website. Tarifpreise unverändert, ab 79 €/Monat.",
+      "Restaurants: 10 Plätze pro Stadt. 30 Tage Geld-zurück-Garantie, Einrichtung (100 €) oder Aevia-Launch-Website gratis. Preise ab 79 €/Monat.",
     badge: "Gründerangebot · Restaurants",
     h1: "Gründerangebot für Restaurants",
     intro:
@@ -527,7 +527,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
   pt: {
     titreMeta: "Oferta Comércio fundador para restaurantes — Aevia Inbox",
     descriptionMeta:
-      "Restaurantes: 10 vagas por cidade. Garantia de 30 dias com reembolso, à escolha a implantação grátis (100 €) ou um site Aevia Launch grátis. Preços dos planos inalterados, a partir de 79 €/mês.",
+      "Restaurantes: 10 vagas por cidade. 30 dias de garantia, implantação (100 €) ou site Aevia Launch grátis. Mesmos preços, a partir de 79 €/mês.",
     badge: "Oferta Comércio fundador · restaurantes",
     h1: "Oferta Comércio fundador para restaurantes",
     intro:

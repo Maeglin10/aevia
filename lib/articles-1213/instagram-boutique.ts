@@ -37,6 +37,9 @@ import type { BlogPost } from "../blog-posts";
 export const INSTAGRAM_BOUTIQUE: BlogPost = {
   slug: "repondre-automatiquement-instagram-boutique",
   title: "Répondre automatiquement aux messages Instagram d'une boutique : règles de Meta, limites et méthode",
+  metaTitle: "Réponse automatique Instagram pour boutique : règles Meta",
+  metaDescription:
+    "Répondre automatiquement aux messages Instagram d'une boutique : ce que Meta autorise, les limites à connaître et la méthode.",
   excerpt:
     "Une boutique reçoit sur Instagram des questions de prix, de taille et de livraison à toute heure. Ce qu'une réponse automatique peut faire, les règles de Meta (fenêtre de 24 heures, fonction Human Agent), ce qu'un outil tiers ne peut pas faire sur Instagram, et la méthode avec Aevia Inbox.",
   date: "2026-12-13",
@@ -119,6 +122,9 @@ Les formules vont de 79 € par mois (Starter, 2 000 messages) à 999 € par mo
   i18n: {
     en: {
       title: "Auto-replying to an online store's Instagram DMs: Meta's rules, limits and method",
+      metaTitle: "Auto-reply to Instagram DMs for online stores: Meta rules",
+      metaDescription:
+        "How an online store can auto-reply to Instagram DMs: what Meta allows, the limits to know and the method.",
       excerpt:
         "A store gets questions about price, size and delivery on Instagram at any hour. What an automatic reply can do, Meta's rules (24-hour window, Human Agent feature), what a third-party tool cannot do on Instagram, and the method with Aevia Inbox.",
       category: "CRM & Support",
@@ -199,6 +205,9 @@ Plans range from €79 per month (Starter, 2,000 messages) to €999 per month (
     },
     es: {
       title: "Responder automáticamente a los mensajes de Instagram de una tienda: reglas de Meta, límites y método",
+      metaTitle: "Respuesta automática en Instagram para tiendas: reglas Meta",
+      metaDescription:
+        "Cómo una tienda puede responder automáticamente a los mensajes de Instagram: lo que Meta permite, los límites y el método.",
       excerpt:
         "Una tienda recibe en Instagram preguntas sobre precio, talla y envío a cualquier hora. Lo que puede hacer una respuesta automática, las reglas de Meta (ventana de 24 horas, función Human Agent), lo que una herramienta externa no puede hacer en Instagram y el método con Aevia Inbox.",
       category: "CRM y Soporte",
@@ -279,6 +288,9 @@ Los planes van de 79 € al mes (Starter, 2.000 mensajes) a 999 € al mes (Scal
     },
     de: {
       title: "Instagram-Nachrichten eines Onlineshops automatisch beantworten: Regeln von Meta, Grenzen und Vorgehen",
+      metaTitle: "Instagram-Nachrichten automatisch beantworten: Meta-Regeln",
+      metaDescription:
+        "Wie ein Onlineshop Instagram-Nachrichten automatisch beantwortet: was Meta erlaubt, welche Grenzen gelten und wie man vorgeht.",
       excerpt:
         "Ein Shop erhält auf Instagram zu jeder Stunde Fragen zu Preis, Größe und Lieferung. Was eine automatische Antwort leisten kann, die Regeln von Meta (24-Stunden-Fenster, Funktion Human Agent), was ein Drittanbieter-Tool auf Instagram nicht kann, und das Vorgehen mit Aevia Inbox.",
       category: "CRM & Support",
@@ -359,6 +371,9 @@ Die Tarife reichen von 79 € pro Monat (Starter, 2.000 Nachrichten) bis 999 €
     },
     pt: {
       title: "Responder automaticamente às mensagens do Instagram de uma loja: regras da Meta, limites e método",
+      metaTitle: "Resposta automática no Instagram para lojas: regras da Meta",
+      metaDescription:
+        "Como uma loja pode responder automaticamente às mensagens do Instagram: o que a Meta permite, os limites e o método.",
       excerpt:
         "Uma loja recebe no Instagram perguntas sobre preço, tamanho e entrega a qualquer hora. O que uma resposta automática pode fazer, as regras da Meta (janela de 24 horas, recurso Human Agent), o que uma ferramenta externa não pode fazer no Instagram e o método com o Aevia Inbox.",
       category: "CRM e Suporte",

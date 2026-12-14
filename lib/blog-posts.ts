@@ -9,9 +9,17 @@ export interface BlogFaqItem {
 }
 
 /** Translated variant of a post's textual fields (title/excerpt/content/faq). */
+/*
+  `metaTitle` / `metaDescription` (revue Fable, point 14, 14/12/2026) : le
+  <title> et la description lus par les moteurs, quand le titre (H1) ou
+  l'extrait de l'article dépassent 60 / 155 caractères. Facultatifs ; sans
+  eux, le titre et l'extrait servent.
+*/
 export interface BlogPostTranslation {
   title: string;
   excerpt: string;
+  metaTitle?: string;
+  metaDescription?: string;
   content: string;
   category?: string;
   faq?: BlogFaqItem[];
@@ -20,6 +28,8 @@ export interface BlogPostTranslation {
 export interface BlogPost {
   slug: string;
   title: string;
+  metaTitle?: string;
+  metaDescription?: string;
   excerpt: string;
   date: string;
   readingTime: string;
@@ -5212,6 +5222,9 @@ export function localizePost(post: BlogPost, locale: string): BlogPost {
     ...post,
     title: t.title,
     excerpt: t.excerpt,
+    // Jamais la méta française sous un article traduit.
+    metaTitle: t.metaTitle,
+    metaDescription: t.metaDescription,
     content: t.content,
     // La table centrale passe AVANT la rubrique écrite dans la traduction :
     // 26 traductions y avaient recopié la rubrique française.
