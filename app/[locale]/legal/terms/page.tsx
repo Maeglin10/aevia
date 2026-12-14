@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogLocale } from "@/lib/og-locale";
 
 // Titre et description propres à cette page : sans ce bloc elle héritait
 // du titre du layout racine, et sept pages du Hub partageaient le même
@@ -39,6 +40,7 @@ export async function generateMetadata({
       description:
         "Conditions générales d'utilisation et de vente des produits Aevia : abonnements, livraison, résiliation, responsabilité.",
       url: canonique,
+      locale: ogLocale("fr"),
       images: ["/og.png"],
     },
   };

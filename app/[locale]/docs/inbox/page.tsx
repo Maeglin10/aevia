@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogLocale } from "@/lib/og-locale";
 
 // Titre et description propres à cette page : sans ce bloc elle héritait
 // du titre du layout racine, et sept pages du Hub partageaient le même
@@ -39,6 +40,7 @@ export async function generateMetadata({
       description:
         "Comment Aevia Inbox centralise WhatsApp, Instagram, email et appels dans une seule boîte, et y répond avec des agents IA spécialisés. Architecture, canaux, limites.",
       url: canonique,
+      locale: ogLocale("fr"),
       images: ["/og.png"],
     },
   };

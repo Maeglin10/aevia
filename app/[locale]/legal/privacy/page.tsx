@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogLocale } from "@/lib/og-locale";
 
 // Titre et description propres à cette page : sans ce bloc elle héritait
 // du titre du layout racine, et sept pages du Hub partageaient le même
@@ -39,6 +40,7 @@ export async function generateMetadata({
       description:
         "Quelles données Aevia collecte, pourquoi, combien de temps elles sont conservées et comment exercer vos droits RGPD.",
       url: canonique,
+      locale: ogLocale("fr"),
       images: ["/og.png"],
     },
   };

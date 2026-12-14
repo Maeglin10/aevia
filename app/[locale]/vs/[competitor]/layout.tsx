@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { canoniqueVs, getVsEntry, VS_LIBELLES, type Locale } from "@/lib/vs-content";
+import { ogLocale } from "@/lib/og-locale";
 
 const BASE = "https://aevia.services";
 
@@ -28,7 +29,10 @@ export async function generateMetadata({
     alternates: {
       canonical: url,
       languages: Object.fromEntries(
-        (Object.keys(entry.copy) as Locale[]).map((l) => [l, `${BASE}/${l}/vs/${competitor}`])
+        [
+          ...(Object.keys(entry.copy) as Locale[]).map((l) => [l, `${BASE}/${l}/vs/${competitor}`]),
+          ["x-default", `${BASE}/fr/vs/${competitor}`],
+        ]
       ),
     },
     openGraph: {
@@ -37,6 +41,7 @@ export async function generateMetadata({
       description: copy.metaDescription,
       url,
       siteName: "Aevia",
+      locale: ogLocale(entry?.copy[lang] ? lang : "fr"),
     },
     twitter: {
       card: "summary_large_image",

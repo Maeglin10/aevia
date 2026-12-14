@@ -13,6 +13,7 @@ import {
   urlTarifsInbox,
   urlCgvInbox,
 } from "@/lib/offre-fondateur";
+import { ogLocale } from "@/lib/og-locale";
 
 /*
   Page publique de l'offre « Commerce fondateur » (13/12/2026), dans les cinq
@@ -50,6 +51,7 @@ export async function generateMetadata({
       description: t.descriptionMeta,
       url: urlOffre(locale),
       siteName: "Aevia",
+      locale: ogLocale(locale),
       images: [{ url: "/og.png", width: 1200, height: 630 }],
     },
     robots: { index: true, follow: true },

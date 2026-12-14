@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogLocale } from "@/lib/og-locale";
 
 // Titre et description propres à cette page : sans ce bloc elle héritait
 // du titre du layout racine, et sept pages du Hub partageaient le même
@@ -75,6 +76,7 @@ export async function generateMetadata({
       title: meta.title,
       description: meta.description,
       url,
+      locale: ogLocale(META[locale] ? locale : "fr"),
       images: ["/og.png"],
     },
   };

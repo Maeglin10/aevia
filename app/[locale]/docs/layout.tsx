@@ -10,6 +10,8 @@ export const metadata: Metadata = {
     description:
       "Comment fonctionnent Aevia Inbox, Aevia Launch et Aevia Security : fonctionnalités, intégrations et périmètre.",
     type: "website",
+    // Documentation écrite en français dans toutes les URL.
+    locale: "fr_FR",
   },
 };
 

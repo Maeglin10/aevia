@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { blogIndexLocales } from "@/lib/blog-posts";
+import { ogLocale } from "@/lib/og-locale";
 
 const BASE = "https://aevia.services";
 
@@ -79,6 +80,7 @@ export async function generateMetadata({
     openGraph: {
       type: "website",
       url,
+      locale: ogLocale(aSesArticles ? locale : "fr"),
       title: copy.title,
       description: copy.description,
     },
