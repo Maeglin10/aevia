@@ -199,3 +199,18 @@ test("Shopify : mise en place au démarrage, jamais rattachée à la formule Bus
     assert.match(O.TEXTES_PRET[l].ecommerce.join(" "), /démarrage|when you start|al empezar|beim Start|no início/, l);
   }
 });
+
+/*
+  Suivi de commande (revue Fable, point 5) : partout où le hub le promet aux
+  IA ou à l'accueil, il dit la vérification réelle du code
+  (`trouverCommandeProuvee`) : numéro de commande ET e-mail ou téléphone de
+  la commande. Un numéro seul livrerait l'adresse d'un client à n'importe qui.
+*/
+test("suivi de commande : numéro ET e-mail ou téléphone, partout où il est promis", () => {
+  const fr = [O.sectionsLlms(), lire("app/llms.txt/route.ts"), lire("app/llms-full.txt/route.ts"), JSON.stringify(O.TEXTES_PRET.fr), JSON.stringify(O.TEXTES_OFFRE.fr)].join("\n");
+  const phrases = fr.split(/(?<=[.!?])\s+|\n|","/).filter((p) => /suivi (de|d'une) commande/i.test(p));
+  assert.ok(phrases.length >= 4, `trop peu de phrases trouvées (${phrases.length})`);
+  for (const p of phrases) assert.match(p, /numéro de commande et de l'e-mail ou du téléphone/, p.slice(0, 160));
+  const motifs = { en: /order number and the order's email or phone/, es: /número de pedido y el correo o el teléfono/, de: /Bestellnummer und der E-Mail-Adresse oder Telefonnummer/, pt: /número do pedido e o e-mail ou o telefone/ };
+  for (const [l, m] of Object.entries(motifs)) assert.match(O.TEXTES_PRET[l].ecommerce.join(" "), m, l);
+});
