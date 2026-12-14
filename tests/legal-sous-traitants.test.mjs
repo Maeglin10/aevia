@@ -59,5 +59,16 @@ for (const [langue, c] of Object.entries(PRIVACY_CONTENT)) {
     assert.doesNotMatch(r.desc, /États-Unis|United States|Estados Unidos|USA/);
     assert.match(r.transfer, /CCT|SCC|SVK/);
     assert.ok(c.s7.p1a.includes("Railway"), `Railway absent de s7 (${langue})`);
+    // Revue Fable, point 4 (14/12/2026) : région `europe-west4-drams3a`
+    // (Railway Metal, Amsterdam) lue sur les services skybot-inbox,
+    // aevia-voice, aevia-security-api et Postgres. Pas « Google Cloud ».
+    // La base d'Aevia Security (service Postgres de Railway) y est dite ;
+    // celle d'Inbox reste Neon (Francfort).
+    assert.doesNotMatch(r.desc, /Google/);
+    assert.match(r.desc, /Aevia Security/);
+    assert.match(r.desc, /PostgreSQL/);
+    assert.match(r.desc, /Neon/);
+    const neon = c.s6.processors.find((x) => x.name.startsWith("Neon"));
+    assert.match(neon.desc, /Francfort|Frankfurt|Fráncfort|Frankfurt/);
   });
 }
