@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getBlogPost, localizePost, localesForPost } from "@/lib/blog-posts";
 import { etiquetteLangue, habillage } from "@/lib/blog-habillage";
+import { questionsFaqVisibles } from "@/lib/blog-faq-visible";
 
 const OG_LOCALE: Record<string, string> = { fr: "fr_FR", en: "en_US", es: "es_ES", de: "de_DE", pt: "pt_BR" };
 
@@ -109,10 +110,12 @@ export default async function ArticleLayout({
       ],
     });
 
-    if (post.faq && post.faq.length > 0) {
+    // Seulement les questions visibles sur la page (lib/blog-faq-visible.ts).
+    const faqVisible = questionsFaqVisibles(post.content, post.faq);
+    if (faqVisible.length > 0) {
       graph.push({
         "@type": "FAQPage",
-        mainEntity: post.faq.map((item) => ({
+        mainEntity: faqVisible.map((item) => ({
           "@type": "Question",
           name: item.q,
           acceptedAnswer: { "@type": "Answer", text: item.a },
