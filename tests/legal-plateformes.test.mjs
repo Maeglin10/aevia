@@ -102,10 +102,12 @@ test("section Amazon et Mercado Libre : usage limité, pas de marketing, aucun d
     const { h313, marketplaces } = PRIVACY_CONTENT[l].s3;
     assert.match(h313, /Amazon/, l);
     assert.match(h313, /Mercado Libre/, l);
-    for (const cle of ["intro", "use", "sharing", "deletion"]) {
+    for (const cle of ["intro", "sharing", "deletion"]) {
       assert.ok(marketplaces[cle]?.trim(), `${l} : marketplaces.${cle} vide`);
     }
-    assert.ok(marketplaces.dataItems.length >= 2, l);
+    for (const b of [marketplaces.amazon, marketplaces.mercadoLibre]) {
+      assert.ok(b.titre && b.intro && b.dataItems.length >= 2 && b.points.length >= 2, l);
+    }
     // Aucune purge à J+30 après livraison dans le code d'Inbox : pas de délai chiffré.
     assert.doesNotMatch(marketplaces.deletion, /\b30\b/, `${l} : délai de 30 jours promis sans purge`);
   }
@@ -142,6 +144,55 @@ test("instructions de suppression Meta ouvertes à tous, avec l'adresse de suivi
   }
 });
 
-test("la politique porte la date du 13 décembre 2026", () => {
-  for (const l of LANGUES) assert.match(PRIVACY_CONTENT[l].lastUpdated, /13.*2026/, l);
+test("la politique porte la date du 14 décembre 2026 (Amazon et Mercado Libre séparés)", () => {
+  for (const l of LANGUES) assert.match(PRIVACY_CONTENT[l].lastUpdated, /14.*2026/, l);
+});
+
+/*
+  Amazon et Mercado Libre SÉPARÉS et alignés sur le code (revue Fable,
+  point 2, arbitrage du 14/12/2026 ; skybot-inbox, branche
+  marketplace/2026-12-13, docs/chantiers/marketplace/etat-2026-12-13.md) :
+  - Amazon : Listings + Orders SANS données personnelles restreintes (pas de
+    RDT), aucune API de lecture des messages (relais e-mail seulement),
+    réponse automatique refusée par le code (400, `relais_amazon`).
+  - Mercado Libre : annonces, questions, messages après-vente, commandes,
+    réclamations ; l'acheteur n'est connu que par son identifiant numérique
+    (`buyer.id`) ; réponses de l'IA désactivées par défaut ; réclamations
+    toujours à un humain.
+  L'ancienne clause commune promettait « le nom de l'acheteur lorsque la
+  plateforme le fournit » et « les messages que vos acheteurs vous
+  adressent » pour les deux plateformes : faux pour Amazon.
+*/
+test("Amazon et Mercado Libre : deux blocs séparés, chacun fidèle au code", () => {
+  const motifs = {
+    fr: { aucunePII: /Aucune donnée personnelle d'acheteur/, aucuneAuto: /Aucune réponse automatique/, idNum: /identifiant numérique/, humain: /toujours transmis à une personne/, defaut: /désactivées par défaut/ },
+    en: { aucunePII: /No buyer personal data/, aucuneAuto: /No automatic reply/, idNum: /numeric Mercado Libre ID/, humain: /always handed to a person/, defaut: /off by default/ },
+    es: { aucunePII: /Ningún dato personal del comprador/, aucuneAuto: /Ninguna respuesta automática/, idNum: /identificador numérico/, humain: /siempre a una persona/, defaut: /desactivadas por defecto/ },
+    de: { aucunePII: /Keine personenbezogenen Käuferdaten/, aucuneAuto: /Keine automatische Antwort/, idNum: /numerische Mercado-Libre-Kennung/, humain: /immer an einen Menschen/, defaut: /standardmäßig ausgeschaltet/ },
+    pt: { aucunePII: /Nenhum dado pessoal do comprador/, aucuneAuto: /Nenhuma resposta automática/, idNum: /identificador numérico/, humain: /sempre transmitidos a uma pessoa/, defaut: /desativadas por padrão/ },
+  };
+  for (const l of LANGUES) {
+    const { amazon, mercadoLibre } = PRIVACY_CONTENT[l].s3.marketplaces;
+    const a = JSON.stringify(amazon);
+    const m = JSON.stringify(mercadoLibre);
+    assert.match(amazon.titre, /Amazon/, l);
+    assert.equal(mercadoLibre.titre, "Mercado Libre", l);
+    assert.doesNotMatch(a, /Mercado Libre/, `${l} : le bloc Amazon parle de Mercado Libre`);
+    assert.doesNotMatch(m, /Amazon/, `${l} : le bloc Mercado Libre parle d'Amazon`);
+    assert.match(a, motifs[l].aucunePII, l);
+    assert.match(a, motifs[l].aucuneAuto, l);
+    assert.match(a, /FBA/, l);
+    assert.match(m, motifs[l].idNum, l);
+    assert.match(m, motifs[l].humain, l);
+    assert.match(m, motifs[l].defaut, l);
+    // Plus de « nom de l'acheteur lorsque la plateforme le fournit ».
+    const tout = JSON.stringify(PRIVACY_CONTENT[l].s3.marketplaces);
+    assert.doesNotMatch(tout, /lorsque la plateforme le fournit|where the platform provides it|cuando la plataforma lo|sofern die Plattform|quando a plataforma o/, l);
+    // Rien n'est soumis aux plateformes : jamais « disponible » ni « validé ».
+    assert.doesNotMatch(tout, /disponible sur|available on|validée par|approved by/i, l);
+  }
+  const page = readFileSync(PAGE, "utf8");
+  assert.match(page, /id="amazon-mercado-libre"/);
+  assert.match(page, /\["amazon", c\.s3\.marketplaces\.amazon\]/);
+  assert.match(page, /\["mercado-libre", c\.s3\.marketplaces\.mercadoLibre\]/);
 });

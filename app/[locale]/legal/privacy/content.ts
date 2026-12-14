@@ -11,6 +11,14 @@ export interface Processor {
   linkLabel: string;
 }
 
+/** Une plateforme de vente : ce qui est lu, puis ce qui n'est pas fait. */
+export interface BlocMarketplace {
+  titre: string;
+  intro: string;
+  dataItems: string[];
+  points: string[];
+}
+
 export interface PrivacyContent {
   lastUpdated: string;
   title: string;
@@ -67,7 +75,15 @@ export interface PrivacyContent {
       transfers: string; noContact: string; deletion: string; contact: string;
     };
     h313: string;
-    marketplaces: { intro: string; dataItems: string[]; use: string; sharing: string; deletion: string };
+    // Revue Fable, point 2 (14/12/2026) : Amazon et Mercado Libre séparés, chacun
+    // aligné sur ce que lit le code (skybot-inbox, branche marketplace/2026-12-13).
+    marketplaces: {
+      intro: string;
+      amazon: BlocMarketplace;
+      mercadoLibre: BlocMarketplace;
+      sharing: string;
+      deletion: string;
+    };
     h314: string;
     linkedinMicrosoft: { items: string[] };
   };
@@ -95,7 +111,7 @@ export interface PrivacyContent {
 }
 
 const fr: PrivacyContent = {
-  lastUpdated: 'Dernière mise à jour : 13 décembre 2026',
+  lastUpdated: 'Dernière mise à jour : 14 décembre 2026',
   title: 'Politique de Confidentialité',
   intro:
     'La présente Politique de Confidentialité décrit la manière dont Aevia collecte, utilise, conserve et protège vos données personnelles conformément au Règlement Général sur la Protection des Données (RGPD — Règlement UE 2016/679) et à la loi française Informatique et Libertés.',
@@ -219,12 +235,37 @@ const fr: PrivacyContent = {
     },
     h313: "3.13 Amazon et Mercado Libre",
     marketplaces: {
-      intro: "Si vous connectez votre compte vendeur Amazon (Selling Partner API) ou Mercado Libre, Aevia lit, avec votre autorisation, les données nécessaires pour répondre à vos acheteurs :",
-      dataItems: [
-        "Données de vendeur : identifiant du compte vendeur, place de marché, annonces, prix et stocks",
-        "Données de commande et d'acheteur : numéro, articles, montant et statut des commandes, nom de l'acheteur lorsque la plateforme le fournit, et les messages que vos acheteurs vous adressent",
-      ],
-      use: "Ces données servent uniquement à répondre aux questions de vos acheteurs et à suivre leurs commandes. Elles ne sont jamais utilisées à des fins marketing ou publicitaires, ni pour cibler les clients d'Amazon ou de Mercado Libre, ni agrégées entre vendeurs : les données de chaque vendeur restent cloisonnées dans son propre compte Aevia. Lorsque l'agent répond automatiquement, il s'appuie sur les fournisseurs d'IA du point 3.10.",
+      intro: "Ces deux intégrations sont facultatives, indépendantes l'une de l'autre, et en préparation : les applications n'ont pas encore été soumises à Amazon ni à Mercado Libre. Ce qui suit décrit ce que le code d'Aevia lit lorsqu'un vendeur les connecte.",
+      amazon: {
+        titre: "Amazon (Selling Partner API)",
+        intro: "Si vous connectez votre compte vendeur Amazon, Aevia lit, avec votre autorisation :",
+        dataItems: [
+          "Votre catalogue : SKU, titre, prix de l'offre et stock que vous expédiez vous-même (le stock confié à Amazon, FBA, n'est pas lu)",
+          "Vos commandes des 30 derniers jours : numéro, date, statut, articles, quantités et montants",
+        ],
+        points: [
+          "Aucune donnée personnelle d'acheteur : Aevia ne demande pas l'accès aux données personnelles restreintes d'Amazon. Ni le nom, ni l'adresse, ni le téléphone, ni l'e-mail de l'acheteur ne sont lus.",
+          "Aucun message d'acheteur par l'API : Amazon n'en propose pas la lecture. Si vous faites suivre, depuis Seller Central, les messages de vos acheteurs vers la boîte e-mail connectée à Aevia, ils y arrivent comme des e-mails (texte du message et adresse de relais d'Amazon) et sont conservés comme les autres e-mails de cette boîte.",
+          "Aucune réponse automatique : l'agent IA d'Aevia ne répond jamais seul à un message venu d'Amazon, c'est vous qui répondez. Avant l'envoi vers le relais d'Amazon, les liens externes, adresses e-mail et numéros de téléphone sont retirés, comme l'exigent les règles d'Amazon.",
+          "Ces données servent uniquement à afficher votre catalogue et vos commandes dans Aevia. Elles ne sont jamais utilisées à des fins marketing ou publicitaires, ni pour cibler les clients d'Amazon, ni agrégées entre vendeurs : les données de chaque vendeur restent cloisonnées dans son propre compte Aevia.",
+        ],
+      },
+      mercadoLibre: {
+        titre: "Mercado Libre",
+        intro: "Si vous connectez votre compte vendeur Mercado Libre, Aevia lit, avec votre autorisation :",
+        dataItems: [
+          "Vos annonces : titre, prix, devise, stock disponible, état et conditions de livraison",
+          "Les questions posées sur vos annonces avant achat : texte, date et identifiant numérique de l'acheteur sur Mercado Libre",
+          "Les messages après-vente échangés avec l'acheteur dans le fil de la vente, et son identifiant numérique",
+          "Vos commandes des 30 derniers jours : numéro, date, statut, articles, quantités et montants",
+          "Les réclamations ouvertes par un acheteur : motif, étape et statut",
+        ],
+        points: [
+          "Aevia ne lit ni le nom, ni l'adresse, ni le téléphone, ni l'e-mail de l'acheteur : il n'est connu que par son identifiant numérique sur Mercado Libre.",
+          "Réponses de l'IA désactivées par défaut. Si vous les activez, l'agent répond aux questions et aux messages à partir des informations de votre annonce lues au moment de la question, en s'appuyant sur les fournisseurs d'IA du point 3.10. Les réclamations, remboursements et retours sont toujours transmis à une personne : l'agent n'y répond jamais.",
+          "Ces données servent uniquement à répondre à vos acheteurs et à suivre leurs commandes. Elles ne sont jamais utilisées à des fins marketing ou publicitaires, ni pour cibler les clients de Mercado Libre, ni agrégées entre vendeurs : les données de chaque vendeur restent cloisonnées dans son propre compte Aevia.",
+        ],
+      },
       sharing: "Partage : uniquement avec les sous-traitants nécessaires au service (hébergement, base de données, fournisseur d'IA), listés au point 3.10 et à la section 6 et liés par contrat. Aucune vente, aucun autre destinataire.",
       deletion: "Suppression : les données d'acheteur sont conservées dans votre compte Aevia tant que vous utilisez l'intégration. Vous, ou tout acheteur concerné, pouvez en demander la suppression à tout moment à privacy@aevia.services ; nous l'effectuons dans le délai indiqué à la section 8.",
     },
@@ -269,7 +310,7 @@ const fr: PrivacyContent = {
     processors: [
       { name: 'Stripe, Inc.', tag: 'Paiements', desc: 'Traitement de l\'ensemble des paiements par carte bancaire et gestion des abonnements récurrents. Stripe est certifié PCI DSS niveau 1.', transfer: 'Transfert international : États-Unis — Stripe adhère aux Clauses Contractuelles Types (CCT) de la Commission européenne.', href: 'https://stripe.com/fr/privacy', linkLabel: 'Politique de confidentialité Stripe' },
       { name: 'Anthropic, PBC', tag: 'IA — Launch & Inbox', desc: "Traitement des données du formulaire de création pour la génération de contenu web via l'API Claude (Aevia Launch). Dans Aevia Inbox, l'API Claude analyse également certains messages entrants (filtrage de sécurité et assistance aux réponses). Les données soumises à l'API Anthropic ne sont pas utilisées pour entraîner les modèles (conformément à notre accord API commercial).", transfer: 'Transfert international : États-Unis — Anthropic est soumis aux CCT et garanties équivalentes.', href: 'https://www.anthropic.com/privacy', linkLabel: 'Politique de confidentialité Anthropic' },
-      { name: 'Railway Corp.', tag: 'Hébergement back-end', desc: "Hébergement des serveurs back-end (API NestJS, service vocal, API d'Aevia Security), exécution des traitements applicatifs et des tâches planifiées. L'infrastructure de calcul est située dans l'Union européenne, aux Pays-Bas (région europe-west4 de Google Cloud, exploitée via Railway).", transfer: 'Transfert international : Railway Corp. est établie aux États-Unis — tout accès depuis les États-Unis est encadré par les Clauses Contractuelles Types (CCT) de la Commission européenne.', href: 'https://railway.app/legal/privacy', linkLabel: 'Politique de confidentialité Railway' },
+      { name: 'Railway Corp.', tag: 'Hébergement back-end', desc: "Hébergement des serveurs back-end (API NestJS, service vocal, API d'Aevia Security), exécution des traitements applicatifs et des tâches planifiées. L'infrastructure de calcul est située dans l'Union européenne, aux Pays-Bas (région europe-west4 de Railway, centre de données d'Amsterdam). La base de données d'Aevia Security (PostgreSQL) y est aussi hébergée ; celle d'Aevia Inbox est chez Neon, ci-dessous.", transfer: 'Transfert international : Railway Corp. est établie aux États-Unis — tout accès depuis les États-Unis est encadré par les Clauses Contractuelles Types (CCT) de la Commission européenne.', href: 'https://railway.app/legal/privacy', linkLabel: 'Politique de confidentialité Railway' },
       { name: 'Neon, Inc.', tag: 'Base de données', desc: 'Base de données PostgreSQL gérée où sont stockées les données applicatives (comptes, conversations, contacts, historique des messages). Les données sont hébergées dans l\'Union européenne (région de Francfort, Allemagne).', transfer: 'Localisation : Union européenne — aucun transfert hors UE pour la base de données principale.', href: 'https://neon.tech/privacy-policy', linkLabel: 'Politique de confidentialité Neon' },
       { name: 'Upstash, Inc.', tag: "Cache / file d'attente", desc: 'Cache et file d\'attente de messages éphémère (Redis) accélérant le traitement des conversations. Les données n\'y sont conservées que de façon transitoire, le temps du traitement.', transfer: 'Transfert international : hors Union européenne — encadré par les Clauses Contractuelles Types (CCT).', href: 'https://upstash.com/trust/privacy.pdf', linkLabel: 'Politique de confidentialité Upstash' },
       { name: 'Groq, Inc.', tag: 'IA — Aevia Inbox', desc: "Inférence de modèles de langage pour les réponses automatiques des agents d'Aevia Inbox (traitement du texte des messages reçus). Les données envoyées à l'API Groq ne sont pas utilisées pour entraîner des modèles.", transfer: 'Transfert international : États-Unis — encadré par les Clauses Contractuelles Types (CCT).', href: 'https://groq.com/privacy-policy/', linkLabel: 'Politique de confidentialité Groq' },
@@ -359,7 +400,7 @@ const fr: PrivacyContent = {
 };
 
 const en: PrivacyContent = {
-  lastUpdated: 'Last updated: 13 December 2026',
+  lastUpdated: 'Last updated: 14 December 2026',
   title: 'Privacy Policy',
   intro:
     'This Privacy Policy describes how Aevia collects, uses, stores and protects your personal data in accordance with the General Data Protection Regulation (GDPR — EU Regulation 2016/679) and the French Data Protection Act.',
@@ -483,12 +524,37 @@ const en: PrivacyContent = {
     },
     h313: "3.13 Amazon and Mercado Libre",
     marketplaces: {
-      intro: "If you connect your Amazon seller account (Selling Partner API) or your Mercado Libre account, Aevia reads, with your permission, the data needed to answer your buyers:",
-      dataItems: [
-        "Seller data: seller account identifier, marketplace, listings, prices and inventory",
-        "Order and buyer data: order number, items, amount and status, the buyer's name where the platform provides it, and the messages your buyers send you",
-      ],
-      use: "This data is used only to answer your buyers' questions and track their orders. It is never used for marketing or advertising, nor to target Amazon or Mercado Libre customers, nor aggregated across sellers: each seller's data stays isolated in that seller's own Aevia account. When the agent replies automatically, it relies on the AI providers listed in point 3.10.",
+      intro: "Both integrations are optional, independent of each other, and in preparation: the apps have not yet been submitted to Amazon or Mercado Libre. What follows describes what Aevia's code reads when a seller connects them.",
+      amazon: {
+        titre: "Amazon (Selling Partner API)",
+        intro: "If you connect your Amazon seller account, Aevia reads, with your permission:",
+        dataItems: [
+          "Your catalogue: SKU, title, offer price and the stock you ship yourself (stock held by Amazon, FBA, is not read)",
+          "Your orders from the last 30 days: number, date, status, items, quantities and amounts",
+        ],
+        points: [
+          "No buyer personal data: Aevia does not request access to Amazon's restricted personal data. The buyer's name, address, phone number and email are not read.",
+          "No buyer messages through the API: Amazon does not offer a way to read them. If you forward your buyers' messages from Seller Central to the email inbox connected to Aevia, they arrive there as emails (message text and Amazon's relay address) and are kept like the other emails of that inbox.",
+          "No automatic reply: Aevia's AI agent never answers a message from Amazon on its own; you do. Before anything is sent to Amazon's relay, external links, email addresses and phone numbers are removed, as Amazon's rules require.",
+          "This data is used only to show your catalogue and orders in Aevia. It is never used for marketing or advertising, to target Amazon's customers, or aggregated across sellers: each seller's data stays isolated in their own Aevia account.",
+        ],
+      },
+      mercadoLibre: {
+        titre: "Mercado Libre",
+        intro: "If you connect your Mercado Libre seller account, Aevia reads, with your permission:",
+        dataItems: [
+          "Your listings: title, price, currency, available stock, condition and shipping terms",
+          "Questions asked on your listings before purchase: text, date and the buyer's numeric Mercado Libre ID",
+          "Post-sale messages exchanged with the buyer in the sale's thread, and their numeric ID",
+          "Your orders from the last 30 days: number, date, status, items, quantities and amounts",
+          "Claims opened by a buyer: reason, stage and status",
+        ],
+        points: [
+          "Aevia does not read the buyer's name, address, phone number or email: the buyer is known only by their numeric Mercado Libre ID.",
+          "AI replies are off by default. If you turn them on, the agent answers questions and messages from your listing's information read at the time of the question, using the AI providers listed in 3.10. Claims, refunds and returns are always handed to a person: the agent never answers them.",
+          "This data is used only to answer your buyers and track their orders. It is never used for marketing or advertising, to target Mercado Libre's customers, or aggregated across sellers: each seller's data stays isolated in their own Aevia account.",
+        ],
+      },
       sharing: "Sharing: only with the processors needed for the service (hosting, database, AI provider), listed in point 3.10 and section 6 and bound by contract. No sale, no other recipient.",
       deletion: "Deletion: buyer data is kept in your Aevia account for as long as you use the integration. You, or any buyer concerned, can ask for its deletion at any time at privacy@aevia.services; we carry it out within the time limit stated in section 8.",
     },
@@ -533,7 +599,7 @@ const en: PrivacyContent = {
     processors: [
       { name: 'Stripe, Inc.', tag: 'Payments', desc: 'Processing of all card payments and management of recurring subscriptions. Stripe is PCI DSS Level 1 certified.', transfer: 'International transfer: United States — Stripe adheres to the European Commission\'s Standard Contractual Clauses (SCCs).', href: 'https://stripe.com/privacy', linkLabel: 'Stripe Privacy Policy' },
       { name: 'Anthropic, PBC', tag: 'AI — Launch & Inbox', desc: 'Processing of creation-form data to generate web content via the Claude API (Aevia Launch). In Aevia Inbox, the Claude API also analyses certain incoming messages (safety filtering and reply assistance). Data submitted to the Anthropic API is not used to train models (in accordance with our commercial API agreement).', transfer: 'International transfer: United States — Anthropic is subject to SCCs and equivalent safeguards.', href: 'https://www.anthropic.com/privacy', linkLabel: 'Anthropic Privacy Policy' },
-      { name: 'Railway Corp.', tag: 'Back-end hosting', desc: 'Hosting of the back-end servers (NestJS API, voice service, Aevia Security API), execution of application processing and scheduled tasks. The compute infrastructure is located in the European Union, in the Netherlands (Google Cloud europe-west4 region, operated through Railway).', transfer: 'International transfer: Railway Corp. is established in the United States — any access from the United States is framed by the European Commission\'s Standard Contractual Clauses (SCCs).', href: 'https://railway.app/legal/privacy', linkLabel: 'Railway Privacy Policy' },
+      { name: 'Railway Corp.', tag: 'Back-end hosting', desc: 'Hosting of the back-end servers (NestJS API, voice service, Aevia Security API), execution of application processing and scheduled tasks. The compute infrastructure is located in the European Union, in the Netherlands (Railway europe-west4 region, Amsterdam data centre). The Aevia Security database (PostgreSQL) is hosted there too; the Aevia Inbox database is at Neon, below.', transfer: 'International transfer: Railway Corp. is established in the United States — any access from the United States is framed by the European Commission\'s Standard Contractual Clauses (SCCs).', href: 'https://railway.app/legal/privacy', linkLabel: 'Railway Privacy Policy' },
       { name: 'Neon, Inc.', tag: 'Database', desc: 'Managed PostgreSQL database storing application data (accounts, conversations, contacts, message history). The data is hosted in the European Union (Frankfurt region, Germany).', transfer: 'Location: European Union — no transfer outside the EU for the main database.', href: 'https://neon.tech/privacy-policy', linkLabel: 'Neon Privacy Policy' },
       { name: 'Upstash, Inc.', tag: 'Cache / queue', desc: 'Ephemeral cache and message queue (Redis) speeding up conversation processing. Data is kept there only transiently, for the duration of processing.', transfer: 'International transfer: outside the European Union — framed by Standard Contractual Clauses (SCCs).', href: 'https://upstash.com/trust/privacy.pdf', linkLabel: 'Upstash Privacy Policy' },
       { name: 'Groq, Inc.', tag: 'AI — Aevia Inbox', desc: 'Language-model inference for the automatic replies of Aevia Inbox agents (processing of incoming message text). Data sent to the Groq API is not used to train models.', transfer: 'International transfer: United States — framed by Standard Contractual Clauses (SCCs).', href: 'https://groq.com/privacy-policy/', linkLabel: 'Groq Privacy Policy' },
@@ -623,7 +689,7 @@ const en: PrivacyContent = {
 };
 
 const es: PrivacyContent = {
-  lastUpdated: 'Última actualización: 13 de diciembre de 2026',
+  lastUpdated: 'Última actualización: 14 de diciembre de 2026',
   title: 'Política de Privacidad',
   intro:
     'La presente Política de Privacidad describe cómo Aevia recopila, utiliza, conserva y protege sus datos personales de conformidad con el Reglamento General de Protección de Datos (RGPD — Reglamento UE 2016/679) y la ley francesa de Protección de Datos.',
@@ -747,12 +813,37 @@ const es: PrivacyContent = {
     },
     h313: "3.13 Amazon y Mercado Libre",
     marketplaces: {
-      intro: "Si conecta su cuenta de vendedor de Amazon (Selling Partner API) o de Mercado Libre, Aevia lee, con su autorización, los datos necesarios para responder a sus compradores:",
-      dataItems: [
-        "Datos del vendedor: identificador de la cuenta de vendedor, marketplace, publicaciones, precios e inventario",
-        "Datos de pedidos y compradores: número, artículos, importe y estado de los pedidos, nombre del comprador cuando la plataforma lo proporciona, y los mensajes que sus compradores le envían",
-      ],
-      use: "Estos datos sirven únicamente para responder a las preguntas de sus compradores y hacer el seguimiento de sus pedidos. Nunca se utilizan con fines de marketing o publicidad, ni para dirigirse a los clientes de Amazon o de Mercado Libre, ni se agregan entre vendedores: los datos de cada vendedor permanecen aislados en su propia cuenta de Aevia. Cuando el agente responde automáticamente, se apoya en los proveedores de IA del punto 3.10.",
+      intro: "Estas dos integraciones son opcionales, independientes entre sí y están en preparación: las aplicaciones aún no se han presentado a Amazon ni a Mercado Libre. Lo que sigue describe lo que lee el código de Aevia cuando un vendedor las conecta.",
+      amazon: {
+        titre: "Amazon (Selling Partner API)",
+        intro: "Si conecta su cuenta de vendedor de Amazon, Aevia lee, con su autorización:",
+        dataItems: [
+          "Su catálogo: SKU, título, precio de la oferta y el stock que envía usted mismo (el stock confiado a Amazon, FBA, no se lee)",
+          "Sus pedidos de los últimos 30 días: número, fecha, estado, artículos, cantidades e importes",
+        ],
+        points: [
+          "Ningún dato personal del comprador: Aevia no solicita acceso a los datos personales restringidos de Amazon. No se leen ni el nombre, ni la dirección, ni el teléfono, ni el correo del comprador.",
+          "Ningún mensaje del comprador por la API: Amazon no permite leerlos. Si reenvía desde Seller Central los mensajes de sus compradores al buzón de correo conectado a Aevia, llegan allí como correos (texto del mensaje y dirección de reenvío de Amazon) y se conservan como los demás correos de ese buzón.",
+          "Ninguna respuesta automática: el agente de IA de Aevia nunca responde solo a un mensaje de Amazon; responde usted. Antes de enviar algo al reenvío de Amazon se eliminan los enlaces externos, las direcciones de correo y los números de teléfono, como exigen las normas de Amazon.",
+          "Estos datos sirven únicamente para mostrar su catálogo y sus pedidos en Aevia. Nunca se utilizan con fines de marketing o publicidad, ni para dirigirse a los clientes de Amazon, ni se agregan entre vendedores: los datos de cada vendedor permanecen aislados en su propia cuenta de Aevia.",
+        ],
+      },
+      mercadoLibre: {
+        titre: "Mercado Libre",
+        intro: "Si conecta su cuenta de vendedor de Mercado Libre, Aevia lee, con su autorización:",
+        dataItems: [
+          "Sus publicaciones: título, precio, moneda, stock disponible, condición y condiciones de envío",
+          "Las preguntas hechas en sus publicaciones antes de la compra: texto, fecha e identificador numérico del comprador en Mercado Libre",
+          "Los mensajes de posventa intercambiados con el comprador en el hilo de la venta, y su identificador numérico",
+          "Sus pedidos de los últimos 30 días: número, fecha, estado, artículos, cantidades e importes",
+          "Los reclamos abiertos por un comprador: motivo, etapa y estado",
+        ],
+        points: [
+          "Aevia no lee ni el nombre, ni la dirección, ni el teléfono, ni el correo del comprador: solo se le conoce por su identificador numérico en Mercado Libre.",
+          "Respuestas de la IA desactivadas por defecto. Si las activa, el agente responde a las preguntas y mensajes a partir de la información de su publicación leída en el momento de la pregunta, con los proveedores de IA del punto 3.10. Los reclamos, reembolsos y devoluciones se transmiten siempre a una persona: el agente nunca los responde.",
+          "Estos datos sirven únicamente para responder a sus compradores y hacer el seguimiento de sus pedidos. Nunca se utilizan con fines de marketing o publicidad, ni para dirigirse a los clientes de Mercado Libre, ni se agregan entre vendedores: los datos de cada vendedor permanecen aislados en su propia cuenta de Aevia.",
+        ],
+      },
       sharing: "Comunicación: solo a los encargados del tratamiento necesarios para el servicio (alojamiento, base de datos, proveedor de IA), enumerados en el punto 3.10 y en la sección 6 y vinculados por contrato. Ninguna venta, ningún otro destinatario.",
       deletion: "Supresión: los datos de los compradores se conservan en su cuenta de Aevia mientras utilice la integración. Usted, o cualquier comprador afectado, puede solicitar su supresión en cualquier momento en privacy@aevia.services; la realizamos en el plazo indicado en la sección 8.",
     },
@@ -797,7 +888,7 @@ const es: PrivacyContent = {
     processors: [
       { name: 'Stripe, Inc.', tag: 'Pagos', desc: 'Tratamiento de todos los pagos con tarjeta y gestión de las suscripciones recurrentes. Stripe cuenta con la certificación PCI DSS de nivel 1.', transfer: 'Transferencia internacional: Estados Unidos — Stripe se adhiere a las Cláusulas Contractuales Tipo (CCT) de la Comisión Europea.', href: 'https://stripe.com/privacy', linkLabel: 'Política de privacidad de Stripe' },
       { name: 'Anthropic, PBC', tag: 'IA — Launch e Inbox', desc: 'Tratamiento de los datos del formulario de creación para la generación de contenido web mediante la API Claude (Aevia Launch). En Aevia Inbox, la API Claude también analiza determinados mensajes entrantes (filtrado de seguridad y asistencia a las respuestas). Los datos enviados a la API de Anthropic no se utilizan para entrenar los modelos (conforme a nuestro acuerdo de API comercial).', transfer: 'Transferencia internacional: Estados Unidos — Anthropic está sujeto a las CCT y garantías equivalentes.', href: 'https://www.anthropic.com/privacy', linkLabel: 'Política de privacidad de Anthropic' },
-      { name: 'Railway Corp.', tag: 'Alojamiento back-end', desc: 'Alojamiento de los servidores back-end (API NestJS, servicio de voz, API de Aevia Security), ejecución de los tratamientos de la aplicación y de las tareas programadas. La infraestructura de cálculo se encuentra en la Unión Europea, en los Países Bajos (región europe-west4 de Google Cloud, operada a través de Railway).', transfer: 'Transferencia internacional: Railway Corp. está establecida en Estados Unidos — todo acceso desde Estados Unidos está enmarcado por las Cláusulas Contractuales Tipo (CCT) de la Comisión Europea.', href: 'https://railway.app/legal/privacy', linkLabel: 'Política de privacidad de Railway' },
+      { name: 'Railway Corp.', tag: 'Alojamiento back-end', desc: 'Alojamiento de los servidores back-end (API NestJS, servicio de voz, API de Aevia Security), ejecución de los tratamientos de la aplicación y de las tareas programadas. La infraestructura de cálculo se encuentra en la Unión Europea, en los Países Bajos (región europe-west4 de Railway, centro de datos de Ámsterdam). La base de datos de Aevia Security (PostgreSQL) también se aloja allí; la de Aevia Inbox está en Neon, más abajo.', transfer: 'Transferencia internacional: Railway Corp. está establecida en Estados Unidos — todo acceso desde Estados Unidos está enmarcado por las Cláusulas Contractuales Tipo (CCT) de la Comisión Europea.', href: 'https://railway.app/legal/privacy', linkLabel: 'Política de privacidad de Railway' },
       { name: 'Neon, Inc.', tag: 'Base de datos', desc: 'Base de datos PostgreSQL gestionada donde se almacenan los datos de la aplicación (cuentas, conversaciones, contactos, historial de mensajes). Los datos se alojan en la Unión Europea (región de Fráncfort, Alemania).', transfer: 'Ubicación: Unión Europea — sin transferencia fuera de la UE para la base de datos principal.', href: 'https://neon.tech/privacy-policy', linkLabel: 'Política de privacidad de Neon' },
       { name: 'Upstash, Inc.', tag: 'Caché / cola', desc: 'Caché y cola de mensajes efímera (Redis) que acelera el tratamiento de las conversaciones. Los datos solo se conservan de forma transitoria, durante el tratamiento.', transfer: 'Transferencia internacional: fuera de la Unión Europea — enmarcada por las Cláusulas Contractuales Tipo (CCT).', href: 'https://upstash.com/trust/privacy.pdf', linkLabel: 'Política de privacidad de Upstash' },
       { name: 'Groq, Inc.', tag: 'IA — Aevia Inbox', desc: 'Inferencia de modelos de lenguaje para las respuestas automáticas de los agentes de Aevia Inbox (tratamiento del texto de los mensajes recibidos). Los datos enviados a la API de Groq no se utilizan para entrenar modelos.', transfer: 'Transferencia internacional: Estados Unidos — enmarcada por las Cláusulas Contractuales Tipo (CCT).', href: 'https://groq.com/privacy-policy/', linkLabel: 'Política de privacidad de Groq' },
@@ -887,7 +978,7 @@ const es: PrivacyContent = {
 };
 
 const de: PrivacyContent = {
-  lastUpdated: 'Zuletzt aktualisiert: 13. Dezember 2026',
+  lastUpdated: 'Zuletzt aktualisiert: 14. Dezember 2026',
   title: 'Datenschutzerklärung',
   intro:
     'Diese Datenschutzerklärung beschreibt, wie Aevia Ihre personenbezogenen Daten gemäß der Datenschutz-Grundverordnung (DSGVO — Verordnung EU 2016/679) und dem französischen Datenschutzgesetz erhebt, verwendet, speichert und schützt.',
@@ -1011,12 +1102,37 @@ const de: PrivacyContent = {
     },
     h313: "3.13 Amazon und Mercado Libre",
     marketplaces: {
-      intro: "Wenn Sie Ihr Amazon-Verkäuferkonto (Selling Partner API) oder Ihr Mercado-Libre-Konto verbinden, liest Aevia mit Ihrer Erlaubnis die Daten, die zur Beantwortung Ihrer Käufer erforderlich sind:",
-      dataItems: [
-        "Verkäuferdaten: Kennung des Verkäuferkontos, Marktplatz, Angebote, Preise und Lagerbestände",
-        "Bestell- und Käuferdaten: Nummer, Artikel, Betrag und Status der Bestellungen, Name des Käufers, sofern die Plattform ihn bereitstellt, und die Nachrichten, die Ihre Käufer Ihnen senden",
-      ],
-      use: "Diese Daten dienen ausschließlich dazu, die Fragen Ihrer Käufer zu beantworten und ihre Bestellungen zu verfolgen. Sie werden niemals für Marketing oder Werbung verwendet, nicht zur gezielten Ansprache von Amazon- oder Mercado-Libre-Kunden genutzt und nicht verkäuferübergreifend zusammengeführt: Die Daten jedes Verkäufers bleiben in seinem eigenen Aevia-Konto getrennt. Antwortet der Agent automatisch, stützt er sich auf die KI-Anbieter aus Punkt 3.10.",
+      intro: "Beide Integrationen sind optional, voneinander unabhängig und in Vorbereitung: Die Apps wurden Amazon und Mercado Libre noch nicht zur Prüfung vorgelegt. Im Folgenden steht, was der Code von Aevia liest, wenn ein Verkäufer sie verbindet.",
+      amazon: {
+        titre: "Amazon (Selling Partner API)",
+        intro: "Wenn Sie Ihr Amazon-Verkäuferkonto verbinden, liest Aevia mit Ihrer Erlaubnis:",
+        dataItems: [
+          "Ihren Katalog: SKU, Titel, Angebotspreis und den Bestand, den Sie selbst versenden (bei Amazon eingelagerter Bestand, FBA, wird nicht gelesen)",
+          "Ihre Bestellungen der letzten 30 Tage: Nummer, Datum, Status, Artikel, Mengen und Beträge",
+        ],
+        points: [
+          "Keine personenbezogenen Käuferdaten: Aevia beantragt keinen Zugriff auf die eingeschränkten personenbezogenen Daten von Amazon. Name, Adresse, Telefonnummer und E-Mail-Adresse des Käufers werden nicht gelesen.",
+          "Keine Käufernachrichten über die API: Amazon bietet dafür keinen Lesezugriff. Wenn Sie die Nachrichten Ihrer Käufer in Seller Central an das mit Aevia verbundene E-Mail-Postfach weiterleiten, kommen sie dort als E-Mails an (Nachrichtentext und Weiterleitungsadresse von Amazon) und werden wie die übrigen E-Mails dieses Postfachs gespeichert.",
+          "Keine automatische Antwort: Der KI-Agent von Aevia beantwortet eine Nachricht von Amazon nie selbstständig, das tun Sie. Vor dem Versand an die Weiterleitung von Amazon werden externe Links, E-Mail-Adressen und Telefonnummern entfernt, wie es die Regeln von Amazon verlangen.",
+          "Diese Daten dienen ausschließlich dazu, Ihren Katalog und Ihre Bestellungen in Aevia anzuzeigen. Sie werden nie für Marketing oder Werbung verwendet, nicht zur gezielten Ansprache von Amazon-Kunden und nicht verkäuferübergreifend zusammengeführt: Die Daten jedes Verkäufers bleiben in seinem eigenen Aevia-Konto getrennt.",
+        ],
+      },
+      mercadoLibre: {
+        titre: "Mercado Libre",
+        intro: "Wenn Sie Ihr Mercado-Libre-Verkäuferkonto verbinden, liest Aevia mit Ihrer Erlaubnis:",
+        dataItems: [
+          "Ihre Angebote: Titel, Preis, Währung, verfügbarer Bestand, Zustand und Versandbedingungen",
+          "Fragen zu Ihren Angeboten vor dem Kauf: Text, Datum und numerische Mercado-Libre-Kennung des Käufers",
+          "Nachrichten nach dem Kauf, die im Verlauf des Verkaufs mit dem Käufer ausgetauscht werden, und seine numerische Kennung",
+          "Ihre Bestellungen der letzten 30 Tage: Nummer, Datum, Status, Artikel, Mengen und Beträge",
+          "Von einem Käufer eröffnete Reklamationen: Grund, Phase und Status",
+        ],
+        points: [
+          "Aevia liest weder Name noch Adresse, Telefonnummer oder E-Mail-Adresse des Käufers: Er ist nur über seine numerische Mercado-Libre-Kennung bekannt.",
+          "KI-Antworten sind standardmäßig ausgeschaltet. Wenn Sie sie einschalten, beantwortet der Agent Fragen und Nachrichten anhand der Angaben Ihres Angebots, die zum Zeitpunkt der Frage gelesen werden, mit den KI-Anbietern aus Punkt 3.10. Reklamationen, Erstattungen und Rücksendungen gehen immer an einen Menschen: Der Agent beantwortet sie nie.",
+          "Diese Daten dienen ausschließlich dazu, Ihren Käufern zu antworten und ihre Bestellungen zu verfolgen. Sie werden nie für Marketing oder Werbung verwendet, nicht zur gezielten Ansprache von Mercado-Libre-Kunden und nicht verkäuferübergreifend zusammengeführt: Die Daten jedes Verkäufers bleiben in seinem eigenen Aevia-Konto getrennt.",
+        ],
+      },
       sharing: "Weitergabe: nur an die für den Dienst erforderlichen Auftragsverarbeiter (Hosting, Datenbank, KI-Anbieter), aufgeführt in Punkt 3.10 und Abschnitt 6 und vertraglich gebunden. Kein Verkauf, keine weiteren Empfänger.",
       deletion: "Löschung: Käuferdaten werden in Ihrem Aevia-Konto aufbewahrt, solange Sie die Integration nutzen. Sie oder jeder betroffene Käufer können ihre Löschung jederzeit unter privacy@aevia.services beantragen; wir führen sie innerhalb der in Abschnitt 8 genannten Frist durch.",
     },
@@ -1061,7 +1177,7 @@ const de: PrivacyContent = {
     processors: [
       { name: 'Stripe, Inc.', tag: 'Zahlungen', desc: 'Verarbeitung aller Kartenzahlungen und Verwaltung der wiederkehrenden Abonnements. Stripe ist nach PCI DSS Level 1 zertifiziert.', transfer: 'Internationale Übermittlung: USA — Stripe hält sich an die Standardvertragsklauseln (SVK) der Europäischen Kommission.', href: 'https://stripe.com/privacy', linkLabel: 'Datenschutzerklärung von Stripe' },
       { name: 'Anthropic, PBC', tag: 'KI — Launch & Inbox', desc: 'Verarbeitung der Daten des Erstellungsformulars zur Generierung von Webinhalten über die Claude-API (Aevia Launch). In Aevia Inbox analysiert die Claude-API zudem bestimmte eingehende Nachrichten (Sicherheitsfilterung und Antwortunterstützung). An die Anthropic-API übermittelte Daten werden nicht zum Training der Modelle verwendet (gemäß unserem kommerziellen API-Vertrag).', transfer: 'Internationale Übermittlung: USA — Anthropic unterliegt den SVK und gleichwertigen Garantien.', href: 'https://www.anthropic.com/privacy', linkLabel: 'Datenschutzerklärung von Anthropic' },
-      { name: 'Railway Corp.', tag: 'Back-end-Hosting', desc: 'Hosting der Back-end-Server (NestJS-API, Sprachdienst, API von Aevia Security), Ausführung der Anwendungsverarbeitung und der geplanten Aufgaben. Die Recheninfrastruktur befindet sich in der Europäischen Union, in den Niederlanden (Google-Cloud-Region europe-west4, betrieben über Railway).', transfer: 'Internationale Übermittlung: Railway Corp. hat ihren Sitz in den USA — jeder Zugriff aus den USA ist durch die Standardvertragsklauseln (SVK) der Europäischen Kommission abgesichert.', href: 'https://railway.app/legal/privacy', linkLabel: 'Datenschutzerklärung von Railway' },
+      { name: 'Railway Corp.', tag: 'Back-end-Hosting', desc: 'Hosting der Back-end-Server (NestJS-API, Sprachdienst, API von Aevia Security), Ausführung der Anwendungsverarbeitung und der geplanten Aufgaben. Die Recheninfrastruktur befindet sich in der Europäischen Union, in den Niederlanden (Railway-Region europe-west4, Rechenzentrum Amsterdam). Dort liegt auch die Datenbank von Aevia Security (PostgreSQL); die Datenbank von Aevia Inbox liegt bei Neon, siehe unten.', transfer: 'Internationale Übermittlung: Railway Corp. hat ihren Sitz in den USA — jeder Zugriff aus den USA ist durch die Standardvertragsklauseln (SVK) der Europäischen Kommission abgesichert.', href: 'https://railway.app/legal/privacy', linkLabel: 'Datenschutzerklärung von Railway' },
       { name: 'Neon, Inc.', tag: 'Datenbank', desc: 'Verwaltete PostgreSQL-Datenbank, in der die Anwendungsdaten (Konten, Konversationen, Kontakte, Nachrichtenverlauf) gespeichert werden. Die Daten werden in der Europäischen Union (Region Frankfurt, Deutschland) gehostet.', transfer: 'Standort: Europäische Union — keine Übermittlung außerhalb der EU für die Hauptdatenbank.', href: 'https://neon.tech/privacy-policy', linkLabel: 'Datenschutzerklärung von Neon' },
       { name: 'Upstash, Inc.', tag: 'Cache / Warteschlange', desc: 'Flüchtiger Cache und Nachrichtenwarteschlange (Redis) zur Beschleunigung der Konversationsverarbeitung. Die Daten werden dort nur vorübergehend, für die Dauer der Verarbeitung, gespeichert.', transfer: 'Internationale Übermittlung: außerhalb der Europäischen Union — abgesichert durch Standardvertragsklauseln (SVK).', href: 'https://upstash.com/trust/privacy.pdf', linkLabel: 'Datenschutzerklärung von Upstash' },
       { name: 'Groq, Inc.', tag: 'KI — Aevia Inbox', desc: 'Sprachmodell-Inferenz für die automatischen Antworten der Aevia-Inbox-Agenten (Verarbeitung des Textes eingehender Nachrichten). An die Groq-API gesendete Daten werden nicht zum Training von Modellen verwendet.', transfer: 'Internationale Übermittlung: USA — abgesichert durch Standardvertragsklauseln (SVK).', href: 'https://groq.com/privacy-policy/', linkLabel: 'Datenschutzerklärung von Groq' },
@@ -1151,7 +1267,7 @@ const de: PrivacyContent = {
 };
 
 const pt: PrivacyContent = {
-  lastUpdated: 'Última atualização: 13 de dezembro de 2026',
+  lastUpdated: 'Última atualização: 14 de dezembro de 2026',
   title: 'Política de Privacidade',
   intro:
     'A presente Política de Privacidade descreve como a Aevia recolhe, utiliza, conserva e protege os seus dados pessoais em conformidade com o Regulamento Geral sobre a Proteção de Dados (RGPD — Regulamento UE 2016/679) e a lei francesa de Proteção de Dados.',
@@ -1275,12 +1391,37 @@ const pt: PrivacyContent = {
     },
     h313: "3.13 Amazon e Mercado Libre",
     marketplaces: {
-      intro: "Se ligar a sua conta de vendedor Amazon (Selling Partner API) ou Mercado Libre, a Aevia lê, com a sua autorização, os dados necessários para responder aos seus compradores:",
-      dataItems: [
-        "Dados do vendedor: identificador da conta de vendedor, marketplace, anúncios, preços e stocks",
-        "Dados de encomendas e de compradores: número, artigos, montante e estado das encomendas, nome do comprador quando a plataforma o fornece, e as mensagens que os seus compradores lhe enviam",
-      ],
-      use: "Estes dados servem apenas para responder às perguntas dos seus compradores e acompanhar as encomendas. Nunca são utilizados para fins de marketing ou publicidade, nem para visar os clientes da Amazon ou do Mercado Libre, nem agregados entre vendedores: os dados de cada vendedor ficam isolados na sua própria conta Aevia. Quando o agente responde automaticamente, recorre aos fornecedores de IA do ponto 3.10.",
+      intro: "Essas duas integrações são opcionais, independentes uma da outra e estão em preparação: os aplicativos ainda não foram enviados à Amazon nem ao Mercado Libre. O que segue descreve o que o código da Aevia lê quando um vendedor as conecta.",
+      amazon: {
+        titre: "Amazon (Selling Partner API)",
+        intro: "Se você conectar sua conta de vendedor Amazon, a Aevia lê, com a sua autorização:",
+        dataItems: [
+          "Seu catálogo: SKU, título, preço da oferta e o estoque que você mesmo envia (o estoque confiado à Amazon, FBA, não é lido)",
+          "Seus pedidos dos últimos 30 dias: número, data, status, itens, quantidades e valores",
+        ],
+        points: [
+          "Nenhum dado pessoal do comprador: a Aevia não pede acesso aos dados pessoais restritos da Amazon. Nome, endereço, telefone e e-mail do comprador não são lidos.",
+          "Nenhuma mensagem do comprador pela API: a Amazon não permite lê-las. Se você encaminhar, a partir do Seller Central, as mensagens dos seus compradores para a caixa de e-mail conectada à Aevia, elas chegam como e-mails (texto da mensagem e endereço de retransmissão da Amazon) e são guardadas como os outros e-mails dessa caixa.",
+          "Nenhuma resposta automática: o agente de IA da Aevia nunca responde sozinho a uma mensagem vinda da Amazon; quem responde é você. Antes do envio para a retransmissão da Amazon, links externos, endereços de e-mail e números de telefone são retirados, como exigem as regras da Amazon.",
+          "Esses dados servem apenas para mostrar seu catálogo e seus pedidos na Aevia. Nunca são usados para marketing ou publicidade, nem para segmentar os clientes da Amazon, nem agregados entre vendedores: os dados de cada vendedor ficam isolados na própria conta Aevia.",
+        ],
+      },
+      mercadoLibre: {
+        titre: "Mercado Libre",
+        intro: "Se você conectar sua conta de vendedor Mercado Libre, a Aevia lê, com a sua autorização:",
+        dataItems: [
+          "Seus anúncios: título, preço, moeda, estoque disponível, condição e condições de envio",
+          "As perguntas feitas nos seus anúncios antes da compra: texto, data e identificador numérico do comprador no Mercado Libre",
+          "As mensagens de pós-venda trocadas com o comprador no fio da venda, e seu identificador numérico",
+          "Seus pedidos dos últimos 30 dias: número, data, status, itens, quantidades e valores",
+          "As reclamações abertas por um comprador: motivo, etapa e status",
+        ],
+        points: [
+          "A Aevia não lê nome, endereço, telefone nem e-mail do comprador: ele só é conhecido pelo identificador numérico no Mercado Libre.",
+          "Respostas da IA desativadas por padrão. Se você as ativar, o agente responde às perguntas e mensagens a partir das informações do seu anúncio lidas no momento da pergunta, com os provedores de IA do item 3.10. Reclamações, reembolsos e devoluções são sempre transmitidos a uma pessoa: o agente nunca responde a elas.",
+          "Esses dados servem apenas para responder aos seus compradores e acompanhar os pedidos. Nunca são usados para marketing ou publicidade, nem para segmentar os clientes do Mercado Libre, nem agregados entre vendedores: os dados de cada vendedor ficam isolados na própria conta Aevia.",
+        ],
+      },
       sharing: "Partilha: apenas com os subcontratantes necessários ao serviço (alojamento, base de dados, fornecedor de IA), indicados no ponto 3.10 e na secção 6 e vinculados por contrato. Nenhuma venda, nenhum outro destinatário.",
       deletion: "Eliminação: os dados dos compradores são conservados na sua conta Aevia enquanto utilizar a integração. O vendedor, ou qualquer comprador em causa, pode pedir a sua eliminação a qualquer momento através de privacy@aevia.services; efetuamo-la no prazo indicado na secção 8.",
     },
@@ -1325,7 +1466,7 @@ const pt: PrivacyContent = {
     processors: [
       { name: 'Stripe, Inc.', tag: 'Pagamentos', desc: 'Tratamento de todos os pagamentos com cartão e gestão das assinaturas recorrentes. A Stripe possui a certificação PCI DSS de nível 1.', transfer: 'Transferência internacional: Estados Unidos — a Stripe adere às Cláusulas Contratuais-Tipo (CCT) da Comissão Europeia.', href: 'https://stripe.com/privacy', linkLabel: 'Política de privacidade da Stripe' },
       { name: 'Anthropic, PBC', tag: 'IA — Launch e Inbox', desc: 'Tratamento dos dados do formulário de criação para a geração de conteúdo web através da API Claude (Aevia Launch). No Aevia Inbox, a API Claude também analisa determinadas mensagens recebidas (filtragem de segurança e assistência às respostas). Os dados enviados para a API da Anthropic não são utilizados para treinar os modelos (em conformidade com o nosso acordo de API comercial).', transfer: 'Transferência internacional: Estados Unidos — a Anthropic está sujeita às CCT e a garantias equivalentes.', href: 'https://www.anthropic.com/privacy', linkLabel: 'Política de privacidade da Anthropic' },
-      { name: 'Railway Corp.', tag: 'Alojamento back-end', desc: 'Alojamento dos servidores back-end (API NestJS, serviço de voz, API do Aevia Security), execução dos tratamentos da aplicação e das tarefas agendadas. A infraestrutura de cálculo está localizada na União Europeia, nos Países Baixos (região europe-west4 do Google Cloud, operada através da Railway).', transfer: 'Transferência internacional: a Railway Corp. está estabelecida nos Estados Unidos — qualquer acesso a partir dos Estados Unidos é enquadrado pelas Cláusulas Contratuais-Tipo (CCT) da Comissão Europeia.', href: 'https://railway.app/legal/privacy', linkLabel: 'Política de privacidade da Railway' },
+      { name: 'Railway Corp.', tag: 'Alojamento back-end', desc: 'Alojamento dos servidores back-end (API NestJS, serviço de voz, API do Aevia Security), execução dos tratamentos da aplicação e das tarefas agendadas. A infraestrutura de cálculo está localizada na União Europeia, nos Países Baixos (região europe-west4 da Railway, centro de dados de Amsterdã). O banco de dados do Aevia Security (PostgreSQL) também fica lá; o do Aevia Inbox fica na Neon, abaixo.', transfer: 'Transferência internacional: a Railway Corp. está estabelecida nos Estados Unidos — qualquer acesso a partir dos Estados Unidos é enquadrado pelas Cláusulas Contratuais-Tipo (CCT) da Comissão Europeia.', href: 'https://railway.app/legal/privacy', linkLabel: 'Política de privacidade da Railway' },
       { name: 'Neon, Inc.', tag: 'Base de dados', desc: 'Base de dados PostgreSQL gerida onde são armazenados os dados da aplicação (contas, conversas, contactos, histórico de mensagens). Os dados são alojados na União Europeia (região de Frankfurt, Alemanha).', transfer: 'Localização: União Europeia — sem transferência para fora da UE para a base de dados principal.', href: 'https://neon.tech/privacy-policy', linkLabel: 'Política de privacidade da Neon' },
       { name: 'Upstash, Inc.', tag: 'Cache / fila', desc: 'Cache e fila de mensagens efémera (Redis) que acelera o tratamento das conversas. Os dados são conservados apenas de forma transitória, durante o tratamento.', transfer: 'Transferência internacional: fora da União Europeia — enquadrada pelas Cláusulas Contratuais-Tipo (CCT).', href: 'https://upstash.com/trust/privacy.pdf', linkLabel: 'Política de privacidade da Upstash' },
       { name: 'Groq, Inc.', tag: 'IA — Aevia Inbox', desc: 'Inferência de modelos de linguagem para as respostas automáticas dos agentes do Aevia Inbox (tratamento do texto das mensagens recebidas). Os dados enviados para a API da Groq não são utilizados para treinar modelos.', transfer: 'Transferência internacional: Estados Unidos — enquadrada pelas Cláusulas Contratuais-Tipo (CCT).', href: 'https://groq.com/privacy-policy/', linkLabel: 'Política de privacidade da Groq' },
