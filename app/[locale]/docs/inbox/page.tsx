@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogLocale } from "@/lib/og-locale";
 
 // Titre et description propres à cette page : sans ce bloc elle héritait
 // du titre du layout racine, et sept pages du Hub partageaient le même
@@ -39,6 +40,7 @@ export async function generateMetadata({
       description:
         "Comment Aevia Inbox centralise WhatsApp, Instagram, email et appels dans une seule boîte, et y répond avec des agents IA spécialisés. Architecture, canaux, limites.",
       url: canonique,
+      locale: ogLocale("fr"),
       images: ["/og.png"],
     },
   };
@@ -96,7 +98,7 @@ export default function DocsInboxPage() {
           L&apos;agent vocal ne se contente pas de discuter : il vérifie les disponibilités, propose
           des créneaux alternatifs si le créneau demandé est complet, et va jusqu&apos;à la prise de
           rendez-vous ou de commande. Pour la restauration, il peut pousser une commande vocale
-          directement vers le système de caisse (POS) du restaurant via l&apos;intégration HubRise ;
+          directement vers le système de caisse (POS) du restaurant via l&apos;intégration HubRise (connecteur en cours de validation par HubRise) ;
           si le POS n&apos;est pas joignable, la commande est enregistrée localement pour ne rien
           perdre.
         </p>

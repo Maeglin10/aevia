@@ -93,6 +93,12 @@ export interface VsCopy {
 
   sourcesNote: string;
   lastVerified: string;
+  /**
+   * Date ISO à laquelle les prix et faits du concurrent ont été relevés sur
+   * ses propres pages, sources citées dans `sourcesNote`. Hors français, une
+   * version n'est indexable QUE si ce champ existe (voir `languesIndexablesVs`).
+   */
+  prixVerifiesLe?: string;
 
   ctaTitle: string;
   ctaBody: string;
@@ -182,7 +188,7 @@ export const VS_PAGES: VsEntry[] = [
     accentTo: "to-inbox-dark",
     copy: {
       fr: {
-        metaTitle: "Aevia vs Intercom — comparatif honnête (canaux, IA, prix 2026) | Aevia",
+        metaTitle: "Aevia vs Intercom — comparatif canaux, IA et prix 2026",
         metaDescription:
           "Intercom ou Aevia Inbox pour votre support client ? Comparatif factuel : canaux, agent IA (Fin vs agents Aevia), voix, tarifs vérifiés en juillet 2026.",
         badge: "Comparatif · Aevia vs Intercom",
@@ -207,7 +213,7 @@ export const VS_PAGES: VsEntry[] = [
         tableRows: [
           { label: "Canaux", aevia: INBOX_CANAUX, competitor: "Live chat, email, in-app inclus ; SMS, WhatsApp, téléphone en add-on à l'usage" },
           { label: "Agent IA", aevia: "Agents autonomes par rôle (accueil, qualification, closing) sur tous les canaux, inclus dans l'abonnement", competitor: "Fin AI Agent — agent de résolution autonome mature, facturé séparément 0,99 $ par résolution" },
-          { label: "Voix / téléphone IA", aevia: "Agent vocal natif en production : disponibilité en temps réel, prise de réservation avec sync calendrier, commande envoyée au POS (HubRise)", competitor: "Fin Voice existe mais est réservé aux clients accompagnés par l'équipe commerciale Intercom — pas de self-service au moment de la vérification" },
+          { label: "Voix / téléphone IA", aevia: "Agent vocal natif en production : disponibilité en temps réel, prise de réservation avec sync calendrier, commande envoyée au POS (HubRise, connecteur en cours de validation par HubRise)", competitor: "Fin Voice existe mais est réservé aux clients accompagnés par l'équipe commerciale Intercom — pas de self-service au moment de la vérification" },
           { label: "Tarif d'entrée", aevia: INBOX_TARIF_ENTREE, competitor: "À partir d'environ 29-39 $/siège/mois (Essential) + 0,99 $ par résolution Fin, en plus" },
           { label: "Complexité de mise en place", aevia: "Compte unique, pas de gestion de sièges par rôle, workflows métiers préconfigurés", competitor: "Système de ticketing complet à paramétrer (routing, inboxes d'équipe, automatisations) — pensé pour un onboarding accompagné" },
         ],
@@ -252,7 +258,7 @@ export const VS_PAGES: VsEntry[] = [
         ctaButton: "Discuter de votre besoin",
       },
       en: {
-        metaTitle: "Aevia vs Intercom — an honest comparison (channels, AI, 2026 pricing) | Aevia",
+        metaTitle: "Aevia vs Intercom — channels, AI and 2026 pricing compared",
         metaDescription:
           "Intercom or Aevia Inbox for customer support? A factual comparison of channels, AI agents (Fin vs Aevia's agents), voice and pricing checked in July 2026.",
         badge: "Comparison · Aevia vs Intercom",
@@ -277,7 +283,7 @@ export const VS_PAGES: VsEntry[] = [
         tableRows: [
           { label: "Channels", aevia: INBOX_CANAUX_EN, competitor: "Live chat, email and in-app included; SMS, WhatsApp and phone as usage-based add-ons" },
           { label: "AI agent", aevia: "Role-based autonomous agents (front desk, qualification, closing) across every channel, included in the subscription", competitor: "Fin AI Agent — a mature autonomous resolution agent, billed separately at $0.99 per resolution" },
-          { label: "AI voice / phone", aevia: "Native voice agent in production: real-time availability, bookings synced to your calendar, orders sent to your POS (HubRise)", competitor: "Fin Voice exists but is reserved for customers working with Intercom's sales team — no self-serve option at the time of checking" },
+          { label: "AI voice / phone", aevia: "Native voice agent in production: real-time availability, bookings synced to your calendar, orders sent to your POS (HubRise; connector being validated by HubRise)", competitor: "Fin Voice exists but is reserved for customers working with Intercom's sales team — no self-serve option at the time of checking" },
           { label: "Starting price", aevia: INBOX_TARIF_ENTREE_EN, competitor: "From roughly $29-39/seat/month (Essential), plus $0.99 per Fin resolution on top" },
           { label: "Setup complexity", aevia: "A single account, no per-role seat management, preconfigured business workflows", competitor: "A full ticketing system to configure (routing, team inboxes, automations) — designed for an assisted onboarding" },
         ],
@@ -332,7 +338,7 @@ export const VS_PAGES: VsEntry[] = [
     accentTo: "to-inbox-dark",
     copy: {
       fr: {
-        metaTitle: "Aevia vs Zendesk — comparatif honnête (canaux, IA, prix 2026) | Aevia",
+        metaTitle: "Aevia vs Zendesk — comparatif canaux, IA et prix 2026",
         metaDescription:
           "Zendesk ou Aevia Inbox ? Comparatif factuel des canaux, de l'agent IA, de la voix et des tarifs vérifiés en juillet 2026 — sans dénigrement.",
         badge: "Comparatif · Aevia vs Zendesk",
@@ -403,7 +409,7 @@ export const VS_PAGES: VsEntry[] = [
         ctaButton: "Discuter de votre besoin",
       },
       en: {
-        metaTitle: "Aevia vs Zendesk — an honest comparison (channels, AI, 2026 pricing) | Aevia",
+        metaTitle: "Aevia vs Zendesk — channels, AI and 2026 pricing compared",
         metaDescription:
           "Zendesk or Aevia Inbox? A factual comparison of channels, AI agents, voice and pricing checked in July 2026 — no mudslinging.",
         badge: "Comparison · Aevia vs Zendesk",
@@ -484,7 +490,7 @@ export const VS_PAGES: VsEntry[] = [
     accentTo: "to-inbox-dark",
     copy: {
       fr: {
-        metaTitle: "Aevia vs HubSpot Service Hub — comparatif honnête (prix 2026) | Aevia",
+        metaTitle: "Aevia vs HubSpot Service Hub — comparatif et prix 2026",
         metaDescription:
           "HubSpot Service Hub ou Aevia Inbox ? Comparatif factuel des canaux, de l'IA Breeze, de la voix et des tarifs vérifiés en juillet 2026.",
         badge: "Comparatif · Aevia vs HubSpot",
@@ -555,7 +561,7 @@ export const VS_PAGES: VsEntry[] = [
         ctaButton: "Discuter de votre besoin",
       },
       en: {
-        metaTitle: "Aevia vs HubSpot Service Hub — an honest comparison (2026 pricing) | Aevia",
+        metaTitle: "Aevia vs HubSpot Service Hub — 2026 pricing compared",
         metaDescription:
           "HubSpot Service Hub or Aevia Inbox? A factual comparison of channels, Breeze AI, voice and pricing checked in July 2026.",
         badge: "Comparison · Aevia vs HubSpot",
@@ -636,7 +642,7 @@ export const VS_PAGES: VsEntry[] = [
     accentTo: "to-inbox-dark",
     copy: {
       fr: {
-        metaTitle: "Aevia vs Manychat — comparatif honnête (canaux, IA, prix 2026) | Aevia",
+        metaTitle: "Aevia vs Manychat — comparatif canaux, IA et prix 2026",
         metaDescription:
           "Manychat ou Aevia Inbox ? Comparatif factuel : automatisation marketing vs agent IA support, canaux, voix, tarifs vérifiés en juillet 2026.",
         badge: "Comparatif · Aevia vs Manychat",
@@ -707,7 +713,7 @@ export const VS_PAGES: VsEntry[] = [
         ctaButton: "Discuter de votre besoin",
       },
       en: {
-        metaTitle: "Aevia vs Manychat — an honest comparison (channels, AI, 2026 pricing) | Aevia",
+        metaTitle: "Aevia vs Manychat — channels, AI and 2026 pricing compared",
         metaDescription:
           "Manychat or Aevia Inbox? A factual comparison: marketing automation vs an AI support agent, channels, voice and pricing checked in July 2026.",
         badge: "Comparison · Aevia vs Manychat",
@@ -788,7 +794,7 @@ export const VS_PAGES: VsEntry[] = [
     accentTo: "to-inbox-dark",
     copy: {
       fr: {
-        metaTitle: "Aevia vs Respond.io — comparatif honnête (canaux, IA, prix 2026) | Aevia",
+        metaTitle: "Aevia vs Respond.io — comparatif canaux, IA et prix 2026",
         metaDescription:
           "Respond.io ou Aevia Inbox ? Comparatif factuel des canaux, des agents IA (voix incluse), et des tarifs vérifiés en juillet 2026.",
         badge: "Comparatif · Aevia vs Respond.io",
@@ -859,7 +865,7 @@ export const VS_PAGES: VsEntry[] = [
         ctaButton: "Discuter de votre besoin",
       },
       en: {
-        metaTitle: "Aevia vs Respond.io — an honest comparison (channels, AI, 2026 pricing) | Aevia",
+        metaTitle: "Aevia vs Respond.io — channels, AI and 2026 pricing compared",
         metaDescription:
           "Respond.io or Aevia Inbox? A factual comparison of channels, AI agents (voice included) and pricing checked in July 2026.",
         badge: "Comparison · Aevia vs Respond.io",
@@ -949,7 +955,7 @@ export const VS_PAGES: VsEntry[] = [
     accentTo: "to-inbox-dark",
     copy: {
       fr: {
-        metaTitle: "Aevia vs Trengo — comparatif honnête (canaux, IA, voix, prix 2026) | Aevia",
+        metaTitle: "Aevia vs Trengo — comparatif canaux, IA, voix, prix 2026",
         metaDescription:
           "Trengo ou Aevia Inbox ? Comparatif factuel des canaux, de l'agent IA, de la voix et des tarifs vérifiés le 13 décembre 2026.",
         badge: "Comparatif · Aevia vs Trengo",
@@ -1014,13 +1020,14 @@ export const VS_PAGES: VsEntry[] = [
         sourcesNote:
           "Sources vérifiées le 13 décembre 2026 : trengo.com/pricing, trengo.com/products/ai-voice-agent, help.trengo.com (configurer un AI Agent pour la voix, article mis à jour le 10 novembre 2026)",
         lastVerified: "Vérifié le 13 décembre 2026",
+        prixVerifiesLe: "2026-12-13",
 
         ctaTitle: "Envie de voir Aevia Inbox en action ?",
         ctaBody: "On configure votre agent avec vos vrais canaux, votre agenda et vos process — pas une démo générique.",
         ctaButton: "Discuter de votre besoin",
       },
       en: {
-        metaTitle: "Aevia vs Trengo — an honest comparison (channels, AI, voice, 2026 pricing) | Aevia",
+        metaTitle: "Aevia vs Trengo — channels, AI, voice and 2026 pricing",
         metaDescription:
           "Trengo or Aevia Inbox? A factual comparison of channels, AI agent, voice and pricing checked on December 13, 2026.",
         badge: "Comparison · Aevia vs Trengo",
@@ -1085,6 +1092,7 @@ export const VS_PAGES: VsEntry[] = [
         sourcesNote:
           "Sources checked on December 13, 2026: trengo.com/pricing, trengo.com/products/ai-voice-agent, help.trengo.com (how to configure an AI Agent for voice, article updated November 10, 2026)",
         lastVerified: "Verified on December 13, 2026",
+        prixVerifiesLe: "2026-12-13",
 
         ctaTitle: "Want to see Aevia Inbox in action?",
         ctaBody: "We set up your agent with your real channels, your calendar and your processes — not a generic demo.",
@@ -1101,6 +1109,23 @@ export const VS_PAGES: VsEntry[] = [
 export function canoniqueVs(slug: string, locale: string, languesAvecTexte: string[]): string {
   const langue = languesAvecTexte.includes(locale) ? locale : "fr";
   return `https://aevia.services/${langue}/vs/${slug}`;
+}
+
+/*
+  Langues INDEXABLES d'un comparatif (revue Fable, points 7 et 15, 14/12/2026).
+
+  - Le français : les comparatifs d'origine, toujours indexables.
+  - Une autre langue seulement si elle a son propre texte ET des prix relevés
+    à une date écrite (`prixVerifiesLe`). Les versions anglaises ajoutées le
+    13/12 reprenaient les prix relevés en juillet 2026 : elles restent
+    lisibles mais en `noindex`, hors plan de site et hors hreflang, tant que
+    les prix n'ont pas été relevés à nouveau. Trengo, relevé le 13/12, l'est.
+  - Une langue sans texte (es, de, pt) sert le français en repli : `noindex`.
+*/
+export function languesIndexablesVs(entry: VsEntry): Locale[] {
+  return (Object.keys(entry.copy) as Locale[]).filter(
+    (l) => l === "fr" || Boolean(entry.copy[l]?.prixVerifiesLe)
+  );
 }
 
 export function getVsEntry(slug: string): VsEntry | undefined {

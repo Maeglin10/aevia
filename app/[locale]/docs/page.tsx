@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MessageSquare, Sparkles, Shield, ArrowRight } from "lucide-react";
+import { ogLocale } from "@/lib/og-locale";
 
 const BASE = "https://aevia.services";
 
@@ -39,6 +40,7 @@ export async function generateMetadata({
       description:
         "Ce qu'est Aevia : Aevia Inbox pour les messages et les appels, Aevia Launch pour le site web, Aevia Security pour l'audit.",
       url: canonique,
+      locale: ogLocale("fr"),
       images: ["/og.png"],
     },
   };

@@ -12,6 +12,13 @@
           de remboursement ; domaine, maintenance et options aux conditions
           de Launch ; ni cumulables ni convertibles en argent ;
       « dans la limite des places annoncées ».
+  - Arbitrage du 14/12/2026 (revue Fable, point 10) : rien dans le produit ne
+    porte l'offre (aucun code promo, aucun compteur de places). Parcours
+    UNIQUE = écrire ou appeler AVANT de souscrire ; un abonnement pris seul en
+    ligne n'y donne pas droit. Pas de `LimitedAvailability` dans le JSON-LD.
+    Le site offert = un site vitrine de niveau Launch Essentiel ; la
+    réservation en ligne relève de Launch Pro (lib/geo/faitsAevia.ts de
+    skylaunch) et n'est pas comprise.
   - Décision de Valentin du 2026-11-20 (mémoire
     project-decisions-paliers-prospection-2026-11-20) : 10 places par ville
     et par segment. Annonce publique pour les restaurants demandée le
@@ -73,7 +80,6 @@ export interface TexteOffre {
   commentTitre: string;
   comment: string[];
   boutonContact: string;
-  boutonTarifs: string;
   conditionsTitre: string;
   conditions: string[];
   cgvLien: string;
@@ -93,7 +99,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
   fr: {
     titreMeta: "Offre Commerce fondateur pour les restaurants — Aevia Inbox",
     descriptionMeta:
-      "Restaurants : 10 places par ville. Garantie 30 jours satisfait ou remboursé, au choix la mise en service offerte (100 €) ou un site Aevia Launch offert. Prix des formules inchangés, dès 79 €/mois.",
+      "Restaurants : 10 places par ville. 30 jours satisfait ou remboursé, mise en service (100 €) ou site Aevia Launch offert. Prix inchangés, dès 79 €/mois.",
     badge: "Offre Commerce fondateur · restaurants",
     h1: "Offre Commerce fondateur pour les restaurants",
     intro:
@@ -108,7 +114,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
       },
       {
         titre: "Un avantage au choix",
-        texte: "Vous choisissez à la souscription l'un des deux avantages ci-dessous. Un seul.",
+        texte: "Vous choisissez avec nous, avant de souscrire, l'un des deux avantages ci-dessous. Un seul.",
       },
     ],
     choixTitre: "Les deux avantages possibles",
@@ -121,7 +127,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
       {
         titre: "Un site Aevia Launch offert",
         texte:
-          "Un site professionnel pour votre restaurant, jusqu'à la formule Essentiel incluse (599 €), livré une fois la période de garantie de 30 jours écoulée sans demande de remboursement. Le nom de domaine, la maintenance (20 €/mois) et les options restent aux conditions d'Aevia Launch.",
+          "Un site vitrine pour votre restaurant, de niveau Aevia Launch Essentiel (599 €) : site complet, SEO local, formulaire de contact, certificat SSL. La réservation en ligne relève de la formule Launch Pro et n'est pas comprise. Livré une fois la période de garantie de 30 jours écoulée sans demande de remboursement. Le nom de domaine, la maintenance (20 €/mois) et les options restent aux conditions d'Aevia Launch.",
       },
     ],
     choixNote: "Les deux avantages ne se cumulent pas et ne s'échangent pas contre de l'argent.",
@@ -149,12 +155,12 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
     restoNote: "Tout est dans une seule boîte de réception, avec l'historique de chaque client.",
     commentTitre: "Comment en profiter",
     comment: [
-      "Écrivez-nous ou appelez le +33 7 43 75 19 80 en mentionnant « Commerce fondateur ».",
-      "Choisissez votre formule et votre avantage à la souscription.",
+      "Écrivez-nous ou appelez le +33 7 43 75 19 80 en mentionnant « Commerce fondateur », avant de souscrire.",
+      "Nous vérifions qu'une place est libre dans votre ville et convenons avec vous de la formule et de l'avantage.",
+      "Nous ouvrons votre compte avec l'avantage choisi. Un abonnement pris seul en ligne, sans nous avoir contactés, ne donne pas droit à l'offre.",
       "Nous configurons votre agent avec vos vrais horaires, votre carte et vos canaux.",
     ],
-    boutonContact: "Réserver une place",
-    boutonTarifs: "Voir les tarifs",
+    boutonContact: "Écrivez-nous",
     conditionsTitre: "Conditions",
     conditions: [
       "Offre réservée aux nouveaux clients d'Aevia Inbox, dans la limite des places annoncées.",
@@ -166,7 +172,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
     faq: [
       {
         q: "Qu'est-ce que l'offre Commerce fondateur d'Aevia ?",
-        a: "Une offre pour les premiers restaurants clients d'Aevia Inbox : garantie satisfait ou remboursé portée à 30 jours après le premier paiement, un avantage au choix (mise en service de 100 € offerte, ou site Aevia Launch offert jusqu'à la formule Essentiel). Limitée à 10 places par ville et par secteur.",
+        a: "Une offre pour les premiers restaurants clients d'Aevia Inbox : garantie satisfait ou remboursé portée à 30 jours après le premier paiement, un avantage au choix (mise en service de 100 € offerte, ou site vitrine Aevia Launch de niveau Essentiel offert, sans réservation en ligne). Limitée à 10 places par ville et par secteur.",
       },
       {
         q: "Les prix sont-ils différents avec cette offre ?",
@@ -174,7 +180,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
       },
       {
         q: "Peut-on avoir la mise en service offerte et le site offert ?",
-        a: "Non. Vous choisissez un seul des deux avantages à la souscription. Ils ne s'échangent pas contre de l'argent.",
+        a: "Non. Vous choisissez avec nous un seul des deux avantages, avant de souscrire. Ils ne s'échangent pas contre de l'argent.",
       },
       {
         q: "Comment se passe le remboursement ?",
@@ -186,7 +192,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
       },
       {
         q: "Aevia Inbox marche-t-il aussi pour une boutique en ligne ?",
-        a: "Oui. Le chat se pose sur votre site, et l'IA répond aussi sur WhatsApp, Instagram, Messenger et par e-mail. Avec une boutique Shopify, l'agent lit le suivi de commande, le stock et vos politiques ; la connexion Shopify fait partie de la formule Business.",
+        a: "Oui. Le chat se pose sur votre site, et l'IA répond aussi sur WhatsApp, Instagram, Messenger et par e-mail. Avec une boutique Shopify, la connexion se met en place avec vous au démarrage : l'agent donne alors le suivi d'une commande après vérification du numéro de commande et de l'e-mail ou du téléphone de la commande, et lit le stock et vos politiques. Une application Shopify App Store est en préparation.",
       },
     ],
     bandeauTitre: "Restaurants : l'offre Commerce fondateur est ouverte",
@@ -200,7 +206,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
   en: {
     titreMeta: "Founding Business offer for restaurants — Aevia Inbox",
     descriptionMeta:
-      "Restaurants: 10 places per city. 30-day money-back guarantee, your choice of free setup (€100) or a free Aevia Launch website. Plan prices unchanged, from €79/month.",
+      "Restaurants: 10 places per city. 30-day money-back guarantee, plus free setup (€100) or a free Aevia Launch website. Same prices, from €79/month.",
     badge: "Founding Business offer · restaurants",
     h1: "Founding Business offer for restaurants",
     intro:
@@ -215,7 +221,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
       },
       {
         titre: "One benefit of your choice",
-        texte: "When you subscribe, you pick one of the two benefits below. Only one.",
+        texte: "You pick one of the two benefits below with us, before you subscribe. Only one.",
       },
     ],
     choixTitre: "The two possible benefits",
@@ -228,7 +234,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
       {
         titre: "A free Aevia Launch website",
         texte:
-          "A professional website for your restaurant, up to and including the Essentiel plan (€599), delivered once the 30-day guarantee period has passed without a refund request. The domain name, maintenance (€20/month) and options remain on Aevia Launch terms.",
+          "A showcase website for your restaurant at the Aevia Launch Essentiel level (€599): full site, local SEO, contact form, SSL certificate. Online booking belongs to the Launch Pro plan and is not included. Delivered once the 30-day guarantee period has passed without a refund request. The domain name, maintenance (€20/month) and options remain on Aevia Launch terms.",
       },
     ],
     choixNote: "The two benefits cannot be combined and cannot be exchanged for cash.",
@@ -256,12 +262,12 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
     restoNote: "Everything sits in a single inbox, with each customer's history.",
     commentTitre: "How to claim it",
     comment: [
-      "Write to us or call +33 7 43 75 19 80 and mention “Founding Business”.",
-      "Choose your plan and your benefit when you subscribe.",
+      "Write to us or call +33 7 43 75 19 80 and mention “Founding Business”, before you subscribe.",
+      "We check that a place is free in your city and agree with you on the plan and the benefit.",
+      "We open your account with the benefit you chose. A subscription taken online on your own, without contacting us, does not qualify for the offer.",
       "We set up your agent with your real opening hours, menu and channels.",
     ],
-    boutonContact: "Book a place",
-    boutonTarifs: "See pricing",
+    boutonContact: "Write to us",
     conditionsTitre: "Terms",
     conditions: [
       "Offer reserved for new Aevia Inbox customers, within the announced number of places.",
@@ -273,7 +279,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
     faq: [
       {
         q: "What is Aevia's Founding Business offer?",
-        a: "An offer for the first restaurants that use Aevia Inbox: a money-back guarantee extended to 30 days after the first payment, one benefit of your choice (free €100 setup, or a free Aevia Launch website up to the Essentiel plan). Limited to 10 places per city and per line of business.",
+        a: "An offer for the first restaurants that use Aevia Inbox: a money-back guarantee extended to 30 days after the first payment, one benefit of your choice (free €100 setup, or a free Aevia Launch showcase website at the Essentiel level, without online booking). Limited to 10 places per city and per line of business.",
       },
       {
         q: "Are prices different with this offer?",
@@ -281,7 +287,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
       },
       {
         q: "Can I get both the free setup and the free website?",
-        a: "No. You choose one of the two benefits when you subscribe. They cannot be exchanged for cash.",
+        a: "No. You choose one of the two benefits with us, before you subscribe. They cannot be exchanged for cash.",
       },
       {
         q: "How does the refund work?",
@@ -293,7 +299,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
       },
       {
         q: "Does Aevia Inbox also work for an online store?",
-        a: "Yes. The chat goes on your website, and the AI also answers on WhatsApp, Instagram, Messenger and email. With a Shopify store, the agent reads order tracking, stock and your policies; the Shopify connection is part of the Business plan.",
+        a: "Yes. The chat goes on your website, and the AI also answers on WhatsApp, Instagram, Messenger and email. With a Shopify store, the connection is set up with you when you start: the agent then gives an order's tracking after checking the order number and the order's email or phone number, and reads stock and your policies. A Shopify App Store app is in preparation.",
       },
     ],
     bandeauTitre: "Restaurants: the Founding Business offer is open",
@@ -307,7 +313,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
   es: {
     titreMeta: "Oferta Comercio fundador para restaurantes — Aevia Inbox",
     descriptionMeta:
-      "Restaurantes: 10 plazas por ciudad. Garantía de devolución de 30 días, a elegir la puesta en marcha gratis (100 €) o una web Aevia Launch gratis. Precios de los planes sin cambios, desde 79 €/mes.",
+      "Restaurantes: 10 plazas por ciudad. 30 días de garantía, puesta en marcha (100 €) o web Aevia Launch gratis. Mismos precios, desde 79 €/mes.",
     badge: "Oferta Comercio fundador · restaurantes",
     h1: "Oferta Comercio fundador para restaurantes",
     intro:
@@ -322,7 +328,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
       },
       {
         titre: "Una ventaja a elegir",
-        texte: "Al contratar, eliges una de las dos ventajas siguientes. Solo una.",
+        texte: "Eliges con nosotros, antes de contratar, una de las dos ventajas siguientes. Solo una.",
       },
     ],
     choixTitre: "Las dos ventajas posibles",
@@ -335,7 +341,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
       {
         titre: "Una web Aevia Launch gratis",
         texte:
-          "Una web profesional para tu restaurante, hasta el plan Essentiel incluido (599 €), entregada una vez transcurridos los 30 días de garantía sin solicitud de reembolso. El dominio, el mantenimiento (20 €/mes) y las opciones siguen las condiciones de Aevia Launch.",
+          "Una web escaparate para tu restaurante, de nivel Aevia Launch Essentiel (599 €): web completa, SEO local, formulario de contacto, certificado SSL. Las reservas en línea corresponden al plan Launch Pro y no están incluidas. Entregada una vez transcurridos los 30 días de garantía sin solicitud de reembolso. El dominio, el mantenimiento (20 €/mes) y las opciones siguen las condiciones de Aevia Launch.",
       },
     ],
     choixNote: "Las dos ventajas no son acumulables ni canjeables por dinero.",
@@ -363,12 +369,12 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
     restoNote: "Todo está en una sola bandeja de entrada, con el historial de cada cliente.",
     commentTitre: "Cómo aprovecharla",
     comment: [
-      "Escríbenos o llama al +33 7 43 75 19 80 indicando «Comercio fundador».",
-      "Elige tu plan y tu ventaja al contratar.",
+      "Escríbenos o llama al +33 7 43 75 19 80 indicando «Comercio fundador», antes de contratar.",
+      "Comprobamos que queda una plaza libre en tu ciudad y acordamos contigo el plan y la ventaja.",
+      "Abrimos tu cuenta con la ventaja elegida. Una suscripción contratada por tu cuenta en línea, sin contactarnos, no da derecho a la oferta.",
       "Configuramos tu agente con tus horarios reales, tu carta y tus canales.",
     ],
-    boutonContact: "Reservar una plaza",
-    boutonTarifs: "Ver precios",
+    boutonContact: "Escríbenos",
     conditionsTitre: "Condiciones",
     conditions: [
       "Oferta reservada a nuevos clientes de Aevia Inbox, dentro del límite de plazas anunciadas.",
@@ -380,7 +386,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
     faq: [
       {
         q: "¿Qué es la oferta Comercio fundador de Aevia?",
-        a: "Una oferta para los primeros restaurantes clientes de Aevia Inbox: garantía de devolución ampliada a 30 días tras el primer pago, una ventaja a elegir (puesta en marcha de 100 € gratis, o una web Aevia Launch gratis hasta el plan Essentiel). Limitada a 10 plazas por ciudad y por sector.",
+        a: "Una oferta para los primeros restaurantes clientes de Aevia Inbox: garantía de devolución ampliada a 30 días tras el primer pago, una ventaja a elegir (puesta en marcha de 100 € gratis, o una web escaparate Aevia Launch de nivel Essentiel gratis, sin reservas en línea). Limitada a 10 plazas por ciudad y por sector.",
       },
       {
         q: "¿Cambian los precios con esta oferta?",
@@ -388,7 +394,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
       },
       {
         q: "¿Se pueden tener la puesta en marcha gratis y la web gratis?",
-        a: "No. Eliges una sola de las dos ventajas al contratar. No se canjean por dinero.",
+        a: "No. Eliges con nosotros una sola de las dos ventajas, antes de contratar. No se canjean por dinero.",
       },
       {
         q: "¿Cómo funciona el reembolso?",
@@ -400,7 +406,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
       },
       {
         q: "¿Aevia Inbox sirve también para una tienda online?",
-        a: "Sí. El chat se instala en tu web y la IA responde también en WhatsApp, Instagram, Messenger y por correo. Con una tienda Shopify, el agente consulta el seguimiento de pedidos, el stock y tus políticas; la conexión con Shopify forma parte del plan Business.",
+        a: "Sí. El chat se instala en tu web y la IA responde también en WhatsApp, Instagram, Messenger y por correo. Con una tienda Shopify, la conexión se configura contigo al empezar: el agente da entonces el seguimiento de un pedido tras comprobar el número de pedido y el correo o el teléfono del pedido, y consulta el stock y tus políticas. Una aplicación para la Shopify App Store está en preparación.",
       },
     ],
     bandeauTitre: "Restaurantes: la oferta Comercio fundador está abierta",
@@ -414,7 +420,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
   de: {
     titreMeta: "Gründerangebot für Restaurants — Aevia Inbox",
     descriptionMeta:
-      "Restaurants: 10 Plätze pro Stadt. 30 Tage Geld-zurück-Garantie, wahlweise kostenlose Einrichtung (100 €) oder eine kostenlose Aevia-Launch-Website. Tarifpreise unverändert, ab 79 €/Monat.",
+      "Restaurants: 10 Plätze pro Stadt. 30 Tage Geld-zurück-Garantie, Einrichtung (100 €) oder Aevia-Launch-Website gratis. Preise ab 79 €/Monat.",
     badge: "Gründerangebot · Restaurants",
     h1: "Gründerangebot für Restaurants",
     intro:
@@ -429,7 +435,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
       },
       {
         titre: "Ein Vorteil nach Wahl",
-        texte: "Beim Abschluss wählen Sie einen der beiden folgenden Vorteile. Nur einen.",
+        texte: "Sie wählen mit uns, vor dem Abschluss, einen der beiden folgenden Vorteile. Nur einen.",
       },
     ],
     choixTitre: "Die beiden möglichen Vorteile",
@@ -442,7 +448,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
       {
         titre: "Eine kostenlose Aevia-Launch-Website",
         texte:
-          "Eine professionelle Website für Ihr Restaurant, bis einschließlich Tarif Essentiel (599 €), geliefert nach Ablauf der 30-tägigen Garantiezeit ohne Erstattungsantrag. Domain, Wartung (20 €/Monat) und Optionen gelten zu den Bedingungen von Aevia Launch.",
+          "Eine Präsentationswebsite für Ihr Restaurant auf Niveau Aevia Launch Essentiel (599 €): vollständige Website, lokales SEO, Kontaktformular, SSL-Zertifikat. Online-Reservierungen gehören zum Tarif Launch Pro und sind nicht enthalten. Geliefert nach Ablauf der 30-tägigen Garantiezeit ohne Erstattungsantrag. Domain, Wartung (20 €/Monat) und Optionen gelten zu den Bedingungen von Aevia Launch.",
       },
     ],
     choixNote: "Die beiden Vorteile sind nicht kombinierbar und nicht in Geld umtauschbar.",
@@ -470,12 +476,12 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
     restoNote: "Alles liegt in einem einzigen Posteingang, mit dem Verlauf jedes Gastes.",
     commentTitre: "So nutzen Sie es",
     comment: [
-      "Schreiben Sie uns oder rufen Sie +33 7 43 75 19 80 an und nennen Sie „Gründerangebot“.",
-      "Wählen Sie beim Abschluss Ihren Tarif und Ihren Vorteil.",
+      "Schreiben Sie uns oder rufen Sie +33 7 43 75 19 80 an und nennen Sie „Gründerangebot“, bevor Sie abschließen.",
+      "Wir prüfen, ob in Ihrer Stadt noch ein Platz frei ist, und vereinbaren mit Ihnen Tarif und Vorteil.",
+      "Wir eröffnen Ihr Konto mit dem gewählten Vorteil. Ein allein online abgeschlossenes Abo ohne vorherigen Kontakt berechtigt nicht zum Angebot.",
       "Wir richten Ihren Agenten mit Ihren echten Öffnungszeiten, Ihrer Speisekarte und Ihren Kanälen ein.",
     ],
-    boutonContact: "Platz reservieren",
-    boutonTarifs: "Preise ansehen",
+    boutonContact: "Schreiben Sie uns",
     conditionsTitre: "Bedingungen",
     conditions: [
       "Angebot nur für Neukunden von Aevia Inbox, im Rahmen der angekündigten Plätze.",
@@ -487,7 +493,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
     faq: [
       {
         q: "Was ist das Gründerangebot von Aevia?",
-        a: "Ein Angebot für die ersten Restaurants, die Aevia Inbox nutzen: Geld-zurück-Garantie auf 30 Tage nach der ersten Zahlung verlängert, ein Vorteil nach Wahl (kostenlose Einrichtung im Wert von 100 € oder eine kostenlose Aevia-Launch-Website bis zum Tarif Essentiel). Begrenzt auf 10 Plätze pro Stadt und Branche.",
+        a: "Ein Angebot für die ersten Restaurants, die Aevia Inbox nutzen: Geld-zurück-Garantie auf 30 Tage nach der ersten Zahlung verlängert, ein Vorteil nach Wahl (kostenlose Einrichtung im Wert von 100 € oder eine kostenlose Aevia-Launch-Präsentationswebsite auf Niveau Essentiel, ohne Online-Reservierung). Begrenzt auf 10 Plätze pro Stadt und Branche.",
       },
       {
         q: "Sind die Preise mit diesem Angebot anders?",
@@ -495,7 +501,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
       },
       {
         q: "Kann man die kostenlose Einrichtung und die kostenlose Website bekommen?",
-        a: "Nein. Sie wählen beim Abschluss einen der beiden Vorteile. Sie sind nicht in Geld umtauschbar.",
+        a: "Nein. Sie wählen mit uns vor dem Abschluss einen der beiden Vorteile. Sie sind nicht in Geld umtauschbar.",
       },
       {
         q: "Wie läuft die Erstattung ab?",
@@ -507,7 +513,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
       },
       {
         q: "Funktioniert Aevia Inbox auch für einen Onlineshop?",
-        a: "Ja. Der Chat kommt auf Ihre Website, und die KI antwortet auch auf WhatsApp, Instagram, Messenger und per E-Mail. Mit einem Shopify-Shop liest der Agent Sendungsverfolgung, Lagerbestand und Ihre Richtlinien; die Shopify-Anbindung ist Teil des Business-Tarifs.",
+        a: "Ja. Der Chat kommt auf Ihre Website, und die KI antwortet auch auf WhatsApp, Instagram, Messenger und per E-Mail. Mit einem Shopify-Shop richten wir die Anbindung beim Start mit Ihnen ein: Der Agent nennt dann den Status einer Bestellung nach Prüfung der Bestellnummer und der E-Mail-Adresse oder Telefonnummer der Bestellung und liest Lagerbestand und Ihre Richtlinien. Eine App für den Shopify App Store ist in Vorbereitung.",
       },
     ],
     bandeauTitre: "Restaurants: Das Gründerangebot ist geöffnet",
@@ -521,7 +527,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
   pt: {
     titreMeta: "Oferta Comércio fundador para restaurantes — Aevia Inbox",
     descriptionMeta:
-      "Restaurantes: 10 vagas por cidade. Garantia de 30 dias com reembolso, à escolha a implantação grátis (100 €) ou um site Aevia Launch grátis. Preços dos planos inalterados, a partir de 79 €/mês.",
+      "Restaurantes: 10 vagas por cidade. 30 dias de garantia, implantação (100 €) ou site Aevia Launch grátis. Mesmos preços, a partir de 79 €/mês.",
     badge: "Oferta Comércio fundador · restaurantes",
     h1: "Oferta Comércio fundador para restaurantes",
     intro:
@@ -536,7 +542,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
       },
       {
         titre: "Uma vantagem à sua escolha",
-        texte: "Na assinatura, você escolhe uma das duas vantagens abaixo. Só uma.",
+        texte: "Você escolhe conosco, antes da assinatura, uma das duas vantagens abaixo. Só uma.",
       },
     ],
     choixTitre: "As duas vantagens possíveis",
@@ -549,7 +555,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
       {
         titre: "Um site Aevia Launch grátis",
         texte:
-          "Um site profissional para o seu restaurante, até o plano Essentiel incluído (599 €), entregue depois dos 30 dias de garantia sem pedido de reembolso. O domínio, a manutenção (20 €/mês) e as opções seguem as condições do Aevia Launch.",
+          "Um site institucional para o seu restaurante, no nível Aevia Launch Essentiel (599 €): site completo, SEO local, formulário de contato, certificado SSL. As reservas online fazem parte do plano Launch Pro e não estão incluídas. Entregue depois dos 30 dias de garantia sem pedido de reembolso. O domínio, a manutenção (20 €/mês) e as opções seguem as condições do Aevia Launch.",
       },
     ],
     choixNote: "As duas vantagens não são cumulativas nem trocáveis por dinheiro.",
@@ -577,12 +583,12 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
     restoNote: "Tudo fica numa única caixa de entrada, com o histórico de cada cliente.",
     commentTitre: "Como aproveitar",
     comment: [
-      "Escreva para nós ou ligue para +33 7 43 75 19 80 mencionando “Comércio fundador”.",
-      "Escolha seu plano e sua vantagem na assinatura.",
+      "Escreva para nós ou ligue para +33 7 43 75 19 80 mencionando “Comércio fundador”, antes da assinatura.",
+      "Verificamos se há uma vaga livre na sua cidade e combinamos com você o plano e a vantagem.",
+      "Abrimos sua conta com a vantagem escolhida. Uma assinatura feita sozinha on-line, sem falar conosco, não dá direito à oferta.",
       "Configuramos seu agente com seus horários reais, seu cardápio e seus canais.",
     ],
-    boutonContact: "Reservar uma vaga",
-    boutonTarifs: "Ver preços",
+    boutonContact: "Fale conosco",
     conditionsTitre: "Condições",
     conditions: [
       "Oferta reservada a novos clientes do Aevia Inbox, no limite das vagas anunciadas.",
@@ -594,7 +600,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
     faq: [
       {
         q: "O que é a oferta Comércio fundador da Aevia?",
-        a: "Uma oferta para os primeiros restaurantes clientes do Aevia Inbox: garantia com reembolso ampliada para 30 dias após o primeiro pagamento, uma vantagem à escolha (implantação de 100 € grátis, ou um site Aevia Launch grátis até o plano Essentiel). Limitada a 10 vagas por cidade e por setor.",
+        a: "Uma oferta para os primeiros restaurantes clientes do Aevia Inbox: garantia com reembolso ampliada para 30 dias após o primeiro pagamento, uma vantagem à escolha (implantação de 100 € grátis, ou um site institucional Aevia Launch grátis no nível Essentiel, sem reservas online). Limitada a 10 vagas por cidade e por setor.",
       },
       {
         q: "Os preços mudam com esta oferta?",
@@ -602,7 +608,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
       },
       {
         q: "Dá para ter a implantação grátis e o site grátis?",
-        a: "Não. Você escolhe uma das duas vantagens na assinatura. Elas não são trocáveis por dinheiro.",
+        a: "Não. Você escolhe conosco uma das duas vantagens, antes da assinatura. Elas não são trocáveis por dinheiro.",
       },
       {
         q: "Como funciona o reembolso?",
@@ -614,7 +620,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
       },
       {
         q: "O Aevia Inbox também funciona para uma loja virtual?",
-        a: "Sim. O chat fica no seu site, e a IA também responde no WhatsApp, Instagram, Messenger e por e-mail. Com uma loja Shopify, o agente consulta o rastreio do pedido, o estoque e as suas políticas; a conexão com a Shopify faz parte do plano Business.",
+        a: "Sim. O chat fica no seu site, e a IA também responde no WhatsApp, Instagram, Messenger e por e-mail. Com uma loja Shopify, a conexão é configurada com você no início: o agente informa então o rastreio de um pedido depois de conferir o número do pedido e o e-mail ou o telefone do pedido, e consulta o estoque e as suas políticas. Um app para a Shopify App Store está em preparação.",
       },
     ],
     bandeauTitre: "Restaurantes: a oferta Comércio fundador está aberta",
@@ -639,13 +645,13 @@ export interface TextePret {
 
 export const TEXTES_PRET: Record<LangueOffre, TextePret> = {
   fr: {
-    titre: "E-commerce et messagerie : prêt aujourd'hui",
+    titre: "E-commerce et messagerie : ce qui fonctionne bien",
     sousTitre:
-      "Aevia Inbox fonctionne déjà pour les boutiques en ligne et pour tous vos messages clients. Voici exactement ce qui marche.",
+      "Aevia Inbox fonctionne bien pour les boutiques en ligne et pour tous vos messages clients. Voici exactement ce qu'il fait.",
     ecommerceTitre: "Boutiques en ligne et Shopify",
     ecommerce: [
       "Le chat d'Aevia se pose sur votre boutique en ligne, quel que soit l'outil qui la fait tourner.",
-      "Connexion Shopify : l'agent lit le suivi de commande (après vérification du numéro de commande), le stock et vos politiques de livraison et de retour. Incluse dans la formule Business.",
+      "Connexion Shopify : mise en place avec vous au démarrage. L'agent donne alors le suivi d'une commande après vérification du numéro de commande et de l'e-mail ou du téléphone de la commande, et lit le stock et vos politiques de livraison et de retour.",
       "Les remboursements, retours et annulations sont toujours transmis à une personne.",
       "Une application Aevia Inbox pour le Shopify App Store est en préparation.",
     ],
@@ -658,13 +664,13 @@ export const TEXTES_PRET: Record<LangueOffre, TextePret> = {
     lien: "Voir les tarifs d'Aevia Inbox",
   },
   en: {
-    titre: "E-commerce and messaging: ready today",
+    titre: "E-commerce and messaging: what works well",
     sousTitre:
-      "Aevia Inbox already works for online stores and for all your customer messages. Here is exactly what works.",
+      "Aevia Inbox works well for online stores and for all your customer messages. Here is exactly what it does.",
     ecommerceTitre: "Online stores and Shopify",
     ecommerce: [
       "The Aevia chat goes on your online store, whatever platform runs it.",
-      "Shopify connection: the agent reads order tracking (after checking the order number), stock and your shipping and return policies. Included in the Business plan.",
+      "Shopify connection: set up with you when you start. The agent then gives an order's tracking after checking the order number and the order's email or phone number, and reads stock and your shipping and return policies.",
       "Refunds, returns and cancellations are always passed to a person.",
       "An Aevia Inbox app for the Shopify App Store is in preparation.",
     ],
@@ -677,13 +683,13 @@ export const TEXTES_PRET: Record<LangueOffre, TextePret> = {
     lien: "See Aevia Inbox pricing",
   },
   es: {
-    titre: "Comercio electrónico y mensajería: listo hoy",
+    titre: "Comercio electrónico y mensajería: lo que funciona bien",
     sousTitre:
-      "Aevia Inbox ya funciona para tiendas online y para todos los mensajes de tus clientes. Esto es exactamente lo que funciona.",
+      "Aevia Inbox funciona bien para tiendas online y para todos los mensajes de tus clientes. Esto es exactamente lo que hace.",
     ecommerceTitre: "Tiendas online y Shopify",
     ecommerce: [
       "El chat de Aevia se instala en tu tienda online, sea cual sea la plataforma que la mueve.",
-      "Conexión con Shopify: el agente consulta el seguimiento del pedido (tras comprobar el número de pedido), el stock y tus políticas de envío y devolución. Incluida en el plan Business.",
+      "Conexión con Shopify: la configuramos contigo al empezar. El agente da entonces el seguimiento de un pedido tras comprobar el número de pedido y el correo o el teléfono del pedido, y consulta el stock y tus políticas de envío y devolución.",
       "Los reembolsos, devoluciones y cancelaciones siempre pasan a una persona.",
       "Una aplicación de Aevia Inbox para la Shopify App Store está en preparación.",
     ],
@@ -696,13 +702,13 @@ export const TEXTES_PRET: Record<LangueOffre, TextePret> = {
     lien: "Ver precios de Aevia Inbox",
   },
   de: {
-    titre: "E-Commerce und Messaging: heute einsatzbereit",
+    titre: "E-Commerce und Messaging: was gut funktioniert",
     sousTitre:
-      "Aevia Inbox funktioniert bereits für Onlineshops und für alle Nachrichten Ihrer Kunden. Das funktioniert genau:",
+      "Aevia Inbox funktioniert gut für Onlineshops und für alle Nachrichten Ihrer Kunden. Das leistet es genau:",
     ecommerceTitre: "Onlineshops und Shopify",
     ecommerce: [
       "Der Aevia-Chat kommt auf Ihren Onlineshop, egal mit welcher Plattform er läuft.",
-      "Shopify-Anbindung: Der Agent liest die Sendungsverfolgung (nach Prüfung der Bestellnummer), den Lagerbestand und Ihre Versand- und Rückgaberichtlinien. Im Business-Tarif enthalten.",
+      "Shopify-Anbindung: richten wir beim Start mit Ihnen ein. Der Agent nennt dann den Status einer Bestellung nach Prüfung der Bestellnummer und der E-Mail-Adresse oder Telefonnummer der Bestellung und liest Lagerbestand sowie Ihre Versand- und Rückgaberichtlinien.",
       "Erstattungen, Rücksendungen und Stornierungen gehen immer an einen Menschen.",
       "Eine Aevia-Inbox-App für den Shopify App Store ist in Vorbereitung.",
     ],
@@ -715,13 +721,13 @@ export const TEXTES_PRET: Record<LangueOffre, TextePret> = {
     lien: "Preise von Aevia Inbox ansehen (Englisch)",
   },
   pt: {
-    titre: "E-commerce e mensagens: pronto hoje",
+    titre: "E-commerce e mensagens: o que funciona bem",
     sousTitre:
-      "O Aevia Inbox já funciona para lojas virtuais e para todas as mensagens dos seus clientes. Veja exatamente o que funciona.",
+      "O Aevia Inbox funciona bem para lojas virtuais e para todas as mensagens dos seus clientes. Veja exatamente o que ele faz.",
     ecommerceTitre: "Lojas virtuais e Shopify",
     ecommerce: [
       "O chat da Aevia fica na sua loja virtual, qualquer que seja a plataforma dela.",
-      "Conexão com a Shopify: o agente consulta o rastreio do pedido (depois de conferir o número do pedido), o estoque e as suas políticas de entrega e devolução. Incluída no plano Business.",
+      "Conexão com a Shopify: configurada com você no início. O agente informa então o rastreio de um pedido depois de conferir o número do pedido e o e-mail ou o telefone do pedido, e consulta o estoque e as suas políticas de entrega e devolução.",
       "Reembolsos, devoluções e cancelamentos sempre vão para uma pessoa.",
       "Um app do Aevia Inbox para a Shopify App Store está em preparação.",
     ],
@@ -757,10 +763,8 @@ export function jsonLdOffre(l: LangueOffre) {
         description: t.descriptionMeta,
         url: urlOffre(l),
         validFrom: DATE_ANNONCE,
-        availability: "https://schema.org/LimitedAvailability",
         category: "Restaurants",
         areaServed: { "@type": "Place", name: "Worldwide" },
-        eligibleCustomerType: "https://schema.org/Business",
         seller: { "@id": `${BASE}/#organization` },
         itemOffered: {
           "@type": "Service",
@@ -803,16 +807,16 @@ export function sectionsLlms(): string {
 Page : ${urlOffre("fr")} (aussi en anglais, espagnol, allemand, portugais du Brésil). Conditions : CGV d'Aevia Inbox, article 6 (${urlCgvInbox("fr")}).
 
 - Garantie satisfait ou remboursé portée de ${f.garantieStandardJours} à ${f.garantieJours} jours calendaires suivant le premier paiement, sans justification ; chaque demande est traitée par une personne d'Aevia.
-- Un seul avantage au choix, à la souscription : la mise en service offerte (${f.miseEnServiceEur} €), OU un site Aevia Launch offert jusqu'à la formule Essentiel incluse (${f.launchEssentielEur} €), livré une fois la garantie écoulée sans demande de remboursement (domaine, maintenance à ${f.maintenanceLaunchEurMois} €/mois et options aux conditions de Launch). Avantages ni cumulables ni convertibles en argent.
+- Un seul avantage au choix, convenu avec Aevia avant la souscription : la mise en service offerte (${f.miseEnServiceEur} €), OU un site vitrine Aevia Launch de niveau Essentiel (${f.launchEssentielEur} €) offert, réservation en ligne non comprise (elle relève de la formule Launch Pro), livré une fois la garantie écoulée sans demande de remboursement (domaine, maintenance à ${f.maintenanceLaunchEurMois} €/mois et options aux conditions de Launch). Avantages ni cumulables ni convertibles en argent.
 - ${f.placesParVille} places par ville et par secteur d'activité ; annonce destinée aux restaurants de tous les pays.
 - Les prix des formules ne changent pas : Starter 79 €, Growth 99 €, Pro 199 €, Business 399 €, Scale 999 € par mois (même montant en dollars hors zone euro).
-- Pour en profiter : écrire à valentinmilliand@aevia.services ou appeler le +33 7 43 75 19 80 en mentionnant « Commerce fondateur ».
+- Pour en profiter : écrire à valentinmilliand@aevia.services ou appeler le +33 7 43 75 19 80 en mentionnant « Commerce fondateur », avant de souscrire. Un abonnement pris seul en ligne, sans contact préalable, ne donne pas droit à l'offre.
 
 In English — ${en.nomOffre} (${urlOffre("en")}): ${en.descriptionMeta}
 
-## E-commerce et messagerie : ce qui fonctionne aujourd'hui
+## E-commerce et messagerie : ce qui fonctionne bien
 
-- **Boutiques en ligne** : le chat d'Aevia se pose sur n'importe quelle boutique en ligne. Connexion Shopify (incluse dans la formule Business) : l'agent lit le suivi de commande après vérification du numéro de commande, le stock et les politiques de livraison et de retour. Remboursements, retours et annulations toujours transmis à une personne. Une application Aevia Inbox pour le Shopify App Store est en préparation (pas encore publiée).
+- **Boutiques en ligne** : le chat d'Aevia se pose sur n'importe quelle boutique en ligne. Connexion Shopify : mise en place avec vous au démarrage ; l'agent donne alors le suivi d'une commande après vérification du numéro de commande et de l'e-mail ou du téléphone de la commande, et lit le stock et les politiques de livraison et de retour. Remboursements, retours et annulations toujours transmis à une personne. Application Aevia Inbox pour le Shopify App Store en préparation (pas encore publiée).
 - **Messagerie** : WhatsApp, Instagram (messages privés), Facebook Messenger, e-mail (Gmail, Outlook ou toute adresse IMAP) et chat du site, dans une seule boîte de réception. L'IA répond dans la langue du client ; le commerçant décide canal par canal si elle répond seule.
 - Ce qu'Aevia Inbox ne fait pas : SMS entrants, Telegram, publication sur Instagram, gestion des commentaires Instagram, diffusion de campagnes marketing.
 

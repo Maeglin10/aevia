@@ -22,8 +22,9 @@
     n'est pas lu ; aucune API ne lit les messages d'acheteurs : relais e-mail
     de Seller Central vers la boîte connectée ; la réponse automatique est
     refusée pour Amazon (400 dans le code).
-  - Statut : applications en cours de validation par les deux plateformes.
-    Ne JAMAIS écrire « disponible » tant que ce n'est pas vrai ; aucun prix.
+  - Statut (arbitrage du 14/12/2026) : EN PRÉPARATION, soumission aux
+    plateformes à venir — rien n'est soumis. Ne JAMAIS écrire « disponible »
+    ni « en cours de validation » ; aucun prix.
   Le test tests/marketplaces.test.mjs garde ces faits.
 */
 import type { LangueOffre } from "./offre-fondateur";
@@ -59,16 +60,16 @@ export interface TexteMarketplaces {
 
 export const TEXTES_MARKETPLACES: Record<LangueOffre, TexteMarketplaces> = {
   fr: {
-    titreMeta: "Amazon et Mercado Libre dans Aevia Inbox — messages vendeurs et commandes",
+    titreMeta: "Amazon et Mercado Libre dans Aevia Inbox",
     descriptionMeta:
-      "Ce que fait l'intégration Amazon et Mercado Libre d'Aevia Inbox : questions et messages des acheteurs Mercado Libre dans une seule boîte, réclamations transmises à une personne, catalogue et commandes Amazon lus sans données personnelles d'acheteurs. En cours de validation par les plateformes.",
+      "Questions des acheteurs Mercado Libre et commandes Amazon dans Aevia Inbox, sans donnée personnelle d'acheteur Amazon. Intégration en préparation.",
     badge: "Aevia Inbox · Amazon et Mercado Libre",
     h1: "Amazon et Mercado Libre dans Aevia Inbox",
     intro:
       "Aevia Inbox réunit les messages de vos clients dans une seule boîte de réception. Pour les vendeurs sur Amazon et Mercado Libre, l'intégration relie votre compte vendeur à Aevia : vos annonces, votre stock et vos commandes sont lus pour répondre juste, et les questions de vos acheteurs arrivent au même endroit que vos autres messages.",
-    statutTitre: "Statut : en cours de validation par les plateformes",
+    statutTitre: "Statut : en préparation — soumission aux plateformes à venir",
     statutTexte:
-      "Les applications Aevia sont en cours de validation par Amazon et par Mercado Libre. L'intégration n'est pas encore ouverte à tous les vendeurs. Pour être prévenu de l'ouverture, écrivez-nous.",
+      "L'intégration est en préparation. Les applications Aevia n'ont pas encore été soumises à Amazon ni à Mercado Libre : la soumission est à venir, et l'intégration n'est ouverte à aucun vendeur pour l'instant. Pour être prévenu de l'ouverture, écrivez-nous.",
     mlTitre: "Mercado Libre",
     mlPays: "Argentine, Brésil, Mexique, Colombie, Chili, Uruguay, Pérou, Équateur et Venezuela.",
     ml: [
@@ -111,16 +112,16 @@ export const TEXTES_MARKETPLACES: Record<LangueOffre, TexteMarketplaces> = {
   },
 
   en: {
-    titreMeta: "Amazon and Mercado Libre in Aevia Inbox — seller messages and orders",
+    titreMeta: "Amazon and Mercado Libre in Aevia Inbox",
     descriptionMeta:
-      "What the Aevia Inbox integration with Amazon and Mercado Libre does: Mercado Libre buyer questions and messages in one inbox, claims passed to a person, Amazon catalog and orders read without buyers' personal data. Pending validation by the platforms.",
+      "Mercado Libre buyer questions and Amazon orders in Aevia Inbox, with no Amazon buyer personal data. Integration in preparation.",
     badge: "Aevia Inbox · Amazon and Mercado Libre",
     h1: "Amazon and Mercado Libre in Aevia Inbox",
     intro:
       "Aevia Inbox brings your customers' messages into a single inbox. For sellers on Amazon and Mercado Libre, the integration links your seller account to Aevia: your listings, stock and orders are read so replies are accurate, and your buyers' questions arrive in the same place as your other messages.",
-    statutTitre: "Status: pending validation by the platforms",
+    statutTitre: "Status: in preparation — submission to the platforms to come",
     statutTexte:
-      "Aevia's applications are being reviewed by Amazon and by Mercado Libre. The integration is not yet open to all sellers. To be told when it opens, write to us.",
+      "The integration is in preparation. Aevia's applications have not yet been submitted to Amazon or Mercado Libre: submission is to come, and the integration is not open to any seller yet. To be told when it opens, write to us.",
     mlTitre: "Mercado Libre",
     mlPays: "Argentina, Brazil, Mexico, Colombia, Chile, Uruguay, Peru, Ecuador and Venezuela.",
     ml: [
@@ -163,16 +164,16 @@ export const TEXTES_MARKETPLACES: Record<LangueOffre, TexteMarketplaces> = {
   },
 
   es: {
-    titreMeta: "Amazon y Mercado Libre en Aevia Inbox — mensajes de vendedores y pedidos",
+    titreMeta: "Amazon y Mercado Libre en Aevia Inbox",
     descriptionMeta:
-      "Lo que hace la integración de Aevia Inbox con Amazon y Mercado Libre: preguntas y mensajes de compradores de Mercado Libre en una sola bandeja, reclamos derivados a una persona, catálogo y pedidos de Amazon leídos sin datos personales de compradores. En proceso de validación por las plataformas.",
+      "Preguntas de compradores de Mercado Libre y pedidos de Amazon en Aevia Inbox, sin datos personales de compradores de Amazon. Integración en preparación.",
     badge: "Aevia Inbox · Amazon y Mercado Libre",
     h1: "Amazon y Mercado Libre en Aevia Inbox",
     intro:
       "Aevia Inbox reúne los mensajes de tus clientes en una sola bandeja de entrada. Para los vendedores de Amazon y Mercado Libre, la integración conecta tu cuenta de vendedor con Aevia: tus publicaciones, tu stock y tus pedidos se leen para responder con exactitud, y las preguntas de tus compradores llegan al mismo lugar que tus otros mensajes.",
-    statutTitre: "Estado: en proceso de validación por las plataformas",
+    statutTitre: "Estado: en preparación — envío a las plataformas próximamente",
     statutTexte:
-      "Las aplicaciones de Aevia están en revisión por Amazon y por Mercado Libre. La integración aún no está abierta a todos los vendedores. Para enterarte cuando se abra, escríbenos.",
+      "La integración está en preparación. Las aplicaciones de Aevia aún no se han enviado a Amazon ni a Mercado Libre: el envío llegará próximamente y la integración todavía no está abierta a ningún vendedor. Para enterarte cuando se abra, escríbenos.",
     mlTitre: "Mercado Libre",
     mlPays: "Argentina, Brasil, México, Colombia, Chile, Uruguay, Perú, Ecuador y Venezuela.",
     ml: [
@@ -215,16 +216,16 @@ export const TEXTES_MARKETPLACES: Record<LangueOffre, TexteMarketplaces> = {
   },
 
   de: {
-    titreMeta: "Amazon und Mercado Libre in Aevia Inbox — Verkäufernachrichten und Bestellungen",
+    titreMeta: "Amazon und Mercado Libre in Aevia Inbox",
     descriptionMeta:
-      "Was die Integration von Aevia Inbox mit Amazon und Mercado Libre leistet: Fragen und Nachrichten von Mercado-Libre-Käufern in einem Posteingang, Reklamationen an einen Menschen, Amazon-Katalog und -Bestellungen ohne personenbezogene Käuferdaten. Prüfung durch die Plattformen läuft.",
+      "Fragen von Mercado-Libre-Käufern und Amazon-Bestellungen in Aevia Inbox, ohne personenbezogene Daten von Amazon-Käufern. Integration in Vorbereitung.",
     badge: "Aevia Inbox · Amazon und Mercado Libre",
     h1: "Amazon und Mercado Libre in Aevia Inbox",
     intro:
       "Aevia Inbox bündelt die Nachrichten Ihrer Kunden in einem einzigen Posteingang. Für Verkäufer auf Amazon und Mercado Libre verbindet die Integration Ihr Verkäuferkonto mit Aevia: Angebote, Bestand und Bestellungen werden gelesen, damit Antworten stimmen, und die Fragen Ihrer Käufer landen am selben Ort wie Ihre anderen Nachrichten.",
-    statutTitre: "Status: Prüfung durch die Plattformen läuft",
+    statutTitre: "Status: in Vorbereitung — Einreichung bei den Plattformen folgt",
     statutTexte:
-      "Die Anwendungen von Aevia werden derzeit von Amazon und von Mercado Libre geprüft. Die Integration steht noch nicht allen Verkäufern offen. Schreiben Sie uns, wenn Sie bei der Öffnung benachrichtigt werden möchten.",
+      "Die Integration ist in Vorbereitung. Die Anwendungen von Aevia wurden noch nicht bei Amazon oder Mercado Libre eingereicht: Die Einreichung folgt, und die Integration steht noch keinem Verkäufer offen. Schreiben Sie uns, wenn Sie bei der Öffnung benachrichtigt werden möchten.",
     mlTitre: "Mercado Libre",
     mlPays: "Argentinien, Brasilien, Mexiko, Kolumbien, Chile, Uruguay, Peru, Ecuador und Venezuela.",
     ml: [
@@ -267,16 +268,16 @@ export const TEXTES_MARKETPLACES: Record<LangueOffre, TexteMarketplaces> = {
   },
 
   pt: {
-    titreMeta: "Amazon e Mercado Livre no Aevia Inbox — mensagens de vendedores e pedidos",
+    titreMeta: "Amazon e Mercado Livre no Aevia Inbox",
     descriptionMeta:
-      "O que faz a integração do Aevia Inbox com a Amazon e o Mercado Livre: perguntas e mensagens de compradores do Mercado Livre numa só caixa, reclamações encaminhadas a uma pessoa, catálogo e pedidos da Amazon lidos sem dados pessoais de compradores. Em validação pelas plataformas.",
+      "Perguntas de compradores do Mercado Livre e pedidos da Amazon no Aevia Inbox, sem dados pessoais de compradores da Amazon. Integração em preparação.",
     badge: "Aevia Inbox · Amazon e Mercado Livre",
     h1: "Amazon e Mercado Livre no Aevia Inbox",
     intro:
       "O Aevia Inbox reúne as mensagens dos seus clientes numa única caixa de entrada. Para quem vende na Amazon e no Mercado Livre, a integração liga a sua conta de vendedor à Aevia: seus anúncios, seu estoque e seus pedidos são lidos para responder certo, e as perguntas dos seus compradores chegam no mesmo lugar que as suas outras mensagens.",
-    statutTitre: "Status: em validação pelas plataformas",
+    statutTitre: "Status: em preparação — envio às plataformas em breve",
     statutTexte:
-      "Os aplicativos da Aevia estão em análise pela Amazon e pelo Mercado Livre. A integração ainda não está aberta a todos os vendedores. Para ser avisado quando abrir, escreva para nós.",
+      "A integração está em preparação. Os aplicativos da Aevia ainda não foram enviados à Amazon nem ao Mercado Livre: o envio virá em breve, e a integração ainda não está aberta a nenhum vendedor. Para ser avisado quando abrir, escreva para nós.",
     mlTitre: "Mercado Livre",
     mlPays: "Argentina, Brasil, México, Colômbia, Chile, Uruguai, Peru, Equador e Venezuela.",
     ml: [
@@ -356,9 +357,9 @@ export function jsonLdMarketplaces(l: LangueOffre) {
 /** Section lue par les IA dans llms.txt et llms-full.txt. Mêmes faits que la page. */
 export function sectionMarketplacesLlms(): string {
   const fr = TEXTES_MARKETPLACES.fr;
-  return `## Amazon et Mercado Libre (Aevia Inbox) — en cours de validation par les plateformes
+  return `## Amazon et Mercado Libre (Aevia Inbox) — en préparation
 
-Page : ${urlMarketplaces("fr")} (aussi en anglais, espagnol, allemand, portugais du Brésil). Statut : applications en cours de validation par Amazon et Mercado Libre, pas encore ouvertes à tous les vendeurs.
+Page : ${urlMarketplaces("fr")} (aussi en anglais, espagnol, allemand, portugais du Brésil). Statut : en préparation ; les applications n'ont pas encore été soumises à Amazon ni à Mercado Libre, et l'intégration n'est ouverte à aucun vendeur pour l'instant.
 
 - Mercado Libre (${fr.mlPays.replace(/\.$/, "")}) : ${fr.ml.join(" ")}
 - Amazon : ${fr.amazon.join(" ")}

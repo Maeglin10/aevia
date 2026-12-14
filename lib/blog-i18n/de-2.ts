@@ -419,7 +419,7 @@ Ein echter KI-Sprachagent:
 - **Antwortet in der Sprache des Gastes** — nützlich in Tourismusregionen.
 - **Bearbeitet mehrere Anrufe gleichzeitig** — kein Besetztzeichen.
 - **Wird nicht müde, macht keine Eingabefehler** und arbeitet auch sonntags um Mitternacht.
-- **Synchronisiert alles** mit Ihrem Kalender und, bei Bestellungen, mit Ihrer Kasse über eine Integration wie HubRise (kompatibel mit Kassensystemen wie Popina).
+- **Synchronisiert alles** mit Ihrem Kalender und, bei Bestellungen, mit Ihrer Kasse über eine Integration wie HubRise (kompatibel mit Kassensystemen wie Popina; Connector wird derzeit von HubRise geprüft).
 
 ---
 
@@ -440,7 +440,7 @@ Sie nimmt die Reservierung tatsächlich auf: Sie prüft die Verfügbarkeiten, be
 Der Agent kann den Anruf weiterleiten oder die Anfrage für einen Rückruf durch einen Menschen notieren. Die überwiegende Mehrheit der Anrufe (reservieren, Öffnungszeiten erfragen, bestellen) wird jedoch automatisch bearbeitet.
 
 **Funktioniert das mit meiner Kasse?**
-Ja, bei HubRise-kompatiblen Kassen (darunter Popina): Die Bestellung kann direkt übertragen werden.
+Bald, bei HubRise-kompatiblen Kassen (darunter Popina): Der Connector, der die Bestellung direkt überträgt, wird derzeit von HubRise geprüft.
 
 **In welchen Sprachen antwortet der Agent?**
 Französisch, Englisch, Spanisch, Portugiesisch und weitere — der Agent passt sich der Sprache des Gastes an.
@@ -462,7 +462,7 @@ Lassen Sie das Telefon während des Service nicht mehr ins Leere klingeln.
       },
       {
         q: "Funktioniert das mit meiner Registrierkasse?",
-        a: "Ja, bei HubRise-kompatiblen Kassen (darunter Popina): Die Bestellung kann direkt an die Kasse übertragen werden.",
+        a: "Bald, bei HubRise-kompatiblen Kassen (darunter Popina): Der Connector, der die Bestellung an die Kasse überträgt, wird derzeit von HubRise geprüft.",
       },
       {
         q: "In welchen Sprachen antwortet der Sprachagent?",
@@ -621,7 +621,7 @@ Bei einem Dienst wie Aevia Inbox inbegriffen:
 - Die Leitung und der KI-Sprachagent.
 - Das Verstehen natürlicher Sprache und die Antwort in der Sprache des Kunden.
 - Das tatsächliche Anlegen von Reservierungen / Terminen und die Kalendersynchronisierung.
-- Die Kassenanbindung für Restaurants (HubRise / Popina).
+- Die Kassenanbindung für Restaurants (HubRise / Popina; Connector wird derzeit von HubRise geprüft).
 
 Je nach Bedarf zu prüfen: das Minutenvolumen der gewählten Stufe und ob Sie zusätzlich zur Sprache auch die Messaging-Kanäle (WhatsApp, Instagram, E-Mail) möchten.
 

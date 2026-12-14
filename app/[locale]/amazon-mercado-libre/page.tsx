@@ -10,6 +10,7 @@ import {
   urlConfidentialiteMarketplaces,
   urlMarketplaces,
 } from "@/lib/marketplaces";
+import { ogLocale } from "@/lib/og-locale";
 
 /*
   Page publique « Amazon & Mercado Libre » (13/12/2026) : ce que fait
@@ -37,7 +38,7 @@ export async function generateMetadata({
       canonical: urlMarketplaces(locale),
       languages: {
         ...Object.fromEntries(LANGUES_OFFRE.map((l) => [l, urlMarketplaces(l)])),
-        "x-default": urlMarketplaces("en"),
+        "x-default": urlMarketplaces("fr"),
       },
     },
     openGraph: {
@@ -46,6 +47,7 @@ export async function generateMetadata({
       description: t.descriptionMeta,
       url: urlMarketplaces(locale),
       siteName: "Aevia",
+      locale: ogLocale(locale),
       images: [{ url: "/og.png", width: 1200, height: 630 }],
     },
     robots: { index: true, follow: true },

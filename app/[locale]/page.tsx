@@ -231,7 +231,7 @@ export default function Home() {
                 <ArrowRight className="w-4 h-4" />
               </a>
               <Link
-                href="/contact"
+                href={`/${langue}/contact`}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-zinc-500 bg-[#09090b]/60 text-zinc-100 text-sm font-semibold hover:border-zinc-300 hover:text-white transition-colors"
               >
                 {h("cta_secondary")}
@@ -330,7 +330,7 @@ export default function Home() {
                         </a>
                       </>
                     ) : (
-                      <Link href="/contact" className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-700 text-zinc-400 text-sm font-medium hover:border-zinc-500 hover:text-white transition-colors">
+                      <Link href={`/${langue}/contact`} className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-700 text-zinc-400 text-sm font-medium hover:border-zinc-500 hover:text-white transition-colors">
                         {p("notify")}
                       </Link>
                     )}
@@ -514,7 +514,7 @@ export default function Home() {
                 <h2 className="text-2xl font-bold text-white mb-3">{c("title")}</h2>
                 <p className="text-zinc-400 max-w-md mx-auto mb-8">{c("desc")}</p>
                 <div className="flex flex-wrap items-center justify-center gap-4">
-                  <Link href="/contact" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition-colors">
+                  <Link href={`/${langue}/contact`} className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition-colors">
                     {c("contact")} <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>

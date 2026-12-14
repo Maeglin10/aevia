@@ -305,7 +305,7 @@ export function Nav() {
           </div>
 
           <Link
-            href="/contact"
+            href={`/${locale}/contact`}
             className="ml-2 px-4 py-1.5 rounded-full bg-red-600 hover:bg-red-500 text-white text-sm font-semibold transition-colors"
           >
             {t.cta}
@@ -390,7 +390,7 @@ export function Nav() {
 
           <div className="mt-3 pt-3 border-t border-zinc-800">
             <Link
-              href="/contact"
+              href={`/${locale}/contact`}
               onClick={() => setMobileOpen(false)}
               className="block w-full text-center px-4 py-2.5 rounded-full bg-red-600 hover:bg-red-500 text-white text-sm font-semibold transition-colors"
             >

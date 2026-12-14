@@ -342,7 +342,7 @@ export default async function ArticlePage({
               <p className="text-zinc-400 text-sm max-w-md mx-auto mb-6">{ui.ctaTexte}</p>
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <Link
-                  href="/contact"
+                  href={`/${locale}/contact`}
                   className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-red-600 hover:bg-red-500 text-white text-sm font-semibold transition-colors"
                 >
                   {ui.contact}

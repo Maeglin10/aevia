@@ -1,9 +1,20 @@
 import type { Metadata } from "next";
+import { langueLegale, metadataLegale, type LangueLegale } from "@/lib/meta-legale";
+import { useLocale } from "next-intl";
+import { PRIVACY_CONTENT } from "./content";
 
 // Titre et description propres à cette page : sans ce bloc elle héritait
 // du titre du layout racine, et sept pages du Hub partageaient le même
 // <title> — un doublon que Google traite comme une seule page.
-const BASE = "https://aevia.services";
+// Revue Fable, point 8 : page traduite, donc titrée, canonisée et indexée
+// dans chaque langue (lib/meta-legale.ts).
+const DESCRIPTIONS: Record<LangueLegale, string> = {
+  fr: "Quelles données Aevia collecte, pourquoi, combien de temps elles sont conservées et comment exercer vos droits RGPD.",
+  en: "What data Aevia collects, why, how long it is kept and how to exercise your GDPR rights.",
+  es: "Qué datos recoge Aevia, por qué, cuánto tiempo se conservan y cómo ejercer tus derechos del RGPD.",
+  de: "Welche Daten Aevia erhebt, warum, wie lange sie gespeichert werden und wie Sie Ihre DSGVO-Rechte ausüben.",
+  pt: "Quais dados a Aevia coleta, por quê, por quanto tempo são guardados e como exercer seus direitos previstos no RGPD.",
+};
 
 export async function generateMetadata({
   params,
@@ -11,41 +22,8 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  /*
-    Contenu en français en dur, servi dans les cinq langues.
-
-    Première correction : la canonique ne portait pas la langue et désignait
-    `/legal/privacy`, une URL qui répond 307 — Lighthouse la refusait (SEO 92).
-    On lui a donc ajouté la langue.
-
-    Ça réglait la redirection mais créait pire : cinq canoniques distinctes et
-    des alternates hreflang annonçant cinq traductions qui n'existent pas. Les
-    cinq URL renvoient le même texte français, et Google se retrouvait à
-    arbitrer lui-même entre cinq quasi-doublons.
-
-    La version française est donc la canonique unique, et les autres langues
-    sortent de l'index — même choix que sur les pages /solutions de l'Inbox.
-    `follow: true` : les liens de la page restent suivis.
-  */
-  const canonique = `${BASE}/fr/legal/privacy`;
-  return {
-    title: "Politique de confidentialité | Aevia",
-    description:
-      "Quelles données Aevia collecte, pourquoi, combien de temps elles sont conservées et comment exercer vos droits RGPD.",
-    alternates: { canonical: canonique },
-    ...(locale === "fr" ? {} : { robots: { index: false, follow: true } }),
-    openGraph: {
-      title: "Politique de confidentialité | Aevia",
-      description:
-        "Quelles données Aevia collecte, pourquoi, combien de temps elles sont conservées et comment exercer vos droits RGPD.",
-      url: canonique,
-      images: ["/og.png"],
-    },
-  };
+  return metadataLegale("privacy", locale, PRIVACY_CONTENT[langueLegale(locale)].title, DESCRIPTIONS);
 }
-
-import { useLocale } from "next-intl";
-import { PRIVACY_CONTENT } from "./content";
 
 const PRODUCT_COLORS = ["text-red-400", "text-red-300", "text-emerald-400"];
 

@@ -1,9 +1,20 @@
 import type { Metadata } from "next";
+import { langueLegale, metadataLegale, type LangueLegale } from "@/lib/meta-legale";
+import { useLocale } from "next-intl";
+import { COOKIES_CONTENT, type CookieRow } from "./content";
 
 // Titre et description propres à cette page : sans ce bloc elle héritait
 // du titre du layout racine, et sept pages du Hub partageaient le même
 // <title> — un doublon que Google traite comme une seule page.
-const BASE = "https://aevia.services";
+// Revue Fable, point 8 : page traduite, donc titrée, canonisée et indexée
+// dans chaque langue (lib/meta-legale.ts).
+const DESCRIPTIONS: Record<LangueLegale, string> = {
+  fr: "Les cookies déposés par Aevia, leur finalité, leur durée, et comment retirer votre consentement à tout moment.",
+  en: "The cookies Aevia sets, what they are for, how long they last and how to withdraw your consent at any time.",
+  es: "Las cookies que instala Aevia, su finalidad, su duración y cómo retirar tu consentimiento en cualquier momento.",
+  de: "Die Cookies, die Aevia setzt, ihr Zweck, ihre Dauer und wie Sie Ihre Einwilligung jederzeit widerrufen.",
+  pt: "Os cookies que a Aevia instala, a sua finalidade, a sua duração e como retirar o seu consentimento a qualquer momento.",
+};
 
 export async function generateMetadata({
   params,
@@ -11,41 +22,8 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  /*
-    Contenu en français en dur, servi dans les cinq langues.
-
-    Première correction : la canonique ne portait pas la langue et désignait
-    `/legal/cookies`, une URL qui répond 307 — Lighthouse la refusait (SEO 92).
-    On lui a donc ajouté la langue.
-
-    Ça réglait la redirection mais créait pire : cinq canoniques distinctes et
-    des alternates hreflang annonçant cinq traductions qui n'existent pas. Les
-    cinq URL renvoient le même texte français, et Google se retrouvait à
-    arbitrer lui-même entre cinq quasi-doublons.
-
-    La version française est donc la canonique unique, et les autres langues
-    sortent de l'index — même choix que sur les pages /solutions de l'Inbox.
-    `follow: true` : les liens de la page restent suivis.
-  */
-  const canonique = `${BASE}/fr/legal/cookies`;
-  return {
-    title: "Politique de cookies | Aevia",
-    description:
-      "Les cookies déposés par Aevia, leur finalité, leur durée, et comment retirer votre consentement à tout moment.",
-    alternates: { canonical: canonique },
-    ...(locale === "fr" ? {} : { robots: { index: false, follow: true } }),
-    openGraph: {
-      title: "Politique de cookies | Aevia",
-      description:
-        "Les cookies déposés par Aevia, leur finalité, leur durée, et comment retirer votre consentement à tout moment.",
-      url: canonique,
-      images: ["/og.png"],
-    },
-  };
+  return metadataLegale("cookies", locale, COOKIES_CONTENT[langueLegale(locale)].title, DESCRIPTIONS);
 }
-
-import { useLocale } from "next-intl";
-import { COOKIES_CONTENT, type CookieRow } from "./content";
 
 const H2 = "text-xl font-bold text-white mb-4 pb-2 border-b border-zinc-800";
 const H3 = "text-base font-semibold text-white";
