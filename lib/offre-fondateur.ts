@@ -765,7 +765,6 @@ export function jsonLdOffre(l: LangueOffre) {
         validFrom: DATE_ANNONCE,
         category: "Restaurants",
         areaServed: { "@type": "Place", name: "Worldwide" },
-        eligibleCustomerType: "https://schema.org/Business",
         seller: { "@id": `${BASE}/#organization` },
         itemOffered: {
           "@type": "Service",

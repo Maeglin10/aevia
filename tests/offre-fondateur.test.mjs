@@ -107,6 +107,9 @@ test("un seul avantage, non cumulable, non convertible — dans chaque langue", 
   }
 });
 
+// Propriétés de l'Offer vérifiées une à une sur schema.org/Offer.
+const ProprietesOffer = new Set(["@type", "@id", "name", "description", "url", "validFrom", "category", "areaServed", "seller", "itemOffered", "priceSpecification"]);
+
 test("le JSON-LD est une Offer datée, bornée, rattachée à l'organisation, avec sa FAQ", () => {
   for (const l of O.LANGUES_OFFRE) {
     const g = O.jsonLdOffre(l)["@graph"];
@@ -115,6 +118,10 @@ test("le JSON-LD est une Offer datée, bornée, rattachée à l'organisation, av
     assert.equal(offre.validFrom, "2026-12-13");
     // Rien dans le produit ne porte une disponibilité limitée (arbitrage du 14/12).
     assert.equal(offre.availability, undefined);
+    // `eligibleCustomerType` attend un BusinessEntityType (GoodRelations) ;
+    // schema.org/Business n'en est pas un : propriété retirée (point 11).
+    assert.equal(offre.eligibleCustomerType, undefined);
+    assert.deepEqual(Object.keys(offre).filter((k) => !ProprietesOffer.has(k)), [], "propriétés hors liste");
     assert.equal(offre.seller["@id"], "https://aevia.services/#organization");
     assert.equal(offre.url, `https://aevia.services/${l}/founder-offer`);
     assert.equal(offre.priceSpecification.minPrice, 79);
