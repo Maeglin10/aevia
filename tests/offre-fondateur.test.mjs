@@ -113,7 +113,8 @@ test("le JSON-LD est une Offer datée, bornée, rattachée à l'organisation, av
     const offre = g.find((n) => n["@type"] === "Offer");
     const faq = g.find((n) => n["@type"] === "FAQPage");
     assert.equal(offre.validFrom, "2026-12-13");
-    assert.equal(offre.availability, "https://schema.org/LimitedAvailability");
+    // Rien dans le produit ne porte une disponibilité limitée (arbitrage du 14/12).
+    assert.equal(offre.availability, undefined);
     assert.equal(offre.seller["@id"], "https://aevia.services/#organization");
     assert.equal(offre.url, `https://aevia.services/${l}/founder-offer`);
     assert.equal(offre.priceSpecification.minPrice, 79);
@@ -213,4 +214,43 @@ test("suivi de commande : numéro ET e-mail ou téléphone, partout où il est p
   for (const p of phrases) assert.match(p, /numéro de commande et de l'e-mail ou du téléphone/, p.slice(0, 160));
   const motifs = { en: /order number and the order's email or phone/, es: /número de pedido y el correo o el teléfono/, de: /Bestellnummer und der E-Mail-Adresse oder Telefonnummer/, pt: /número do pedido e o e-mail ou o telefone/ };
   for (const [l, m] of Object.entries(motifs)) assert.match(O.TEXTES_PRET[l].ecommerce.join(" "), m, l);
+});
+
+/*
+  Offre sans mécanisme (revue Fable, point 10, arbitrage du 14/12/2026) :
+  aucun code promo ni compteur de places ne porte l'offre. Le seul parcours
+  est d'écrire ou d'appeler AVANT de souscrire ; un abonnement pris seul en
+  ligne n'y donne pas droit. Le site offert est un site vitrine de niveau
+  Launch Essentiel : la réservation en ligne relève de Launch Pro, non
+  comprise (lib/geo/faitsAevia.ts de skylaunch).
+*/
+test("offre fondateur : parcours unique par contact, site Launch Essentiel sans réservation", () => {
+  const pasSeul = {
+    fr: /ne donne pas droit à l'offre/,
+    en: /does not qualify for the offer/,
+    es: /no da derecho a la oferta/,
+    de: /berechtigt nicht zum Angebot/,
+    pt: /não dá direito à oferta/,
+  };
+  const sansResa = {
+    fr: /réservation en ligne relève de la formule Launch Pro et n'est pas comprise/,
+    en: /Online booking belongs to the Launch Pro plan and is not included/,
+    es: /reservas en línea corresponden al plan Launch Pro y no están incluidas/,
+    de: /Online-Reservierungen gehören zum Tarif Launch Pro und sind nicht enthalten/,
+    pt: /reservas online fazem parte do plano Launch Pro e não estão incluídas/,
+  };
+  for (const l of O.LANGUES_OFFRE) {
+    const t = O.TEXTES_OFFRE[l];
+    assert.match(t.comment[0], /\+33 7 43 75 19 80/, l);
+    assert.match(t.comment.join(" "), pasSeul[l], l);
+    assert.match(t.choix[1].texte, sansResa[l], l);
+    assert.equal("boutonTarifs" in t, false, `${l} : plus de bouton tarifs dans l'en-tête`);
+  }
+  const tout = JSON.stringify(O.TEXTES_OFFRE) + O.sectionsLlms();
+  assert.doesNotMatch(tout, /à la souscription|when you subscribe,|al contratar,|beim Abschluss wählen|na assinatura,/i);
+  assert.doesNotMatch(tout, /jusqu'à la formule Essentiel|up to (and including )?the Essentiel plan|hasta el plan Essentiel|bis (einschließlich|zum) Tarif Essentiel|até o plano Essentiel/);
+  assert.doesNotMatch(tout, /Réserver une place|Book a place|Reservar una plaza|Platz reservieren|Reservar uma vaga/);
+  assert.match(O.sectionsLlms(), /Launch Pro/);
+  assert.match(O.sectionsLlms(), /ne donne pas droit à l'offre/);
+  assert.doesNotMatch(lire("app/[locale]/founder-offer/page.tsx"), /boutonTarifs/);
 });

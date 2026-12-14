@@ -92,12 +92,6 @@ export default async function PageOffreFondateur({ params }: { params: Promise<{
               {t.boutonContact}
               <ArrowRight size={16} />
             </Link>
-            <a
-              href={urlTarifsInbox(locale)}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-zinc-700 text-zinc-300 text-sm font-semibold hover:border-zinc-500 hover:text-white transition-colors"
-            >
-              {t.boutonTarifs}
-            </a>
           </div>
         </div>
       </section>
