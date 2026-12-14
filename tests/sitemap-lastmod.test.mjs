@@ -42,10 +42,12 @@ test("chaque famille de pages porte sa propre date", () => {
 
 test("aucune date de famille n'est plus ancienne que le dernier commit de ses fichiers", () => {
   const fichiers = {
-    mentions: ["app/[locale]/legal/mentions"],
-    cgv: ["app/[locale]/legal/terms"],
-    cookies: ["app/[locale]/legal/cookies"],
-    contact: ["app/[locale]/contact"],
+    // Fichiers de TEXTE : un changement de métadonnées seules (og:locale…)
+    // ne change pas le contenu lu par le robot.
+    mentions: ["messages"],
+    cgv: ["app/[locale]/legal/terms/content.ts"],
+    cookies: ["app/[locale]/legal/cookies/content.ts"],
+    contact: ["lib/contact-textes.ts"],
     docs: ["app/[locale]/docs"],
     comparatifs: ["lib/vs-content.ts"],
   };
