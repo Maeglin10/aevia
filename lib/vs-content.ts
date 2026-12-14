@@ -93,6 +93,12 @@ export interface VsCopy {
 
   sourcesNote: string;
   lastVerified: string;
+  /**
+   * Date ISO à laquelle les prix et faits du concurrent ont été relevés sur
+   * ses propres pages, sources citées dans `sourcesNote`. Hors français, une
+   * version n'est indexable QUE si ce champ existe (voir `languesIndexablesVs`).
+   */
+  prixVerifiesLe?: string;
 
   ctaTitle: string;
   ctaBody: string;
@@ -1014,6 +1020,7 @@ export const VS_PAGES: VsEntry[] = [
         sourcesNote:
           "Sources vérifiées le 13 décembre 2026 : trengo.com/pricing, trengo.com/products/ai-voice-agent, help.trengo.com (configurer un AI Agent pour la voix, article mis à jour le 10 novembre 2026)",
         lastVerified: "Vérifié le 13 décembre 2026",
+        prixVerifiesLe: "2026-12-13",
 
         ctaTitle: "Envie de voir Aevia Inbox en action ?",
         ctaBody: "On configure votre agent avec vos vrais canaux, votre agenda et vos process — pas une démo générique.",
@@ -1085,6 +1092,7 @@ export const VS_PAGES: VsEntry[] = [
         sourcesNote:
           "Sources checked on December 13, 2026: trengo.com/pricing, trengo.com/products/ai-voice-agent, help.trengo.com (how to configure an AI Agent for voice, article updated November 10, 2026)",
         lastVerified: "Verified on December 13, 2026",
+        prixVerifiesLe: "2026-12-13",
 
         ctaTitle: "Want to see Aevia Inbox in action?",
         ctaBody: "We set up your agent with your real channels, your calendar and your processes — not a generic demo.",
@@ -1101,6 +1109,23 @@ export const VS_PAGES: VsEntry[] = [
 export function canoniqueVs(slug: string, locale: string, languesAvecTexte: string[]): string {
   const langue = languesAvecTexte.includes(locale) ? locale : "fr";
   return `https://aevia.services/${langue}/vs/${slug}`;
+}
+
+/*
+  Langues INDEXABLES d'un comparatif (revue Fable, points 7 et 15, 14/12/2026).
+
+  - Le français : les comparatifs d'origine, toujours indexables.
+  - Une autre langue seulement si elle a son propre texte ET des prix relevés
+    à une date écrite (`prixVerifiesLe`). Les versions anglaises ajoutées le
+    13/12 reprenaient les prix relevés en juillet 2026 : elles restent
+    lisibles mais en `noindex`, hors plan de site et hors hreflang, tant que
+    les prix n'ont pas été relevés à nouveau. Trengo, relevé le 13/12, l'est.
+  - Une langue sans texte (es, de, pt) sert le français en repli : `noindex`.
+*/
+export function languesIndexablesVs(entry: VsEntry): Locale[] {
+  return (Object.keys(entry.copy) as Locale[]).filter(
+    (l) => l === "fr" || Boolean(entry.copy[l]?.prixVerifiesLe)
+  );
 }
 
 export function getVsEntry(slug: string): VsEntry | undefined {

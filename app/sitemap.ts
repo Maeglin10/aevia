@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { routing } from '@/i18n/routing'
-import { VS_PAGES } from '@/lib/vs-content'
+import { VS_PAGES, languesIndexablesVs } from '@/lib/vs-content'
 import { BLOG_POSTS, blogIndexLocales, localesForPost } from '@/lib/blog-posts'
 import { LANGUES_OFFRE, DATE_ANNONCE, urlOffre } from '@/lib/offre-fondateur'
 import { DATE_MARKETPLACES, urlMarketplaces } from '@/lib/marketplaces'
@@ -97,11 +97,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   }))
 
-  // /[locale]/vs/[competitor] comparison pages — only generated for locales
-  // that actually have copy in lib/vs-content.ts (falls back to fr elsewhere,
-  // but we only want indexable URLs for locales with real translated content).
+  // /[locale]/vs/[competitor] — seulement les langues INDEXABLES : texte propre
+  // et prix relevés à une date écrite (languesIndexablesVs, points 7 et 15).
   const vsPages: MetadataRoute.Sitemap = VS_PAGES.flatMap((entry) => {
-    const availableLocales = Object.keys(entry.copy) as Array<keyof typeof entry.copy>
+    const availableLocales = languesIndexablesVs(entry)
     return availableLocales.map((locale) => ({
       url: `${BASE}/${locale}/vs/${entry.slug}`,
       // Comparison copy lives in vs-content.ts: its own date, not the blog's.
