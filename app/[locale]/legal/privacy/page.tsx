@@ -234,11 +234,22 @@ export default function PrivacyPage() {
         </p>
 
         <h3 id="amazon-mercado-libre" className="text-base font-semibold text-white mb-2 mt-8">{c.s3.h313}</h3>
-        <p className="text-sm leading-relaxed mb-2">{c.s3.marketplaces.intro}</p>
-        <ul className="list-disc list-inside text-sm text-zinc-400 space-y-1 mb-3 ml-2">
-          {c.s3.marketplaces.dataItems.map((it) => <li key={it}>{it}</li>)}
-        </ul>
-        <p className="text-sm leading-relaxed mb-3">{c.s3.marketplaces.use}</p>
+        <p className="text-sm leading-relaxed mb-3">{c.s3.marketplaces.intro}</p>
+        {([
+          ["amazon", c.s3.marketplaces.amazon],
+          ["mercado-libre", c.s3.marketplaces.mercadoLibre],
+        ] as const).map(([ancre, b]) => (
+          <div key={ancre} id={ancre} className="mb-4">
+            <h4 className="text-sm font-semibold text-white mb-2">{b.titre}</h4>
+            <p className="text-sm leading-relaxed mb-2">{b.intro}</p>
+            <ul className="list-disc list-inside text-sm text-zinc-400 space-y-1 mb-3 ml-2">
+              {b.dataItems.map((it) => <li key={it}>{it}</li>)}
+            </ul>
+            {b.points.map((pt) => (
+              <p key={pt} className="text-sm leading-relaxed mb-2">{pt}</p>
+            ))}
+          </div>
+        ))}
         <p className="text-sm leading-relaxed mb-3">{c.s3.marketplaces.sharing}</p>
         <p className="text-sm leading-relaxed">{c.s3.marketplaces.deletion}</p>
 

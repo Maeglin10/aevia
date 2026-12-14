@@ -11,6 +11,14 @@ export interface Processor {
   linkLabel: string;
 }
 
+/** Une plateforme de vente : ce qui est lu, puis ce qui n'est pas fait. */
+export interface BlocMarketplace {
+  titre: string;
+  intro: string;
+  dataItems: string[];
+  points: string[];
+}
+
 export interface PrivacyContent {
   lastUpdated: string;
   title: string;
@@ -67,7 +75,15 @@ export interface PrivacyContent {
       transfers: string; noContact: string; deletion: string; contact: string;
     };
     h313: string;
-    marketplaces: { intro: string; dataItems: string[]; use: string; sharing: string; deletion: string };
+    // Revue Fable, point 2 (14/12/2026) : Amazon et Mercado Libre séparés, chacun
+    // aligné sur ce que lit le code (skybot-inbox, branche marketplace/2026-12-13).
+    marketplaces: {
+      intro: string;
+      amazon: BlocMarketplace;
+      mercadoLibre: BlocMarketplace;
+      sharing: string;
+      deletion: string;
+    };
     h314: string;
     linkedinMicrosoft: { items: string[] };
   };
@@ -95,7 +111,7 @@ export interface PrivacyContent {
 }
 
 const fr: PrivacyContent = {
-  lastUpdated: 'Dernière mise à jour : 13 décembre 2026',
+  lastUpdated: 'Dernière mise à jour : 14 décembre 2026',
   title: 'Politique de Confidentialité',
   intro:
     'La présente Politique de Confidentialité décrit la manière dont Aevia collecte, utilise, conserve et protège vos données personnelles conformément au Règlement Général sur la Protection des Données (RGPD — Règlement UE 2016/679) et à la loi française Informatique et Libertés.',
@@ -219,12 +235,37 @@ const fr: PrivacyContent = {
     },
     h313: "3.13 Amazon et Mercado Libre",
     marketplaces: {
-      intro: "Si vous connectez votre compte vendeur Amazon (Selling Partner API) ou Mercado Libre, Aevia lit, avec votre autorisation, les données nécessaires pour répondre à vos acheteurs :",
-      dataItems: [
-        "Données de vendeur : identifiant du compte vendeur, place de marché, annonces, prix et stocks",
-        "Données de commande et d'acheteur : numéro, articles, montant et statut des commandes, nom de l'acheteur lorsque la plateforme le fournit, et les messages que vos acheteurs vous adressent",
-      ],
-      use: "Ces données servent uniquement à répondre aux questions de vos acheteurs et à suivre leurs commandes. Elles ne sont jamais utilisées à des fins marketing ou publicitaires, ni pour cibler les clients d'Amazon ou de Mercado Libre, ni agrégées entre vendeurs : les données de chaque vendeur restent cloisonnées dans son propre compte Aevia. Lorsque l'agent répond automatiquement, il s'appuie sur les fournisseurs d'IA du point 3.10.",
+      intro: "Ces deux intégrations sont facultatives, indépendantes l'une de l'autre, et en préparation : les applications n'ont pas encore été soumises à Amazon ni à Mercado Libre. Ce qui suit décrit ce que le code d'Aevia lit lorsqu'un vendeur les connecte.",
+      amazon: {
+        titre: "Amazon (Selling Partner API)",
+        intro: "Si vous connectez votre compte vendeur Amazon, Aevia lit, avec votre autorisation :",
+        dataItems: [
+          "Votre catalogue : SKU, titre, prix de l'offre et stock que vous expédiez vous-même (le stock confié à Amazon, FBA, n'est pas lu)",
+          "Vos commandes des 30 derniers jours : numéro, date, statut, articles, quantités et montants",
+        ],
+        points: [
+          "Aucune donnée personnelle d'acheteur : Aevia ne demande pas l'accès aux données personnelles restreintes d'Amazon. Ni le nom, ni l'adresse, ni le téléphone, ni l'e-mail de l'acheteur ne sont lus.",
+          "Aucun message d'acheteur par l'API : Amazon n'en propose pas la lecture. Si vous faites suivre, depuis Seller Central, les messages de vos acheteurs vers la boîte e-mail connectée à Aevia, ils y arrivent comme des e-mails (texte du message et adresse de relais d'Amazon) et sont conservés comme les autres e-mails de cette boîte.",
+          "Aucune réponse automatique : l'agent IA d'Aevia ne répond jamais seul à un message venu d'Amazon, c'est vous qui répondez. Avant l'envoi vers le relais d'Amazon, les liens externes, adresses e-mail et numéros de téléphone sont retirés, comme l'exigent les règles d'Amazon.",
+          "Ces données servent uniquement à afficher votre catalogue et vos commandes dans Aevia. Elles ne sont jamais utilisées à des fins marketing ou publicitaires, ni pour cibler les clients d'Amazon, ni agrégées entre vendeurs : les données de chaque vendeur restent cloisonnées dans son propre compte Aevia.",
+        ],
+      },
+      mercadoLibre: {
+        titre: "Mercado Libre",
+        intro: "Si vous connectez votre compte vendeur Mercado Libre, Aevia lit, avec votre autorisation :",
+        dataItems: [
+          "Vos annonces : titre, prix, devise, stock disponible, état et conditions de livraison",
+          "Les questions posées sur vos annonces avant achat : texte, date et identifiant numérique de l'acheteur sur Mercado Libre",
+          "Les messages après-vente échangés avec l'acheteur dans le fil de la vente, et son identifiant numérique",
+          "Vos commandes des 30 derniers jours : numéro, date, statut, articles, quantités et montants",
+          "Les réclamations ouvertes par un acheteur : motif, étape et statut",
+        ],
+        points: [
+          "Aevia ne lit ni le nom, ni l'adresse, ni le téléphone, ni l'e-mail de l'acheteur : il n'est connu que par son identifiant numérique sur Mercado Libre.",
+          "Réponses de l'IA désactivées par défaut. Si vous les activez, l'agent répond aux questions et aux messages à partir des informations de votre annonce lues au moment de la question, en s'appuyant sur les fournisseurs d'IA du point 3.10. Les réclamations, remboursements et retours sont toujours transmis à une personne : l'agent n'y répond jamais.",
+          "Ces données servent uniquement à répondre à vos acheteurs et à suivre leurs commandes. Elles ne sont jamais utilisées à des fins marketing ou publicitaires, ni pour cibler les clients de Mercado Libre, ni agrégées entre vendeurs : les données de chaque vendeur restent cloisonnées dans son propre compte Aevia.",
+        ],
+      },
       sharing: "Partage : uniquement avec les sous-traitants nécessaires au service (hébergement, base de données, fournisseur d'IA), listés au point 3.10 et à la section 6 et liés par contrat. Aucune vente, aucun autre destinataire.",
       deletion: "Suppression : les données d'acheteur sont conservées dans votre compte Aevia tant que vous utilisez l'intégration. Vous, ou tout acheteur concerné, pouvez en demander la suppression à tout moment à privacy@aevia.services ; nous l'effectuons dans le délai indiqué à la section 8.",
     },
@@ -359,7 +400,7 @@ const fr: PrivacyContent = {
 };
 
 const en: PrivacyContent = {
-  lastUpdated: 'Last updated: 13 December 2026',
+  lastUpdated: 'Last updated: 14 December 2026',
   title: 'Privacy Policy',
   intro:
     'This Privacy Policy describes how Aevia collects, uses, stores and protects your personal data in accordance with the General Data Protection Regulation (GDPR — EU Regulation 2016/679) and the French Data Protection Act.',
@@ -483,12 +524,37 @@ const en: PrivacyContent = {
     },
     h313: "3.13 Amazon and Mercado Libre",
     marketplaces: {
-      intro: "If you connect your Amazon seller account (Selling Partner API) or your Mercado Libre account, Aevia reads, with your permission, the data needed to answer your buyers:",
-      dataItems: [
-        "Seller data: seller account identifier, marketplace, listings, prices and inventory",
-        "Order and buyer data: order number, items, amount and status, the buyer's name where the platform provides it, and the messages your buyers send you",
-      ],
-      use: "This data is used only to answer your buyers' questions and track their orders. It is never used for marketing or advertising, nor to target Amazon or Mercado Libre customers, nor aggregated across sellers: each seller's data stays isolated in that seller's own Aevia account. When the agent replies automatically, it relies on the AI providers listed in point 3.10.",
+      intro: "Both integrations are optional, independent of each other, and in preparation: the apps have not yet been submitted to Amazon or Mercado Libre. What follows describes what Aevia's code reads when a seller connects them.",
+      amazon: {
+        titre: "Amazon (Selling Partner API)",
+        intro: "If you connect your Amazon seller account, Aevia reads, with your permission:",
+        dataItems: [
+          "Your catalogue: SKU, title, offer price and the stock you ship yourself (stock held by Amazon, FBA, is not read)",
+          "Your orders from the last 30 days: number, date, status, items, quantities and amounts",
+        ],
+        points: [
+          "No buyer personal data: Aevia does not request access to Amazon's restricted personal data. The buyer's name, address, phone number and email are not read.",
+          "No buyer messages through the API: Amazon does not offer a way to read them. If you forward your buyers' messages from Seller Central to the email inbox connected to Aevia, they arrive there as emails (message text and Amazon's relay address) and are kept like the other emails of that inbox.",
+          "No automatic reply: Aevia's AI agent never answers a message from Amazon on its own; you do. Before anything is sent to Amazon's relay, external links, email addresses and phone numbers are removed, as Amazon's rules require.",
+          "This data is used only to show your catalogue and orders in Aevia. It is never used for marketing or advertising, to target Amazon's customers, or aggregated across sellers: each seller's data stays isolated in their own Aevia account.",
+        ],
+      },
+      mercadoLibre: {
+        titre: "Mercado Libre",
+        intro: "If you connect your Mercado Libre seller account, Aevia reads, with your permission:",
+        dataItems: [
+          "Your listings: title, price, currency, available stock, condition and shipping terms",
+          "Questions asked on your listings before purchase: text, date and the buyer's numeric Mercado Libre ID",
+          "Post-sale messages exchanged with the buyer in the sale's thread, and their numeric ID",
+          "Your orders from the last 30 days: number, date, status, items, quantities and amounts",
+          "Claims opened by a buyer: reason, stage and status",
+        ],
+        points: [
+          "Aevia does not read the buyer's name, address, phone number or email: the buyer is known only by their numeric Mercado Libre ID.",
+          "AI replies are off by default. If you turn them on, the agent answers questions and messages from your listing's information read at the time of the question, using the AI providers listed in 3.10. Claims, refunds and returns are always handed to a person: the agent never answers them.",
+          "This data is used only to answer your buyers and track their orders. It is never used for marketing or advertising, to target Mercado Libre's customers, or aggregated across sellers: each seller's data stays isolated in their own Aevia account.",
+        ],
+      },
       sharing: "Sharing: only with the processors needed for the service (hosting, database, AI provider), listed in point 3.10 and section 6 and bound by contract. No sale, no other recipient.",
       deletion: "Deletion: buyer data is kept in your Aevia account for as long as you use the integration. You, or any buyer concerned, can ask for its deletion at any time at privacy@aevia.services; we carry it out within the time limit stated in section 8.",
     },
@@ -623,7 +689,7 @@ const en: PrivacyContent = {
 };
 
 const es: PrivacyContent = {
-  lastUpdated: 'Última actualización: 13 de diciembre de 2026',
+  lastUpdated: 'Última actualización: 14 de diciembre de 2026',
   title: 'Política de Privacidad',
   intro:
     'La presente Política de Privacidad describe cómo Aevia recopila, utiliza, conserva y protege sus datos personales de conformidad con el Reglamento General de Protección de Datos (RGPD — Reglamento UE 2016/679) y la ley francesa de Protección de Datos.',
@@ -747,12 +813,37 @@ const es: PrivacyContent = {
     },
     h313: "3.13 Amazon y Mercado Libre",
     marketplaces: {
-      intro: "Si conecta su cuenta de vendedor de Amazon (Selling Partner API) o de Mercado Libre, Aevia lee, con su autorización, los datos necesarios para responder a sus compradores:",
-      dataItems: [
-        "Datos del vendedor: identificador de la cuenta de vendedor, marketplace, publicaciones, precios e inventario",
-        "Datos de pedidos y compradores: número, artículos, importe y estado de los pedidos, nombre del comprador cuando la plataforma lo proporciona, y los mensajes que sus compradores le envían",
-      ],
-      use: "Estos datos sirven únicamente para responder a las preguntas de sus compradores y hacer el seguimiento de sus pedidos. Nunca se utilizan con fines de marketing o publicidad, ni para dirigirse a los clientes de Amazon o de Mercado Libre, ni se agregan entre vendedores: los datos de cada vendedor permanecen aislados en su propia cuenta de Aevia. Cuando el agente responde automáticamente, se apoya en los proveedores de IA del punto 3.10.",
+      intro: "Estas dos integraciones son opcionales, independientes entre sí y están en preparación: las aplicaciones aún no se han presentado a Amazon ni a Mercado Libre. Lo que sigue describe lo que lee el código de Aevia cuando un vendedor las conecta.",
+      amazon: {
+        titre: "Amazon (Selling Partner API)",
+        intro: "Si conecta su cuenta de vendedor de Amazon, Aevia lee, con su autorización:",
+        dataItems: [
+          "Su catálogo: SKU, título, precio de la oferta y el stock que envía usted mismo (el stock confiado a Amazon, FBA, no se lee)",
+          "Sus pedidos de los últimos 30 días: número, fecha, estado, artículos, cantidades e importes",
+        ],
+        points: [
+          "Ningún dato personal del comprador: Aevia no solicita acceso a los datos personales restringidos de Amazon. No se leen ni el nombre, ni la dirección, ni el teléfono, ni el correo del comprador.",
+          "Ningún mensaje del comprador por la API: Amazon no permite leerlos. Si reenvía desde Seller Central los mensajes de sus compradores al buzón de correo conectado a Aevia, llegan allí como correos (texto del mensaje y dirección de reenvío de Amazon) y se conservan como los demás correos de ese buzón.",
+          "Ninguna respuesta automática: el agente de IA de Aevia nunca responde solo a un mensaje de Amazon; responde usted. Antes de enviar algo al reenvío de Amazon se eliminan los enlaces externos, las direcciones de correo y los números de teléfono, como exigen las normas de Amazon.",
+          "Estos datos sirven únicamente para mostrar su catálogo y sus pedidos en Aevia. Nunca se utilizan con fines de marketing o publicidad, ni para dirigirse a los clientes de Amazon, ni se agregan entre vendedores: los datos de cada vendedor permanecen aislados en su propia cuenta de Aevia.",
+        ],
+      },
+      mercadoLibre: {
+        titre: "Mercado Libre",
+        intro: "Si conecta su cuenta de vendedor de Mercado Libre, Aevia lee, con su autorización:",
+        dataItems: [
+          "Sus publicaciones: título, precio, moneda, stock disponible, condición y condiciones de envío",
+          "Las preguntas hechas en sus publicaciones antes de la compra: texto, fecha e identificador numérico del comprador en Mercado Libre",
+          "Los mensajes de posventa intercambiados con el comprador en el hilo de la venta, y su identificador numérico",
+          "Sus pedidos de los últimos 30 días: número, fecha, estado, artículos, cantidades e importes",
+          "Los reclamos abiertos por un comprador: motivo, etapa y estado",
+        ],
+        points: [
+          "Aevia no lee ni el nombre, ni la dirección, ni el teléfono, ni el correo del comprador: solo se le conoce por su identificador numérico en Mercado Libre.",
+          "Respuestas de la IA desactivadas por defecto. Si las activa, el agente responde a las preguntas y mensajes a partir de la información de su publicación leída en el momento de la pregunta, con los proveedores de IA del punto 3.10. Los reclamos, reembolsos y devoluciones se transmiten siempre a una persona: el agente nunca los responde.",
+          "Estos datos sirven únicamente para responder a sus compradores y hacer el seguimiento de sus pedidos. Nunca se utilizan con fines de marketing o publicidad, ni para dirigirse a los clientes de Mercado Libre, ni se agregan entre vendedores: los datos de cada vendedor permanecen aislados en su propia cuenta de Aevia.",
+        ],
+      },
       sharing: "Comunicación: solo a los encargados del tratamiento necesarios para el servicio (alojamiento, base de datos, proveedor de IA), enumerados en el punto 3.10 y en la sección 6 y vinculados por contrato. Ninguna venta, ningún otro destinatario.",
       deletion: "Supresión: los datos de los compradores se conservan en su cuenta de Aevia mientras utilice la integración. Usted, o cualquier comprador afectado, puede solicitar su supresión en cualquier momento en privacy@aevia.services; la realizamos en el plazo indicado en la sección 8.",
     },
@@ -887,7 +978,7 @@ const es: PrivacyContent = {
 };
 
 const de: PrivacyContent = {
-  lastUpdated: 'Zuletzt aktualisiert: 13. Dezember 2026',
+  lastUpdated: 'Zuletzt aktualisiert: 14. Dezember 2026',
   title: 'Datenschutzerklärung',
   intro:
     'Diese Datenschutzerklärung beschreibt, wie Aevia Ihre personenbezogenen Daten gemäß der Datenschutz-Grundverordnung (DSGVO — Verordnung EU 2016/679) und dem französischen Datenschutzgesetz erhebt, verwendet, speichert und schützt.',
@@ -1011,12 +1102,37 @@ const de: PrivacyContent = {
     },
     h313: "3.13 Amazon und Mercado Libre",
     marketplaces: {
-      intro: "Wenn Sie Ihr Amazon-Verkäuferkonto (Selling Partner API) oder Ihr Mercado-Libre-Konto verbinden, liest Aevia mit Ihrer Erlaubnis die Daten, die zur Beantwortung Ihrer Käufer erforderlich sind:",
-      dataItems: [
-        "Verkäuferdaten: Kennung des Verkäuferkontos, Marktplatz, Angebote, Preise und Lagerbestände",
-        "Bestell- und Käuferdaten: Nummer, Artikel, Betrag und Status der Bestellungen, Name des Käufers, sofern die Plattform ihn bereitstellt, und die Nachrichten, die Ihre Käufer Ihnen senden",
-      ],
-      use: "Diese Daten dienen ausschließlich dazu, die Fragen Ihrer Käufer zu beantworten und ihre Bestellungen zu verfolgen. Sie werden niemals für Marketing oder Werbung verwendet, nicht zur gezielten Ansprache von Amazon- oder Mercado-Libre-Kunden genutzt und nicht verkäuferübergreifend zusammengeführt: Die Daten jedes Verkäufers bleiben in seinem eigenen Aevia-Konto getrennt. Antwortet der Agent automatisch, stützt er sich auf die KI-Anbieter aus Punkt 3.10.",
+      intro: "Beide Integrationen sind optional, voneinander unabhängig und in Vorbereitung: Die Apps wurden Amazon und Mercado Libre noch nicht zur Prüfung vorgelegt. Im Folgenden steht, was der Code von Aevia liest, wenn ein Verkäufer sie verbindet.",
+      amazon: {
+        titre: "Amazon (Selling Partner API)",
+        intro: "Wenn Sie Ihr Amazon-Verkäuferkonto verbinden, liest Aevia mit Ihrer Erlaubnis:",
+        dataItems: [
+          "Ihren Katalog: SKU, Titel, Angebotspreis und den Bestand, den Sie selbst versenden (bei Amazon eingelagerter Bestand, FBA, wird nicht gelesen)",
+          "Ihre Bestellungen der letzten 30 Tage: Nummer, Datum, Status, Artikel, Mengen und Beträge",
+        ],
+        points: [
+          "Keine personenbezogenen Käuferdaten: Aevia beantragt keinen Zugriff auf die eingeschränkten personenbezogenen Daten von Amazon. Name, Adresse, Telefonnummer und E-Mail-Adresse des Käufers werden nicht gelesen.",
+          "Keine Käufernachrichten über die API: Amazon bietet dafür keinen Lesezugriff. Wenn Sie die Nachrichten Ihrer Käufer in Seller Central an das mit Aevia verbundene E-Mail-Postfach weiterleiten, kommen sie dort als E-Mails an (Nachrichtentext und Weiterleitungsadresse von Amazon) und werden wie die übrigen E-Mails dieses Postfachs gespeichert.",
+          "Keine automatische Antwort: Der KI-Agent von Aevia beantwortet eine Nachricht von Amazon nie selbstständig, das tun Sie. Vor dem Versand an die Weiterleitung von Amazon werden externe Links, E-Mail-Adressen und Telefonnummern entfernt, wie es die Regeln von Amazon verlangen.",
+          "Diese Daten dienen ausschließlich dazu, Ihren Katalog und Ihre Bestellungen in Aevia anzuzeigen. Sie werden nie für Marketing oder Werbung verwendet, nicht zur gezielten Ansprache von Amazon-Kunden und nicht verkäuferübergreifend zusammengeführt: Die Daten jedes Verkäufers bleiben in seinem eigenen Aevia-Konto getrennt.",
+        ],
+      },
+      mercadoLibre: {
+        titre: "Mercado Libre",
+        intro: "Wenn Sie Ihr Mercado-Libre-Verkäuferkonto verbinden, liest Aevia mit Ihrer Erlaubnis:",
+        dataItems: [
+          "Ihre Angebote: Titel, Preis, Währung, verfügbarer Bestand, Zustand und Versandbedingungen",
+          "Fragen zu Ihren Angeboten vor dem Kauf: Text, Datum und numerische Mercado-Libre-Kennung des Käufers",
+          "Nachrichten nach dem Kauf, die im Verlauf des Verkaufs mit dem Käufer ausgetauscht werden, und seine numerische Kennung",
+          "Ihre Bestellungen der letzten 30 Tage: Nummer, Datum, Status, Artikel, Mengen und Beträge",
+          "Von einem Käufer eröffnete Reklamationen: Grund, Phase und Status",
+        ],
+        points: [
+          "Aevia liest weder Name noch Adresse, Telefonnummer oder E-Mail-Adresse des Käufers: Er ist nur über seine numerische Mercado-Libre-Kennung bekannt.",
+          "KI-Antworten sind standardmäßig ausgeschaltet. Wenn Sie sie einschalten, beantwortet der Agent Fragen und Nachrichten anhand der Angaben Ihres Angebots, die zum Zeitpunkt der Frage gelesen werden, mit den KI-Anbietern aus Punkt 3.10. Reklamationen, Erstattungen und Rücksendungen gehen immer an einen Menschen: Der Agent beantwortet sie nie.",
+          "Diese Daten dienen ausschließlich dazu, Ihren Käufern zu antworten und ihre Bestellungen zu verfolgen. Sie werden nie für Marketing oder Werbung verwendet, nicht zur gezielten Ansprache von Mercado-Libre-Kunden und nicht verkäuferübergreifend zusammengeführt: Die Daten jedes Verkäufers bleiben in seinem eigenen Aevia-Konto getrennt.",
+        ],
+      },
       sharing: "Weitergabe: nur an die für den Dienst erforderlichen Auftragsverarbeiter (Hosting, Datenbank, KI-Anbieter), aufgeführt in Punkt 3.10 und Abschnitt 6 und vertraglich gebunden. Kein Verkauf, keine weiteren Empfänger.",
       deletion: "Löschung: Käuferdaten werden in Ihrem Aevia-Konto aufbewahrt, solange Sie die Integration nutzen. Sie oder jeder betroffene Käufer können ihre Löschung jederzeit unter privacy@aevia.services beantragen; wir führen sie innerhalb der in Abschnitt 8 genannten Frist durch.",
     },
@@ -1151,7 +1267,7 @@ const de: PrivacyContent = {
 };
 
 const pt: PrivacyContent = {
-  lastUpdated: 'Última atualização: 13 de dezembro de 2026',
+  lastUpdated: 'Última atualização: 14 de dezembro de 2026',
   title: 'Política de Privacidade',
   intro:
     'A presente Política de Privacidade descreve como a Aevia recolhe, utiliza, conserva e protege os seus dados pessoais em conformidade com o Regulamento Geral sobre a Proteção de Dados (RGPD — Regulamento UE 2016/679) e a lei francesa de Proteção de Dados.',
@@ -1275,12 +1391,37 @@ const pt: PrivacyContent = {
     },
     h313: "3.13 Amazon e Mercado Libre",
     marketplaces: {
-      intro: "Se ligar a sua conta de vendedor Amazon (Selling Partner API) ou Mercado Libre, a Aevia lê, com a sua autorização, os dados necessários para responder aos seus compradores:",
-      dataItems: [
-        "Dados do vendedor: identificador da conta de vendedor, marketplace, anúncios, preços e stocks",
-        "Dados de encomendas e de compradores: número, artigos, montante e estado das encomendas, nome do comprador quando a plataforma o fornece, e as mensagens que os seus compradores lhe enviam",
-      ],
-      use: "Estes dados servem apenas para responder às perguntas dos seus compradores e acompanhar as encomendas. Nunca são utilizados para fins de marketing ou publicidade, nem para visar os clientes da Amazon ou do Mercado Libre, nem agregados entre vendedores: os dados de cada vendedor ficam isolados na sua própria conta Aevia. Quando o agente responde automaticamente, recorre aos fornecedores de IA do ponto 3.10.",
+      intro: "Essas duas integrações são opcionais, independentes uma da outra e estão em preparação: os aplicativos ainda não foram enviados à Amazon nem ao Mercado Libre. O que segue descreve o que o código da Aevia lê quando um vendedor as conecta.",
+      amazon: {
+        titre: "Amazon (Selling Partner API)",
+        intro: "Se você conectar sua conta de vendedor Amazon, a Aevia lê, com a sua autorização:",
+        dataItems: [
+          "Seu catálogo: SKU, título, preço da oferta e o estoque que você mesmo envia (o estoque confiado à Amazon, FBA, não é lido)",
+          "Seus pedidos dos últimos 30 dias: número, data, status, itens, quantidades e valores",
+        ],
+        points: [
+          "Nenhum dado pessoal do comprador: a Aevia não pede acesso aos dados pessoais restritos da Amazon. Nome, endereço, telefone e e-mail do comprador não são lidos.",
+          "Nenhuma mensagem do comprador pela API: a Amazon não permite lê-las. Se você encaminhar, a partir do Seller Central, as mensagens dos seus compradores para a caixa de e-mail conectada à Aevia, elas chegam como e-mails (texto da mensagem e endereço de retransmissão da Amazon) e são guardadas como os outros e-mails dessa caixa.",
+          "Nenhuma resposta automática: o agente de IA da Aevia nunca responde sozinho a uma mensagem vinda da Amazon; quem responde é você. Antes do envio para a retransmissão da Amazon, links externos, endereços de e-mail e números de telefone são retirados, como exigem as regras da Amazon.",
+          "Esses dados servem apenas para mostrar seu catálogo e seus pedidos na Aevia. Nunca são usados para marketing ou publicidade, nem para segmentar os clientes da Amazon, nem agregados entre vendedores: os dados de cada vendedor ficam isolados na própria conta Aevia.",
+        ],
+      },
+      mercadoLibre: {
+        titre: "Mercado Libre",
+        intro: "Se você conectar sua conta de vendedor Mercado Libre, a Aevia lê, com a sua autorização:",
+        dataItems: [
+          "Seus anúncios: título, preço, moeda, estoque disponível, condição e condições de envio",
+          "As perguntas feitas nos seus anúncios antes da compra: texto, data e identificador numérico do comprador no Mercado Libre",
+          "As mensagens de pós-venda trocadas com o comprador no fio da venda, e seu identificador numérico",
+          "Seus pedidos dos últimos 30 dias: número, data, status, itens, quantidades e valores",
+          "As reclamações abertas por um comprador: motivo, etapa e status",
+        ],
+        points: [
+          "A Aevia não lê nome, endereço, telefone nem e-mail do comprador: ele só é conhecido pelo identificador numérico no Mercado Libre.",
+          "Respostas da IA desativadas por padrão. Se você as ativar, o agente responde às perguntas e mensagens a partir das informações do seu anúncio lidas no momento da pergunta, com os provedores de IA do item 3.10. Reclamações, reembolsos e devoluções são sempre transmitidos a uma pessoa: o agente nunca responde a elas.",
+          "Esses dados servem apenas para responder aos seus compradores e acompanhar os pedidos. Nunca são usados para marketing ou publicidade, nem para segmentar os clientes do Mercado Libre, nem agregados entre vendedores: os dados de cada vendedor ficam isolados na própria conta Aevia.",
+        ],
+      },
       sharing: "Partilha: apenas com os subcontratantes necessários ao serviço (alojamento, base de dados, fornecedor de IA), indicados no ponto 3.10 e na secção 6 e vinculados por contrato. Nenhuma venda, nenhum outro destinatário.",
       deletion: "Eliminação: os dados dos compradores são conservados na sua conta Aevia enquanto utilizar a integração. O vendedor, ou qualquer comprador em causa, pode pedir a sua eliminação a qualquer momento através de privacy@aevia.services; efetuamo-la no prazo indicado na secção 8.",
     },
