@@ -24,7 +24,8 @@ function fichiers(dossier) {
   });
 }
 
-const sources = fichiers(path.join(RACINE, "app")).map((f) => [path.relative(RACINE, f), readFileSync(f, "utf8")]);
+// Les pages juridiques passent par lib/meta-legale.ts (point 8).
+const sources = [...fichiers(path.join(RACINE, "app")), path.join(RACINE, "lib/meta-legale.ts")].map((f) => [path.relative(RACINE, f), readFileSync(f, "utf8")]);
 
 /** Contenu de l'objet ouvert à `debut` (accolades équilibrées). */
 function bloc(texte, debut) {
@@ -52,7 +53,7 @@ test("x-default désigne la version française", () => {
   for (const [nom, t] of sources) {
     for (const m of t.matchAll(/["']x-default["'][,:]\s*([^\n]+)/g)) {
       vus++;
-      assert.match(m[1], /\/fr\b|\("fr"\)|routing\.defaultLocale/, `${nom} : ${m[1].trim()}`);
+      assert.match(m[1], /\/fr\b|"fr"\)|routing\.defaultLocale/, `${nom} : ${m[1].trim()}`);
     }
   }
   assert.ok(vus >= 8, `trop peu de x-default trouvés (${vus})`);

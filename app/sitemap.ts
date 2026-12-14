@@ -176,9 +176,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     requête « Aevia », où une homonymie nous relègue derrière un grand groupe.
     Priorité plus haute que les trois autres pages juridiques pour cette raison.
 
-    `mentions` est traduite (elle passe par next-intl) : ses cinq langues restent
-    indexables et gardent leurs alternates. Les trois autres sont en français en
-    dur, donc française uniquement.
+    Les quatre pages juridiques sont traduites (`mentions` par next-intl, les
+    trois autres par leur content.ts) : leurs cinq langues sont indexables et
+    gardent leurs alternates.
   */
   const legalPages: MetadataRoute.Sitemap = [
     ...routing.locales.map((locale) => ({
@@ -192,16 +192,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ),
       },
     })),
+    // Confidentialité, CGU/CGV et cookies : traduites dans les cinq langues
+    // (content.ts), indexables dans chacune (revue Fable, point 8).
     ...([
       ['privacy', DATES_PAR_FAMILLE.confidentialite],
       ['terms', DATES_PAR_FAMILLE.cgv],
       ['cookies', DATES_PAR_FAMILLE.cookies],
-    ] as const).map(([page, jour]) => ({
-      url: `${BASE}/fr/legal/${page}`,
-      lastModified: date(jour),
-      changeFrequency: 'yearly' as const,
-      priority: 0.4,
-    })),
+    ] as const).flatMap(([page, jour]) =>
+      routing.locales.map((locale) => ({
+        url: `${BASE}/${locale}/legal/${page}`,
+        lastModified: date(jour),
+        changeFrequency: 'yearly' as const,
+        priority: 0.4,
+        alternates: {
+          languages: Object.fromEntries(
+            routing.locales.map((l) => [l, `${BASE}/${l}/legal/${page}`])
+          ),
+        },
+      }))
+    ),
   ]
 
   return [

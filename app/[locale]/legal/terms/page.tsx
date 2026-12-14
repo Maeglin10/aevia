@@ -1,10 +1,20 @@
 import type { Metadata } from "next";
-import { ogLocale } from "@/lib/og-locale";
+import { langueLegale, metadataLegale, type LangueLegale } from "@/lib/meta-legale";
+import { useLocale } from "next-intl";
+import { TERMS_CONTENT, type Row3 } from "./content";
 
 // Titre et description propres à cette page : sans ce bloc elle héritait
 // du titre du layout racine, et sept pages du Hub partageaient le même
 // <title> — un doublon que Google traite comme une seule page.
-const BASE = "https://aevia.services";
+// Revue Fable, point 8 : page traduite, donc titrée, canonisée et indexée
+// dans chaque langue (lib/meta-legale.ts).
+const DESCRIPTIONS: Record<LangueLegale, string> = {
+  fr: "Conditions générales d'utilisation et de vente des produits Aevia : abonnements, livraison, résiliation, responsabilité.",
+  en: "Terms of use and sale for Aevia products: subscriptions, delivery, cancellation, liability.",
+  es: "Condiciones generales de uso y de venta de los productos Aevia: suscripciones, entrega, rescisión, responsabilidad.",
+  de: "Allgemeine Nutzungs- und Verkaufsbedingungen der Aevia-Produkte: Abonnements, Lieferung, Kündigung, Haftung.",
+  pt: "Condições gerais de utilização e de venda dos produtos Aevia: assinaturas, entrega, rescisão, responsabilidade.",
+};
 
 export async function generateMetadata({
   params,
@@ -12,42 +22,8 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  /*
-    Contenu en français en dur, servi dans les cinq langues.
-
-    Première correction : la canonique ne portait pas la langue et désignait
-    `/legal/terms`, une URL qui répond 307 — Lighthouse la refusait (SEO 92).
-    On lui a donc ajouté la langue.
-
-    Ça réglait la redirection mais créait pire : cinq canoniques distinctes et
-    des alternates hreflang annonçant cinq traductions qui n'existent pas. Les
-    cinq URL renvoient le même texte français, et Google se retrouvait à
-    arbitrer lui-même entre cinq quasi-doublons.
-
-    La version française est donc la canonique unique, et les autres langues
-    sortent de l'index — même choix que sur les pages /solutions de l'Inbox.
-    `follow: true` : les liens de la page restent suivis.
-  */
-  const canonique = `${BASE}/fr/legal/terms`;
-  return {
-    title: "Conditions générales | Aevia",
-    description:
-      "Conditions générales d'utilisation et de vente des produits Aevia : abonnements, livraison, résiliation, responsabilité.",
-    alternates: { canonical: canonique },
-    ...(locale === "fr" ? {} : { robots: { index: false, follow: true } }),
-    openGraph: {
-      title: "Conditions générales | Aevia",
-      description:
-        "Conditions générales d'utilisation et de vente des produits Aevia : abonnements, livraison, résiliation, responsabilité.",
-      url: canonique,
-      locale: ogLocale("fr"),
-      images: ["/og.png"],
-    },
-  };
+  return metadataLegale("terms", locale, TERMS_CONTENT[langueLegale(locale)].title, DESCRIPTIONS);
 }
-
-import { useLocale } from "next-intl";
-import { TERMS_CONTENT, type Row3 } from "./content";
 
 function PriceTable({ cols, rows }: { cols: Row3; rows: Row3[] }) {
   return (
