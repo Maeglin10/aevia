@@ -98,7 +98,7 @@ export function SiteFooter() {
             <Link href={`/${langue}/blog`} className="text-sm transition-colors hover:text-white">
               {f("blog")}
             </Link>
-            <Link href="/contact" className="text-sm transition-colors hover:text-white">
+            <Link href={`/${langue}/contact`} className="text-sm transition-colors hover:text-white">
               {f("contact")}
             </Link>
             {/* 13/12 : l'offre Commerce fondateur, liée depuis chaque page. */}
