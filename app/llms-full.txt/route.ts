@@ -71,7 +71,7 @@ Service client par IA disponible 24h/24. Deux briques pilotées par le même cer
 
 Autres caractéristiques :
 - Multilingue : l'agent répond à chaque client dans sa langue.
-- Intégrations : HubRise (caisses / restauration), Shopify (suivi de commande, stock et politiques lus par l'agent ; formule Business ; application Shopify App Store en préparation), Google Agenda, Apple Agenda (iCloud).
+- Intégrations : HubRise (caisses / restauration), Shopify (connexion mise en place avec vous au démarrage ; suivi de commande après vérification du numéro de commande et de l'e-mail ou du téléphone de la commande, stock et politiques lus par l'agent ; application Shopify App Store en préparation), Google Agenda, Apple Agenda (iCloud).
 - Zone : partout dans le monde, à distance ; facturation en euros, ou en dollars hors zone euro pour le même montant. La ligne téléphonique IA dépend des numéros disponibles dans le pays.
 
 Tarification modulable — le client choisit son mode, le prix par palier est identique, seul le quota inclus (messages et minutes d'appel) change :

@@ -17,9 +17,9 @@ import type { BlogPost } from "../blog-posts";
     annulation, changement d'adresse) ;
   - src/workflow-engine/workflows/info.workflow.ts : le bloc de support est
     branché sur l'agent écrit ;
-  - connexion Shopify à partir de la formule Business (399 €/mois) :
-    inbox.aevia.services/fr/pricing et src/workflow-engine/prompts/
-    aevia-knowledge.ts ;
+  - connexion Shopify : mise en place avec le commerçant au démarrage
+    (arbitrage du 14/12/2026 : plus de « formule Business 399 € » ni de
+    « Starter/Growth/Pro ne lisent pas les commandes ») ;
   - application Aevia Inbox pour le Shopify App Store : EN PRÉPARATION
     (décision du 2026-12-13), pas publiée — l'article ne dit jamais le
     contraire ;
@@ -39,7 +39,7 @@ export const CHATBOT_SHOPIFY: BlogPost = {
 - **Un bon chatbot Shopify lit la boutique en direct** : stock, prix, politiques de livraison et de retour, statut des commandes.
 - **Le suivi de commande exige une preuve** : numéro de commande et e-mail ou téléphone de la commande, comparés par le logiciel et non jugés par l'IA.
 - **Un remboursement, une annulation ou un retour passent toujours à une personne.**
-- **Chez Aevia Inbox, la connexion Shopify est incluse dans la formule Business, à 399 € par mois** ; une application Aevia Inbox pour le Shopify App Store est en préparation.
+- **Chez Aevia Inbox, la connexion Shopify se met en place avec vous au démarrage** ; une application Aevia Inbox pour le Shopify App Store est en préparation.
 
 ---
 
@@ -69,13 +69,13 @@ Pour le pas à pas de la vérification sur WhatsApp, voir [notre article sur l'a
 
 ## Ce qu'Aevia ne fait pas (encore)
 
-- **Pas encore sur le Shopify App Store** : l'application Aevia Inbox est en préparation. Aujourd'hui, la connexion Shopify fait partie de la formule Business d'Aevia Inbox.
+- **Pas encore sur le Shopify App Store** : l'application Aevia Inbox est en préparation. Aujourd'hui, la connexion Shopify se met en place avec vous au démarrage.
 - **Aucune action sur une commande** : l'agent ne rembourse pas, n'annule pas et ne change pas une adresse.
 - **Une seule plateforme de boutique connectée** : la lecture directe des commandes se fait avec Shopify. Pour une autre boutique en ligne, l'agent répond à partir de vos conditions écrites et vous transmet les questions de commande.
 
 ## Combien ça coûte
 
-La connexion Shopify est incluse dans la formule Business : 399 € par mois, 16 000 messages en messages seuls, 15 utilisateurs, sans engagement, plus 100 € de mise en service unique. Les formules Starter (79 €), Growth (99 €) et Pro (199 €) répondent à partir de vos conditions écrites, sans lire les commandes. Hors zone euro, le même montant est facturé en dollars. Le détail est sur la [page Tarifs](https://inbox.aevia.services/fr/pricing).
+La connexion Shopify se met en place avec vous au démarrage. Les formules d'Aevia Inbox vont de 79 € à 999 € par mois, sans engagement, plus 100 € de mise en service unique. Hors zone euro, le même montant est facturé en dollars. Le détail est sur la [page Tarifs](https://inbox.aevia.services/fr/pricing).
 
 Les premiers commerces peuvent aussi profiter de l'offre « Commerce fondateur » : garantie de 30 jours et, au choix, la mise en service offerte ou un site Aevia Launch. Les conditions sont sur [la page de l'offre](/fr/founder-offer).
 
@@ -99,11 +99,11 @@ Pour organiser le service client autour de l'agent, voir aussi [notre guide pour
     },
     {
       q: "Aevia Inbox est-il disponible sur le Shopify App Store ?",
-      a: "Pas encore : l'application est en préparation. Aujourd'hui, la connexion Shopify fait partie de la formule Business d'Aevia Inbox.",
+      a: "Pas encore : l'application est en préparation. Aujourd'hui, la connexion Shopify se met en place avec vous au démarrage.",
     },
     {
       q: "Combien coûte la connexion Shopify chez Aevia ?",
-      a: "Elle est incluse dans la formule Business, à 399 € par mois, plus 100 € de mise en service unique, sans engagement.",
+      a: "La connexion se met en place avec vous au démarrage : écrivez-nous pour en parler. Les formules d'Aevia Inbox vont de 79 € à 999 € par mois, plus 100 € de mise en service unique, sans engagement.",
     },
     {
       q: "Le chatbot répond-il dans la langue du client ?",
@@ -125,7 +125,7 @@ Pour organiser le service client autour de l'agent, voir aussi [notre guide pour
 - **A good Shopify chatbot reads the store live**: stock, prices, shipping and return policies, order status.
 - **Order tracking requires proof**: order number plus the order's email or phone number, compared by the software and not judged by the AI.
 - **A refund, a cancellation or a return always goes to a person.**
-- **At Aevia Inbox, the Shopify connection is included in the Business plan, at €399 per month**; an Aevia Inbox app for the Shopify App Store is in preparation.
+- **At Aevia Inbox, the Shopify connection is set up with you when you start**; an Aevia Inbox app for the Shopify App Store is in preparation.
 
 ---
 
@@ -155,13 +155,13 @@ For the step-by-step verification on WhatsApp, see [our article on an online sto
 
 ## What Aevia does not do (yet)
 
-- **Not on the Shopify App Store yet**: the Aevia Inbox app is in preparation. Today, the Shopify connection is part of the Aevia Inbox Business plan.
+- **Not on the Shopify App Store yet**: the Aevia Inbox app is in preparation. Today, the Shopify connection is set up with you when you start.
 - **No action on an order**: the agent does not refund, cancel or change an address.
 - **A single connected store platform**: direct order reading works with Shopify. For another online store, the agent answers from your written terms and passes order questions on to you.
 
 ## What it costs
 
-The Shopify connection is included in the Business plan: €399 per month, 16,000 messages on the messages-only option, 15 users, no commitment, plus a one-time €100 setup fee. The Starter (€79), Growth (€99) and Pro (€199) plans answer from your written terms, without reading orders. Outside the euro zone, the same amount is billed in US dollars. Details are on the [Pricing page](https://inbox.aevia.services/en/pricing).
+The Shopify connection is set up with you when you start. Aevia Inbox plans range from €79 to €999 per month, with no commitment, plus a one-time €100 setup fee. Outside the euro zone, the same amount is billed in US dollars. Details are on the [Pricing page](https://inbox.aevia.services/en/pricing).
 
 The first businesses can also benefit from the “Commerce fondateur” (founding business) offer: a 30-day guarantee and either free setup or an Aevia Launch website. The terms are on [the offer page](/en/founder-offer).
 
@@ -185,11 +185,11 @@ To organise customer service around the agent, see also [our guide to running yo
         },
         {
           q: "Is Aevia Inbox available on the Shopify App Store?",
-          a: "Not yet: the app is in preparation. Today, the Shopify connection is part of the Aevia Inbox Business plan.",
+          a: "Not yet: the app is in preparation. Today, the Shopify connection is set up with you when you start.",
         },
         {
           q: "How much does the Shopify connection cost at Aevia?",
-          a: "It is included in the Business plan, at €399 per month, plus a one-time €100 setup fee, with no commitment.",
+          a: "The connection is set up with you when you start: write to us to talk it through. Aevia Inbox plans range from €79 to €999 per month, plus a one-time €100 setup fee, with no commitment.",
         },
         {
           q: "Does the chatbot answer in the customer's language?",
@@ -211,7 +211,7 @@ To organise customer service around the agent, see also [our guide to running yo
 - **Un buen chatbot de Shopify lee la tienda en directo**: stock, precios, políticas de envío y de devolución, estado de los pedidos.
 - **El seguimiento de un pedido exige una prueba**: número de pedido y correo o teléfono del pedido, comparados por el software y no juzgados por la IA.
 - **Un reembolso, una anulación o una devolución pasan siempre a una persona.**
-- **En Aevia Inbox, la conexión con Shopify está incluida en el plan Business, a 399 € al mes**; una aplicación Aevia Inbox para la Shopify App Store está en preparación.
+- **En Aevia Inbox, la conexión con Shopify se configura contigo al empezar**; una aplicación Aevia Inbox para la Shopify App Store está en preparación.
 
 ---
 
@@ -241,13 +241,13 @@ Para el paso a paso de la verificación en WhatsApp, consulta [nuestro artículo
 
 ## Lo que Aevia no hace (todavía)
 
-- **Todavía no está en la Shopify App Store**: la aplicación Aevia Inbox está en preparación. Hoy, la conexión con Shopify forma parte del plan Business de Aevia Inbox.
+- **Todavía no está en la Shopify App Store**: la aplicación Aevia Inbox está en preparación. Hoy, la conexión con Shopify se configura contigo al empezar.
 - **Ninguna acción sobre un pedido**: el agente no reembolsa, no anula y no cambia una dirección.
 - **Una sola plataforma de tienda conectada**: la lectura directa de pedidos funciona con Shopify. Para otra tienda online, el agente responde a partir de tus condiciones escritas y te transmite las preguntas sobre pedidos.
 
 ## Cuánto cuesta
 
-La conexión con Shopify está incluida en el plan Business: 399 € al mes, 16.000 mensajes en la opción solo mensajes, 15 usuarios, sin permanencia, más una cuota única de puesta en marcha de 100 €. Los planes Starter (79 €), Growth (99 €) y Pro (199 €) responden a partir de tus condiciones escritas, sin leer los pedidos. Fuera de la zona euro, se factura el mismo importe en dólares. El detalle está en la [página de precios](https://inbox.aevia.services/es/pricing).
+La conexión con Shopify se configura contigo al empezar. Los planes de Aevia Inbox van de 79 € a 999 € al mes, sin permanencia, más una cuota única de puesta en marcha de 100 €. Fuera de la zona euro, se factura el mismo importe en dólares. El detalle está en la [página de precios](https://inbox.aevia.services/es/pricing).
 
 Los primeros comercios también pueden aprovechar la oferta «Commerce fondateur» (comercio fundador): garantía de 30 días y, a elegir, la puesta en marcha gratuita o una web Aevia Launch. Las condiciones están en [la página de la oferta](/es/founder-offer).
 
@@ -271,11 +271,11 @@ Para organizar la atención al cliente alrededor del agente, consulta también [
         },
         {
           q: "¿Está Aevia Inbox disponible en la Shopify App Store?",
-          a: "Todavía no: la aplicación está en preparación. Hoy, la conexión con Shopify forma parte del plan Business de Aevia Inbox.",
+          a: "Todavía no: la aplicación está en preparación. Hoy, la conexión con Shopify se configura contigo al empezar.",
         },
         {
           q: "¿Cuánto cuesta la conexión con Shopify en Aevia?",
-          a: "Está incluida en el plan Business, a 399 € al mes, más una cuota única de puesta en marcha de 100 €, sin permanencia.",
+          a: "La conexión se configura contigo al empezar: escríbenos para hablarlo. Los planes de Aevia Inbox van de 79 € a 999 € al mes, más una cuota única de puesta en marcha de 100 €, sin permanencia.",
         },
         {
           q: "¿El chatbot responde en el idioma del cliente?",
@@ -297,7 +297,7 @@ Para organizar la atención al cliente alrededor del agente, consulta también [
 - **Ein guter Shopify-Chatbot liest den Shop live**: Bestand, Preise, Versand- und Rückgaberichtlinien, Bestellstatus.
 - **Die Sendungsverfolgung verlangt einen Nachweis**: Bestellnummer plus E-Mail oder Telefonnummer der Bestellung, von der Software verglichen und nicht von der KI beurteilt.
 - **Eine Erstattung, eine Stornierung oder eine Rücksendung geht immer an einen Menschen.**
-- **Bei Aevia Inbox ist die Shopify-Anbindung im Tarif Business enthalten, für 399 € pro Monat**; eine Aevia-Inbox-App für den Shopify App Store ist in Vorbereitung.
+- **Bei Aevia Inbox richten wir die Shopify-Anbindung beim Start mit Ihnen ein**; eine Aevia-Inbox-App für den Shopify App Store ist in Vorbereitung.
 
 ---
 
@@ -327,13 +327,13 @@ Die Prüfung Schritt für Schritt auf WhatsApp beschreibt [unser Artikel über d
 
 ## Was Aevia (noch) nicht macht
 
-- **Noch nicht im Shopify App Store**: Die App Aevia Inbox ist in Vorbereitung. Heute ist die Shopify-Anbindung Teil des Tarifs Business von Aevia Inbox.
+- **Noch nicht im Shopify App Store**: Die App Aevia Inbox ist in Vorbereitung. Heute richten wir die Shopify-Anbindung beim Start mit Ihnen ein.
 - **Keine Aktion an einer Bestellung**: Der Agent erstattet nicht, storniert nicht und ändert keine Adresse.
 - **Eine einzige angebundene Shop-Plattform**: Das direkte Lesen von Bestellungen funktioniert mit Shopify. Bei einem anderen Onlineshop antwortet der Agent auf Grundlage Ihrer schriftlichen Bedingungen und leitet Bestellfragen an Sie weiter.
 
 ## Was es kostet
 
-Die Shopify-Anbindung ist im Tarif Business enthalten: 399 € pro Monat, 16.000 Nachrichten in der Variante nur Nachrichten, 15 Nutzer, ohne Mindestlaufzeit, zuzüglich einer einmaligen Einrichtungsgebühr von 100 €. Die Tarife Starter (79 €), Growth (99 €) und Pro (199 €) antworten auf Grundlage Ihrer schriftlichen Bedingungen, ohne Bestellungen zu lesen. Außerhalb der Eurozone wird derselbe Betrag in US-Dollar berechnet. Details stehen auf der [Preisseite](https://inbox.aevia.services/en/pricing).
+Die Shopify-Anbindung richten wir beim Start mit Ihnen ein. Die Tarife von Aevia Inbox kosten 79 € bis 999 € pro Monat, ohne Mindestlaufzeit, zuzüglich einer einmaligen Einrichtungsgebühr von 100 €. Außerhalb der Eurozone wird derselbe Betrag in US-Dollar berechnet. Details stehen auf der [Preisseite](https://inbox.aevia.services/en/pricing).
 
 Die ersten Betriebe können außerdem das Angebot „Commerce fondateur“ (Gründungsbetrieb) nutzen: 30 Tage Garantie und nach Wahl die kostenlose Einrichtung oder eine Aevia-Launch-Website. Die Bedingungen stehen auf [der Angebotsseite](/de/founder-offer).
 
@@ -357,11 +357,11 @@ Wie Sie den Kundenservice um den Agenten herum organisieren, lesen Sie in [unser
         },
         {
           q: "Ist Aevia Inbox im Shopify App Store verfügbar?",
-          a: "Noch nicht: Die App ist in Vorbereitung. Heute ist die Shopify-Anbindung Teil des Tarifs Business von Aevia Inbox.",
+          a: "Noch nicht: Die App ist in Vorbereitung. Heute richten wir die Shopify-Anbindung beim Start mit Ihnen ein.",
         },
         {
           q: "Was kostet die Shopify-Anbindung bei Aevia?",
-          a: "Sie ist im Tarif Business enthalten, für 399 € pro Monat, zuzüglich einer einmaligen Einrichtungsgebühr von 100 €, ohne Mindestlaufzeit.",
+          a: "Die Anbindung richten wir beim Start mit Ihnen ein: Schreiben Sie uns. Die Tarife von Aevia Inbox kosten 79 € bis 999 € pro Monat, zuzüglich einer einmaligen Einrichtungsgebühr von 100 €, ohne Mindestlaufzeit.",
         },
         {
           q: "Antwortet der Chatbot in der Sprache des Kunden?",
@@ -383,7 +383,7 @@ Wie Sie den Kundenservice um den Agenten herum organisieren, lesen Sie in [unser
 - **Um bom chatbot para Shopify lê a loja em tempo real**: estoque, preços, políticas de entrega e de devolução, status dos pedidos.
 - **O rastreamento do pedido exige uma prova**: número do pedido e e-mail ou telefone do pedido, comparados pelo software e não julgados pela IA.
 - **Um reembolso, um cancelamento ou uma devolução sempre vão para uma pessoa.**
-- **No Aevia Inbox, a conexão com a Shopify está incluída no plano Business, por 399 € por mês**; um aplicativo Aevia Inbox para a Shopify App Store está em preparação.
+- **No Aevia Inbox, a conexão com a Shopify é configurada com você no início**; um aplicativo Aevia Inbox para a Shopify App Store está em preparação.
 
 ---
 
@@ -413,13 +413,13 @@ Para o passo a passo da verificação no WhatsApp, veja [nosso artigo sobre o ag
 
 ## O que a Aevia (ainda) não faz
 
-- **Ainda não está na Shopify App Store**: o aplicativo Aevia Inbox está em preparação. Hoje, a conexão com a Shopify faz parte do plano Business do Aevia Inbox.
+- **Ainda não está na Shopify App Store**: o aplicativo Aevia Inbox está em preparação. Hoje, a conexão com a Shopify é configurada com você no início.
 - **Nenhuma ação sobre um pedido**: o agente não reembolsa, não cancela e não muda um endereço.
 - **Uma única plataforma de loja conectada**: a leitura direta dos pedidos funciona com a Shopify. Para outra loja virtual, o agente responde a partir das suas condições escritas e repassa para você as perguntas sobre pedidos.
 
 ## Quanto custa
 
-A conexão com a Shopify está incluída no plano Business: 399 € por mês, 16.000 mensagens na opção só mensagens, 15 usuários, sem fidelidade, mais uma taxa única de implantação de 100 €. Os planos Starter (79 €), Growth (99 €) e Pro (199 €) respondem a partir das suas condições escritas, sem ler os pedidos. Fora da zona do euro, o mesmo valor é cobrado em dólares. Os detalhes estão na [página de preços](https://inbox.aevia.services/pt-br/pricing).
+A conexão com a Shopify é configurada com você no início. Os planos do Aevia Inbox vão de 79 € a 999 € por mês, sem fidelidade, mais uma taxa única de implantação de 100 €. Fora da zona do euro, o mesmo valor é cobrado em dólares. Os detalhes estão na [página de preços](https://inbox.aevia.services/pt-br/pricing).
 
 Os primeiros comércios também podem aproveitar a oferta “Commerce fondateur” (comércio fundador): garantia de 30 dias e, à sua escolha, a implantação gratuita ou um site Aevia Launch. As condições estão na [página da oferta](/pt/founder-offer).
 
@@ -443,11 +443,11 @@ Para organizar o atendimento ao cliente em torno do agente, veja também [nosso 
         },
         {
           q: "O Aevia Inbox está disponível na Shopify App Store?",
-          a: "Ainda não: o aplicativo está em preparação. Hoje, a conexão com a Shopify faz parte do plano Business do Aevia Inbox.",
+          a: "Ainda não: o aplicativo está em preparação. Hoje, a conexão com a Shopify é configurada com você no início.",
         },
         {
           q: "Quanto custa a conexão com a Shopify na Aevia?",
-          a: "Ela está incluída no plano Business, por 399 € por mês, mais uma taxa única de implantação de 100 €, sem fidelidade.",
+          a: "A conexão é configurada com você no início: escreva para nós. Os planos do Aevia Inbox vão de 79 € a 999 € por mês, mais uma taxa única de implantação de 100 €, sem fidelidade.",
         },
         {
           q: "O chatbot responde no idioma do cliente?",

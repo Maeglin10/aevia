@@ -186,7 +186,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
       },
       {
         q: "Aevia Inbox marche-t-il aussi pour une boutique en ligne ?",
-        a: "Oui. Le chat se pose sur votre site, et l'IA répond aussi sur WhatsApp, Instagram, Messenger et par e-mail. Avec une boutique Shopify, l'agent lit le suivi de commande, le stock et vos politiques ; la connexion Shopify fait partie de la formule Business.",
+        a: "Oui. Le chat se pose sur votre site, et l'IA répond aussi sur WhatsApp, Instagram, Messenger et par e-mail. Avec une boutique Shopify, la connexion se met en place avec vous au démarrage : l'agent donne alors le suivi d'une commande après vérification du numéro de commande et de l'e-mail ou du téléphone de la commande, et lit le stock et vos politiques. Une application Shopify App Store est en préparation.",
       },
     ],
     bandeauTitre: "Restaurants : l'offre Commerce fondateur est ouverte",
@@ -293,7 +293,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
       },
       {
         q: "Does Aevia Inbox also work for an online store?",
-        a: "Yes. The chat goes on your website, and the AI also answers on WhatsApp, Instagram, Messenger and email. With a Shopify store, the agent reads order tracking, stock and your policies; the Shopify connection is part of the Business plan.",
+        a: "Yes. The chat goes on your website, and the AI also answers on WhatsApp, Instagram, Messenger and email. With a Shopify store, the connection is set up with you when you start: the agent then gives an order's tracking after checking the order number and the order's email or phone number, and reads stock and your policies. A Shopify App Store app is in preparation.",
       },
     ],
     bandeauTitre: "Restaurants: the Founding Business offer is open",
@@ -400,7 +400,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
       },
       {
         q: "¿Aevia Inbox sirve también para una tienda online?",
-        a: "Sí. El chat se instala en tu web y la IA responde también en WhatsApp, Instagram, Messenger y por correo. Con una tienda Shopify, el agente consulta el seguimiento de pedidos, el stock y tus políticas; la conexión con Shopify forma parte del plan Business.",
+        a: "Sí. El chat se instala en tu web y la IA responde también en WhatsApp, Instagram, Messenger y por correo. Con una tienda Shopify, la conexión se configura contigo al empezar: el agente da entonces el seguimiento de un pedido tras comprobar el número de pedido y el correo o el teléfono del pedido, y consulta el stock y tus políticas. Una aplicación para la Shopify App Store está en preparación.",
       },
     ],
     bandeauTitre: "Restaurantes: la oferta Comercio fundador está abierta",
@@ -507,7 +507,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
       },
       {
         q: "Funktioniert Aevia Inbox auch für einen Onlineshop?",
-        a: "Ja. Der Chat kommt auf Ihre Website, und die KI antwortet auch auf WhatsApp, Instagram, Messenger und per E-Mail. Mit einem Shopify-Shop liest der Agent Sendungsverfolgung, Lagerbestand und Ihre Richtlinien; die Shopify-Anbindung ist Teil des Business-Tarifs.",
+        a: "Ja. Der Chat kommt auf Ihre Website, und die KI antwortet auch auf WhatsApp, Instagram, Messenger und per E-Mail. Mit einem Shopify-Shop richten wir die Anbindung beim Start mit Ihnen ein: Der Agent nennt dann den Status einer Bestellung nach Prüfung der Bestellnummer und der E-Mail-Adresse oder Telefonnummer der Bestellung und liest Lagerbestand und Ihre Richtlinien. Eine App für den Shopify App Store ist in Vorbereitung.",
       },
     ],
     bandeauTitre: "Restaurants: Das Gründerangebot ist geöffnet",
@@ -614,7 +614,7 @@ export const TEXTES_OFFRE: Record<LangueOffre, TexteOffre> = {
       },
       {
         q: "O Aevia Inbox também funciona para uma loja virtual?",
-        a: "Sim. O chat fica no seu site, e a IA também responde no WhatsApp, Instagram, Messenger e por e-mail. Com uma loja Shopify, o agente consulta o rastreio do pedido, o estoque e as suas políticas; a conexão com a Shopify faz parte do plano Business.",
+        a: "Sim. O chat fica no seu site, e a IA também responde no WhatsApp, Instagram, Messenger e por e-mail. Com uma loja Shopify, a conexão é configurada com você no início: o agente informa então o rastreio de um pedido depois de conferir o número do pedido e o e-mail ou o telefone do pedido, e consulta o estoque e as suas políticas. Um app para a Shopify App Store está em preparação.",
       },
     ],
     bandeauTitre: "Restaurantes: a oferta Comércio fundador está aberta",
@@ -639,13 +639,13 @@ export interface TextePret {
 
 export const TEXTES_PRET: Record<LangueOffre, TextePret> = {
   fr: {
-    titre: "E-commerce et messagerie : prêt aujourd'hui",
+    titre: "E-commerce et messagerie : ce qui fonctionne bien",
     sousTitre:
-      "Aevia Inbox fonctionne déjà pour les boutiques en ligne et pour tous vos messages clients. Voici exactement ce qui marche.",
+      "Aevia Inbox fonctionne bien pour les boutiques en ligne et pour tous vos messages clients. Voici exactement ce qu'il fait.",
     ecommerceTitre: "Boutiques en ligne et Shopify",
     ecommerce: [
       "Le chat d'Aevia se pose sur votre boutique en ligne, quel que soit l'outil qui la fait tourner.",
-      "Connexion Shopify : l'agent lit le suivi de commande (après vérification du numéro de commande), le stock et vos politiques de livraison et de retour. Incluse dans la formule Business.",
+      "Connexion Shopify : mise en place avec vous au démarrage. L'agent donne alors le suivi d'une commande après vérification du numéro de commande et de l'e-mail ou du téléphone de la commande, et lit le stock et vos politiques de livraison et de retour.",
       "Les remboursements, retours et annulations sont toujours transmis à une personne.",
       "Une application Aevia Inbox pour le Shopify App Store est en préparation.",
     ],
@@ -658,13 +658,13 @@ export const TEXTES_PRET: Record<LangueOffre, TextePret> = {
     lien: "Voir les tarifs d'Aevia Inbox",
   },
   en: {
-    titre: "E-commerce and messaging: ready today",
+    titre: "E-commerce and messaging: what works well",
     sousTitre:
-      "Aevia Inbox already works for online stores and for all your customer messages. Here is exactly what works.",
+      "Aevia Inbox works well for online stores and for all your customer messages. Here is exactly what it does.",
     ecommerceTitre: "Online stores and Shopify",
     ecommerce: [
       "The Aevia chat goes on your online store, whatever platform runs it.",
-      "Shopify connection: the agent reads order tracking (after checking the order number), stock and your shipping and return policies. Included in the Business plan.",
+      "Shopify connection: set up with you when you start. The agent then gives an order's tracking after checking the order number and the order's email or phone number, and reads stock and your shipping and return policies.",
       "Refunds, returns and cancellations are always passed to a person.",
       "An Aevia Inbox app for the Shopify App Store is in preparation.",
     ],
@@ -677,13 +677,13 @@ export const TEXTES_PRET: Record<LangueOffre, TextePret> = {
     lien: "See Aevia Inbox pricing",
   },
   es: {
-    titre: "Comercio electrónico y mensajería: listo hoy",
+    titre: "Comercio electrónico y mensajería: lo que funciona bien",
     sousTitre:
-      "Aevia Inbox ya funciona para tiendas online y para todos los mensajes de tus clientes. Esto es exactamente lo que funciona.",
+      "Aevia Inbox funciona bien para tiendas online y para todos los mensajes de tus clientes. Esto es exactamente lo que hace.",
     ecommerceTitre: "Tiendas online y Shopify",
     ecommerce: [
       "El chat de Aevia se instala en tu tienda online, sea cual sea la plataforma que la mueve.",
-      "Conexión con Shopify: el agente consulta el seguimiento del pedido (tras comprobar el número de pedido), el stock y tus políticas de envío y devolución. Incluida en el plan Business.",
+      "Conexión con Shopify: la configuramos contigo al empezar. El agente da entonces el seguimiento de un pedido tras comprobar el número de pedido y el correo o el teléfono del pedido, y consulta el stock y tus políticas de envío y devolución.",
       "Los reembolsos, devoluciones y cancelaciones siempre pasan a una persona.",
       "Una aplicación de Aevia Inbox para la Shopify App Store está en preparación.",
     ],
@@ -696,13 +696,13 @@ export const TEXTES_PRET: Record<LangueOffre, TextePret> = {
     lien: "Ver precios de Aevia Inbox",
   },
   de: {
-    titre: "E-Commerce und Messaging: heute einsatzbereit",
+    titre: "E-Commerce und Messaging: was gut funktioniert",
     sousTitre:
-      "Aevia Inbox funktioniert bereits für Onlineshops und für alle Nachrichten Ihrer Kunden. Das funktioniert genau:",
+      "Aevia Inbox funktioniert gut für Onlineshops und für alle Nachrichten Ihrer Kunden. Das leistet es genau:",
     ecommerceTitre: "Onlineshops und Shopify",
     ecommerce: [
       "Der Aevia-Chat kommt auf Ihren Onlineshop, egal mit welcher Plattform er läuft.",
-      "Shopify-Anbindung: Der Agent liest die Sendungsverfolgung (nach Prüfung der Bestellnummer), den Lagerbestand und Ihre Versand- und Rückgaberichtlinien. Im Business-Tarif enthalten.",
+      "Shopify-Anbindung: richten wir beim Start mit Ihnen ein. Der Agent nennt dann den Status einer Bestellung nach Prüfung der Bestellnummer und der E-Mail-Adresse oder Telefonnummer der Bestellung und liest Lagerbestand sowie Ihre Versand- und Rückgaberichtlinien.",
       "Erstattungen, Rücksendungen und Stornierungen gehen immer an einen Menschen.",
       "Eine Aevia-Inbox-App für den Shopify App Store ist in Vorbereitung.",
     ],
@@ -715,13 +715,13 @@ export const TEXTES_PRET: Record<LangueOffre, TextePret> = {
     lien: "Preise von Aevia Inbox ansehen (Englisch)",
   },
   pt: {
-    titre: "E-commerce e mensagens: pronto hoje",
+    titre: "E-commerce e mensagens: o que funciona bem",
     sousTitre:
-      "O Aevia Inbox já funciona para lojas virtuais e para todas as mensagens dos seus clientes. Veja exatamente o que funciona.",
+      "O Aevia Inbox funciona bem para lojas virtuais e para todas as mensagens dos seus clientes. Veja exatamente o que ele faz.",
     ecommerceTitre: "Lojas virtuais e Shopify",
     ecommerce: [
       "O chat da Aevia fica na sua loja virtual, qualquer que seja a plataforma dela.",
-      "Conexão com a Shopify: o agente consulta o rastreio do pedido (depois de conferir o número do pedido), o estoque e as suas políticas de entrega e devolução. Incluída no plano Business.",
+      "Conexão com a Shopify: configurada com você no início. O agente informa então o rastreio de um pedido depois de conferir o número do pedido e o e-mail ou o telefone do pedido, e consulta o estoque e as suas políticas de entrega e devolução.",
       "Reembolsos, devoluções e cancelamentos sempre vão para uma pessoa.",
       "Um app do Aevia Inbox para a Shopify App Store está em preparação.",
     ],
@@ -810,9 +810,9 @@ Page : ${urlOffre("fr")} (aussi en anglais, espagnol, allemand, portugais du Br�
 
 In English — ${en.nomOffre} (${urlOffre("en")}): ${en.descriptionMeta}
 
-## E-commerce et messagerie : ce qui fonctionne aujourd'hui
+## E-commerce et messagerie : ce qui fonctionne bien
 
-- **Boutiques en ligne** : le chat d'Aevia se pose sur n'importe quelle boutique en ligne. Connexion Shopify (incluse dans la formule Business) : l'agent lit le suivi de commande après vérification du numéro de commande, le stock et les politiques de livraison et de retour. Remboursements, retours et annulations toujours transmis à une personne. Une application Aevia Inbox pour le Shopify App Store est en préparation (pas encore publiée).
+- **Boutiques en ligne** : le chat d'Aevia se pose sur n'importe quelle boutique en ligne. Connexion Shopify : mise en place avec vous au démarrage ; l'agent donne alors le suivi d'une commande après vérification du numéro de commande et de l'e-mail ou du téléphone de la commande, et lit le stock et les politiques de livraison et de retour. Remboursements, retours et annulations toujours transmis à une personne. Application Aevia Inbox pour le Shopify App Store en préparation (pas encore publiée).
 - **Messagerie** : WhatsApp, Instagram (messages privés), Facebook Messenger, e-mail (Gmail, Outlook ou toute adresse IMAP) et chat du site, dans une seule boîte de réception. L'IA répond dans la langue du client ; le commerçant décide canal par canal si elle répond seule.
 - Ce qu'Aevia Inbox ne fait pas : SMS entrants, Telegram, publication sur Instagram, gestion des commentaires Instagram, diffusion de campagnes marketing.
 

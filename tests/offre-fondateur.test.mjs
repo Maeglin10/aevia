@@ -170,3 +170,32 @@ test("aucune mention d'aevia.io ni du compte @aeviaio", () => {
     assert.doesNotMatch(lire(f), /aevia\.io\b|@aeviaio|@aevia_io/, f);
   }
 });
+
+/*
+  Shopify (arbitrage du 14/12/2026) : la connexion se met en place avec le
+  commerçant au démarrage ; l'application Shopify App Store est en
+  préparation. Plus de « incluse dans la formule Business (399 €) », plus de
+  « Starter/Growth/Pro ne lisent pas les commandes », plus de « prêt
+  aujourd'hui ». Le test lit chaque phrase qui parle de Shopify.
+*/
+test("Shopify : mise en place au démarrage, jamais rattachée à la formule Business", () => {
+  const sansCommentaires = (t) => t.replace(/\/\*[\s\S]*?\*\//g, "");
+  const sources = {
+    offre: JSON.stringify([O.TEXTES_OFFRE, O.TEXTES_PRET]) + O.sectionsLlms(),
+    llms: lire("app/llms.txt/route.ts"),
+    llmsFull: lire("app/llms-full.txt/route.ts"),
+    pilier: sansCommentaires(lire("lib/articles-1213/chatbot-shopify.ts")),
+    whatsappBoutique: sansCommentaires(lire("lib/blog-posts-2026.ts")) + lire("lib/blog-i18n/de-4.ts") + lire("lib/blog-i18n/pt-4.ts"),
+  };
+  for (const [nom, t] of Object.entries(sources)) {
+    const phrases = t.split(/(?<=[.!?;])\s+|\n/).filter((p) => /Shopify/.test(p));
+    for (const p of phrases) {
+      assert.doesNotMatch(p, /(?<!Founding )\bBusiness\b(?! Profile)/, `${nom} : « ${p.slice(0, 120)} »`);
+      assert.doesNotMatch(p, /sans lire les commandes|without reading orders|sin leer los pedidos|ohne Bestellungen zu lesen|sem ler os pedidos/i, nom);
+    }
+    assert.doesNotMatch(t, /prêt aujourd'hui|ready today|listo hoy|heute einsatzbereit|pronto hoje/i, nom);
+  }
+  for (const l of O.LANGUES_OFFRE) {
+    assert.match(O.TEXTES_PRET[l].ecommerce.join(" "), /démarrage|when you start|al empezar|beim Start|no início/, l);
+  }
+});
