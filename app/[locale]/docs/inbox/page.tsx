@@ -96,7 +96,7 @@ export default function DocsInboxPage() {
           L&apos;agent vocal ne se contente pas de discuter : il vérifie les disponibilités, propose
           des créneaux alternatifs si le créneau demandé est complet, et va jusqu&apos;à la prise de
           rendez-vous ou de commande. Pour la restauration, il peut pousser une commande vocale
-          directement vers le système de caisse (POS) du restaurant via l&apos;intégration HubRise ;
+          directement vers le système de caisse (POS) du restaurant via l&apos;intégration HubRise (connecteur en cours de validation par HubRise) ;
           si le POS n&apos;est pas joignable, la commande est enregistrée localement pour ne rien
           perdre.
         </p>

@@ -207,7 +207,7 @@ export const VS_PAGES: VsEntry[] = [
         tableRows: [
           { label: "Canaux", aevia: INBOX_CANAUX, competitor: "Live chat, email, in-app inclus ; SMS, WhatsApp, téléphone en add-on à l'usage" },
           { label: "Agent IA", aevia: "Agents autonomes par rôle (accueil, qualification, closing) sur tous les canaux, inclus dans l'abonnement", competitor: "Fin AI Agent — agent de résolution autonome mature, facturé séparément 0,99 $ par résolution" },
-          { label: "Voix / téléphone IA", aevia: "Agent vocal natif en production : disponibilité en temps réel, prise de réservation avec sync calendrier, commande envoyée au POS (HubRise)", competitor: "Fin Voice existe mais est réservé aux clients accompagnés par l'équipe commerciale Intercom — pas de self-service au moment de la vérification" },
+          { label: "Voix / téléphone IA", aevia: "Agent vocal natif en production : disponibilité en temps réel, prise de réservation avec sync calendrier, commande envoyée au POS (HubRise, connecteur en cours de validation par HubRise)", competitor: "Fin Voice existe mais est réservé aux clients accompagnés par l'équipe commerciale Intercom — pas de self-service au moment de la vérification" },
           { label: "Tarif d'entrée", aevia: INBOX_TARIF_ENTREE, competitor: "À partir d'environ 29-39 $/siège/mois (Essential) + 0,99 $ par résolution Fin, en plus" },
           { label: "Complexité de mise en place", aevia: "Compte unique, pas de gestion de sièges par rôle, workflows métiers préconfigurés", competitor: "Système de ticketing complet à paramétrer (routing, inboxes d'équipe, automatisations) — pensé pour un onboarding accompagné" },
         ],
@@ -277,7 +277,7 @@ export const VS_PAGES: VsEntry[] = [
         tableRows: [
           { label: "Channels", aevia: INBOX_CANAUX_EN, competitor: "Live chat, email and in-app included; SMS, WhatsApp and phone as usage-based add-ons" },
           { label: "AI agent", aevia: "Role-based autonomous agents (front desk, qualification, closing) across every channel, included in the subscription", competitor: "Fin AI Agent — a mature autonomous resolution agent, billed separately at $0.99 per resolution" },
-          { label: "AI voice / phone", aevia: "Native voice agent in production: real-time availability, bookings synced to your calendar, orders sent to your POS (HubRise)", competitor: "Fin Voice exists but is reserved for customers working with Intercom's sales team — no self-serve option at the time of checking" },
+          { label: "AI voice / phone", aevia: "Native voice agent in production: real-time availability, bookings synced to your calendar, orders sent to your POS (HubRise; connector being validated by HubRise)", competitor: "Fin Voice exists but is reserved for customers working with Intercom's sales team — no self-serve option at the time of checking" },
           { label: "Starting price", aevia: INBOX_TARIF_ENTREE_EN, competitor: "From roughly $29-39/seat/month (Essential), plus $0.99 per Fin resolution on top" },
           { label: "Setup complexity", aevia: "A single account, no per-role seat management, preconfigured business workflows", competitor: "A full ticketing system to configure (routing, team inboxes, automations) — designed for an assisted onboarding" },
         ],

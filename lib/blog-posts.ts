@@ -4091,7 +4091,7 @@ Un vrai agent vocal IA :
 - **Répond dans la langue du client** — utile dans les zones touristiques.
 - **Gère plusieurs appels en même temps** — pas de tonalité "occupé".
 - **Ne se fatigue pas, ne fait pas d'erreur de saisie**, et travaille aussi le dimanche à minuit.
-- **Synchronise tout** avec votre calendrier et, pour les commandes, avec votre caisse via une intégration comme HubRise (compatible avec des logiciels de caisse comme Popina).
+- **Synchronise tout** avec votre calendrier et, pour les commandes, avec votre caisse via une intégration comme HubRise (compatible avec des logiciels de caisse comme Popina ; connecteur en cours de validation par HubRise).
 
 ---
 
@@ -4112,7 +4112,7 @@ Elle prend réellement la réservation : elle vérifie les disponibilités, conf
 L'agent peut transférer l'appel ou noter la demande pour un rappel humain. Mais l'immense majorité des appels (réserver, connaître les horaires, passer une commande) sont traités automatiquement.
 
 **Est-ce que ça marche avec ma caisse ?**
-Oui pour les caisses compatibles HubRise (dont Popina) : la commande peut être poussée directement.
+Bientôt pour les caisses compatibles HubRise (dont Popina) : le connecteur qui pousse la commande directement est en cours de validation par HubRise.
 
 **Dans quelles langues l'agent répond-il ?**
 Français, anglais, espagnol, portugais et plus — l'agent s'adapte à la langue du client.
@@ -4134,7 +4134,7 @@ Ne laissez plus le téléphone sonner dans le vide pendant le service.
       },
       {
         q: "Est-ce que ça marche avec ma caisse enregistreuse ?",
-        a: "Oui pour les caisses compatibles HubRise (dont Popina) : la commande peut être poussée directement vers la caisse.",
+        a: "Bientôt pour les caisses compatibles HubRise (dont Popina) : le connecteur qui pousse la commande vers la caisse est en cours de validation par HubRise.",
       },
       {
         q: "Dans quelles langues l'agent vocal répond-il ?",
@@ -4187,7 +4187,7 @@ A real AI voice agent:
 - **Answers in the customer's language** — useful in tourist areas.
 - **Handles several calls at once** — no busy tone.
 - **Never gets tired, never mistypes**, and works Sunday at midnight too.
-- **Syncs everything** with your calendar and, for orders, with your point-of-sale through an integration like HubRise (compatible with POS software such as Popina).
+- **Syncs everything** with your calendar and, for orders, with your point-of-sale through an integration like HubRise (compatible with POS software such as Popina; connector being validated by HubRise).
 
 ---
 
@@ -4208,7 +4208,7 @@ It actually takes the reservation: it checks availability, confirms with the cus
 The agent can transfer the call or note the request for a human callback. But the vast majority of calls (booking, opening hours, placing an order) are handled automatically.
 
 **Does it work with my point-of-sale?**
-Yes, for POS systems compatible with HubRise (including Popina): the order can be pushed directly.
+Soon, for POS systems compatible with HubRise (including Popina): the connector that pushes the order directly is being validated by HubRise.
 
 **What languages does the agent answer in?**
 French, English, Spanish, Portuguese and more — the agent adapts to the customer's language.
@@ -4222,7 +4222,7 @@ Stop letting the phone ring into the void during service.
         faq: [
           { q: "Does the AI actually take the reservation, or just a message?", a: "It actually takes the reservation: it checks availability, confirms with the customer and records the booking in the restaurant's calendar." },
           { q: "What happens if the request is too complex?", a: "The agent can transfer the call or note the request for a human callback. The vast majority of calls (booking, hours, orders) are handled automatically." },
-          { q: "Does it work with my point-of-sale?", a: "Yes, for POS systems compatible with HubRise (including Popina): the order can be pushed directly to the till." },
+          { q: "Does it work with my point-of-sale?", a: "Soon, for POS systems compatible with HubRise (including Popina): the connector that pushes the order to the till is being validated by HubRise." },
           { q: "What languages does the voice agent answer in?", a: "French, English, Spanish, Portuguese and more — the agent adapts to the customer's language." },
         ],
       },
@@ -4271,7 +4271,7 @@ Un verdadero agente de voz con IA:
 - **Responde en el idioma del cliente** — útil en zonas turísticas.
 - **Gestiona varias llamadas a la vez** — sin tono de ocupado.
 - **No se cansa, no comete errores al anotar**, y trabaja también el domingo a medianoche.
-- **Sincroniza todo** con tu calendario y, para los pedidos, con tu caja mediante una integración como HubRise (compatible con software de TPV como Popina).
+- **Sincroniza todo** con tu calendario y, para los pedidos, con tu caja mediante una integración como HubRise (compatible con software de TPV como Popina; conector en proceso de validación por HubRise).
 
 ---
 
@@ -4292,7 +4292,7 @@ Toma realmente la reserva: comprueba la disponibilidad, confirma con el cliente 
 El agente puede transferir la llamada o anotar la petición para una devolución humana. La gran mayoría de las llamadas (reservar, horarios, pedidos) se gestionan automáticamente.
 
 **¿Funciona con mi caja registradora?**
-Sí, con las cajas compatibles con HubRise (incluida Popina): el pedido se puede enviar directamente.
+Pronto, con las cajas compatibles con HubRise (incluida Popina): el conector que envía el pedido directamente está en proceso de validación por HubRise.
 
 **¿En qué idiomas responde el agente?**
 Francés, inglés, español, portugués y más — el agente se adapta al idioma del cliente.
@@ -4306,7 +4306,7 @@ Deja de dejar que el teléfono suene en vano durante el servicio.
         faq: [
           { q: "¿La IA toma realmente la reserva, o solo un mensaje?", a: "Toma realmente la reserva: comprueba la disponibilidad, confirma con el cliente y registra la reserva en el calendario del restaurante." },
           { q: "¿Qué pasa si la petición es demasiado compleja?", a: "El agente puede transferir la llamada o anotar la petición para una devolución humana. La gran mayoría de las llamadas (reservar, horarios, pedidos) se gestionan automáticamente." },
-          { q: "¿Funciona con mi caja registradora?", a: "Sí, con las cajas compatibles con HubRise (incluida Popina): el pedido se puede enviar directamente a la caja." },
+          { q: "¿Funciona con mi caja registradora?", a: "Pronto, con las cajas compatibles con HubRise (incluida Popina): el conector que envía el pedido a la caja está en proceso de validación por HubRise." },
           { q: "¿En qué idiomas responde el agente de voz?", a: "Francés, inglés, español, portugués y más — el agente se adapta al idioma del cliente." },
         ],
       },
@@ -4639,7 +4639,7 @@ Inclus dans un service comme Aevia Inbox :
 - La ligne et l'agent vocal IA.
 - La compréhension du langage naturel et la réponse dans la langue du client.
 - La création réelle des réservations / rendez-vous et la synchronisation calendrier.
-- L'intégration caisse pour les restaurants (HubRise / Popina).
+- L'intégration caisse pour les restaurants (HubRise / Popina ; connecteur en cours de validation par HubRise).
 
 À vérifier selon votre besoin : le volume de minutes du palier choisi, et si vous voulez aussi les canaux de messagerie (WhatsApp, Instagram, email) en plus de la voix.
 
@@ -4742,7 +4742,7 @@ Included in a service like Aevia Inbox:
 - The line and the AI voice agent.
 - Natural-language understanding and answering in the customer's language.
 - Actually creating bookings/appointments and syncing the calendar.
-- POS integration for restaurants (HubRise / Popina).
+- POS integration for restaurants (HubRise / Popina; connector being validated by HubRise).
 
 To check for your needs: the minute volume of the tier you pick, and whether you also want the messaging channels (WhatsApp, Instagram, email) on top of voice.
 
@@ -4833,7 +4833,7 @@ Incluido en un servicio como Aevia Inbox:
 - La línea y el agente de voz con IA.
 - La comprensión del lenguaje natural y la respuesta en el idioma del cliente.
 - La creación real de reservas/citas y la sincronización del calendario.
-- La integración con la caja para restaurantes (HubRise / Popina).
+- La integración con la caja para restaurantes (HubRise / Popina; conector en proceso de validación por HubRise).
 
 A comprobar según tu necesidad: el volumen de minutos del nivel que elijas, y si además quieres los canales de mensajería (WhatsApp, Instagram, email) junto con la voz.
 
