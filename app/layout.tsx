@@ -137,31 +137,13 @@ const organizationSchema = {
     addressRegion: 'Auvergne-Rhône-Alpes',
     addressCountry: 'FR',
   },
-  // The seat is Bourg-en-Bresse, but nothing about the product is geographic:
-  // sites, voice agents and messaging are delivered remotely and the agents
-  // answer in five languages. Declaring only France would have capped us at the
-  // French market for no reason. Worldwide first, then the countries we have
-  // actual telephony and language coverage for, then the local cluster — the
-  // order is what a reader (human or model) sees as the primary claim.
-  areaServed: [
-    { '@type': 'Place', name: 'Worldwide' },
-    { '@type': 'Country', name: 'France' },
-    { '@type': 'Country', name: 'Belgique' },
-    { '@type': 'Country', name: 'Suisse' },
-    { '@type': 'Country', name: 'Luxembourg' },
-    { '@type': 'Country', name: 'Canada' },
-    { '@type': 'Country', name: 'España' },
-    { '@type': 'Country', name: 'Portugal' },
-    { '@type': 'Country', name: 'Deutschland' },
-    { '@type': 'Country', name: 'México' },
-    { '@type': 'Country', name: 'Colombia' },
-    { '@type': 'Country', name: 'Costa Rica' },
-    { '@type': 'AdministrativeArea', name: 'Auvergne-Rhône-Alpes' },
-    { '@type': 'City', name: 'Bourg-en-Bresse' },
-    { '@type': 'City', name: 'Lyon' },
-    { '@type': 'City', name: 'Marseille' },
-    { '@type': 'City', name: 'Genève' },
-  ],
+  // Zone desservie = ce que le site affirme, et rien de plus : « Siège à
+  // Bourg-en-Bresse, service à distance dans le monde entier » (llms.txt,
+  // offre fondateur). L'ancienne liste ajoutait onze pays et quatre villes
+  // (Lyon, Marseille, Genève…) qu'aucune page ne cite et où Aevia n'a aucune
+  // présence : une IA qui lit ce bloc en déduisait des implantations qui
+  // n'existent pas. La ville du siège reste déclarée dans `address`.
+  areaServed: [{ '@type': 'Place', name: 'Worldwide' }],
   availableLanguage: ['fr', 'en', 'es', 'de', 'pt'],
   naics: '541511',
   isicV4: '6201',
@@ -226,8 +208,8 @@ const organizationSchema = {
   activité qui se déplace ou travaille à distance. La ville du registre reste
   déclarée dans `Organization`, où elle décrit le siège social et non un magasin.
 
-  Les valeurs doivent rester identiques à celles de la fiche Google : un numéro
-  ou une ville qui diffère et le rapprochement ne se fait pas.
+  Le numéro et le nom doivent rester identiques à ceux de la fiche Google : un
+  numéro qui diffère et le rapprochement ne se fait pas.
 */
 const zoneDesservieSchema = {
   '@context': 'https://schema.org',
@@ -240,15 +222,11 @@ const zoneDesservieSchema = {
   telephone: '+33743751980',
   email: 'valentinmilliand@aevia.services',
   priceRange: '€€',
-  areaServed: [
-    { '@type': 'City', name: 'Bourg-en-Bresse' },
-    { '@type': 'City', name: 'Lyon' },
-    { '@type': 'City', name: 'Villefranche-sur-Saône' },
-    { '@type': 'City', name: 'Mâcon' },
-    { '@type': 'AdministrativeArea', name: 'Ain' },
-    { '@type': 'AdministrativeArea', name: 'Rhône' },
-    { '@type': 'Country', name: 'France' },
-  ],
+  // Même zone que l'Organization et que le texte du site. Lyon,
+  // Villefranche-sur-Saône, Mâcon, l'Ain et le Rhône y figuraient comme une
+  // présence locale qui n'existe pas (retirée de llms.txt le 14/12). Si la
+  // fiche Google déclare encore ces zones, c'est elle qu'il faut aligner.
+  areaServed: [{ '@type': 'Place', name: 'Worldwide' }],
   availableLanguage: ['fr', 'en', 'es', 'de', 'pt'],
   knowsAbout: [
     'Création de site web professionnel',

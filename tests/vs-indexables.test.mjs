@@ -17,14 +17,16 @@ const { VS_PAGES, languesIndexablesVs } = await import("../lib/vs-content.ts");
 const { default: sitemap } = await import("../app/sitemap.ts");
 
 test("hors français, seule une version aux prix relevés à une date écrite est indexable", () => {
-  const attendu = Object.fromEntries(VS_PAGES.map((e) => [e.slug, e.slug === "trengo" ? ["fr", "en"] : ["fr"]]));
+  // 15/12/2026 : les cinq comparatifs de juillet ont été relevés à nouveau
+  // (prixVerifiesLe 2026-12-15) ; tous ont désormais fr ET en indexables.
+  const attendu = Object.fromEntries(VS_PAGES.map((e) => [e.slug, ["fr", "en"]]));
   assert.deepEqual(Object.fromEntries(VS_PAGES.map((e) => [e.slug, languesIndexablesVs(e)])), attendu);
   for (const e of VS_PAGES) {
     for (const l of languesIndexablesVs(e).filter((x) => x !== "fr")) {
       const c = e.copy[l];
       assert.match(c.prixVerifiesLe, /^\d{4}-\d{2}-\d{2}$/, `${e.slug}/${l}`);
       assert.ok(c.prixVerifiesLe >= "2026-12-01", `${e.slug}/${l} : relevé trop ancien`);
-      assert.match(c.sourcesNote, /December 13, 2026/, `${e.slug}/${l} : sources datées`);
+      assert.match(c.sourcesNote, /(December|décembre) \d{1,2},? 2026|\d{1,2} décembre 2026/, `${e.slug}/${l} : sources datées`);
     }
   }
 });
@@ -34,7 +36,9 @@ test("le plan de site ne contient que les comparatifs indexables", () => {
   const attendu = VS_PAGES.flatMap((e) => languesIndexablesVs(e).map((l) => `/${l}/vs/${e.slug}`)).sort();
   assert.deepEqual(vs, attendu);
   assert.ok(!vs.some((u) => /^\/(es|de|pt)\/vs\//.test(u)), "repli français dans le plan de site");
-  assert.ok(!vs.includes("/en/vs/intercom"), "anglais non relevé dans le plan de site");
+  for (const e of VS_PAGES) {
+    if (!e.copy.en?.prixVerifiesLe) assert.ok(!vs.includes(`/en/vs/${e.slug}`), `anglais non relevé dans le plan de site : ${e.slug}`);
+  }
   for (const x of sitemap().filter((x) => x.url.includes("/vs/"))) {
     for (const href of Object.values(x.alternates?.languages ?? {})) {
       assert.ok(attendu.includes(href.replace("https://aevia.services", "")), `hreflang vers ${href}`);
