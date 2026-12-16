@@ -2,6 +2,9 @@ import type { BlogPost } from "./blog-posts";
 import { AVIS_GOOGLE } from "./articles-1126/avis-google";
 import { COMMANDE_WHATSAPP } from "./articles-1126/commande-whatsapp";
 import { ALLERGENES } from "./articles-1126/allergenes";
+import { ASSISTANT_WHATSAPP_RESTAURANT } from "./articles-1213/assistant-whatsapp-restaurant";
+import { CHATBOT_SHOPIFY } from "./articles-1213/chatbot-shopify";
+import { INSTAGRAM_BOUTIQUE } from "./articles-1213/instagram-boutique";
 
 /**
  * Articles added from August 2026 onward.
@@ -1175,7 +1178,7 @@ En Aevia Inbox, el plan de entrada cuesta 79 € al mes con 2 000 mensajes de IA
 - **Un agent IA peut répondre seul à la plupart des messages répétitifs d'une boutique** : disponibilité d'un article, délais et frais de livraison, conditions de retour, suivi d'un colis.
 - **Pour le suivi de commande, il doit vérifier l'identité du client** : numéro de commande ET e-mail ou téléphone de la commande, comparés par le logiciel, pas « jugés » par l'IA.
 - **Remboursements, annulations, retours et changements d'adresse passent toujours par vous** : l'agent recueille les informations et vous transmet la demande.
-- **Chez Aevia Inbox, les messages commencent à 79 € par mois** (2 000 messages IA inclus) ; la connexion à une boutique Shopify fait partie de la formule Business, à 399 € par mois.
+- **Chez Aevia Inbox, les messages commencent à 79 € par mois** (2 000 messages IA inclus) ; la connexion à une boutique Shopify se met en place avec vous au démarrage.
 
 ---
 
@@ -1241,12 +1244,12 @@ Chez Aevia Inbox, ce passage de main n'est pas laissé au bon vouloir du modèle
 
 Le prix est mensuel et ne dépend que du volume de messages. Un message, c'est un envoi ou une réception ; chaque réponse de l'IA compte comme un message envoyé.
 
-| Formule (messages seuls) | Prix par mois | Messages IA inclus | Connexion à votre boutique Shopify |
-|---|---|---|---|
-| Starter | 79 € | 2 000 | Non |
-| Growth | 99 € | 4 000 | Non |
-| Pro | 199 € | 8 000 | Non |
-| Business | 399 € | 16 000 | Oui |
+| Formule (messages seuls) | Prix par mois | Messages IA inclus |
+|---|---|---|
+| Starter | 79 € | 2 000 |
+| Growth | 99 € | 4 000 |
+| Pro | 199 € | 8 000 |
+| Business | 399 € | 16 000 |
 
 S'y ajoutent 100 € de mise en service unique (connexion des canaux et configuration de l'agent). Sans engagement, 14 jours d'essai gratuit à l'inscription, puis 14 jours satisfait ou remboursé sur le premier abonnement. Hors zone euro, le même montant est facturé en dollars.
 
@@ -1280,10 +1283,10 @@ Non. Il recueille le numéro, le motif et le montant, puis transmet la demande �
 Oui. Les messages WhatsApp, Instagram et e-mail arrivent dans la même boîte, et l'agent y répond avec les mêmes règles.
 
 **Faut-il une boutique Shopify ?**
-Pour lire les commandes et le stock en direct, oui : c'est la connexion disponible aujourd'hui, incluse dans la formule Business. Sans elle, l'agent répond à partir de vos conditions et de votre catalogue, et vous transmet les questions de commande.
+Pour lire les commandes et le stock en direct, oui : la connexion Shopify se met en place avec vous au démarrage. Sans elle, l'agent répond à partir de vos conditions et de votre catalogue, et vous transmet les questions de commande.
 
 **Combien ça coûte ?**
-Chez Aevia Inbox, les messages commencent à 79 € par mois avec 2 000 messages IA inclus, plus 100 € de mise en service unique, sans engagement. La connexion Shopify fait partie de la formule Business, à 399 € par mois.
+Chez Aevia Inbox, les messages commencent à 79 € par mois avec 2 000 messages IA inclus, plus 100 € de mise en service unique, sans engagement. La connexion Shopify se met en place avec vous au démarrage.
 
 ---
 
@@ -1304,11 +1307,11 @@ Chez Aevia Inbox, les messages commencent à 79 € par mois avec 2 000 messages
       },
       {
         q: "Faut-il une boutique Shopify ?",
-        a: "Pour lire les commandes et le stock en direct, oui : c'est la connexion disponible aujourd'hui chez Aevia Inbox, incluse dans la formule Business. Sans elle, l'agent répond à partir des conditions et du catalogue de la boutique, et transmet les questions de commande.",
+        a: "Pour lire les commandes et le stock en direct, oui : chez Aevia Inbox, la connexion Shopify se met en place avec vous au démarrage. Sans elle, l'agent répond à partir des conditions et du catalogue de la boutique, et transmet les questions de commande.",
       },
       {
         q: "Combien coûte un agent IA WhatsApp pour une boutique en ligne ?",
-        a: "Chez Aevia Inbox, les messages commencent à 79 € par mois avec 2 000 messages IA inclus, plus 100 € de mise en service unique, sans engagement. La connexion Shopify fait partie de la formule Business, à 399 € par mois.",
+        a: "Chez Aevia Inbox, les messages commencent à 79 € par mois avec 2 000 messages IA inclus, plus 100 € de mise en service unique, sans engagement. La connexion Shopify se met en place avec vous au démarrage.",
       },
     ],
     i18n: {
@@ -1322,7 +1325,7 @@ Chez Aevia Inbox, les messages commencent à 79 € par mois avec 2 000 messages
 - **An AI agent can answer most of a shop's repetitive messages on its own**: item availability, delivery times and costs, return conditions, parcel tracking.
 - **For order tracking, it must verify the customer's identity**: order number AND the order's email or phone, compared by the software, not "judged" by the AI.
 - **Refunds, cancellations, returns and address changes always go through you**: the agent collects the information and passes the request to you.
-- **At Aevia Inbox, messages start at €79 a month** (2,000 AI messages included); the connection to a Shopify store is part of the Business plan, at €399 a month.
+- **At Aevia Inbox, messages start at €79 a month** (2,000 AI messages included); the connection to a Shopify store is set up with you when you start.
 
 ---
 
@@ -1388,12 +1391,12 @@ At Aevia Inbox, this handover is not left to the model's goodwill: a request for
 
 The price is monthly and depends only on message volume. A message is one sent or one received; each AI reply counts as one message sent.
 
-| Plan (messages only) | Price per month | AI messages included | Connection to your Shopify store |
-|---|---|---|---|
-| Starter | €79 | 2,000 | No |
-| Growth | €99 | 4,000 | No |
-| Pro | €199 | 8,000 | No |
-| Business | €399 | 16,000 | Yes |
+| Plan (messages only) | Price per month | AI messages included |
+|---|---|---|
+| Starter | €79 | 2,000 |
+| Growth | €99 | 4,000 |
+| Pro | €199 | 8,000 |
+| Business | €399 | 16,000 |
 
 On top of that comes a one-off €100 setup fee (connecting the channels and configuring the agent). No commitment, a 14-day free trial at sign-up, then a 14-day money-back guarantee on the first subscription. Outside the eurozone, the same amount is billed in US dollars.
 
@@ -1427,10 +1430,10 @@ No. It collects the number, the reason and the amount, then passes the request t
 Yes. WhatsApp, Instagram and email messages land in the same inbox, and the agent answers them with the same rules.
 
 **Do you need a Shopify store?**
-To read orders and stock live, yes: it is the connection available today, included in the Business plan. Without it, the agent answers from your terms and your catalogue, and passes order questions to you.
+To read orders and stock live, yes: the Shopify connection is set up with you when you start. Without it, the agent answers from your terms and your catalogue, and passes order questions to you.
 
 **How much does it cost?**
-At Aevia Inbox, messages start at €79 a month with 2,000 AI messages included, plus a one-off €100 setup fee, no commitment. The Shopify connection is part of the Business plan, at €399 a month.
+At Aevia Inbox, messages start at €79 a month with 2,000 AI messages included, plus a one-off €100 setup fee, no commitment. The Shopify connection is set up with you when you start.
 
 ---
 
@@ -1440,8 +1443,8 @@ At Aevia Inbox, messages start at €79 a month with 2,000 AI messages included,
           { q: "Can an AI agent give order tracking on WhatsApp?", a: "Yes, if the shop is connected and the customer proves the order is theirs: order number plus the order's email or phone. The agent then gives the status, the carrier and the tracking link." },
           { q: "Can the agent refund or cancel an order?", a: "No. It collects the number, the reason and the amount, then passes the request to a person on the team, who decides." },
           { q: "Does it also work on Instagram and by email?", a: "Yes. WhatsApp, Instagram and email messages land in the same inbox, and the agent answers them with the same rules." },
-          { q: "Do you need a Shopify store?", a: "To read orders and stock live, yes: it is the connection available today at Aevia Inbox, included in the Business plan. Without it, the agent answers from the shop's terms and catalogue, and passes order questions on." },
-          { q: "How much does an AI WhatsApp agent for an online shop cost?", a: "At Aevia Inbox, messages start at €79 a month with 2,000 AI messages included, plus a one-off €100 setup fee, no commitment. The Shopify connection is part of the Business plan, at €399 a month." },
+          { q: "Do you need a Shopify store?", a: "To read orders and stock live, yes: at Aevia Inbox, the Shopify connection is set up with you when you start. Without it, the agent answers from the shop's terms and catalogue, and passes order questions on." },
+          { q: "How much does an AI WhatsApp agent for an online shop cost?", a: "At Aevia Inbox, messages start at €79 a month with 2,000 AI messages included, plus a one-off €100 setup fee, no commitment. The Shopify connection is set up with you when you start." },
         ],
       },
       es: {
@@ -1454,7 +1457,7 @@ At Aevia Inbox, messages start at €79 a month with 2,000 AI messages included,
 - **Un agente de IA puede responder solo a la mayoría de los mensajes repetitivos de una tienda**: disponibilidad de un artículo, plazos y gastos de envío, condiciones de devolución, seguimiento de un paquete.
 - **Para el seguimiento de pedidos, debe verificar la identidad del cliente**: número de pedido Y email o teléfono del pedido, comparados por el software, no «juzgados» por la IA.
 - **Los reembolsos, las cancelaciones, las devoluciones y los cambios de dirección siempre pasan por ti**: el agente recoge la información y te transmite la solicitud.
-- **En Aevia Inbox, los mensajes empiezan en 79 € al mes** (2 000 mensajes de IA incluidos); la conexión con una tienda Shopify forma parte del plan Business, a 399 € al mes.
+- **En Aevia Inbox, los mensajes empiezan en 79 € al mes** (2 000 mensajes de IA incluidos); la conexión con una tienda Shopify se configura contigo al empezar.
 
 ---
 
@@ -1520,12 +1523,12 @@ En Aevia Inbox, este traspaso no queda a merced del modelo: una solicitud de ree
 
 El precio es mensual y solo depende del volumen de mensajes. Un mensaje es un envío o una recepción; cada respuesta de la IA cuenta como un mensaje enviado.
 
-| Plan (solo mensajes) | Precio al mes | Mensajes de IA incluidos | Conexión con tu tienda Shopify |
-|---|---|---|---|
-| Starter | 79 € | 2 000 | No |
-| Growth | 99 € | 4 000 | No |
-| Pro | 199 € | 8 000 | No |
-| Business | 399 € | 16 000 | Sí |
+| Plan (solo mensajes) | Precio al mes | Mensajes de IA incluidos |
+|---|---|---|
+| Starter | 79 € | 2 000 |
+| Growth | 99 € | 4 000 |
+| Pro | 199 € | 8 000 |
+| Business | 399 € | 16 000 |
 
 A esto se suma una cuota única de puesta en marcha de 100 € (conexión de los canales y configuración del agente). Sin permanencia, 14 días de prueba gratuita al registrarte y, después, 14 días de garantía de reembolso en la primera suscripción. Fuera de la zona euro, se factura el mismo importe en dólares.
 
@@ -1559,10 +1562,10 @@ No. Recoge el número, el motivo y el importe, y luego transmite la solicitud a 
 Sí. Los mensajes de WhatsApp, Instagram y email llegan a la misma bandeja de entrada, y el agente los responde con las mismas reglas.
 
 **¿Hace falta una tienda Shopify?**
-Para leer los pedidos y el stock en directo, sí: es la conexión disponible hoy, incluida en el plan Business. Sin ella, el agente responde a partir de tus condiciones y tu catálogo, y te transmite las preguntas sobre pedidos.
+Para leer los pedidos y el stock en directo, sí: la conexión con Shopify se configura contigo al empezar. Sin ella, el agente responde a partir de tus condiciones y tu catálogo, y te transmite las preguntas sobre pedidos.
 
 **¿Cuánto cuesta?**
-En Aevia Inbox, los mensajes empiezan en 79 € al mes con 2 000 mensajes de IA incluidos, más 100 € de puesta en marcha única, sin permanencia. La conexión con Shopify forma parte del plan Business, a 399 € al mes.
+En Aevia Inbox, los mensajes empiezan en 79 € al mes con 2 000 mensajes de IA incluidos, más 100 € de puesta en marcha única, sin permanencia. La conexión con Shopify se configura contigo al empezar.
 
 ---
 
@@ -1572,8 +1575,8 @@ En Aevia Inbox, los mensajes empiezan en 79 € al mes con 2 000 mensajes de IA 
           { q: "¿Puede un agente de IA dar el seguimiento de un pedido por WhatsApp?", a: "Sí, si la tienda está conectada y el cliente demuestra que el pedido es suyo: número de pedido más el email o el teléfono del pedido. El agente da entonces el estado, el transportista y el enlace de seguimiento." },
           { q: "¿Puede el agente reembolsar o cancelar un pedido?", a: "No. Recoge el número, el motivo y el importe, y luego transmite la solicitud a una persona del equipo, que decide." },
           { q: "¿Funciona también en Instagram y por email?", a: "Sí. Los mensajes de WhatsApp, Instagram y email llegan a la misma bandeja de entrada, y el agente los responde con las mismas reglas." },
-          { q: "¿Hace falta una tienda Shopify?", a: "Para leer los pedidos y el stock en directo, sí: es la conexión disponible hoy en Aevia Inbox, incluida en el plan Business. Sin ella, el agente responde a partir de las condiciones y del catálogo de la tienda, y transmite las preguntas sobre pedidos." },
-          { q: "¿Cuánto cuesta un agente de IA de WhatsApp para una tienda online?", a: "En Aevia Inbox, los mensajes empiezan en 79 € al mes con 2 000 mensajes de IA incluidos, más 100 € de puesta en marcha única, sin permanencia. La conexión con Shopify forma parte del plan Business, a 399 € al mes." },
+          { q: "¿Hace falta una tienda Shopify?", a: "Para leer los pedidos y el stock en directo, sí: en Aevia Inbox, la conexión con Shopify se configura contigo al empezar. Sin ella, el agente responde a partir de las condiciones y del catálogo de la tienda, y transmite las preguntas sobre pedidos." },
+          { q: "¿Cuánto cuesta un agente de IA de WhatsApp para una tienda online?", a: "En Aevia Inbox, los mensajes empiezan en 79 € al mes con 2 000 mensajes de IA incluidos, más 100 € de puesta en marcha única, sin permanencia. La conexión con Shopify se configura contigo al empezar." },
         ],
       },
     },
@@ -4637,4 +4640,8 @@ Calcula medio día para definir la lista de motivos y sus duraciones, las reglas
   AVIS_GOOGLE,
   COMMANDE_WHATSAPP,
   ALLERGENES,
+  // Pages piliers du 13/12/2026 (lib/articles-1213/) : requêtes où Aevia veut être cité.
+  ASSISTANT_WHATSAPP_RESTAURANT,
+  CHATBOT_SHOPIFY,
+  INSTAGRAM_BOUTIQUE,
 ];

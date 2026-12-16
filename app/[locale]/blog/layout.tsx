@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { blogIndexLocales } from "@/lib/blog-posts";
+import { ogLocale } from "@/lib/og-locale";
 
 const BASE = "https://aevia.services";
 
@@ -26,22 +27,22 @@ const BASE = "https://aevia.services";
 */
 const COPY: Record<string, { title: string; description: string }> = {
   fr: {
-    title: "Blog Aevia — site web, accueil client IA et sécurité pour TPE et PME",
+    title: "Blog Aevia — site web, accueil client IA et sécurité PME",
     description:
       "Guides pratiques pour TPE, PME et indépendants : prix d'un site web ou d'un agent téléphonique IA, WhatsApp Business, sécurité de site, relation client.",
   },
   en: {
-    title: "Aevia blog — websites, AI customer service and security for small businesses",
+    title: "Aevia blog — websites, AI customer service and security",
     description:
       "Practical guides for small businesses and freelancers: what a website or an AI phone agent costs, WhatsApp Business, website security, customer service.",
   },
   es: {
-    title: "Blog de Aevia — web, atención al cliente con IA y seguridad para pymes",
+    title: "Blog de Aevia — web, atención con IA y seguridad para pymes",
     description:
       "Guías prácticas para pymes y autónomos: cuánto cuesta una web o un agente telefónico con IA, WhatsApp Business, seguridad web y atención al cliente.",
   },
   de: {
-    title: "Aevia Blog — Website, KI-Kundenservice und Sicherheit für KMU",
+    title: "Aevia Blog — Website, KI-Kundenservice, Sicherheit für KMU",
     description:
       "Praxisleitfäden für kleine Unternehmen: Kosten einer Website oder eines KI-Telefonagenten, WhatsApp Business, Website-Sicherheit, Kundenservice.",
   },
@@ -79,6 +80,7 @@ export async function generateMetadata({
     openGraph: {
       type: "website",
       url,
+      locale: ogLocale(aSesArticles ? locale : "fr"),
       title: copy.title,
       description: copy.description,
     },

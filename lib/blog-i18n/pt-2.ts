@@ -419,7 +419,7 @@ Um verdadeiro agente de voz com IA:
 - **Responde no idioma do cliente** — útil em regiões turísticas.
 - **Atende várias ligações ao mesmo tempo** — nada de sinal de "ocupado".
 - **Não se cansa, não erra na digitação** e trabalha até domingo à meia-noite.
-- **Sincroniza tudo** com a sua agenda e, no caso dos pedidos, com o seu sistema de caixa por meio de uma integração como o HubRise (compatível com sistemas de caixa como o Popina).
+- **Sincroniza tudo** com a sua agenda e, no caso dos pedidos, com o seu sistema de caixa por meio de uma integração como o HubRise (compatível com sistemas de caixa como o Popina; conector em processo de validação pela HubRise).
 
 ---
 
@@ -440,7 +440,7 @@ Ela faz de fato a reserva: verifica a disponibilidade, confirma com o cliente e 
 O agente pode transferir a ligação ou anotar o pedido para que uma pessoa retorne. Mas a imensa maioria das ligações (reservar, saber os horários, fazer um pedido) é resolvida automaticamente.
 
 **Funciona com o meu sistema de caixa?**
-Sim, com os sistemas de caixa compatíveis com o HubRise (entre eles o Popina): o pedido pode ser enviado diretamente.
+Em breve, com os sistemas de caixa compatíveis com o HubRise (entre eles o Popina): o conector que envia o pedido diretamente está em processo de validação pela HubRise.
 
 **Em quais idiomas o agente responde?**
 Francês, inglês, espanhol, português e outros — o agente se adapta ao idioma do cliente.
@@ -462,7 +462,7 @@ Não deixe mais o telefone tocar sem resposta durante o serviço.
       },
       {
         q: "Funciona com o meu sistema de caixa registradora?",
-        a: "Sim, com os sistemas de caixa compatíveis com o HubRise (entre eles o Popina): o pedido pode ser enviado diretamente para o caixa.",
+        a: "Em breve, com os sistemas de caixa compatíveis com o HubRise (entre eles o Popina): o conector que envia o pedido para o caixa está em processo de validação pela HubRise.",
       },
       {
         q: "Em quais idiomas o agente de voz responde?",
@@ -621,7 +621,7 @@ Incluído em um serviço como o Aevia Inbox:
 - A linha e o agente de voz com IA.
 - A compreensão da linguagem natural e a resposta no idioma do cliente.
 - A criação real das reservas / agendamentos e a sincronização com a agenda.
-- A integração com o sistema de caixa para restaurantes (HubRise / Popina).
+- A integração com o sistema de caixa para restaurantes (HubRise / Popina; conector em processo de validação pela HubRise).
 
 A verificar conforme a sua necessidade: o volume de minutos da faixa escolhida e se você também quer os canais de mensagens (WhatsApp, Instagram, e-mail) além da voz.
 

@@ -403,7 +403,7 @@ Na Aevia Inbox, o plano inicial custa 79 € por mês com 2.000 mensagens de IA 
 - **Um agente de IA pode responder sozinho à maior parte das mensagens repetitivas de uma loja**: disponibilidade de um artigo, prazos e custos de entrega, condições de devolução, rastreamento de uma encomenda.
 - **Para o rastreamento de pedidos, ele precisa verificar a identidade do cliente**: número do pedido E e-mail ou telefone do pedido, comparados pelo software, e não "julgados" pela IA.
 - **Reembolsos, cancelamentos, devoluções e mudanças de endereço sempre passam por você**: o agente reúne as informações e repassa a solicitação para você.
-- **Na Aevia Inbox, as mensagens começam em 79 € por mês** (2.000 mensagens de IA incluídas); a conexão com uma loja Shopify faz parte do plano Business, a 399 € por mês.
+- **Na Aevia Inbox, as mensagens começam em 79 € por mês** (2.000 mensagens de IA incluídas); a conexão com uma loja Shopify é configurada com você no início.
 
 ---
 
@@ -469,12 +469,12 @@ Na Aevia Inbox, essa passagem de bastão não fica a critério do modelo: uma so
 
 O preço é mensal e depende apenas do volume de mensagens. Uma mensagem é um envio ou um recebimento; cada resposta da IA conta como uma mensagem enviada.
 
-| Plano (só mensagens) | Preço por mês | Mensagens de IA incluídas | Conexão com a sua loja Shopify |
-|---|---|---|---|
-| Starter | 79 € | 2.000 | Não |
-| Growth | 99 € | 4.000 | Não |
-| Pro | 199 € | 8.000 | Não |
-| Business | 399 € | 16.000 | Sim |
+| Plano (só mensagens) | Preço por mês | Mensagens de IA incluídas |
+|---|---|---|
+| Starter | 79 € | 2.000 |
+| Growth | 99 € | 4.000 |
+| Pro | 199 € | 8.000 |
+| Business | 399 € | 16.000 |
 
 Somam-se 100 € de taxa de ativação única (conexão dos canais e configuração do agente). Sem fidelidade, 14 dias de teste grátis ao se inscrever e depois 14 dias de satisfação garantida ou seu dinheiro de volta na primeira assinatura. Fora da zona do euro, o mesmo valor é cobrado em dólares.
 
@@ -508,10 +508,10 @@ Não. Ele reúne o número, o motivo e o valor, e então repassa a solicitação
 Sim. As mensagens do WhatsApp, do Instagram e de e-mail chegam à mesma caixa de entrada, e o agente responde a elas com as mesmas regras.
 
 **É preciso ter uma loja Shopify?**
-Para ler os pedidos e o estoque em tempo real, sim: é a conexão disponível hoje, incluída no plano Business. Sem ela, o agente responde com base nas suas condições e no seu catálogo, e repassa para você as perguntas sobre pedidos.
+Para ler os pedidos e o estoque em tempo real, sim: a conexão com a Shopify é configurada com você no início. Sem ela, o agente responde com base nas suas condições e no seu catálogo, e repassa para você as perguntas sobre pedidos.
 
 **Quanto custa?**
-Na Aevia Inbox, as mensagens começam em 79 € por mês com 2.000 mensagens de IA incluídas, mais 100 € de taxa de ativação única, sem fidelidade. A conexão com a Shopify faz parte do plano Business, a 399 € por mês.
+Na Aevia Inbox, as mensagens começam em 79 € por mês com 2.000 mensagens de IA incluídas, mais 100 € de taxa de ativação única, sem fidelidade. A conexão com a Shopify é configurada com você no início.
 
 ---
 
@@ -532,11 +532,11 @@ Na Aevia Inbox, as mensagens começam em 79 € por mês com 2.000 mensagens de 
       },
       {
         q: "É preciso ter uma loja Shopify?",
-        a: "Para ler os pedidos e o estoque em tempo real, sim: é a conexão disponível hoje na Aevia Inbox, incluída no plano Business. Sem ela, o agente responde com base nas condições e no catálogo da loja, e repassa as perguntas sobre pedidos.",
+        a: "Para ler os pedidos e o estoque em tempo real, sim: na Aevia Inbox, a conexão com a Shopify é configurada com você no início. Sem ela, o agente responde com base nas condições e no catálogo da loja, e repassa as perguntas sobre pedidos.",
       },
       {
         q: "Quanto custa um agente de IA no WhatsApp para uma loja virtual?",
-        a: "Na Aevia Inbox, as mensagens começam em 79 € por mês com 2.000 mensagens de IA incluídas, mais 100 € de taxa de ativação única, sem fidelidade. A conexão com a Shopify faz parte do plano Business, a 399 € por mês.",
+        a: "Na Aevia Inbox, as mensagens começam em 79 € por mês com 2.000 mensagens de IA incluídas, mais 100 € de taxa de ativação única, sem fidelidade. A conexão com a Shopify é configurada com você no início.",
       },
     ],
   },

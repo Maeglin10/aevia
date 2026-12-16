@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check, Info } from "lucide-react";
-import { getVsEntry, type Locale } from "@/lib/vs-content";
+import { getVsEntry, VS_LIBELLES, type Locale } from "@/lib/vs-content";
 
 export default function VsPage({
   params,
@@ -20,6 +20,18 @@ export default function VsPage({
   const copy = entry?.copy[lang] ?? entry?.copy.fr;
 
   if (!entry || !copy) notFound();
+
+  // Les libellés communs suivent la langue du texte réellement affiché (le
+  // repli français garde des libellés français), et le contact reste dans la
+  // langue de la page au lieu de laisser le middleware la deviner.
+  const libelles = VS_LIBELLES[entry.copy[lang] ? lang : "fr"];
+  const contact = `/${locale}/contact`;
+  /*
+    « Voir les tarifs Aevia » menait au formulaire de contact (relevé le
+    13/12) : le bouton promettait des prix et livrait un formulaire. Il mène
+    à la page Tarifs d'Inbox, dans la langue de la page.
+  */
+  const tarifs = `https://inbox.aevia.services/${lang}/pricing`;
 
   return (
     <div className="min-h-screen">
@@ -46,15 +58,15 @@ export default function VsPage({
             {copy.subtitle}
           </p>
           <div className="flex flex-wrap items-center gap-4">
-            <Link
-              href="/contact"
+            <a
+              href={tarifs}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-inbox hover:bg-inbox-dark text-white text-sm font-semibold transition-colors"
             >
               {copy.ctaPrimary}
               <ArrowRight size={16} />
-            </Link>
+            </a>
             <Link
-              href="/contact"
+              href={contact}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-zinc-700 text-zinc-300 text-sm font-semibold hover:border-zinc-500 hover:text-white transition-colors"
             >
               {copy.ctaSecondary}
@@ -201,8 +213,7 @@ export default function VsPage({
       <section className="px-6 pb-16">
         <div className="mx-auto max-w-4xl">
           <p className="text-xs text-zinc-400 leading-relaxed max-w-[62ch] border-t border-zinc-800/60 pt-6">
-            {copy.sourcesNote} — {copy.lastVerified}. Les tarifs et fonctionnalités de tiers évoluent
-            régulièrement ; vérifiez toujours l&apos;offre actuelle du fournisseur avant de prendre une décision.
+            {copy.sourcesNote} — {copy.lastVerified}. {libelles.avertissement}
           </p>
         </div>
       </section>
@@ -216,7 +227,7 @@ export default function VsPage({
               <h2 className="text-xl font-bold text-white mb-2">{copy.ctaTitle}</h2>
               <p className="text-zinc-400 text-sm max-w-md mx-auto mb-6">{copy.ctaBody}</p>
               <Link
-                href="/contact"
+                href={contact}
                 className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-inbox hover:bg-inbox-dark text-white text-sm font-semibold transition-colors"
               >
                 {copy.ctaButton}

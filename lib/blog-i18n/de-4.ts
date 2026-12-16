@@ -403,7 +403,7 @@ Bei Aevia Inbox kostet der Einstiegstarif 79 € pro Monat mit 2.000 inklusiven 
 - **Ein KI-Agent kann die meisten wiederkehrenden Nachrichten eines Shops allein beantworten**: Verfügbarkeit eines Artikels, Lieferzeiten und Versandkosten, Rückgabebedingungen, Sendungsverfolgung.
 - **Bei der Bestellverfolgung muss er die Identität des Kunden prüfen**: Bestellnummer UND E-Mail-Adresse oder Telefonnummer der Bestellung, von der Software abgeglichen, nicht von der KI „beurteilt“.
 - **Erstattungen, Stornierungen, Rücksendungen und Adressänderungen laufen immer über Sie**: Der Agent sammelt die Informationen und leitet Ihnen die Anfrage weiter.
-- **Bei Aevia Inbox beginnen Nachrichten bei 79 € pro Monat** (2.000 KI-Nachrichten inklusive); die Verbindung zu einem Shopify-Shop ist im Tarif Business enthalten, für 399 € pro Monat.
+- **Bei Aevia Inbox beginnen Nachrichten bei 79 € pro Monat** (2.000 KI-Nachrichten inklusive); die Verbindung zu einem Shopify-Shop richten wir beim Start mit Ihnen ein.
 
 ---
 
@@ -469,12 +469,12 @@ Bei Aevia Inbox bleibt diese Übergabe nicht dem Gutdünken des Modells überlas
 
 Der Preis ist monatlich und hängt nur vom Nachrichtenvolumen ab. Eine Nachricht ist ein Versand oder ein Empfang; jede Antwort der KI zählt als gesendete Nachricht.
 
-| Tarif (nur Nachrichten) | Preis pro Monat | Inklusive KI-Nachrichten | Verbindung mit Ihrem Shopify-Shop |
-|---|---|---|---|
-| Starter | 79 € | 2.000 | Nein |
-| Growth | 99 € | 4.000 | Nein |
-| Pro | 199 € | 8.000 | Nein |
-| Business | 399 € | 16.000 | Ja |
+| Tarif (nur Nachrichten) | Preis pro Monat | Inklusive KI-Nachrichten |
+|---|---|---|
+| Starter | 79 € | 2.000 |
+| Growth | 99 € | 4.000 |
+| Pro | 199 € | 8.000 |
+| Business | 399 € | 16.000 |
 
 Hinzu kommen 100 € einmalige Einrichtungsgebühr (Anbindung der Kanäle und Konfiguration des Agenten). Ohne Vertragsbindung, 14 Tage kostenlose Testphase bei der Anmeldung, danach 14 Tage Geld-zurück-Garantie auf das erste Abonnement. Außerhalb der Eurozone wird derselbe Betrag in Dollar berechnet.
 
@@ -508,10 +508,10 @@ Nein. Er erfasst die Nummer, den Grund und den Betrag und leitet die Anfrage dan
 Ja. WhatsApp-, Instagram- und E-Mail-Nachrichten landen im selben Posteingang, und der Agent beantwortet sie nach denselben Regeln.
 
 **Braucht man einen Shopify-Shop?**
-Um Bestellungen und Bestand live auszulesen, ja: Das ist die derzeit verfügbare Verbindung, enthalten im Tarif Business. Ohne sie antwortet der Agent auf Grundlage Ihrer Bedingungen und Ihres Katalogs und leitet Ihnen Fragen zu Bestellungen weiter.
+Um Bestellungen und Bestand live auszulesen, ja: Die Shopify-Verbindung richten wir beim Start mit Ihnen ein. Ohne sie antwortet der Agent auf Grundlage Ihrer Bedingungen und Ihres Katalogs und leitet Ihnen Fragen zu Bestellungen weiter.
 
 **Was kostet das?**
-Bei Aevia Inbox beginnen Nachrichten bei 79 € pro Monat mit 2.000 inklusiven KI-Nachrichten, zuzüglich 100 € einmaliger Einrichtungsgebühr, ohne Vertragsbindung. Die Shopify-Verbindung ist im Tarif Business enthalten, für 399 € pro Monat.
+Bei Aevia Inbox beginnen Nachrichten bei 79 € pro Monat mit 2.000 inklusiven KI-Nachrichten, zuzüglich 100 € einmaliger Einrichtungsgebühr, ohne Vertragsbindung. Die Shopify-Verbindung richten wir beim Start mit Ihnen ein.
 
 ---
 
@@ -532,11 +532,11 @@ Bei Aevia Inbox beginnen Nachrichten bei 79 € pro Monat mit 2.000 inklusiven K
       },
       {
         q: "Braucht man einen Shopify-Shop?",
-        a: "Um Bestellungen und Bestand live auszulesen, ja: Das ist die derzeit bei Aevia Inbox verfügbare Verbindung, enthalten im Tarif Business. Ohne sie antwortet der Agent auf Grundlage der Bedingungen und des Katalogs des Shops und leitet Fragen zu Bestellungen weiter.",
+        a: "Um Bestellungen und Bestand live auszulesen, ja: Bei Aevia Inbox richten wir die Shopify-Verbindung beim Start mit Ihnen ein. Ohne sie antwortet der Agent auf Grundlage der Bedingungen und des Katalogs des Shops und leitet Fragen zu Bestellungen weiter.",
       },
       {
         q: "Was kostet ein KI-Agent für WhatsApp in einem Onlineshop?",
-        a: "Bei Aevia Inbox beginnen Nachrichten bei 79 € pro Monat mit 2.000 inklusiven KI-Nachrichten, zuzüglich 100 € einmaliger Einrichtungsgebühr, ohne Vertragsbindung. Die Shopify-Verbindung ist im Tarif Business enthalten, für 399 € pro Monat.",
+        a: "Bei Aevia Inbox beginnen Nachrichten bei 79 € pro Monat mit 2.000 inklusiven KI-Nachrichten, zuzüglich 100 € einmaliger Einrichtungsgebühr, ohne Vertragsbindung. Die Shopify-Verbindung richten wir beim Start mit Ihnen ein.",
       },
     ],
   },

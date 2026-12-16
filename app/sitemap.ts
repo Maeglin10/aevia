@@ -1,7 +1,9 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from 'next'
 import { routing } from '@/i18n/routing'
-import { VS_PAGES } from '@/lib/vs-content'
+import { VS_PAGES, languesIndexablesVs } from '@/lib/vs-content'
 import { BLOG_POSTS, blogIndexLocales, localesForPost } from '@/lib/blog-posts'
+import { LANGUES_OFFRE, DATE_ANNONCE, urlOffre } from '@/lib/offre-fondateur'
+import { DATE_MARKETPLACES, urlMarketplaces } from '@/lib/marketplaces'
 
 const BASE = 'https://aevia.services'
 
@@ -41,12 +43,44 @@ const BASE = 'https://aevia.services'
 // prix corrigés dans les articles et les comparatifs.
 // 20/11 : articles en allemand et en portugais (Brésil), habillage du blog
 // traduit, liens « par besoin » vers les pages dans la langue du lecteur.
-const DERNIERE_REFONTE = '2026-11-20'
+// 13/12 : offre Commerce fondateur sur l'accueil et le pied de page, bloc
+// « e-commerce et messagerie », comparatifs corrigés (HubSpot, liens Tarifs).
+/*
+  Une date PAR FAMILLE de pages (revue Fable, point 12, 14/12/2026).
 
+  Une seule date pour tout le site disait à Google que les mentions légales,
+  la page contact et les comparatifs avaient changé le jour où un article
+  paraissait. Chaque famille porte maintenant la date de son dernier
+  changement de contenu réel, lue dans `git log` des fichiers qui la
+  composent. Toujours à la main, pour la raison écrite plus haut.
+*/
+export const DATES_PAR_FAMILLE = {
+  // app/[locale]/page.tsx : bloc e-commerce (Shopify mis en place au
+  // démarrage), liens contact dans la langue.
+  accueil: '2026-12-14',
+  // lib/vs-content.ts : prix relevés le 15/12, sources et réserves le 16/12.
+  comparatifs: '2026-12-16',
+  // app/[locale]/docs/inbox : réserve HubRise.
+  docs: '2026-12-14',
+  // messages/*.json (registre du commerce), 07/12.
+  mentions: '2026-12-07',
+  // app/[locale]/legal/privacy : titres traduits, sous-traitants, marketplaces.
+  confidentialite: '2026-12-14',
+  // app/[locale]/legal/terms, 10/12.
+  cgv: '2026-12-10',
+  // app/[locale]/legal/cookies, 07/12.
+  cookies: '2026-12-07',
+  // app/[locale]/contact : une page par langue, 24/11.
+  contact: '2026-11-24',
+} as const
+
+const date = (jour: string) => new Date(jour)
+
+/** L'index du blog change quand un article paraît : date du plus récent. */
 function newestContentDate(): Date {
   const newest = BLOG_POSTS.reduce(
     (latest, post) => (post.date > latest ? post.date : latest),
-    DERNIERE_REFONTE
+    '1970-01-01'
   )
   return new Date(newest)
 }
@@ -55,7 +89,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const contentDate = newestContentDate()
   const localeHomes: MetadataRoute.Sitemap = routing.locales.map((locale) => ({
     url: `${BASE}/${locale}`,
-    lastModified: contentDate,
+    lastModified: date(DATES_PAR_FAMILLE.accueil),
     changeFrequency: 'weekly',
     priority: locale === routing.defaultLocale ? 1 : 0.8,
     alternates: {
@@ -63,16 +97,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   }))
 
-  // /[locale]/vs/[competitor] comparison pages — only generated for locales
-  // that actually have copy in lib/vs-content.ts (falls back to fr elsewhere,
-  // but we only want indexable URLs for locales with real translated content).
+  // /[locale]/vs/[competitor] — seulement les langues INDEXABLES : texte propre
+  // et prix relevés à une date écrite (languesIndexablesVs, points 7 et 15).
   const vsPages: MetadataRoute.Sitemap = VS_PAGES.flatMap((entry) => {
-    const availableLocales = Object.keys(entry.copy) as Array<keyof typeof entry.copy>
+    const availableLocales = languesIndexablesVs(entry)
     return availableLocales.map((locale) => ({
       url: `${BASE}/${locale}/vs/${entry.slug}`,
-      // Comparison copy lives in vs-content.ts and changes rarely; tie it to the
-      // content date rather than the build clock.
-      lastModified: contentDate,
+      // Comparison copy lives in vs-content.ts: its own date, not the blog's.
+      lastModified: date(DATES_PAR_FAMILLE.comparatifs),
       changeFrequency: 'monthly' as const,
       priority: 0.75,
       alternates: {
@@ -131,7 +163,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const docsPages: MetadataRoute.Sitemap = ['', '/inbox', '/launch', '/security'].map(
     (suffixe) => ({
       url: `${BASE}/fr/docs${suffixe}`,
-      lastModified: contentDate,
+      lastModified: date(DATES_PAR_FAMILLE.docs),
       changeFrequency: 'monthly' as const,
       priority: suffixe === '' ? 0.8 : 0.75,
     })
@@ -144,14 +176,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     requête « Aevia », où une homonymie nous relègue derrière un grand groupe.
     Priorité plus haute que les trois autres pages juridiques pour cette raison.
 
-    `mentions` est traduite (elle passe par next-intl) : ses cinq langues restent
-    indexables et gardent leurs alternates. Les trois autres sont en français en
-    dur, donc française uniquement.
+    Les quatre pages juridiques sont traduites (`mentions` par next-intl, les
+    trois autres par leur content.ts) : leurs cinq langues sont indexables et
+    gardent leurs alternates.
   */
   const legalPages: MetadataRoute.Sitemap = [
     ...routing.locales.map((locale) => ({
       url: `${BASE}/${locale}/legal/mentions`,
-      lastModified: contentDate,
+      lastModified: date(DATES_PAR_FAMILLE.mentions),
       changeFrequency: 'yearly' as const,
       priority: 0.6,
       alternates: {
@@ -160,12 +192,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ),
       },
     })),
-    ...['privacy', 'terms', 'cookies'].map((page) => ({
-      url: `${BASE}/fr/legal/${page}`,
-      lastModified: contentDate,
-      changeFrequency: 'yearly' as const,
-      priority: 0.4,
-    })),
+    // Confidentialité, CGU/CGV et cookies : traduites dans les cinq langues
+    // (content.ts), indexables dans chacune (revue Fable, point 8).
+    ...([
+      ['privacy', DATES_PAR_FAMILLE.confidentialite],
+      ['terms', DATES_PAR_FAMILLE.cgv],
+      ['cookies', DATES_PAR_FAMILLE.cookies],
+    ] as const).flatMap(([page, jour]) =>
+      routing.locales.map((locale) => ({
+        url: `${BASE}/${locale}/legal/${page}`,
+        lastModified: date(jour),
+        changeFrequency: 'yearly' as const,
+        priority: 0.4,
+        alternates: {
+          languages: Object.fromEntries(
+            routing.locales.map((l) => [l, `${BASE}/${l}/legal/${page}`])
+          ),
+        },
+      }))
+    ),
   ]
 
   return [
@@ -175,10 +220,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...vsPages,
     ...docsPages,
     ...legalPages,
+    // Offre « Commerce fondateur » (2026-12-13), cinq langues.
+    ...LANGUES_OFFRE.map((locale) => ({
+      url: urlOffre(locale),
+      lastModified: new Date(DATE_ANNONCE),
+      changeFrequency: 'monthly' as const,
+      priority: 0.85,
+      alternates: {
+        languages: Object.fromEntries(LANGUES_OFFRE.map((l) => [l, urlOffre(l)])),
+      },
+    })),
+    // Amazon et Mercado Libre (2026-12-13), cinq langues.
+    ...LANGUES_OFFRE.map((locale) => ({
+      url: urlMarketplaces(locale),
+      lastModified: new Date(DATE_MARKETPLACES),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+      alternates: {
+        languages: Object.fromEntries(LANGUES_OFFRE.map((l) => [l, urlMarketplaces(l)])),
+      },
+    })),
     // Une page contact par langue (2026-11-24) — /contact n'existait qu'en français.
     ...routing.locales.map((locale) => ({
       url: `${BASE}/${locale}/contact`,
-      lastModified: contentDate,
+      lastModified: date(DATES_PAR_FAMILLE.contact),
       changeFrequency: 'monthly' as const,
       priority: 0.7,
       alternates: {

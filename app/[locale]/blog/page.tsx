@@ -160,7 +160,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
               <h2 className="text-xl font-bold text-white mb-2">{ui.ctaIndexTitre}</h2>
               <p className="text-zinc-400 text-sm max-w-md mx-auto mb-6">{ui.ctaIndexTexte}</p>
               <Link
-                href="/contact"
+                href={`/${locale}/contact`}
                 className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-red-600 hover:bg-red-500 text-white text-sm font-semibold transition-colors"
               >
                 {ui.contact}

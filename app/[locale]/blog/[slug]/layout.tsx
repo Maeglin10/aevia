@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getBlogPost, localizePost, localesForPost } from "@/lib/blog-posts";
 import { etiquetteLangue, habillage } from "@/lib/blog-habillage";
+import { questionsFaqVisibles } from "@/lib/blog-faq-visible";
 
 const OG_LOCALE: Record<string, string> = { fr: "fr_FR", en: "en_US", es: "es_ES", de: "de_DE", pt: "pt_BR" };
 
@@ -32,15 +33,19 @@ export async function generateMetadata({
   const hasOwnTranslation = translated.includes(locale);
   const canonical = hasOwnTranslation ? url : `${BASE}/fr/blog/${slug}`;
 
+  // Point 14 : <title> ≤ 60 et description ≤ 155 caractères quand l'article
+  // en fournit (metaTitle / metaDescription), sinon le titre et l'extrait.
+  const titreMeta = post.metaTitle ?? post.title;
+  const descriptionMeta = post.metaDescription ?? post.excerpt;
   return {
-    title: post.title,
-    description: post.excerpt,
+    title: titreMeta,
+    description: descriptionMeta,
     alternates: { canonical, languages },
     robots: hasOwnTranslation ? undefined : { index: false, follow: true },
     openGraph: {
       type: "article",
-      title: post.title,
-      description: post.excerpt,
+      title: titreMeta,
+      description: descriptionMeta,
       url: canonical,
       // La langue de ce qui est affiché : un article réservé au public
       // français reste `fr_FR` même ouvert sous /es.
@@ -52,8 +57,8 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
-      description: post.excerpt,
+      title: titreMeta,
+      description: descriptionMeta,
     },
   };
 }
@@ -105,10 +110,12 @@ export default async function ArticleLayout({
       ],
     });
 
-    if (post.faq && post.faq.length > 0) {
+    // Seulement les questions visibles sur la page (lib/blog-faq-visible.ts).
+    const faqVisible = questionsFaqVisibles(post.content, post.faq);
+    if (faqVisible.length > 0) {
       graph.push({
         "@type": "FAQPage",
-        mainEntity: post.faq.map((item) => ({
+        mainEntity: faqVisible.map((item) => ({
           "@type": "Question",
           name: item.q,
           acceptedAnswer: { "@type": "Answer", text: item.a },

@@ -10,6 +10,7 @@ import {
   localesForPost,
 } from "@/lib/blog-posts";
 import { habillage, styleRubrique } from "@/lib/blog-habillage";
+import { contientSectionFaq } from "@/lib/blog-faq-visible";
 
 /*
   Composant SERVEUR depuis le 20/11.
@@ -26,10 +27,6 @@ export function generateStaticParams() {
   return LANGUES_BLOG.flatMap((locale) => BLOG_POSTS.map((p) => ({ locale, slug: p.slug })));
 }
 
-/** L'article porte déjà ses questions-réponses dans son texte (titre « Questions fréquentes », « FAQ »…). */
-function contientSectionFaq(content: string): boolean {
-  return /^#{2,3}\s+.*(questions fréquentes|faq|frequently asked|preguntas frecuentes|häufige fragen|perguntas frequentes)/im.test(content);
-}
 
 /**
  * Render a Markdown-like content string into React elements.
@@ -342,7 +339,7 @@ export default async function ArticlePage({
               <p className="text-zinc-400 text-sm max-w-md mx-auto mb-6">{ui.ctaTexte}</p>
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <Link
-                  href="/contact"
+                  href={`/${locale}/contact`}
                   className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-red-600 hover:bg-red-500 text-white text-sm font-semibold transition-colors"
                 >
                   {ui.contact}

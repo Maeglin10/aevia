@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { getVsEntry, type Locale } from "@/lib/vs-content";
+import { canoniqueVs, getVsEntry, languesIndexablesVs, VS_LIBELLES, type Locale } from "@/lib/vs-content";
+import { ogLocale } from "@/lib/og-locale";
 
 const BASE = "https://aevia.services";
 
@@ -12,24 +13,39 @@ export async function generateMetadata({
   const entry = getVsEntry(competitor);
   const lang: Locale = locale === "en" ? "en" : "fr";
   const copy = entry?.copy[lang] ?? entry?.copy.fr;
-  if (!entry || !copy) return { title: "Comparatif introuvable" };
+  if (!entry || !copy) return { title: VS_LIBELLES[lang].introuvable };
 
-  const url = `${BASE}/${locale}/vs/${competitor}`;
+  /*
+    Une langue sans texte propre sert le texte FRANÇAIS (repli de la page).
+    Mesuré le 2026-12-13 : /en, /es, /de et /pt/vs/<concurrent> rendaient la
+    page française, chacune avec SA canonique et `index, follow` — quatre
+    duplicata par comparatif, déclarés en anglais, espagnol… Ils désignent
+    désormais la version qui existe vraiment. Test : tests/vs-canonique.test.mjs.
+  */
+  const url = canoniqueVs(competitor, locale, Object.keys(entry.copy));
+  const indexables = languesIndexablesVs(entry);
   return {
     title: copy.metaTitle,
     description: copy.metaDescription,
     alternates: {
       canonical: url,
       languages: Object.fromEntries(
-        (Object.keys(entry.copy) as Locale[]).map((l) => [l, `${BASE}/${l}/vs/${competitor}`])
+        [
+          ...indexables.map((l) => [l, `${BASE}/${l}/vs/${competitor}`]),
+          ["x-default", `${BASE}/fr/vs/${competitor}`],
+        ]
       ),
     },
+    // Repli français (es, de, pt) ou prix non relevés à nouveau (en) : lisible,
+    // jamais indexé. Voir languesIndexablesVs.
+    robots: indexables.includes(locale as Locale) ? undefined : { index: false, follow: true },
     openGraph: {
       type: "article",
       title: copy.metaTitle,
       description: copy.metaDescription,
       url,
       siteName: "Aevia",
+      locale: ogLocale(entry?.copy[lang] ? lang : "fr"),
     },
     twitter: {
       card: "summary_large_image",

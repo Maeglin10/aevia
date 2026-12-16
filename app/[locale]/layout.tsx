@@ -23,19 +23,19 @@ const LOCALES = routing.locales as readonly string[];
   gratuit) sont affichés dans la FAQ de la page.
 */
 const HUB_TITLES: Record<string, string> = {
-  fr: 'Aevia — Site web, accueil client IA et audit sécurité pour PME',
-  en: 'Aevia — Websites, AI customer service and security audits for SMBs',
-  es: 'Aevia — Web, atención al cliente con IA y auditoría de seguridad',
-  de: 'Aevia — Website, KI-Kundenservice und Sicherheitsaudit für KMU',
-  pt: 'Aevia — Site, atendimento com IA e auditoria de segurança para PME',
+  fr: 'Aevia — Site web, accueil client IA et audit sécurité PME',
+  en: 'Aevia — Websites, AI customer service and security audits',
+  es: 'Aevia — Web, atención con IA y auditoría de seguridad',
+  de: 'Aevia — Website, KI-Kundenservice und Sicherheitsaudit',
+  pt: 'Aevia — Site, atendimento com IA e auditoria de segurança',
 };
 
 const HUB_DESCS: Record<string, string> = {
-  fr: 'Aevia aide les TPE, PME et indépendants à trouver des clients en ligne et à ne plus les rater : site web professionnel dès 399 €, accueil client IA au téléphone et sur WhatsApp, audit de sécurité gratuit.',
-  en: 'Aevia helps small businesses and freelancers find customers online and never miss one: a professional website from €399, AI customer service on the phone and WhatsApp, and a free security audit.',
-  es: 'Aevia ayuda a pymes y autónomos a conseguir clientes en internet y a no perder ninguno: web profesional desde 399 €, atención al cliente con IA por teléfono y WhatsApp, y auditoría de seguridad gratuita.',
-  de: 'Aevia hilft kleinen Unternehmen und Selbstständigen, online Kunden zu finden und keinen mehr zu verpassen: Website ab 399 €, KI-Kundenservice am Telefon und auf WhatsApp, kostenloses Sicherheitsaudit.',
-  pt: 'A Aevia ajuda PME e independentes a encontrar clientes online e a não perder nenhum: site profissional a partir de 399 €, atendimento com IA por telefone e WhatsApp, e auditoria de segurança gratuita.',
+  fr: 'Aevia aide TPE, PME et indépendants à trouver des clients : site web dès 399 €, accueil client IA au téléphone et sur WhatsApp, audit sécurité gratuit.',
+  en: 'Aevia helps small businesses find customers online: websites from €399, AI customer service on the phone and WhatsApp, and a free security audit.',
+  es: 'Aevia ayuda a pymes y autónomos a conseguir clientes: web desde 399 €, atención al cliente con IA por teléfono y WhatsApp, auditoría de seguridad gratis.',
+  de: 'Aevia hilft KMU und Selbstständigen, online Kunden zu gewinnen: Website ab 399 €, KI-Kundenservice per Telefon und WhatsApp, kostenloses Sicherheitsaudit.',
+  pt: 'A Aevia ajuda PME e autônomos a conquistar clientes: site a partir de 399 €, atendimento com IA por telefone e WhatsApp, auditoria de segurança grátis.',
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -69,7 +69,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       title,
       description,
     },
-    twitter: { card: 'summary_large_image', title, description, creator: '@aeviaio' },
+    // Pas de `creator` : le compte X qui figurait ici n'est pas à Aevia (relevé le 13/12).
+    twitter: { card: 'summary_large_image', title, description },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-video-preview': -1, 'max-image-preview': 'large', 'max-snippet': -1 } },
     alternates: {
       canonical: url,

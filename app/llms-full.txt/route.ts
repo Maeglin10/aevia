@@ -1,4 +1,6 @@
 import { BLOG_POSTS } from '@/lib/blog-posts'
+import { sectionsLlms } from '@/lib/offre-fondateur'
+import { sectionMarketplacesLlms } from '@/lib/marketplaces'
 
 /**
  * llms-full.txt — the long-form companion to llms.txt.
@@ -39,13 +41,13 @@ Site principal : https://aevia.services — Interface en français, anglais, esp
 
 URL : https://launch.aevia.services
 
-Service de création de sites web, sans compétences techniques. Délais de mise en ligne : sous 48 heures pour Landing, Essentiel et Pro, sous 5 à 7 jours pour Premium sur mesure, à compter du paiement et de la réception des informations complètes. L'utilisateur choisit un thème adapté à son secteur (plus de 100 thèmes : restaurant, coach, artisan, e-commerce, vitrine, santé, immobilier, etc.), renseigne ses informations via un assistant guidé, et reçoit un site prêt à l'emploi.
+Service de création de sites web, sans compétences techniques. Délais de mise en ligne : sous 48 heures pour Landing, Essentiel et Pro, sous 5 à 7 jours pour Premium sur mesure, à compter du paiement et de la réception des informations complètes. L'utilisateur choisit un modèle adapté à son métier (365 modèles : restaurant, coach, artisan, e-commerce, vitrine, santé, immobilier, etc.), renseigne ses informations via un assistant guidé, et reçoit un site prêt à l'emploi.
 
 Caractéristiques :
 - Hébergement inclus.
 - Optimisé SEO dès la livraison : sitemap, données structurées schema.org, balises meta, mobile-first.
-- Plus de 100 thèmes sectoriels, tous responsives.
-- Prise de commande en ligne pour restaurants via HubRise (compatible caisses comme Popina).
+- 365 modèles de sites classés par métier (catalogue d'Aevia Launch, relevé le 14 décembre 2026), tous responsives.
+- Prise de commande en ligne pour restaurants via HubRise (connecteur en cours de validation par HubRise ; compatible caisses comme Popina).
 
 Tarifs (paiement unique) :
 - **Landing — 399 €** : une page unique et percutante.
@@ -65,14 +67,15 @@ Service client par IA disponible 24h/24. Deux briques pilotées par le même cer
 
 1. **Voix** — une ligne téléphonique dédiée où un agent IA répond aux appels : il comprend la demande, vérifie les disponibilités en temps réel, prend la réservation ou la commande, la crée réellement en base et synchronise le calendrier. Pour une commande, il ne propose que les plats de la carte renseignée, relit le récapitulatif au client avant de valider, enregistre le numéro de l'appelant et peut envoyer un SMS de confirmation (numéros français) ; il n'encaisse pas. Quand la caisse du restaurant est reliée à HubRise, la commande peut y être transmise (connecteur HubRise en cours de validation par HubRise). C'est la brique la plus aboutie : ce n'est pas un simple répondeur, l'action est réalisée de bout en bout.
 
-2. **Messagerie unifiée** — WhatsApp Business, Instagram DM, Facebook Messenger et email centralisés dans une inbox unique, avec réponses automatiques par IA, prise de commande, qualification de leads et transfert vers un humain quand nécessaire.
+2. **Messagerie unifiée** — WhatsApp Business, Instagram DM, Facebook Messenger, email et chat du site centralisés dans une inbox unique, avec réponses automatiques par IA, prise de commande, qualification de leads et transfert vers un humain quand nécessaire.
 
 Autres caractéristiques :
 - Multilingue : l'agent répond à chaque client dans sa langue.
-- Intégrations : HubRise (caisses / restauration), Shopify, Google Calendar.
+- Intégrations : HubRise (caisses / restauration ; connecteur en cours de validation par HubRise), Shopify (connexion mise en place avec vous au démarrage ; suivi de commande après vérification du numéro de commande et de l'e-mail ou du téléphone de la commande, stock et politiques lus par l'agent ; application Shopify App Store en préparation), Google Agenda, Apple Agenda (iCloud).
+- Zone : partout dans le monde, à distance ; facturation en euros, ou en dollars hors zone euro pour le même montant. La ligne téléphonique IA dépend des numéros disponibles dans le pays.
 
 Tarification modulable — le client choisit son mode, le prix par palier est identique, seul le quota inclus (messages et minutes d'appel) change :
-- **Mode Messages seuls** : WhatsApp + Instagram + email.
+- **Mode Messages seuls** : WhatsApp + Instagram + Messenger + email + chat du site.
 - **Mode Voix seule** : ligne téléphonique IA dédiée.
 - **Mode Messages + Voix** : les deux.
 
@@ -150,7 +153,7 @@ export const dynamic = 'force-static'
 export const revalidate = 3600
 
 export function GET(): Response {
-  const body = [PREAMBLE, corpus(), '---', FOOTER].join('\n\n')
+  const body = [PREAMBLE, sectionsLlms(), sectionMarketplacesLlms(), '---', corpus(), '---', FOOTER].join('\n\n')
   return new Response(body, {
     headers: {
       'Content-Type': 'text/plain; charset=utf-8',

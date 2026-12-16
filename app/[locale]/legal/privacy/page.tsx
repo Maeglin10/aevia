@@ -1,9 +1,20 @@
 import type { Metadata } from "next";
+import { langueLegale, metadataLegale, type LangueLegale } from "@/lib/meta-legale";
+import { useLocale } from "next-intl";
+import { PRIVACY_CONTENT } from "./content";
 
 // Titre et description propres à cette page : sans ce bloc elle héritait
 // du titre du layout racine, et sept pages du Hub partageaient le même
 // <title> — un doublon que Google traite comme une seule page.
-const BASE = "https://aevia.services";
+// Revue Fable, point 8 : page traduite, donc titrée, canonisée et indexée
+// dans chaque langue (lib/meta-legale.ts).
+const DESCRIPTIONS: Record<LangueLegale, string> = {
+  fr: "Quelles données Aevia collecte, pourquoi, combien de temps elles sont conservées et comment exercer vos droits RGPD.",
+  en: "What data Aevia collects, why, how long it is kept and how to exercise your GDPR rights.",
+  es: "Qué datos recoge Aevia, por qué, cuánto tiempo se conservan y cómo ejercer tus derechos del RGPD.",
+  de: "Welche Daten Aevia erhebt, warum, wie lange sie gespeichert werden und wie Sie Ihre DSGVO-Rechte ausüben.",
+  pt: "Quais dados a Aevia coleta, por quê, por quanto tempo são guardados e como exercer seus direitos previstos no RGPD.",
+};
 
 export async function generateMetadata({
   params,
@@ -11,41 +22,8 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  /*
-    Contenu en français en dur, servi dans les cinq langues.
-
-    Première correction : la canonique ne portait pas la langue et désignait
-    `/legal/privacy`, une URL qui répond 307 — Lighthouse la refusait (SEO 92).
-    On lui a donc ajouté la langue.
-
-    Ça réglait la redirection mais créait pire : cinq canoniques distinctes et
-    des alternates hreflang annonçant cinq traductions qui n'existent pas. Les
-    cinq URL renvoient le même texte français, et Google se retrouvait à
-    arbitrer lui-même entre cinq quasi-doublons.
-
-    La version française est donc la canonique unique, et les autres langues
-    sortent de l'index — même choix que sur les pages /solutions de l'Inbox.
-    `follow: true` : les liens de la page restent suivis.
-  */
-  const canonique = `${BASE}/fr/legal/privacy`;
-  return {
-    title: "Politique de confidentialité | Aevia",
-    description:
-      "Quelles données Aevia collecte, pourquoi, combien de temps elles sont conservées et comment exercer vos droits RGPD.",
-    alternates: { canonical: canonique },
-    ...(locale === "fr" ? {} : { robots: { index: false, follow: true } }),
-    openGraph: {
-      title: "Politique de confidentialité | Aevia",
-      description:
-        "Quelles données Aevia collecte, pourquoi, combien de temps elles sont conservées et comment exercer vos droits RGPD.",
-      url: canonique,
-      images: ["/og.png"],
-    },
-  };
+  return metadataLegale("privacy", locale, PRIVACY_CONTENT[langueLegale(locale)].title, DESCRIPTIONS);
 }
-
-import { useLocale } from "next-intl";
-import { PRIVACY_CONTENT } from "./content";
 
 const PRODUCT_COLORS = ["text-red-400", "text-red-300", "text-emerald-400"];
 
@@ -190,6 +168,73 @@ export default function PrivacyPage() {
           {c.s3.yt.contact}
           <a href="mailto:privacy@aevia.services" className="text-red-400 hover:text-red-300 transition-colors">privacy@aevia.services</a>.
         </p>
+
+        {/* 3.10 à 3.14 — clauses lues par les revues des plateformes (TikTok,
+            Shopify, Amazon, Mercado Libre, LinkedIn, Microsoft) et fournisseurs
+            d'IA. Chaque engagement est celui que le code d'Aevia Inbox tient :
+            voir tests/legal-plateformes.test.mjs. */}
+        <h3 id="ia" className="text-base font-semibold text-white mb-2 mt-8">{c.s3.h310}</h3>
+        <p className="text-sm leading-relaxed mb-3">{c.s3.ai.lead}</p>
+        <ul className="list-disc list-inside text-sm text-zinc-400 space-y-1 mb-3 ml-2">
+          {c.s3.ai.items.map((it) => <li key={it}>{it}</li>)}
+        </ul>
+        <p className="text-sm leading-relaxed text-zinc-400 bg-zinc-900/40 border border-zinc-800 rounded-lg p-4">{c.s3.ai.noTraining}</p>
+
+        <h3 id="tiktok" className="text-base font-semibold text-white mb-2 mt-8">{c.s3.h311}</h3>
+        <p className="text-sm leading-relaxed mb-3">{c.s3.tiktok.intro}</p>
+        <p className="text-sm leading-relaxed mb-2">{c.s3.tiktok.dataLead}</p>
+        <ul className="list-disc list-inside text-sm text-zinc-400 space-y-1 mb-3 ml-2">
+          {c.s3.tiktok.dataItems.map((it) => <li key={it}>{it}</li>)}
+        </ul>
+        <p className="text-sm leading-relaxed mb-3">{c.s3.tiktok.content}</p>
+        <p className="text-sm leading-relaxed mb-3">{c.s3.tiktok.use}</p>
+        <p className="text-sm leading-relaxed mb-3">{c.s3.tiktok.revoke}</p>
+        <p className="text-sm leading-relaxed">
+          {c.s3.tiktok.privacyPre}
+          <a href="https://www.tiktok.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-red-400 hover:text-red-300 transition-colors">{c.s3.tiktok.privacyLabel}</a>
+          {" (https://www.tiktok.com/legal/privacy-policy)."}
+        </p>
+
+        <h3 id="shopify" className="text-base font-semibold text-white mb-2 mt-8">{c.s3.h312}</h3>
+        <p className="text-sm leading-relaxed mb-3">{c.s3.shopify.intro}</p>
+        <p className="text-sm leading-relaxed mb-3">{c.s3.shopify.services}</p>
+        <p className="text-sm leading-relaxed mb-2">{c.s3.shopify.dataLead}</p>
+        <ul className="list-disc list-inside text-sm text-zinc-400 space-y-1 mb-3 ml-2">
+          {c.s3.shopify.dataItems.map((it) => <li key={it}>{it}</li>)}
+        </ul>
+        <p className="text-sm leading-relaxed mb-3">{c.s3.shopify.use}</p>
+        <p className="text-sm leading-relaxed mb-3">{c.s3.shopify.transfers}</p>
+        <p className="text-sm leading-relaxed mb-3">{c.s3.shopify.noContact}</p>
+        <p className="text-sm leading-relaxed mb-3">{c.s3.shopify.deletion}</p>
+        <p className="text-sm leading-relaxed">
+          {c.s3.shopify.contact}
+          <a href="mailto:privacy@aevia.services" className="text-red-400 hover:text-red-300 transition-colors">privacy@aevia.services</a>.
+        </p>
+
+        <h3 id="amazon-mercado-libre" className="text-base font-semibold text-white mb-2 mt-8">{c.s3.h313}</h3>
+        <p className="text-sm leading-relaxed mb-3">{c.s3.marketplaces.intro}</p>
+        {([
+          ["amazon", c.s3.marketplaces.amazon],
+          ["mercado-libre", c.s3.marketplaces.mercadoLibre],
+        ] as const).map(([ancre, b]) => (
+          <div key={ancre} id={ancre} className="mb-4">
+            <h4 className="text-sm font-semibold text-white mb-2">{b.titre}</h4>
+            <p className="text-sm leading-relaxed mb-2">{b.intro}</p>
+            <ul className="list-disc list-inside text-sm text-zinc-400 space-y-1 mb-3 ml-2">
+              {b.dataItems.map((it) => <li key={it}>{it}</li>)}
+            </ul>
+            {b.points.map((pt) => (
+              <p key={pt} className="text-sm leading-relaxed mb-2">{pt}</p>
+            ))}
+          </div>
+        ))}
+        <p className="text-sm leading-relaxed mb-3">{c.s3.marketplaces.sharing}</p>
+        <p className="text-sm leading-relaxed">{c.s3.marketplaces.deletion}</p>
+
+        <h3 id="linkedin-microsoft" className="text-base font-semibold text-white mb-2 mt-8">{c.s3.h314}</h3>
+        <ul className="list-disc list-inside text-sm text-zinc-400 space-y-2 ml-2">
+          {c.s3.linkedinMicrosoft.items.map((it) => <li key={it}>{it}</li>)}
+        </ul>
       </section>
 
       {/* 4. Bases légales */}
@@ -283,6 +328,25 @@ export default function PrivacyPage() {
             {c.s8.complaintA}
             <strong className="text-white">{c.s8.complaintCnil}</strong>
             {c.s8.complaintB}
+          </p>
+        </div>
+
+        {/* Instructions de suppression exigées par Meta : ouvertes à toute
+            personne, avec la page de suivi servie par Inbox. */}
+        <div id="data-deletion" className="bg-zinc-900/60 border border-zinc-800 rounded-xl p-5 text-sm mt-5">
+          <p className="text-zinc-300 font-semibold mb-2">{c.s8.metaDeletion.heading}</p>
+          <p className="text-zinc-400 leading-relaxed mb-3">{c.s8.metaDeletion.lead}</p>
+          <ul className="list-disc list-inside text-zinc-400 space-y-2 mb-3 ml-2">
+            {c.s8.metaDeletion.steps.map((it) => <li key={it}>{it}</li>)}
+          </ul>
+          <p className="text-zinc-400 leading-relaxed mb-3">
+            {c.s8.metaDeletion.statusPre}
+            <a href={c.s8.metaDeletion.statusUrl} target="_blank" rel="noopener noreferrer" className="text-red-400 hover:text-red-300 transition-colors break-all">{c.s8.metaDeletion.statusUrl}</a>
+            {c.s8.metaDeletion.statusPost}
+          </p>
+          <p className="text-zinc-400 leading-relaxed">
+            {c.s8.metaDeletion.emailPre}
+            <a href="mailto:privacy@aevia.services" className="text-red-400 hover:text-red-300 transition-colors">privacy@aevia.services</a>.
           </p>
         </div>
       </section>

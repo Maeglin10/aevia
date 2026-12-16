@@ -76,7 +76,7 @@ Ein Tool wie **Google PageSpeed Insights** liefert Ihnen in 30 Sekunden den Perf
 
 ## Wo fangen Sie konkret an?
 
-**Aevia Launch** bietet eine Bibliothek mit über 100 Branchen-Templates, die auf Performance und Conversion ausgelegt sind — Gastronomie, Beratung, E-Commerce, Beauty, Immobilien und vieles mehr. Jedes Template ist mobile-first und anpassbar; mit den Paketen Landing, Essentiel und Pro ist die Website innerhalb von 48 Stunden online (5 bis 7 Tage für eine maßgeschneiderte Premium-Website).
+**Aevia Launch** bietet eine Bibliothek mit 365 Website-Vorlagen nach Branche, die auf Performance und Conversion ausgelegt sind — Gastronomie, Beratung, E-Commerce, Beauty, Immobilien und vieles mehr. Jedes Template ist mobile-first und anpassbar; mit den Paketen Landing, Essentiel und Pro ist die Website innerhalb von 48 Stunden online (5 bis 7 Tage für eine maßgeschneiderte Premium-Website).
 
 Der beste Ansatz: Filtern Sie zuerst nach Branche, dann nach visuellem Stil. So reduzieren Sie Ihre Auswahl auf 3–5 ernsthafte Kandidaten, statt sich in einer Galerie mit mehreren hundert Optionen zu verlieren.`,
   },
