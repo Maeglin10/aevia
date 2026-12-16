@@ -27,8 +27,8 @@
  *   src/channels/firewall service (scope filtering) — autonomous, role-based
  *   reply generation across channels, not a single canned chatbot flow.
  *
- * Competitor facts were re-verified on 2026-12-15 (Trengo on 2026-12-13) against
- * each vendor's own pricing/help pages (intercom.com/pricing, zendesk.com/pricing,
+ * Competitor facts were re-verified on 2026-12-15 (Trengo voice product page: 2026-12-13) against
+ * each vendor's own pricing/help pages (intercom.com/pricing, zendesk.fr/pricing,
  * hubspot.com/pricing/service, manychat.com/pricing, respond.io/pricing) plus
  * vendor help-center/changelog pages for voice-AI maturity claims. Sources are
  * listed in `sourcesNote` per page. Prices are as published at verification time
@@ -209,13 +209,13 @@ export const VS_PAGES: VsEntry[] = [
           "Intercom est une plateforme de support client mature, pensée pour des équipes de support dédiées (du scale-up à l'entreprise). Son historique de live chat + helpdesk et son agent IA Fin — un des plus aboutis du marché — en font une référence pour les organisations qui gèrent un volume de tickets important avec plusieurs agents humains.",
 
         tableTitle: "Comparatif fonctionnel",
-        tableSubtitle: "Vérifié sur intercom.com/pricing et la documentation produit le 15 décembre 2026.",
+        tableSubtitle: "Vérifié sur intercom.com/pricing le 15 décembre 2026.",
         tableRows: [
           { label: "Canaux", aevia: INBOX_CANAUX, competitor: "Live chat (Messenger) et email entrant inclus ; SMS, WhatsApp et téléphone facturés à l'usage ; messages in-app via l'add-on Proactive Support Plus" },
           { label: "Agent IA", aevia: "Agents autonomes par rôle (accueil, qualification, closing) sur tous les canaux, inclus dans l'abonnement", competitor: "Fin AI Agent — agent de résolution autonome mature, facturé séparément 0,99 $ par résultat (« outcome »)" },
           { label: "Voix / téléphone IA", aevia: "Agent vocal natif en production : disponibilité en temps réel, prise de réservation avec sync calendrier, commande envoyée au POS (HubRise, connecteur en cours de validation par HubRise)", competitor: "Fin Voice : agent vocal IA facturé 1,99 $ par résultat vocal, en plus du siège ; la page tarifs ne décrit ni réservation ni prise de commande" },
           { label: "Tarif d'entrée", aevia: INBOX_TARIF_ENTREE, competitor: "19 $/siège/mois en annuel (Essential, remise nouveaux clients sur 29 $) + 0,99 $ par résultat Fin, en plus" },
-          { label: "Complexité de mise en place", aevia: "Compte unique, pas de gestion de sièges par rôle, workflows métiers préconfigurés", competitor: "Système de ticketing complet à paramétrer (routing, inboxes d'équipe, automatisations) — pensé pour un onboarding accompagné" },
+          { label: "Complexité de mise en place", aevia: "Compte unique, pas de gestion de sièges par rôle, workflows métiers préconfigurés", competitor: "Selon notre lecture : un système de ticketing complet à paramétrer (routing, inboxes d'équipe, automatisations) — pensé pour un onboarding accompagné" },
         ],
 
         chooseTitle: "Comment choisir",
@@ -280,13 +280,13 @@ export const VS_PAGES: VsEntry[] = [
           "Intercom is a mature customer support platform designed for dedicated support teams, from scale-ups to enterprises. Its live chat and helpdesk heritage, plus its Fin AI agent — one of the most advanced on the market — make it a benchmark for organizations handling a high volume of tickets with several human agents.",
 
         tableTitle: "Feature comparison",
-        tableSubtitle: "Checked against intercom.com/pricing and the product documentation on December 15, 2026.",
+        tableSubtitle: "Checked against intercom.com/pricing on December 15, 2026.",
         tableRows: [
           { label: "Channels", aevia: INBOX_CANAUX_EN, competitor: "Live chat (Messenger) and inbound email included; SMS, WhatsApp and phone billed by usage; in-app messages through the Proactive Support Plus add-on" },
           { label: "AI agent", aevia: "Role-based autonomous agents (front desk, qualification, closing) across every channel, included in the subscription", competitor: "Fin AI Agent — a mature autonomous resolution agent, billed separately at $0.99 per outcome" },
           { label: "AI voice / phone", aevia: "Native voice agent in production: real-time availability, bookings synced to your calendar, orders sent to your POS (HubRise; connector being validated by HubRise)", competitor: "Fin Voice: a voice AI agent billed at $1.99 per voice outcome, on top of the seat; the pricing page describes neither bookings nor order taking" },
           { label: "Starting price", aevia: INBOX_TARIF_ENTREE_EN, competitor: "$19/seat/month billed annually (Essential, new-customer discount on $29), plus $0.99 per Fin outcome on top" },
-          { label: "Setup complexity", aevia: "A single account, no per-role seat management, preconfigured business workflows", competitor: "A full ticketing system to configure (routing, team inboxes, automations) — designed for an assisted onboarding" },
+          { label: "Setup complexity", aevia: "A single account, no per-role seat management, preconfigured business workflows", competitor: "In our reading: a full ticketing system to configure (routing, team inboxes, automations) — designed for an assisted onboarding" },
         ],
 
         chooseTitle: "How to choose",
@@ -361,13 +361,13 @@ export const VS_PAGES: VsEntry[] = [
           "Zendesk est la colonne vertébrale de ticketing de nombreuses équipes support, des PME aux grands comptes. Sa suite ajoute progressivement des agents IA et un copilote, mais l'outil reste avant tout pensé pour des équipes d'agents humains organisées par files, SLA et rôles.",
 
         tableTitle: "Comparatif fonctionnel",
-        tableSubtitle: "Vérifié sur zendesk.com/pricing et le centre d'aide Zendesk le 15 décembre 2026.",
+        tableSubtitle: "Vérifié sur zendesk.fr/pricing le 15 décembre 2026.",
         tableRows: [
           { label: "Canaux", aevia: INBOX_CANAUX, competitor: "Email, chat, messaging et voix (Zendesk Talk) inclus dès la formule Suite" },
           { label: "Agent IA", aevia: "Agents autonomes par rôle inclus dans le forfait, sur tous les canaux", competitor: "Agents IA inclus dans toutes les éditions Support et Suite (FAQ de la page tarifs) ; Copilot en add-on (50 €/agent/mois en annuel), à partir de Suite Professional" },
           { label: "Voix / téléphone IA", aevia: "Agent vocal natif en production : disponibilité en temps réel, réservation avec sync calendrier, commande envoyée au POS", competitor: "Agents IA vocaux proposés, qui nécessitent Zendesk Voice ; IA générative pour le téléphone listée dans Suite Enterprise + Copilot (sur devis). Réservation et prise de commande non décrites sur la page tarifs" },
           { label: "Tarif d'entrée", aevia: INBOX_TARIF_ENTREE, competitor: "19 €/agent/mois en annuel (Support Team ; 25 € en mensuel) ; Suite Team 55 €/agent/mois en annuel (69 € en mensuel)" },
-          { label: "Complexité de mise en place", aevia: "Compte unique, pas de gestion par agent/rôle, workflows métiers préconfigurés", competitor: "Paramétrage de files, routing, SLA — outil conçu pour un déploiement accompagné par un admin" },
+          { label: "Complexité de mise en place", aevia: "Compte unique, pas de gestion par agent/rôle, workflows métiers préconfigurés", competitor: "Selon notre lecture : paramétrage de files, routing, SLA — outil conçu pour un déploiement accompagné par un admin" },
         ],
 
         chooseTitle: "Comment choisir",
@@ -433,13 +433,13 @@ export const VS_PAGES: VsEntry[] = [
           "Zendesk is the ticketing backbone of many support teams, from small businesses to large enterprises. Its suite keeps adding AI agents and a copilot, but the tool is still designed first and foremost for teams of human agents organized by queues, SLAs and roles.",
 
         tableTitle: "Feature comparison",
-        tableSubtitle: "Checked against zendesk.com/pricing and the Zendesk help center on December 15, 2026.",
+        tableSubtitle: "Checked against zendesk.fr/pricing on December 15, 2026.",
         tableRows: [
           { label: "Channels", aevia: INBOX_CANAUX_EN, competitor: "Email, chat, messaging and voice (Zendesk Talk) included from the Suite plans" },
           { label: "AI agent", aevia: "Role-based autonomous agents included in the plan, across every channel", competitor: "AI agents included in every Support and Suite edition (pricing page FAQ); Copilot as an add-on (€50/agent/month billed annually), from Suite Professional" },
           { label: "AI voice / phone", aevia: "Native voice agent in production: real-time availability, bookings synced to your calendar, orders sent to your POS", competitor: "Voice AI agents offered, requiring Zendesk Voice; generative AI for the phone listed in Suite Enterprise + Copilot (custom quote). Bookings and order taking not described on the pricing page" },
           { label: "Starting price", aevia: INBOX_TARIF_ENTREE_EN, competitor: "€19/agent/month billed annually (Support Team; €25 billed monthly); Suite Team €55/agent/month billed annually (€69 billed monthly)" },
-          { label: "Setup complexity", aevia: "A single account, no per-agent or per-role management, preconfigured business workflows", competitor: "Queues, routing and SLAs to configure — a tool built for a rollout led by an admin" },
+          { label: "Setup complexity", aevia: "A single account, no per-agent or per-role management, preconfigured business workflows", competitor: "In our reading: queues, routing and SLAs to configure — a tool built for a rollout led by an admin" },
         ],
 
         chooseTitle: "How to choose",
@@ -550,7 +550,7 @@ export const VS_PAGES: VsEntry[] = [
           { plan: "Enterprise", price: "à partir de 150 $/siège/mois", note: "+ 3 500 $ d'onboarding obligatoire" },
         ],
         pricingNote:
-          "Le prix HubSpot Service Hub affiché exclut les autres Hubs (Marketing, Sales) souvent nécessaires pour exploiter pleinement le CRM. Le tarif Aevia est autonome et complet dès l'entrée.",
+          "Selon notre lecture, le prix HubSpot Service Hub affiché exclut les autres Hubs (Marketing, Sales) souvent nécessaires pour exploiter pleinement le CRM. Le tarif Aevia est autonome et complet dès l'entrée.",
 
         gapTitle: "Ce qu'Aevia ne fait pas (encore)",
         gapBody:
@@ -622,7 +622,7 @@ export const VS_PAGES: VsEntry[] = [
           { plan: "Enterprise", price: "from $150/seat/month", note: "+ a required $3,500 onboarding" },
         ],
         pricingNote:
-          "The listed HubSpot Service Hub price excludes the other Hubs (Marketing, Sales) often needed to get full value from the CRM. Aevia's pricing is standalone and complete from the entry plan.",
+          "In our reading, the listed HubSpot Service Hub price excludes the other Hubs (Marketing, Sales) often needed to get full value from the CRM. Aevia's pricing is standalone and complete from the entry plan.",
 
         gapTitle: "What Aevia doesn't do (yet)",
         gapBody:
@@ -675,7 +675,7 @@ export const VS_PAGES: VsEntry[] = [
           { label: "Agent IA", aevia: "Agents autonomes par rôle inclus dans le forfait, sur tous les canaux", competitor: "Automatisation par flux visuels (scénarios/mots-clés) ; « Manychat AI » (réponses IA en DM et commentaires) incluse à partir de la formule Pro" },
           { label: "Voix / téléphone IA", aevia: "Agent vocal natif en production : disponibilité en temps réel, réservation avec sync calendrier, commande envoyée au POS", competitor: "Aucun canal voix ou téléphone sur la page tarifs (Instagram, TikTok, Messenger, WhatsApp, Telegram, SMS, email)" },
           { label: "Tarif d'entrée", aevia: `${INBOX_TARIF_ENTREE} ; prix indépendant du nombre de contacts`, competitor: "Gratuit (25 contacts actifs) ; Essential à partir de 14 $/mois en annuel (250 contacts) — le prix grimpe avec le nombre de contacts actifs" },
-          { label: "Complexité de mise en place", aevia: "Compte unique, workflows métiers préconfigurés (réservation, qualification)", competitor: "Builder de flux à construire soi-même (glisser-déposer), rapide à démarrer mais demande du temps pour des scénarios avancés" },
+          { label: "Complexité de mise en place", aevia: "Compte unique, workflows métiers préconfigurés (réservation, qualification)", competitor: "Selon notre lecture : un builder de flux à construire soi-même (glisser-déposer), rapide à démarrer mais demande du temps pour des scénarios avancés" },
         ],
 
         chooseTitle: "Comment choisir",
@@ -748,7 +748,7 @@ export const VS_PAGES: VsEntry[] = [
           { label: "AI agent", aevia: "Role-based autonomous agents included in the plan, across every channel", competitor: "Visual flow automation (scenarios/keywords); “Manychat AI” (AI replies in DMs and comments) included from the Pro plan" },
           { label: "AI voice / phone", aevia: "Native voice agent in production: real-time availability, bookings synced to your calendar, orders sent to your POS", competitor: "No voice or phone channel on the pricing page (Instagram, TikTok, Messenger, WhatsApp, Telegram, SMS, email)" },
           { label: "Starting price", aevia: `${INBOX_TARIF_ENTREE_EN}; price independent of your number of contacts`, competitor: "Free (25 active contacts); Essential from $14/month billed annually (250 contacts) — the price climbs with your number of active contacts" },
-          { label: "Setup complexity", aevia: "A single account, preconfigured business workflows (bookings, qualification)", competitor: "A flow builder you set up yourself (drag and drop) — quick to start, but advanced scenarios take time" },
+          { label: "Setup complexity", aevia: "A single account, preconfigured business workflows (bookings, qualification)", competitor: "In our reading: a flow builder you set up yourself (drag and drop) — quick to start, but advanced scenarios take time" },
         ],
 
         chooseTitle: "How to choose",
@@ -948,7 +948,7 @@ export const VS_PAGES: VsEntry[] = [
 
   // ── 6. Trengo ────────────────────────────────────────────────────────────
   /*
-    Relevé EN DIRECT le 13/12/2026 (WebFetch) : trengo.com/pricing (grille en
+    Relevé EN DIRECT le 13/12/2026, prix et aide revérifiés le 15/12 (WebFetch) : trengo.com/pricing (grille en
     euros, prix annuel/mensuel, add-ons), trengo.com/products/ai-voice-agent,
     help.trengo.com « how to configure and set up an AI agent for voice »
     (mis à jour le 10/11/2026 : 0,40 €/minute, canal Trengo Voice requis).
@@ -965,7 +965,7 @@ export const VS_PAGES: VsEntry[] = [
       fr: {
         metaTitle: "Aevia vs Trengo — comparatif canaux, IA, voix, prix 2026",
         metaDescription:
-          "Trengo ou Aevia Inbox ? Comparatif factuel des canaux, de l'agent IA, de la voix et des tarifs vérifiés le 13 décembre 2026.",
+          "Trengo ou Aevia Inbox ? Comparatif factuel des canaux, de l'agent IA, de la voix et des tarifs vérifiés en décembre 2026.",
         badge: "Comparatif · Aevia vs Trengo",
         h1A: "Aevia Inbox ou",
         h1Highlight: "Trengo",
@@ -984,7 +984,7 @@ export const VS_PAGES: VsEntry[] = [
           "Trengo est une boîte de réception partagée multicanale (email, WhatsApp, Instagram, Messenger, chat, SMS, TikTok) pensée pour des équipes de service client qui répondent à plusieurs. L'IA (AI Agent, AI Journeys) et la voix s'ajoutent par-dessus, dont un agent vocal IA récent qui répond aux appels entrants et passe la main à un humain.",
 
         tableTitle: "Comparatif fonctionnel",
-        tableSubtitle: "Vérifié sur trengo.com/pricing, la page produit de l'agent vocal et help.trengo.com le 13 décembre 2026.",
+        tableSubtitle: "Vérifié sur trengo.com/pricing et help.trengo.com le 15 décembre 2026 (page produit de l'agent vocal le 13 décembre 2026).",
         tableRows: [
           { label: "Canaux", aevia: INBOX_CANAUX, competitor: "Email, WhatsApp (API officielle, incluse dans toutes les formules), Instagram, Messenger, chat du site, SMS, TikTok ; téléphone via l'add-on Voice" },
           { label: "Agent IA", aevia: "Agents autonomes par rôle inclus dans le forfait, sur tous les canaux", competitor: "AI Agent : « Playground only » sur Base ; chaque conversation traitée par l'IA ajoute 0,30 € (0,25 € en annuel) — la page tarifs ne dit pas en toutes lettres ce que Boost et Pro incluent" },
@@ -998,7 +998,7 @@ export const VS_PAGES: VsEntry[] = [
         chooseAeviaPoints: [
           "Vous voulez la voix comprise dans le forfait, plutôt qu'un add-on à 59 €/mois plus 0,40 € par minute d'agent IA",
           "Vous voulez un agent vocal qui prend une réservation ou une commande, relié à l'agenda et au point de vente",
-          "Vous êtes une petite structure : la formule d'entrée Aevia est à 79 €/mois, contre 119 €/mois en annuel chez Trengo",
+          "Vous êtes une petite structure : la formule d'entrée Aevia est à 79 €/mois (plus 100 € de mise en service unique), contre 119 €/mois en annuel chez Trengo",
         ],
         chooseCompetitorTitle: "Choisissez Trengo si…",
         chooseCompetitorPoints: [
@@ -1008,7 +1008,7 @@ export const VS_PAGES: VsEntry[] = [
         ],
 
         pricingTitle: "Tarifs vérifiés",
-        pricingSubtitle: "Prix publics constatés sur trengo.com le 13 décembre 2026 — à reconfirmer avant devis.",
+        pricingSubtitle: "Prix publics relevés sur trengo.com le 15 décembre 2026 — à reconfirmer avant devis.",
         pricingAeviaLabel: INBOX_TARIFS_LIBELLE,
         pricingAevia: INBOX_TARIFS,
         pricingCompetitorLabel: "Trengo",
@@ -1026,9 +1026,9 @@ export const VS_PAGES: VsEntry[] = [
           "Trengo couvre le SMS et TikTok, qu'Aevia Inbox ne propose pas, sait diffuser des messages WhatsApp en masse (add-on) et est conçu pour une équipe nombreuse qui répond à plusieurs dans une même boîte, avec des parcours IA à construire. Son agent vocal annonce plus de 70 langues. Si votre priorité est une équipe support multicanale plutôt qu'un agent qui agit seul, Trengo est plus adapté.",
 
         sourcesNote:
-          "Sources vérifiées le 13 décembre 2026 : trengo.com/pricing, trengo.com/products/ai-voice-agent, help.trengo.com (configurer un AI Agent pour la voix, article mis à jour le 10 novembre 2026)",
-        lastVerified: "Vérifié le 13 décembre 2026",
-        prixVerifiesLe: "2026-12-13",
+          "Sources vérifiées le 15 décembre 2026 : trengo.com/pricing, help.trengo.com (configurer un AI Agent pour la voix, article mis à jour le 10 novembre 2026) ; trengo.com/products/ai-voice-agent relevée le 13 décembre 2026",
+        lastVerified: "Vérifié le 15 décembre 2026",
+        prixVerifiesLe: "2026-12-15",
 
         ctaTitle: "Envie de voir Aevia Inbox en action ?",
         ctaBody: "On configure votre agent avec vos vrais canaux, votre agenda et vos process — pas une démo générique.",
@@ -1037,7 +1037,7 @@ export const VS_PAGES: VsEntry[] = [
       en: {
         metaTitle: "Aevia vs Trengo — channels, AI, voice and 2026 pricing",
         metaDescription:
-          "Trengo or Aevia Inbox? A factual comparison of channels, AI agent, voice and pricing checked on December 13, 2026.",
+          "Trengo or Aevia Inbox? A factual comparison of channels, AI agent, voice and pricing checked in December 2026.",
         badge: "Comparison · Aevia vs Trengo",
         h1A: "Aevia Inbox or",
         h1Highlight: "Trengo",
@@ -1056,7 +1056,7 @@ export const VS_PAGES: VsEntry[] = [
           "Trengo is a shared multichannel inbox (email, WhatsApp, Instagram, Messenger, live chat, SMS, TikTok) built for customer service teams that answer together. AI (AI Agent, AI Journeys) and voice sit on top, including a recent voice AI agent that answers inbound calls and hands off to a human.",
 
         tableTitle: "Feature comparison",
-        tableSubtitle: "Checked against trengo.com/pricing, the voice agent product page and help.trengo.com on December 13, 2026.",
+        tableSubtitle: "Checked against trengo.com/pricing and help.trengo.com on December 15, 2026 (voice agent product page on December 13, 2026).",
         tableRows: [
           { label: "Channels", aevia: INBOX_CANAUX_EN, competitor: "Email, WhatsApp (official API, included on every plan), Instagram, Messenger, website chat, SMS, TikTok; phone through the Voice add-on" },
           { label: "AI agent", aevia: "Role-based autonomous agents included in the plan, across every channel", competitor: "AI Agent: “Playground only” on Base; each conversation handled by AI adds €0.30 (€0.25 billed annually) — the pricing page doesn't spell out in words what Boost and Pro include" },
@@ -1070,7 +1070,7 @@ export const VS_PAGES: VsEntry[] = [
         chooseAeviaPoints: [
           "You want voice included in your plan, rather than a €59/month add-on plus €0.40 per minute of AI agent",
           "You want a voice agent that takes a booking or an order, connected to your calendar and point of sale",
-          "You're a small business: Aevia's entry plan is €79/month, versus €119/month billed annually at Trengo",
+          "You're a small business: Aevia's entry plan is €79/month (plus a one-time €100 setup fee), versus €119/month billed annually at Trengo",
         ],
         chooseCompetitorTitle: "Choose Trengo if…",
         chooseCompetitorPoints: [
@@ -1080,7 +1080,7 @@ export const VS_PAGES: VsEntry[] = [
         ],
 
         pricingTitle: "Verified pricing",
-        pricingSubtitle: "Public prices observed on trengo.com on December 13, 2026 — confirm before quoting.",
+        pricingSubtitle: "Public prices recorded on trengo.com on December 15, 2026 — confirm before quoting.",
         pricingAeviaLabel: INBOX_TARIFS_LIBELLE_EN,
         pricingAevia: INBOX_TARIFS_EN,
         pricingCompetitorLabel: "Trengo",
@@ -1098,9 +1098,9 @@ export const VS_PAGES: VsEntry[] = [
           "Trengo covers SMS and TikTok, which Aevia Inbox doesn't offer, can send WhatsApp broadcasts (add-on), and is designed for larger teams answering together in one inbox, with AI journeys to build. Its voice agent advertises more than 70 languages. If your priority is a multichannel support team rather than an agent that acts on its own, Trengo is the better fit.",
 
         sourcesNote:
-          "Sources checked on December 13, 2026: trengo.com/pricing, trengo.com/products/ai-voice-agent, help.trengo.com (how to configure an AI Agent for voice, article updated November 10, 2026)",
-        lastVerified: "Verified on December 13, 2026",
-        prixVerifiesLe: "2026-12-13",
+          "Sources checked on December 15, 2026: trengo.com/pricing, help.trengo.com (how to configure an AI Agent for voice, article updated November 10, 2026); trengo.com/products/ai-voice-agent recorded on December 13, 2026",
+        lastVerified: "Verified on December 15, 2026",
+        prixVerifiesLe: "2026-12-15",
 
         ctaTitle: "Want to see Aevia Inbox in action?",
         ctaBody: "We set up your agent with your real channels, your calendar and your processes — not a generic demo.",
