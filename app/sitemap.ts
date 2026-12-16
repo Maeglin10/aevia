@@ -58,8 +58,8 @@ export const DATES_PAR_FAMILLE = {
   // app/[locale]/page.tsx : bloc e-commerce (Shopify mis en place au
   // démarrage), liens contact dans la langue.
   accueil: '2026-12-14',
-  // lib/vs-content.ts : prix concurrents relevés à nouveau (15/12).
-  comparatifs: '2026-12-15',
+  // lib/vs-content.ts : prix relevés le 15/12, sources et réserves le 16/12.
+  comparatifs: '2026-12-16',
   // app/[locale]/docs/inbox : réserve HubRise.
   docs: '2026-12-14',
   // messages/*.json (registre du commerce), 07/12.
