@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from 'next-intl/plugin';
 import { AEVIA_BACKEND_HOTES_CSP } from './lib/aeviaBackend';
+import { redirectionsLegales } from './lib/redirectionsLegales';
 
 const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
 
@@ -34,12 +35,15 @@ const HOTES_SECONDAIRES = ["hub.aevia.services", "aevia.vercel.app"];
 const nextConfig: NextConfig = {
   reactCompiler: true,
   async redirects() {
-    return HOTES_SECONDAIRES.map((hote) => ({
-      source: "/:chemin*",
-      has: [{ type: "host" as const, value: hote }],
-      destination: "https://aevia.services/:chemin*",
-      permanent: true,
-    }));
+    return [
+      ...HOTES_SECONDAIRES.map((hote) => ({
+        source: "/:chemin*",
+        has: [{ type: "host" as const, value: hote }],
+        destination: "https://aevia.services/:chemin*",
+        permanent: true,
+      })),
+      ...redirectionsLegales(),
+    ];
   },
   async headers() {
     return [
