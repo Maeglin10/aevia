@@ -81,7 +81,9 @@ export const MESSAGE_ABSENCE_WHATSAPP: BlogPost = {
   date: "2026-12-22",
   readingTime: "9 min",
   category: "CRM & Support",
-  content: `## À retenir en 30 secondes
+  content: `Le message d'absence de WhatsApp Business s'active dans l'application, onglet Outils, puis Message d'absence : il part tout seul quand un client écrit pendant que vous êtes fermé ou occupé. Vous trouverez ci-dessous la marche à suivre sur Android et sur iPhone, puis des modèles prêts à copier pour un restaurant, une boutique, un salon ou un artisan.
+
+## À retenir en 30 secondes
 
 - **Pour mettre un message d'absence sur WhatsApp Business**, ouvrez l'onglet **Outils**, touchez **Message d'absence**, activez **Envoyer un message d'absence**, puis choisissez quand il part : toujours, sur une période que vous fixez, ou en dehors des horaires d'ouverture. Le chemin est le même sur Android et sur iPhone.
 - **Le message d'accueil** part au premier message d'un client, ou quand il revient après 14 jours sans échange ; **les réponses rapides** (50 au maximum) s'insèrent en tapant « / » dans une conversation.
@@ -270,7 +272,9 @@ Pour les premiers commerces, l'offre « Commerce fondateur » porte la garantie 
       excerpt:
         "How to set, edit or turn off the away message, greeting message and quick replies in WhatsApp Business, 18 ready-to-copy templates sorted by trade (restaurant, shop, salon, tradesperson), the app's limits and what an AI assistant adds.",
       category: "CRM & Support",
-      content: `## Key points in 30 seconds
+      content: `The WhatsApp Business away message is turned on in the app, under the Tools tab, then Away message: it goes out on its own when a customer writes while you are closed or busy. Below you will find the steps on Android and iPhone, then ready-to-copy templates for a restaurant, a shop, a salon or a tradesperson.
+
+## Key points in 30 seconds
 
 - **To set an away message on WhatsApp Business**, open the **Tools** tab, tap **Away message**, turn on **Send away message**, then choose when it goes out: always, during a period you set, or outside of business hours. The path is the same on Android and iPhone.
 - **The greeting message** goes out when a customer first writes to you, or when they come back after 14 days without a conversation; **quick replies** (50 at most) are inserted by typing "/" in a chat.
@@ -459,7 +463,9 @@ For the first businesses, the “Commerce fondateur” (founding business) offer
       excerpt:
         "Cómo poner, editar o desactivar el mensaje de ausencia, el mensaje de bienvenida y las respuestas rápidas de WhatsApp Business, 18 ejemplos listos para copiar ordenados por rubro (restaurante, tienda, salón, oficios), límites de la aplicación y lo que aporta un asistente IA.",
       category: "CRM y Soporte",
-      content: `## Lo esencial en 30 segundos
+      content: `El mensaje de ausencia de WhatsApp Business se activa en la aplicación, en la pestaña Herramientas y luego Mensaje de ausencia: sale solo cuando un cliente escribe mientras estás cerrado u ocupado. Abajo encontrarás los pasos en Android y en iPhone, y después plantillas listas para copiar para un restaurante, una tienda, un salón o un profesional de oficios.
+
+## Lo esencial en 30 segundos
 
 - **Para poner un mensaje de ausencia en WhatsApp Business**, abre la pestaña **Herramientas**, toca **Mensaje de ausencia**, activa **Enviar mensaje de ausencia** y elige cuándo se envía: siempre, durante un periodo que tú defines o fuera del horario comercial. El camino es el mismo en Android y en iPhone.
 - **El mensaje de bienvenida** se envía cuando un cliente te escribe por primera vez, o cuando vuelve a escribirte después de 14 días sin conversación; **las respuestas rápidas** (50 como máximo) se insertan escribiendo «/» en un chat.
@@ -648,7 +654,9 @@ Para los primeros comercios, la oferta «Commerce fondateur» (comercio fundador
       excerpt:
         "Wie Sie Abwesenheitsnachricht, Begrüßungsnachricht und Schnellantworten in WhatsApp Business einrichten, ändern oder abschalten, 18 Vorlagen zum Kopieren nach Branche (Restaurant, Laden, Salon, Handwerk), die Grenzen der App und was ein KI-Assistent zusätzlich leistet.",
       category: "CRM & Support",
-      content: `## Das Wichtigste in 30 Sekunden
+      content: `Die Abwesenheitsnachricht von WhatsApp Business aktivieren Sie in der App über den Tab Tools und dann Abwesenheitsnachricht: Sie geht automatisch raus, wenn ein Kunde schreibt, während Sie geschlossen oder beschäftigt sind. Unten finden Sie die Schritte für Android und iPhone und danach kopierfertige Vorlagen für Restaurant, Geschäft, Salon oder Handwerksbetrieb.
+
+## Das Wichtigste in 30 Sekunden
 
 - **So richten Sie eine Abwesenheitsnachricht in WhatsApp Business ein**: Öffnen Sie den Tab **Tools**, tippen Sie auf **Abwesenheitsnachricht**, aktivieren Sie **Abwesenheitsnachricht senden** und wählen Sie, wann sie verschickt wird: immer, in einem selbst festgelegten Zeitraum oder außerhalb der Geschäftszeiten. Der Weg ist auf Android und iPhone derselbe.
 - **Die Begrüßungsnachricht** geht raus, wenn ein Kunde Ihnen zum ersten Mal schreibt oder sich nach 14 Tagen ohne Unterhaltung wieder meldet; **Schnellantworten** (höchstens 50) fügen Sie ein, indem Sie im Chat „/“ tippen.
@@ -837,7 +845,9 @@ Für die ersten Betriebe verlängert das Angebot „Commerce fondateur“ (Grün
       excerpt:
         "Como colocar, editar ou desativar a mensagem de ausência, a mensagem de saudação e as respostas rápidas do WhatsApp Business, 18 modelos prontos para copiar organizados por ramo (restaurante, loja, salão, prestadores de serviço), limites do aplicativo e o que um assistente de IA acrescenta.",
       category: "CRM e Suporte",
-      content: `## O essencial em 30 segundos
+      content: `A mensagem de ausência do WhatsApp Business é ativada no aplicativo, na aba Ferramentas e depois Mensagem de ausência: ela sai sozinha quando um cliente escreve enquanto você está fechado ou ocupado. Abaixo estão os passos no Android e no iPhone e, depois, modelos prontos para copiar para restaurante, loja, salão ou prestador de serviços.
+
+## O essencial em 30 segundos
 
 - **Para colocar uma mensagem de ausência no WhatsApp Business**, abra a aba **Ferramentas**, toque em **Mensagem de ausência**, ative **Enviar mensagem de ausência** e escolha quando ela será enviada: sempre, durante um período definido por você ou fora do horário de atendimento. O caminho é o mesmo no Android e no iPhone.
 - **A mensagem de saudação** é enviada quando um cliente escreve para você pela primeira vez, ou quando volta a escrever depois de 14 dias sem conversa; **as respostas rápidas** (no máximo 50) são inseridas digitando "/" em uma conversa.

@@ -89,6 +89,22 @@ test("l'accueil met le lot en avant", () => {
   for (const s of LOT) assert.ok(accueil.includes(`"${s}"`), s);
 });
 
+test("l'accueil garde deux pages piliers du 13/12 parmi les neuf cartes", () => {
+  const accueil = lire("app/[locale]/page.tsx");
+  const debut = accueil.indexOf("const SLUGS_EN_AVANT = [");
+  const slugsAccueil = [...accueil.slice(debut, accueil.indexOf("];", debut)).matchAll(/^\s+"([a-z0-9-]+)",$/gm)].map((m) => m[1]);
+  for (const langue of ["fr", "es"]) {
+    const neuf = slugsAccueil
+      .map((s) => BLOG_POSTS.find((p) => p.slug === s))
+      .filter((p) => p && localesForPost(p).includes(langue))
+      .slice(0, 9)
+      .map((p) => p.slug);
+    assert.ok(neuf.includes("assistant-ia-whatsapp-restaurant"), langue);
+    assert.ok(neuf.includes("chatbot-ia-shopify"), langue);
+    assert.ok(neuf.filter((s) => LOT.includes(s)).length >= 6, langue);
+  }
+});
+
 test("l'index du blog mène aux pages de prix des trois produits, dans la langue du lecteur", () => {
   assert.deepEqual(
     liensProduitsIndexBlog("es").map((x) => x.href),

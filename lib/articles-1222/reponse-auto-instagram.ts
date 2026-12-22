@@ -107,7 +107,9 @@ export const REPONSE_AUTO_INSTAGRAM: BlogPost = {
   date: "2026-12-22",
   readingTime: "8 min",
   category: "CRM & Support",
-  content: `## À retenir en 30 secondes
+  content: `Pour une réponse automatique sur Instagram ou Messenger, sans rien payer, passez par les automatisations de Meta Business Suite, ou par les questions/réponses et les réponses enregistrées de l'application Instagram. Voici où cliquer, ce que chaque outil fait vraiment, et des modèles prêts à copier, classés par situation.
+
+## À retenir en 30 secondes
 
 - **Pour activer une réponse automatique sur Instagram gratuitement**, ouvrez la messagerie de Meta Business Suite, cliquez sur **Automatisations** puis sur **Créer une automatisation**. Le même réglage vaut pour votre page Facebook, donc pour Messenger.
 - **Sans ordinateur**, l'application Instagram d'un compte professionnel propose des **Questions/réponses** automatiques et des **Réponses enregistrées**.
@@ -275,7 +277,9 @@ L'offre « Commerce fondateur » (CGV d'Aevia Inbox, article 6) porte la garanti
       excerpt:
         "How to set up a free auto reply on Instagram and Messenger with Meta Business Suite and the Instagram app, 19 ready-to-copy templates (restaurant, shop, salon, prices, opening hours, collaborations), the limits set by Meta, and when an AI agent becomes worth it.",
       category: "CRM & Support",
-      content: `## Key points in 30 seconds
+      content: `To set up an automatic reply on Instagram or Messenger without paying anything, use the automations in Meta Business Suite, or the FAQ and saved replies in the Instagram app. Here is where to click, what each tool really does, and ready-to-copy templates sorted by situation.
+
+## Key points in 30 seconds
 
 - **To set up an Instagram auto reply for free**, open the inbox in Meta Business Suite, click **Automations**, then **Create automation**. The same setting covers your Facebook Page, and therefore Messenger.
 - **Without a computer**, the Instagram app on a professional account offers automatic **Frequently asked questions** and **Saved replies**.
@@ -443,7 +447,9 @@ The “Commerce fondateur” (founding business) offer (Aevia Inbox terms of sal
       excerpt:
         "Cómo configurar gratis una respuesta automática en Instagram y en Messenger con Meta Business Suite y la app de Instagram, 19 plantillas listas para copiar (restaurante, tienda, salón, precios, horario, colaboraciones), los límites que fija Meta y el momento en que un agente de IA empieza a valer la pena.",
       category: "CRM y Soporte",
-      content: `## Lo esencial en 30 segundos
+      content: `Para poner una respuesta automática en Instagram o Messenger sin pagar nada, usa las automatizaciones de Meta Business Suite, o las preguntas frecuentes y las respuestas guardadas de la aplicación de Instagram. Aquí verás dónde hacer clic, qué hace de verdad cada herramienta y plantillas listas para copiar, ordenadas por situación.
+
+## Lo esencial en 30 segundos
 
 - **Para configurar una respuesta automática en Instagram gratis**, abre la bandeja de entrada de Meta Business Suite, haz clic en **Automatizaciones** y luego en **Crear automatización**. El mismo ajuste sirve para tu página de Facebook, es decir, para la respuesta automática de Messenger.
 - **Sin computadora**, la app de Instagram de una cuenta profesional ofrece **Preguntas frecuentes** automáticas y **Respuestas guardadas**.
@@ -611,7 +617,9 @@ La oferta «Commerce fondateur» (comercio fundador), escrita en las condiciones
       excerpt:
         "Wie Sie eine automatische Antwort auf Instagram und im Messenger kostenlos mit der Meta Business Suite und der Instagram-App einrichten, 19 Vorlagen zum Kopieren (Restaurant, Shop, Salon, Preise, Öffnungszeiten, Kooperationen), die Grenzen von Meta und ab wann sich ein KI-Agent lohnt.",
       category: "CRM & Support",
-      content: `## Das Wichtigste in 30 Sekunden
+      content: `Für eine automatische Antwort auf Instagram oder im Messenger, ohne etwas zu bezahlen, nutzen Sie die Automatisierungen der Meta Business Suite oder die häufig gestellten Fragen und gespeicherten Antworten der Instagram-App. Hier sehen Sie, wo Sie klicken, was jedes Werkzeug wirklich tut, und kopierfertige Vorlagen nach Situation.
+
+## Das Wichtigste in 30 Sekunden
 
 - **Um eine automatische Antwort auf Instagram kostenlos einzurichten**, öffnen Sie das Postfach der Meta Business Suite, klicken auf **Automatisierungen** und dann auf **Automatisierung erstellen**. Dieselbe Einstellung gilt für Ihre Facebook-Seite, also auch für den Messenger.
 - **Ohne Computer** bietet die Instagram-App eines professionellen Kontos automatische **Häufig gestellte Fragen** und **Gespeicherte Antworten**.
@@ -779,7 +787,9 @@ Das Angebot „Commerce fondateur“ (Gründungsbetrieb), festgehalten in den Al
       excerpt:
         "Como ativar de graça uma resposta automática no Instagram e no Messenger com o Meta Business Suite e o app do Instagram, 19 modelos prontos para copiar (restaurante, loja, salão, preços, horário, parcerias), os limites definidos pela Meta e quando um agente de IA passa a valer a pena.",
       category: "CRM e Suporte",
-      content: `## O essencial em 30 segundos
+      content: `Para ter uma resposta automática no Instagram ou no Messenger sem pagar nada, use as automações do Meta Business Suite, ou as perguntas frequentes e as respostas salvas do aplicativo do Instagram. Veja onde clicar, o que cada ferramenta faz de verdade e modelos prontos para copiar, organizados por situação.
+
+## O essencial em 30 segundos
 
 - **Para ativar uma resposta automática no Instagram de graça**, abra a Caixa de Entrada do Meta Business Suite, clique em **Automações** e depois em **Criar automação**. A mesma configuração vale para a sua Página do Facebook, ou seja, para o Messenger.
 - **Sem computador**, o app do Instagram de uma conta profissional oferece **Perguntas frequentes** automáticas e **Respostas salvas**.

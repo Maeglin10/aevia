@@ -102,7 +102,7 @@ Chaque outil a été ouvert sur son site officiel le 22 décembre 2026. Les cond
 
 | Outil | Ce qu'il vérifie | Inscription ? | Limite à connaître |
 |---|---|---|---|
-| [Aevia Security](https://security.aevia.services/) | Certificat SSL/TLS, DNS, en-têtes HTTP, fuites d'identifiants connues, Core Web Vitals, en un seul rapport | Non | Résultat en 60 secondes environ ; c'est notre outil, gardez un œil critique |
+| [Aevia Security](https://security.aevia.services/) | Certificat SSL/TLS, DNS, en-têtes HTTP, fuites d'identifiants connues, Core Web Vitals, en un seul rapport | Non (un e-mail pour recevoir le rapport) | Résultat en 60 secondes environ ; c'est notre outil, gardez un œil critique |
 | [Qualys SSL Labs](https://www.ssllabs.com/ssltest/) | Configuration HTTPS en profondeur : certificat, chaîne, protocoles, suites de chiffrement | Non | Ne regarde que le chiffrement ; une case évite d'afficher le résultat sur les tableaux publics du site |
 | [Mozilla HTTP Observatory](https://developer.mozilla.org/en-US/observatory) | En-têtes HTTP de sécurité et autres réglages clés | Non | Un nouveau résultat par site toutes les 60 secondes au plus ; l'historique des scans de chaque domaine est public ([FAQ](https://developer.mozilla.org/en-US/observatory/docs/faq)) |
 | [Sucuri SiteCheck](https://sitecheck.sucuri.net/) | Logiciel malveillant connu, listes noires, logiciels obsolètes, erreurs | Non | Scanner distant : ne voit rien côté serveur |
@@ -262,7 +262,7 @@ Each tool was opened on its official website on December 22, 2026. Terms change:
 
 | Tool | What it checks | Sign-up? | Limit to know |
 |---|---|---|---|
-| [Aevia Security](https://security.aevia.services/) | SSL/TLS certificate, DNS, HTTP headers, known credential leaks, Core Web Vitals, in a single report | No | Result in about 60 seconds; it is our own tool, so keep a critical eye |
+| [Aevia Security](https://security.aevia.services/) | SSL/TLS certificate, DNS, HTTP headers, known credential leaks, Core Web Vitals, in a single report | No (an email to receive the report) | Result in about 60 seconds; it is our own tool, so keep a critical eye |
 | [Qualys SSL Labs](https://www.ssllabs.com/ssltest/) | In-depth HTTPS configuration: certificate, chain, protocols, cipher suites | No | Only looks at encryption; a checkbox keeps the result off the site's public boards |
 | [Mozilla HTTP Observatory](https://developer.mozilla.org/en-US/observatory) | HTTP security headers and other key settings | No | At most one new result per site every 60 seconds; each domain's scan history is public ([FAQ](https://developer.mozilla.org/en-US/observatory/docs/faq)) |
 | [Sucuri SiteCheck](https://sitecheck.sucuri.net/) | Known malware, blocklists, outdated software, errors | No | Remote scanner: sees nothing on the server side |
@@ -422,7 +422,7 @@ Cada herramienta se abrió en su sitio oficial el 22 de diciembre de 2026. Las c
 
 | Herramienta | Qué revisa | ¿Registro? | Límite que conviene saber |
 |---|---|---|---|
-| [Aevia Security](https://security.aevia.services/) | Certificado SSL/TLS, DNS, cabeceras HTTP, filtraciones de credenciales conocidas, Core Web Vitals, en un solo informe | No | Resultado en unos 60 segundos; es nuestra herramienta, mantén la mirada crítica |
+| [Aevia Security](https://security.aevia.services/) | Certificado SSL/TLS, DNS, cabeceras HTTP, filtraciones de credenciales conocidas, Core Web Vitals, en un solo informe | No (un correo para recibir el informe) | Resultado en unos 60 segundos; es nuestra herramienta, mantén la mirada crítica |
 | [Qualys SSL Labs](https://www.ssllabs.com/ssltest/) | Configuración HTTPS a fondo: certificado, cadena, protocolos, conjuntos de cifrado | No | Solo mira el cifrado; una casilla evita mostrar el resultado en los tableros públicos del sitio |
 | [Mozilla HTTP Observatory](https://developer.mozilla.org/en-US/observatory) | Cabeceras HTTP de seguridad y otros ajustes clave | No | Como máximo un resultado nuevo por sitio cada 60 segundos; el historial de análisis de cada dominio es público ([FAQ](https://developer.mozilla.org/en-US/observatory/docs/faq)) |
 | [Sucuri SiteCheck](https://sitecheck.sucuri.net/) | Malware conocido, listas negras, software desactualizado, errores | No | Escáner remoto: no ve nada del lado del servidor |
@@ -582,7 +582,7 @@ Jedes Werkzeug wurde am 22. Dezember 2026 auf seiner offiziellen Website geöffn
 
 | Werkzeug | Was es prüft | Registrierung? | Grenze, die Sie kennen sollten |
 |---|---|---|---|
-| [Aevia Security](https://security.aevia.services/) | SSL/TLS-Zertifikat, DNS, HTTP-Header, bekannte Lecks von Zugangsdaten, Core Web Vitals, in einem einzigen Bericht | Nein | Ergebnis in etwa 60 Sekunden; es ist unser eigenes Werkzeug, bleiben Sie kritisch |
+| [Aevia Security](https://security.aevia.services/) | SSL/TLS-Zertifikat, DNS, HTTP-Header, bekannte Lecks von Zugangsdaten, Core Web Vitals, in einem einzigen Bericht | Nein (eine E-Mail-Adresse, um den Bericht zu erhalten) | Ergebnis in etwa 60 Sekunden; es ist unser eigenes Werkzeug, bleiben Sie kritisch |
 | [Qualys SSL Labs](https://www.ssllabs.com/ssltest/) | HTTPS-Konfiguration im Detail: Zertifikat, Kette, Protokolle, Cipher-Suites | Nein | Prüft nur die Verschlüsselung; ein Kästchen verhindert, dass das Ergebnis auf den öffentlichen Listen der Website erscheint |
 | [Mozilla HTTP Observatory](https://developer.mozilla.org/en-US/observatory) | Sicherheits-Header und weitere wichtige Einstellungen | Nein | Höchstens ein neues Ergebnis pro Website alle 60 Sekunden; der Scan-Verlauf jeder Domain ist öffentlich ([FAQ](https://developer.mozilla.org/en-US/observatory/docs/faq)) |
 | [Sucuri SiteCheck](https://sitecheck.sucuri.net/) | Bekannte Malware, Sperrlisten, veraltete Software, Fehler | Nein | Remote-Scanner: sieht nichts auf der Serverseite |
@@ -742,7 +742,7 @@ Cada ferramenta foi aberta no site oficial em 22 de dezembro de 2026. As condiç
 
 | Ferramenta | O que verifica | Cadastro? | Limite a conhecer |
 |---|---|---|---|
-| [Aevia Security](https://security.aevia.services/) | Certificado SSL/TLS, DNS, cabeçalhos HTTP, vazamentos de credenciais conhecidos, Core Web Vitals, em um único relatório | Não | Resultado em cerca de 60 segundos; é a nossa ferramenta, mantenha o olhar crítico |
+| [Aevia Security](https://security.aevia.services/) | Certificado SSL/TLS, DNS, cabeçalhos HTTP, vazamentos de credenciais conhecidos, Core Web Vitals, em um único relatório | Não (um e-mail para receber o relatório) | Resultado em cerca de 60 segundos; é a nossa ferramenta, mantenha o olhar crítico |
 | [Qualys SSL Labs](https://www.ssllabs.com/ssltest/) | Configuração HTTPS a fundo: certificado, cadeia, protocolos, conjuntos de cifras | Não | Só olha a criptografia; uma caixa evita mostrar o resultado nos quadros públicos do site |
 | [Mozilla HTTP Observatory](https://developer.mozilla.org/en-US/observatory) | Cabeçalhos HTTP de segurança e outras configurações importantes | Não | No máximo um resultado novo por site a cada 60 segundos; o histórico de análises de cada domínio é público ([FAQ](https://developer.mozilla.org/en-US/observatory/docs/faq)) |
 | [Sucuri SiteCheck](https://sitecheck.sucuri.net/) | Malware conhecido, listas de bloqueio, software desatualizado, erros | Não | Scanner remoto: não vê nada do lado do servidor |

@@ -25,7 +25,8 @@ import type { BlogPost } from "../blog-posts";
     avec Chrome 154 en octobre 2026, « Always Use Secure Connections » activé
     par défaut, Chrome demande l'accord avant le premier accès à un site
     PUBLIC sans HTTPS. Écrit comme une ANNONCE (pas vérifié que le déploiement
-    a eu lieu tel quel).
+    a eu lieu tel quel). Relu le 22/12 : aucune confirmation de déploiement
+    trouvée, le texte dit « annoncé pour ».
   - https://chromium.googlesource.com/chromium/src/+/HEAD/net/base/net_error_list.h :
     CERT_COMMON_NAME_INVALID = nom différent de l'hôte ; CERT_DATE_INVALID =
     certificat expiré ou pas encore valide ; CERT_AUTHORITY_INVALID = autorité
@@ -83,7 +84,9 @@ export const SITE_NON_SECURISE: BlogPost = {
   date: "2026-12-22",
   readingTime: "8 min",
   category: "Cybersécurité",
-  content: `## À retenir en 30 secondes
+  content: `Si Chrome affiche « Non sécurisé » sur votre site, c'est que la page n'est pas servie en HTTPS valide : il faut installer ou renouveler le certificat, puis rediriger tout le site vers HTTPS. Voici comment trouver la cause en quelques minutes et la corriger, cause par cause, même sans être technicien.
+
+## À retenir en 30 secondes
 
 - **« Non sécurisé » veut dire que votre page s'affiche sans HTTPS valide** : soit le site n'a pas de certificat, soit le certificat a expiré ou ne couvre pas la bonne adresse, soit la page charge encore des éléments en HTTP.
 - **Que faire : activer un certificat (gratuit avec Let's Encrypt), rediriger tout le site vers HTTPS, puis corriger les éléments restés en HTTP.** C'est une correction de configuration, pas une refonte du site.
@@ -102,7 +105,7 @@ Trois messages différents correspondent à trois situations différentes :
 - **Une page rouge « Votre connexion n'est pas privée »** : le site a un certificat, mais Chrome le refuse. Le code affiché donne la raison : \`NET::ERR_CERT_DATE_INVALID\` pour un certificat expiré (ou pas encore valide), \`NET::ERR_CERT_COMMON_NAME_INVALID\` pour un certificat émis pour un autre nom, \`NET::ERR_CERT_AUTHORITY_INVALID\` pour une autorité que Chrome ne reconnaît pas ([liste des erreurs de Chromium](https://chromium.googlesource.com/chromium/src/+/HEAD/net/base/net_error_list.h)).
 - **« Dangereux »** : là, ce n'est plus une question de certificat. Google Safe Browsing a signalé le site, par exemple parce qu'il a été piraté et sert du contenu malveillant. Dans ce cas, suivez plutôt [notre guide pour un site piraté](/fr/blog/site-pirate-que-faire).
 
-Et cela va se durcir : en octobre 2025, Google a annoncé qu'avec Chrome 154, prévu en octobre 2026, l'option qui impose les connexions sécurisées serait activée par défaut. Chrome demanderait alors l'accord du visiteur avant sa première visite sur un site public sans HTTPS ([annonce de Google](https://blog.google/security/https-by-defau/)).
+Et cela se durcit : en octobre 2025, Google a annoncé pour octobre 2026, avec Chrome 154, l'activation par défaut de l'option qui impose les connexions sécurisées. Une fois cette option active, Chrome demande l'accord du visiteur avant sa première visite sur un site public sans HTTPS ([annonce de Google](https://blog.google/security/https-by-defau/)).
 
 ## Les cinq causes possibles
 
@@ -191,7 +194,7 @@ Chez Let's Encrypt, les certificats du profil par défaut durent aujourd'hui 90 
 ## Les vrais risques d'un site « Non sécurisé »
 
 - **Votre formulaire de contact** : en HTTP, ce que le client tape (nom, téléphone, message, demande de devis) circule en clair. Sur un wifi public, quelqu'un peut le lire ou le modifier en route, exactement ce que décrit l'aide de Chrome.
-- **La confiance** : un visiteur qui voit « Non sécurisé » à côté du nom de votre restaurant ou de votre atelier ne fait pas la différence entre un certificat oublié et un site piraté. Avec l'activation par défaut annoncée pour Chrome 154, il devra même confirmer qu'il veut entrer.
+- **La confiance** : un visiteur qui voit « Non sécurisé » à côté du nom de votre restaurant ou de votre atelier ne fait pas la différence entre un certificat oublié et un site piraté. Quand l'activation par défaut annoncée pour Chrome 154 est en place, il doit même confirmer qu'il veut entrer.
 - **La page rouge ferme votre site** : Chrome déconseille de continuer, et il faut passer par les options avancées pour forcer le passage. Pour qui ne fait pas ce détour, votre site n'existe plus.
 - **Google** : en 2014, Google a annoncé utiliser HTTPS comme un signal de classement très léger ([blog Google Search Central](https://developers.google.com/search/blog/2014/08/https-as-ranking-signal)). Sa documentation actuelle sur l'expérience de page indique qu'au-delà des Core Web Vitals, les autres aspects de l'expérience de page n'aident pas directement à mieux se classer, tout en recommandant de servir les pages en HTTPS ([documentation Google](https://developers.google.com/search/docs/appearance/page-experience)). Ne comptez donc pas sur le HTTPS pour grimper dans Google ; comptez plutôt les visiteurs que l'avertissement fait fuir.
 
@@ -245,7 +248,9 @@ Le certificat n'est qu'une partie de la sécurité d'un site : [notre guide de l
       excerpt:
         "Your site shows “Not secure” in Chrome? What the warning means, the five possible causes, a check that takes a few minutes, the step-by-step fix (free certificate, redirect, mixed content) and why certificate renewal has to be automatic.",
       category: "Cybersecurity",
-      content: `## Key points in 30 seconds
+      content: `If Chrome shows “Not secure” on your website, the page is not served over valid HTTPS: you need to install or renew the certificate, then redirect the whole site to HTTPS. Here is how to find the cause in a few minutes and fix it, cause by cause, even if you are not technical.
+
+## Key points in 30 seconds
 
 - **“Not secure” means your page loads without valid HTTPS**: either the site has no certificate, or the certificate has expired or does not cover the right address, or the page still loads items over HTTP.
 - **What to do: turn on a certificate (free with Let's Encrypt), redirect the whole site to HTTPS, then fix the items still on HTTP.** It is a configuration fix, not a site rebuild.
@@ -264,7 +269,7 @@ Three different messages match three different situations:
 - **A red page saying “Your connection is not private”**: the site has a certificate, but Chrome rejects it. The code shown gives the reason: \`NET::ERR_CERT_DATE_INVALID\` for an expired (or not yet valid) certificate, \`NET::ERR_CERT_COMMON_NAME_INVALID\` for a certificate issued for another name, \`NET::ERR_CERT_AUTHORITY_INVALID\` for an authority Chrome does not trust ([Chromium's error list](https://chromium.googlesource.com/chromium/src/+/HEAD/net/base/net_error_list.h)).
 - **“Dangerous”**: this is no longer about the certificate. Google Safe Browsing has flagged the site, for example because it was hacked and serves malicious content. In that case, follow [our guide for a hacked website](/en/blog/site-pirate-que-faire) instead.
 
-And it is getting stricter: in October 2025, Google announced that with Chrome 154, planned for October 2026, the setting that enforces secure connections would be on by default. Chrome would then ask for the visitor's permission before their first visit to a public site without HTTPS ([Google's announcement](https://blog.google/security/https-by-defau/)).
+And it is getting stricter: in October 2025, Google announced for October 2026, with Chrome 154, that the setting enforcing secure connections would be on by default. Once that setting is active, Chrome asks for the visitor's permission before their first visit to a public site without HTTPS ([Google's announcement](https://blog.google/security/https-by-defau/)).
 
 ## The five possible causes
 
@@ -353,7 +358,7 @@ At that pace, renewing by hand means thinking about it almost every month, and f
 ## The real risks of a “Not secure” site
 
 - **Your contact form**: over HTTP, what the customer types (name, phone, message, quote request) travels in clear text. On public Wi-Fi, someone can read or change it on the way, exactly what Chrome's help describes.
-- **Trust**: a visitor who sees “Not secure” next to the name of your restaurant or your workshop cannot tell a forgotten certificate from a hacked site. With the default setting announced for Chrome 154, they will even have to confirm that they want to go in.
+- **Trust**: a visitor who sees “Not secure” next to the name of your restaurant or your workshop cannot tell a forgotten certificate from a hacked site. Once the default setting announced for Chrome 154 is in place, they even have to confirm that they want to go in.
 - **The red page closes your site**: Chrome advises against continuing, and you have to go through the advanced options to force your way in. For anyone who does not take that detour, your site no longer exists.
 - **Google**: in 2014, Google announced it was using HTTPS as a very lightweight ranking signal ([Google Search Central blog](https://developers.google.com/search/blog/2014/08/https-as-ranking-signal)). Its current page experience documentation says that beyond Core Web Vitals, other page experience aspects do not directly help a site rank higher, while still recommending serving pages over HTTPS ([Google documentation](https://developers.google.com/search/docs/appearance/page-experience)). So do not count on HTTPS to climb in Google; count instead the visitors the warning drives away.
 
@@ -407,7 +412,9 @@ The certificate is only one part of a website's security: [our guide to website 
       excerpt:
         "¿Tu web muestra «No seguro» en Chrome? Qué significa el aviso, las cinco causas posibles, un diagnóstico de pocos minutos, la solución paso a paso (certificado gratuito, redirección, contenido mixto) y por qué la renovación del certificado tiene que ser automática.",
       category: "Ciberseguridad",
-      content: `## Lo esencial en 30 segundos
+      content: `Si Chrome muestra que tu sitio no es seguro, la página no se sirve con un HTTPS válido: hay que instalar o renovar el certificado y luego redirigir todo el sitio a HTTPS. Así encontrarás la causa en pocos minutos y la corregirás, causa por causa, aunque no seas técnico.
+
+## Lo esencial en 30 segundos
 
 - **«No seguro» significa que tu página se carga sin HTTPS válido**: o el sitio no tiene certificado, o el certificado caducó o no cubre la dirección correcta, o la página todavía carga elementos por HTTP.
 - **Qué hacer: activar un certificado (gratuito con Let's Encrypt), redirigir todo el sitio a HTTPS y luego corregir los elementos que siguen en HTTP.** Es un ajuste de configuración, no rehacer la web.
@@ -426,7 +433,7 @@ Tres mensajes distintos corresponden a tres situaciones distintas:
 - **Una página roja que avisa de que la conexión no es privada**: el sitio tiene certificado, pero Chrome lo rechaza. El código que aparece indica el motivo: \`NET::ERR_CERT_DATE_INVALID\` para un certificado caducado (o todavía no válido), \`NET::ERR_CERT_COMMON_NAME_INVALID\` para un certificado emitido para otro nombre, \`NET::ERR_CERT_AUTHORITY_INVALID\` para una autoridad que Chrome no reconoce ([lista de errores de Chromium](https://chromium.googlesource.com/chromium/src/+/HEAD/net/base/net_error_list.h)).
 - **«Peligroso»**: aquí ya no se trata del certificado. Google Safe Browsing marcó el sitio, por ejemplo porque fue hackeado y sirve contenido malicioso. En ese caso, sigue mejor [nuestra guía para una web hackeada](/es/blog/site-pirate-que-faire).
 
-Y se va a endurecer: en octubre de 2025, Google anunció que con Chrome 154, previsto para octubre de 2026, la opción que impone las conexiones seguras quedaría activada por defecto. Chrome pediría entonces permiso al visitante antes de su primera visita a un sitio público sin HTTPS ([anuncio de Google](https://blog.google/security/https-by-defau/)).
+Y se endurece: en octubre de 2025, Google anunció para octubre de 2026, con Chrome 154, la activación por defecto de la opción que impone las conexiones seguras. Una vez activa esa opción, Chrome pide permiso al visitante antes de su primera visita a un sitio público sin HTTPS ([anuncio de Google](https://blog.google/security/https-by-defau/)).
 
 ## Las cinco causas posibles
 
@@ -515,7 +522,7 @@ A ese ritmo, renovar a mano significa pensar en ello casi cada mes, y olvidarlo 
 ## Los riesgos reales de una web «No segura»
 
 - **Tu formulario de contacto**: por HTTP, lo que escribe el cliente (nombre, teléfono, mensaje, solicitud de presupuesto) viaja sin cifrar. En una red wifi pública, alguien puede leerlo o modificarlo por el camino, justo lo que describe la ayuda de Chrome.
-- **La confianza**: un visitante que ve «No seguro» junto al nombre de tu restaurante o de tu taller no distingue un certificado olvidado de una web hackeada. Con la activación por defecto anunciada para Chrome 154, incluso tendrá que confirmar que quiere entrar.
+- **La confianza**: un visitante que ve «No seguro» junto al nombre de tu restaurante o de tu taller no distingue un certificado olvidado de una web hackeada. Cuando la activación por defecto anunciada para Chrome 154 está en marcha, incluso debe confirmar que quiere entrar.
 - **La página roja cierra tu web**: Chrome desaconseja continuar, y hay que pasar por las opciones avanzadas para forzar la entrada. Para quien no da ese rodeo, tu web ya no existe.
 - **Google**: en 2014, Google anunció que usaba HTTPS como una señal de posicionamiento muy ligera ([blog de Google Search Central](https://developers.google.com/search/blog/2014/08/https-as-ranking-signal)). Su documentación actual sobre la experiencia de página indica que, más allá de las Core Web Vitals, los demás aspectos de la experiencia de página no ayudan directamente a posicionar mejor, aunque recomienda servir las páginas en HTTPS ([documentación de Google](https://developers.google.com/search/docs/appearance/page-experience)). Así que no cuentes con el HTTPS para subir en Google; cuenta más bien los visitantes que el aviso hace huir.
 
@@ -569,7 +576,9 @@ El certificado es solo una parte de la seguridad de una web: [nuestra guía de l
       excerpt:
         "Ihre Website zeigt in Chrome „Nicht sicher“? Was die Warnung bedeutet, die fünf möglichen Ursachen, eine Prüfung in wenigen Minuten, die Lösung Schritt für Schritt (kostenloses Zertifikat, Weiterleitung, Mixed Content) und warum die Verlängerung des Zertifikats automatisch laufen muss.",
       category: "Cybersicherheit",
-      content: `## Das Wichtigste in 30 Sekunden
+      content: `Wenn Chrome Ihre Website als „Nicht sicher“ anzeigt, wird die Seite nicht über gültiges HTTPS ausgeliefert: Sie müssen das Zertifikat installieren oder erneuern und dann die ganze Website auf HTTPS umleiten. So finden Sie die Ursache in wenigen Minuten und beheben sie Schritt für Schritt, auch ohne technisches Wissen.
+
+## Das Wichtigste in 30 Sekunden
 
 - **„Nicht sicher“ bedeutet, dass Ihre Seite ohne gültiges HTTPS geladen wird**: Entweder hat die Website kein Zertifikat, oder das Zertifikat ist abgelaufen oder deckt die richtige Adresse nicht ab, oder die Seite lädt noch Elemente über HTTP.
 - **Was tun: ein Zertifikat aktivieren (kostenlos mit Let's Encrypt), die ganze Website auf HTTPS umleiten und dann die Elemente korrigieren, die noch über HTTP laufen.** Das ist eine Konfigurationsfrage, kein Neubau der Website.
@@ -588,7 +597,7 @@ Drei verschiedene Meldungen stehen für drei verschiedene Situationen:
 - **Eine rote Seite, die vor einer nicht privaten Verbindung warnt**: Die Website hat ein Zertifikat, aber Chrome lehnt es ab. Der angezeigte Code nennt den Grund: \`NET::ERR_CERT_DATE_INVALID\` für ein abgelaufenes (oder noch nicht gültiges) Zertifikat, \`NET::ERR_CERT_COMMON_NAME_INVALID\` für ein Zertifikat, das für einen anderen Namen ausgestellt wurde, \`NET::ERR_CERT_AUTHORITY_INVALID\` für eine Stelle, die Chrome nicht anerkennt ([Fehlerliste von Chromium](https://chromium.googlesource.com/chromium/src/+/HEAD/net/base/net_error_list.h)).
 - **„Gefährlich“**: Hier geht es nicht mehr um das Zertifikat. Google Safe Browsing hat die Website markiert, zum Beispiel weil sie gehackt wurde und Schadinhalte ausliefert. Folgen Sie in diesem Fall besser [unserem Leitfaden für eine gehackte Website](/de/blog/site-pirate-que-faire).
 
-Und es wird strenger: Im Oktober 2025 hat Google angekündigt, dass mit Chrome 154, geplant für Oktober 2026, die Einstellung für ausschließlich sichere Verbindungen standardmäßig aktiviert wird. Chrome würde dann vor dem ersten Besuch einer öffentlichen Website ohne HTTPS um die Zustimmung des Besuchers bitten ([Ankündigung von Google](https://blog.google/security/https-by-defau/)).
+Und es wird strenger: Im Oktober 2025 hat Google für Oktober 2026, mit Chrome 154, angekündigt, die Einstellung für ausschließlich sichere Verbindungen standardmäßig zu aktivieren. Sobald diese Einstellung aktiv ist, bittet Chrome vor dem ersten Besuch einer öffentlichen Website ohne HTTPS um die Zustimmung des Besuchers ([Ankündigung von Google](https://blog.google/security/https-by-defau/)).
 
 ## Die fünf möglichen Ursachen
 
@@ -677,7 +686,7 @@ In diesem Takt heißt Verlängern von Hand, fast jeden Monat daran zu denken und
 ## Die echten Risiken einer Website mit „Nicht sicher“
 
 - **Ihr Kontaktformular**: Über HTTP läuft, was der Kunde eintippt (Name, Telefon, Nachricht, Angebotsanfrage), unverschlüsselt. In einem öffentlichen WLAN kann jemand es unterwegs mitlesen oder verändern, genau das, was die Chrome-Hilfe beschreibt.
-- **Das Vertrauen**: Ein Besucher, der „Nicht sicher“ neben dem Namen Ihres Restaurants oder Ihrer Werkstatt sieht, kann ein vergessenes Zertifikat nicht von einer gehackten Website unterscheiden. Mit der für Chrome 154 angekündigten Standardeinstellung muss er sogar bestätigen, dass er die Seite betreten will.
+- **Das Vertrauen**: Ein Besucher, der „Nicht sicher“ neben dem Namen Ihres Restaurants oder Ihrer Werkstatt sieht, kann ein vergessenes Zertifikat nicht von einer gehackten Website unterscheiden. Sobald die für Chrome 154 angekündigte Standardeinstellung greift, muss er sogar bestätigen, dass er die Seite betreten will.
 - **Die rote Seite schließt Ihre Website**: Chrome rät vom Weitergehen ab, und man muss über die erweiterten Optionen gehen, um sich Zugang zu erzwingen. Für alle, die diesen Umweg nicht nehmen, gibt es Ihre Website nicht mehr.
 - **Google**: 2014 hat Google angekündigt, HTTPS als sehr schwaches Rankingsignal zu nutzen ([Blog von Google Search Central](https://developers.google.com/search/blog/2014/08/https-as-ranking-signal)). Die aktuelle Dokumentation zur Nutzerfreundlichkeit von Seiten sagt, dass jenseits der Core Web Vitals die übrigen Aspekte nicht direkt zu einem besseren Ranking verhelfen, empfiehlt aber weiterhin, Seiten über HTTPS auszuliefern ([Google-Dokumentation](https://developers.google.com/search/docs/appearance/page-experience)). Rechnen Sie also nicht damit, dank HTTPS bei Google aufzusteigen; zählen Sie lieber die Besucher, die die Warnung vertreibt.
 
@@ -731,7 +740,9 @@ Das Zertifikat ist nur ein Teil der Sicherheit einer Website: [Unser Leitfaden z
       excerpt:
         "Seu site mostra “Não seguro” no Chrome? O que o aviso significa, as cinco causas possíveis, um diagnóstico de poucos minutos, a solução passo a passo (certificado gratuito, redirecionamento, conteúdo misto) e por que a renovação do certificado precisa ser automática.",
       category: "Cibersegurança",
-      content: `## O essencial em 30 segundos
+      content: `Se o Chrome mostra “Não seguro” no seu site, a página não é servida com um HTTPS válido: é preciso instalar ou renovar o certificado e depois redirecionar todo o site para HTTPS. Veja como encontrar a causa em poucos minutos e corrigi-la, causa por causa, mesmo sem ser técnico.
+
+## O essencial em 30 segundos
 
 - **“Não seguro” quer dizer que a sua página carrega sem HTTPS válido**: ou o site não tem certificado, ou o certificado expirou ou não cobre o endereço certo, ou a página ainda carrega elementos por HTTP.
 - **O que fazer: ativar um certificado (gratuito com o Let's Encrypt), redirecionar o site inteiro para HTTPS e depois corrigir os elementos que continuam em HTTP.** É um ajuste de configuração, não uma reforma do site.
@@ -750,7 +761,7 @@ Três mensagens diferentes correspondem a três situações diferentes:
 - **Uma página vermelha avisando que a conexão não é particular**: o site tem certificado, mas o Chrome o recusa. O código exibido diz o motivo: \`NET::ERR_CERT_DATE_INVALID\` para um certificado expirado (ou ainda não válido), \`NET::ERR_CERT_COMMON_NAME_INVALID\` para um certificado emitido para outro nome, \`NET::ERR_CERT_AUTHORITY_INVALID\` para uma autoridade que o Chrome não reconhece ([lista de erros do Chromium](https://chromium.googlesource.com/chromium/src/+/HEAD/net/base/net_error_list.h)).
 - **“Perigoso”**: aqui já não é questão de certificado. O Google Safe Browsing marcou o site, por exemplo porque ele foi hackeado e serve conteúdo malicioso. Nesse caso, siga [nosso guia para um site hackeado](/pt/blog/site-pirate-que-faire).
 
-E vai ficar mais rígido: em outubro de 2025, o Google anunciou que, com o Chrome 154, previsto para outubro de 2026, a opção que impõe conexões seguras ficaria ativada por padrão. O Chrome passaria a pedir a permissão do visitante antes da primeira visita a um site público sem HTTPS ([anúncio do Google](https://blog.google/security/https-by-defau/)).
+E está ficando mais rígido: em outubro de 2025, o Google anunciou para outubro de 2026, com o Chrome 154, a ativação por padrão da opção que impõe conexões seguras. Com essa opção ativa, o Chrome pede a permissão do visitante antes da primeira visita a um site público sem HTTPS ([anúncio do Google](https://blog.google/security/https-by-defau/)).
 
 ## As cinco causas possíveis
 
@@ -839,7 +850,7 @@ Nesse ritmo, renovar à mão significa pensar nisso quase todo mês, e esquecer 
 ## Os riscos reais de um site “Não seguro”
 
 - **O seu formulário de contato**: em HTTP, o que o cliente digita (nome, telefone, mensagem, pedido de orçamento) trafega sem criptografia. Numa rede Wi-Fi pública, alguém pode ler ou alterar esses dados no caminho, exatamente o que descreve a ajuda do Chrome.
-- **A confiança**: um visitante que vê “Não seguro” ao lado do nome do seu restaurante ou da sua oficina não distingue um certificado esquecido de um site hackeado. Com a ativação por padrão anunciada para o Chrome 154, ele ainda vai ter que confirmar que quer entrar.
+- **A confiança**: um visitante que vê “Não seguro” ao lado do nome do seu restaurante ou da sua oficina não distingue um certificado esquecido de um site hackeado. Quando a ativação por padrão anunciada para o Chrome 154 está em vigor, ele ainda precisa confirmar que quer entrar.
 - **A página vermelha fecha o seu site**: o Chrome desaconselha continuar, e é preciso passar pelas opções avançadas para forçar a entrada. Para quem não faz esse desvio, o seu site deixa de existir.
 - **Google**: em 2014, o Google anunciou que usava o HTTPS como um sinal de classificação muito leve ([blog do Google Search Central](https://developers.google.com/search/blog/2014/08/https-as-ranking-signal)). A documentação atual sobre experiência na página diz que, além das Core Web Vitals, os outros aspectos da experiência na página não ajudam diretamente a classificar melhor, embora recomende servir as páginas em HTTPS ([documentação do Google](https://developers.google.com/search/docs/appearance/page-experience)). Então não conte com o HTTPS para subir no Google; conte antes os visitantes que o aviso afasta.
 

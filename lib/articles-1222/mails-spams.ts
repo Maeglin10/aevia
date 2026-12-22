@@ -86,7 +86,9 @@ export const MAILS_SPAMS: BlogPost = {
   date: "2026-12-22",
   readingTime: "8 min",
   category: "Cybersécurité",
-  content: `## À retenir en 30 secondes
+  content: `Si vos mails professionnels arrivent dans les spams, commencez par vérifier que votre nom de domaine est authentifié avec SPF, DKIM et DMARC : sans eux, Gmail, Yahoo et Outlook.com se méfient de vos messages. Voici comment le vérifier vous-même en quelques minutes, puis le corriger chez votre fournisseur.
+
+## À retenir en 30 secondes
 
 - **Quand les mails d'une adresse professionnelle arrivent dans les spams, la première chose à vérifier est l'authentification du domaine** : les trois enregistrements SPF, DKIM et DMARC.
 - **Le test prend 5 minutes** : envoyez-vous un mail sur une adresse Gmail, ouvrez « Afficher l'original » et lisez PASS ou FAIL en face de chaque ligne.
@@ -250,7 +252,9 @@ Lancez l'[audit gratuit d'Aevia Security](https://security.aevia.services/) sur 
       excerpt:
         "Quotes, booking confirmations and invoices landing in spam, or a spoofed address: how to check SPF, DKIM and DMARC in 5 minutes with Gmail, what Gmail, Yahoo and Outlook.com require, the two SPF traps and the other causes once your domain is clean.",
       category: "Cybersecurity",
-      content: `## Key points in 30 seconds
+      content: `If your business emails land in spam, start by checking that your domain name is authenticated with SPF, DKIM and DMARC: without them, Gmail, Yahoo and Outlook.com distrust your messages. Here is how to check it yourself in a few minutes, then fix it with your provider.
+
+## Key points in 30 seconds
 
 - **When emails from a business address go to spam, the first thing to check is domain authentication**: the three records SPF, DKIM and DMARC.
 - **The test takes 5 minutes**: send yourself an email at a Gmail address, open “Show original” and read PASS or FAIL next to each line.
@@ -414,7 +418,9 @@ Run the [free Aevia Security audit](https://security.aevia.services/) on your do
       excerpt:
         "Presupuestos, confirmaciones de reserva y facturas que acaban en spam, o una dirección suplantada: cómo revisar SPF, DKIM y DMARC en 5 minutos con Gmail, qué exigen Gmail, Yahoo y Outlook.com, las dos trampas del SPF y las demás causas cuando el dominio ya está en orden.",
       category: "Ciberseguridad",
-      content: `## Lo esencial en 30 segundos
+      content: `Si tus correos profesionales llegan a spam, empieza por comprobar que tu dominio está autenticado con SPF, DKIM y DMARC: sin ellos, Gmail, Yahoo y Outlook.com desconfían de tus mensajes. Así lo compruebas tú mismo en pocos minutos y luego lo corriges con tu proveedor.
+
+## Lo esencial en 30 segundos
 
 - **Cuando los correos de una dirección profesional llegan a spam, lo primero que hay que revisar es la autenticación del dominio**: los tres registros SPF, DKIM y DMARC.
 - **La prueba toma 5 minutos**: envíate un correo a una dirección de Gmail, abre «Mostrar versión original» y lee PASS o FAIL junto a cada línea.
@@ -578,7 +584,9 @@ Lanza la [auditoría gratuita de Aevia Security](https://security.aevia.services
       excerpt:
         "Angebote, Reservierungsbestätigungen und Rechnungen im Spam oder eine gefälschte Absenderadresse: wie Sie SPF, DKIM und DMARC in 5 Minuten mit Gmail prüfen, was Gmail, Yahoo und Outlook.com verlangen, die zwei SPF-Fallen und die übrigen Ursachen, wenn die Domain sauber ist.",
       category: "Cybersicherheit",
-      content: `## Das Wichtigste in 30 Sekunden
+      content: `Wenn Ihre geschäftlichen E-Mails im Spam landen, prüfen Sie zuerst, ob Ihre Domain mit SPF, DKIM und DMARC authentifiziert ist: Ohne diese Einträge misstrauen Gmail, Yahoo und Outlook.com Ihren Nachrichten. So prüfen Sie das selbst in wenigen Minuten und beheben es anschließend bei Ihrem Anbieter.
+
+## Das Wichtigste in 30 Sekunden
 
 - **Wenn E-Mails einer geschäftlichen Adresse im Spam landen, prüfen Sie zuerst die Authentifizierung der Domain**: die drei Einträge SPF, DKIM und DMARC.
 - **Der Test dauert 5 Minuten**: Schicken Sie sich eine E-Mail an eine Gmail-Adresse, öffnen Sie „Original anzeigen“ und lesen Sie PASS oder FAIL neben jeder Zeile.
@@ -742,7 +750,9 @@ Starten Sie das [kostenlose Audit von Aevia Security](https://security.aevia.ser
       excerpt:
         "Orçamentos, confirmações de reserva e cobranças que caem no spam, ou um endereço falsificado: como verificar SPF, DKIM e DMARC em 5 minutos com o Gmail, o que Gmail, Yahoo e Outlook.com exigem, as duas armadilhas do SPF e as outras causas quando o domínio já está em ordem.",
       category: "Cibersegurança",
-      content: `## O essencial em 30 segundos
+      content: `Se os seus e-mails profissionais caem no spam, comece verificando se o seu domínio está autenticado com SPF, DKIM e DMARC: sem eles, Gmail, Yahoo e Outlook.com desconfiam das suas mensagens. Veja como verificar isso sozinho em poucos minutos e depois corrigir no seu provedor.
+
+## O essencial em 30 segundos
 
 - **Quando os e-mails de um endereço profissional caem no spam, a primeira coisa a verificar é a autenticação do domínio**: os três registros SPF, DKIM e DMARC.
 - **O teste leva 5 minutos**: envie um e-mail para um endereço do Gmail, abra “Mostrar original” e leia PASS ou FAIL ao lado de cada linha.

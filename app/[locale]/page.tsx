@@ -31,16 +31,17 @@ const SLUGS_EN_AVANT = [
   "repondeur-telephonique-ia-gratuit",
   "menu-restaurant-qr-code-gratuit",
   "site-non-securise-que-faire",
-  "tester-securite-site-web-gratuit",
-  "mails-arrivent-dans-les-spams",
-  "site-pirate-que-faire",
   /*
-    13/12 — les trois pages piliers (WhatsApp restaurant, Shopify, Instagram
-    boutique) : les requêtes où l'on veut être cité par les IA. En tête, pour
-    qu'un robot qui ne lit que l'accueil les atteigne en un saut.
+    13/12 — les pages piliers (WhatsApp restaurant, Shopify, Instagram
+    boutique) : les requêtes où l'on veut être cité par les IA. Depuis le
+    22/12, les deux premières restent parmi les neuf cartes, après les sept
+    premiers articles du lot (six hors du français).
   */
   "assistant-ia-whatsapp-restaurant",
   "chatbot-ia-shopify",
+  "tester-securite-site-web-gratuit",
+  "mails-arrivent-dans-les-spams",
+  "site-pirate-que-faire",
   "repondre-automatiquement-instagram-boutique",
   "prise-commande-telephone-ia-restaurant",
   "combien-coute-site-internet-professionnel-2026",
