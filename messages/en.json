@@ -92,7 +92,7 @@
     "reject": "Decline"
   },
   "legal_mentions": {
-    "last_updated": "Last updated: June 6, 2026",
+    "last_updated": "Last updated: December 22, 2026",
     "title": "Legal Notice",
     "intro": "In accordance with applicable law, the following information identifies the publisher and the host of this website.",
     "editor_heading": "Site publisher",
@@ -105,7 +105,9 @@
     "vat_value": "VAT not applicable, art. 293 B of the French General Tax Code (CGI)",
     "contact_label": "Contact",
     "address_label": "Address",
-    "address_value": "Registered office address provided on request at valentinmilliand@aevia.services",
+    "address_value": "24 rue Théodore Monod, 01000 Bourg-en-Bresse, France (establishment address registered in the SIRENE directory)",
+    "siret_label": "SIRET",
+    "phone_label": "Telephone",
     "hosting_heading": "Hosting",
     "hosting_intro": "This website is hosted by:"
   },
