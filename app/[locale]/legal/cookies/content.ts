@@ -30,7 +30,7 @@ export interface CookiesContent {
     heading: string;
     h61: string; p61: string;
     h62: string; p62: string; browserGuide: string;
-    h63: string; p63pub: string; p63lien: string; p63href: string; p63: string;
+    h63: string; p63: string;
     h64: string; p64a: string; p64optout: string; p64b: string;
   };
   s7: { heading: string; lead: string; items: string[]; auditTitle: string; auditA: string; auditB: string };
@@ -41,7 +41,7 @@ export interface CookiesContent {
 }
 
 const fr: CookiesContent = {
-  lastUpdated: "Dernière mise à jour : 22 décembre 2026",
+  lastUpdated: 'Dernière mise à jour : 19 avril 2026',
   title: 'Politique de Cookies',
   intro:
     "La présente Politique de Cookies explique comment Aevia utilise les cookies et traceurs sur l'ensemble de ses services numériques, conformément à la directive ePrivacy (2002/58/CE révisée), au Règlement Général sur la Protection des Données (RGPD) et aux recommandations de la Commission Nationale de l'Informatique et des Libertés (CNIL).",
@@ -92,7 +92,7 @@ const fr: CookiesContent = {
     link33: 'Politique de confidentialité Stripe',
     h34: '3.4 Cookies tiers — Meta / APIs de messagerie (Aevia Inbox uniquement)',
     p34a: "Dans le cadre d'Aevia Inbox, l'intégration des canaux WhatsApp, Instagram et Facebook Messenger nécessite une connexion aux APIs Meta. Cette connexion peut impliquer le dépôt de cookies Meta lors de l'authentification OAuth ou de l'utilisation des interfaces Meta Business.",
-    p34b: "Aevia n'utilise pas le Pixel Meta. Les API Meta servent à transmettre les messages dans le cadre d'Aevia Inbox et, pour mesurer nos propres publicités, à l'API Conversions de Meta décrite en section 6.3.",
+    p34b: "Aevia n'utilise pas le Pixel Meta pour des fins de remarketing ou de publicité ciblée. Les interactions avec les APIs Meta sont limitées à la transmission des messages dans le cadre de l'utilisation opérationnelle d'Aevia Inbox.",
     link34: 'Politique de cookies Meta',
     h35: '3.5 Stockage local (localStorage / sessionStorage)',
     colKey: 'Clé',
@@ -126,10 +126,7 @@ const fr: CookiesContent = {
     p62: "Vous pouvez configurer votre navigateur pour accepter, refuser ou supprimer les cookies à tout moment. Notez que la désactivation des cookies nécessaires au fonctionnement peut altérer votre accès aux services Aevia (notamment l'authentification).",
     browserGuide: 'Guide officiel',
     h63: '6.3 Opposition au suivi publicitaire',
-    p63pub: "Aevia Inbox (inbox.aevia.services) mesure l'efficacité de nos propres publicités : nos serveurs signalent à Meta, OpenAI et Google trois étapes de votre parcours (demande d'accès anticipé, création de compte, premier paiement), avec votre adresse e-mail hachée, et la page d'accès anticipé charge le pixel de mesure d'OpenAI (ChatGPT Ads) seulement si vous avez accepté. C'est le bandeau d'Inbox qui décide : si vous refusez, rien n'est envoyé ; sans choix de votre part, rien n'est envoyé dans l'Espace économique européen, au Royaume-Uni et en Suisse, et ailleurs seuls l'e-mail et l'identifiant de compte hachés le sont.",
-    p63lien: "Le détail, et comment vous y opposer : politique de confidentialité d'Aevia Inbox",
-    p63href: "https://inbox.aevia.services/fr/legal/privacy#aevia-ads-conversions",
-    p63: "Le site aevia.services ne dépose aucun cookie publicitaire ni de remarketing. Si vous souhaitez vous opposer au suivi comportemental par des tiers en général, vous pouvez utiliser les outils suivants :",
+    p63: "Aevia n'utilise pas de cookies publicitaires ou de remarketing à ce jour. Si vous souhaitez vous opposer au suivi comportemental par des tiers en général, vous pouvez utiliser les outils suivants :",
     h64: '6.4 Refuser Google Analytics 4',
     p64a: 'Le moyen le plus simple est de cliquer Tout refuser sur le bandeau : le tag n\'est alors jamais chargé, aucun cookie n\'est déposé et rien n\'est transmis à Google. Pour revenir sur un consentement déjà donné, effacez les données de ce site dans votre navigateur — le bandeau réapparaîtra. Google propose également un ',
     p64optout: 'module de désactivation',
@@ -167,7 +164,7 @@ const fr: CookiesContent = {
 };
 
 const en: CookiesContent = {
-  lastUpdated: "Last updated: 22 December 2026",
+  lastUpdated: 'Last updated: 19 April 2026',
   title: 'Cookie Policy',
   intro:
     'This Cookie Policy explains how Aevia uses cookies and trackers across all its digital services, in accordance with the ePrivacy Directive (2002/58/EC as amended), the General Data Protection Regulation (GDPR) and the recommendations of the French Data Protection Authority (CNIL).',
@@ -218,7 +215,7 @@ const en: CookiesContent = {
     link33: 'Stripe Privacy Policy',
     h34: '3.4 Third-party cookies — Meta / messaging APIs (Aevia Inbox only)',
     p34a: 'Within Aevia Inbox, integrating the WhatsApp, Instagram and Facebook Messenger channels requires a connection to the Meta APIs. This connection may involve placing Meta cookies during OAuth authentication or use of the Meta Business interfaces.',
-    p34b: "Aevia does not use the Meta Pixel. The Meta APIs are used to transmit messages as part of Aevia Inbox and, to measure our own advertising, for the Meta Conversions API described in section 6.3.",
+    p34b: 'Aevia does not use the Meta Pixel for remarketing or targeted advertising. Interactions with the Meta APIs are limited to transmitting messages as part of the operational use of Aevia Inbox.',
     link34: 'Meta Cookie Policy',
     h35: '3.5 Local storage (localStorage / sessionStorage)',
     colKey: 'Key',
@@ -252,10 +249,7 @@ const en: CookiesContent = {
     p62: 'You can configure your browser to accept, refuse or delete cookies at any time. Note that disabling cookies necessary for operation may impair your access to Aevia services (notably authentication).',
     browserGuide: 'Official guide',
     h63: '6.3 Opting out of advertising tracking',
-    p63pub: "Aevia Inbox (inbox.aevia.services) measures how well our own advertising works: our servers report three steps of your journey (early-access request, account creation, first payment) to Meta, OpenAI and Google, with your hashed email address, and the early-access page loads OpenAI's measurement pixel (ChatGPT Ads) only if you accepted. The Inbox banner decides: if you decline, nothing is sent; if you make no choice, nothing is sent in the European Economic Area, the United Kingdom and Switzerland, and elsewhere only the hashed email address and account identifier are sent.",
-    p63lien: "Details, and how to opt out: Aevia Inbox privacy policy",
-    p63href: "https://inbox.aevia.services/en/legal/privacy#aevia-ads-conversions",
-    p63: 'The aevia.services website sets no advertising or remarketing cookies. If you wish to object to behavioural tracking by third parties in general, you can use the following tools:',
+    p63: 'Aevia does not currently use advertising or remarketing cookies. If you wish to object to behavioural tracking by third parties in general, you can use the following tools:',
     h64: '6.4 Refusing Google Analytics 4',
     p64a: 'The simplest way is to click Refuse all on the banner: the tag is then never loaded, no cookie is placed and nothing is sent to Google. To reverse a consent already given, clear this site\'s data in your browser — the banner will reappear. Google also offers an ',
     p64optout: 'opt-out add-on',
@@ -293,7 +287,7 @@ const en: CookiesContent = {
 };
 
 const es: CookiesContent = {
-  lastUpdated: "Última actualización: 22 de diciembre de 2026",
+  lastUpdated: 'Última actualización: 19 de abril de 2026',
   title: 'Política de Cookies',
   intro:
     'La presente Política de Cookies explica cómo Aevia utiliza las cookies y rastreadores en todos sus servicios digitales, de conformidad con la Directiva ePrivacy (2002/58/CE revisada), el Reglamento General de Protección de Datos (RGPD) y las recomendaciones de la Autoridad Francesa de Protección de Datos (CNIL).',
@@ -344,7 +338,7 @@ const es: CookiesContent = {
     link33: 'Política de privacidad de Stripe',
     h34: '3.4 Cookies de terceros — Meta / API de mensajería (solo Aevia Inbox)',
     p34a: 'En el marco de Aevia Inbox, la integración de los canales de WhatsApp, Instagram y Facebook Messenger requiere una conexión a las API de Meta. Esta conexión puede implicar el depósito de cookies de Meta durante la autenticación OAuth o el uso de las interfaces de Meta Business.',
-    p34b: "Aevia no utiliza el Píxel de Meta. Las API de Meta sirven para transmitir los mensajes en el marco de Aevia Inbox y, para medir nuestra propia publicidad, para la API de Conversiones de Meta descrita en la sección 6.3.",
+    p34b: 'Aevia no utiliza el Píxel de Meta con fines de remarketing o publicidad dirigida. Las interacciones con las API de Meta se limitan a la transmisión de los mensajes en el marco del uso operativo de Aevia Inbox.',
     link34: 'Política de cookies de Meta',
     h35: '3.5 Almacenamiento local (localStorage / sessionStorage)',
     colKey: 'Clave',
@@ -378,10 +372,7 @@ const es: CookiesContent = {
     p62: 'Puede configurar su navegador para aceptar, rechazar o eliminar las cookies en cualquier momento. Tenga en cuenta que la desactivación de las cookies necesarias para el funcionamiento puede alterar su acceso a los servicios de Aevia (en particular la autenticación).',
     browserGuide: 'Guía oficial',
     h63: '6.3 Oposición al seguimiento publicitario',
-    p63pub: "Aevia Inbox (inbox.aevia.services) mide la eficacia de nuestra propia publicidad: nuestros servidores comunican a Meta, OpenAI y Google tres etapas de su recorrido (solicitud de acceso anticipado, creación de cuenta, primer pago), con su correo electrónico cifrado mediante hash, y la página de acceso anticipado carga el píxel de medición de OpenAI (ChatGPT Ads) solo si usted aceptó. Decide el banner de Inbox: si lo rechaza, no se envía nada; si no elige nada, no se envía nada en el Espacio Económico Europeo, el Reino Unido y Suiza, y en otros lugares solo se envían el correo electrónico y el identificador de cuenta cifrados.",
-    p63lien: "El detalle, y cómo oponerse: política de privacidad de Aevia Inbox",
-    p63href: "https://inbox.aevia.services/es/legal/privacy#aevia-ads-conversions",
-    p63: 'El sitio aevia.services no instala ninguna cookie publicitaria ni de remarketing. Si desea oponerse al seguimiento del comportamiento por parte de terceros en general, puede utilizar las siguientes herramientas:',
+    p63: 'Aevia no utiliza actualmente cookies publicitarias ni de remarketing. Si desea oponerse al seguimiento del comportamiento por parte de terceros en general, puede utilizar las siguientes herramientas:',
     h64: '6.4 Rechazar Google Analytics 4',
     p64a: 'La forma más sencilla es hacer clic en Rechazar todo en el banner: la etiqueta no se carga nunca, no se deposita ninguna cookie y no se transmite nada a Google. Para revocar un consentimiento ya otorgado, borre los datos de este sitio en su navegador: el banner reaparecerá. Google también ofrece un ',
     p64optout: 'complemento de inhabilitación',
@@ -419,7 +410,7 @@ const es: CookiesContent = {
 };
 
 const de: CookiesContent = {
-  lastUpdated: "Zuletzt aktualisiert: 22. Dezember 2026",
+  lastUpdated: 'Zuletzt aktualisiert: 19. April 2026',
   title: 'Cookie-Richtlinie',
   intro:
     'Diese Cookie-Richtlinie erläutert, wie Aevia Cookies und Tracker in allen seinen digitalen Diensten verwendet, im Einklang mit der ePrivacy-Richtlinie (2002/58/EG in der geänderten Fassung), der Datenschutz-Grundverordnung (DSGVO) und den Empfehlungen der französischen Datenschutzbehörde (CNIL).',
@@ -470,7 +461,7 @@ const de: CookiesContent = {
     link33: 'Datenschutzerklärung von Stripe',
     h34: '3.4 Drittanbieter-Cookies — Meta / Messaging-APIs (nur Aevia Inbox)',
     p34a: 'Im Rahmen von Aevia Inbox erfordert die Integration der Kanäle WhatsApp, Instagram und Facebook Messenger eine Verbindung zu den Meta-APIs. Diese Verbindung kann das Setzen von Meta-Cookies während der OAuth-Authentifizierung oder der Nutzung der Meta-Business-Oberflächen mit sich bringen.',
-    p34b: "Aevia verwendet das Meta-Pixel nicht. Die Meta-APIs dienen der Übermittlung der Nachrichten im Rahmen von Aevia Inbox und, zur Messung unserer eigenen Werbung, der in Abschnitt 6.3 beschriebenen Meta Conversions API.",
+    p34b: 'Aevia verwendet das Meta-Pixel nicht für Remarketing oder gezielte Werbung. Die Interaktionen mit den Meta-APIs beschränken sich auf die Übermittlung der Nachrichten im Rahmen des operativen Betriebs von Aevia Inbox.',
     link34: 'Cookie-Richtlinie von Meta',
     h35: '3.5 Lokaler Speicher (localStorage / sessionStorage)',
     colKey: 'Schlüssel',
@@ -504,10 +495,7 @@ const de: CookiesContent = {
     p62: 'Sie können Ihren Browser so konfigurieren, dass Cookies jederzeit akzeptiert, abgelehnt oder gelöscht werden. Beachten Sie, dass die Deaktivierung der für den Betrieb notwendigen Cookies Ihren Zugang zu den Aevia-Diensten beeinträchtigen kann (insbesondere die Authentifizierung).',
     browserGuide: 'Offizielle Anleitung',
     h63: '6.3 Widerspruch gegen Werbe-Tracking',
-    p63pub: "Aevia Inbox (inbox.aevia.services) misst die Wirkung unserer eigenen Werbung: Unsere Server melden Meta, OpenAI und Google drei Schritte Ihres Wegs (Anfrage für den frühen Zugang, Kontoerstellung, erste Zahlung) mit Ihrer gehashten E-Mail-Adresse, und die Seite für den frühen Zugang lädt das Messpixel von OpenAI (ChatGPT Ads) nur, wenn Sie zugestimmt haben. Es entscheidet das Banner von Inbox: Wenn Sie ablehnen, wird nichts gesendet; ohne Ihre Wahl wird im Europäischen Wirtschaftsraum, im Vereinigten Königreich und in der Schweiz nichts gesendet, anderswo nur die gehashte E-Mail-Adresse und Kontokennung.",
-    p63lien: "Einzelheiten und Widerspruch: Datenschutzerklärung von Aevia Inbox (auf Englisch)",
-    p63href: "https://inbox.aevia.services/en/legal/privacy#aevia-ads-conversions",
-    p63: 'Die Website aevia.services setzt keine Werbe- oder Remarketing-Cookies. Wenn Sie dem verhaltensbezogenen Tracking durch Dritte allgemein widersprechen möchten, können Sie die folgenden Tools nutzen:',
+    p63: 'Aevia verwendet derzeit keine Werbe- oder Remarketing-Cookies. Wenn Sie dem verhaltensbezogenen Tracking durch Dritte allgemein widersprechen möchten, können Sie die folgenden Tools nutzen:',
     h64: '6.4 Google Analytics 4 ablehnen',
     p64a: 'Am einfachsten klicken Sie im Banner auf Alle ablehnen: Das Tag wird dann nie geladen, kein Cookie gesetzt und nichts an Google übermittelt. Um eine bereits erteilte Einwilligung zu widerrufen, löschen Sie die Daten dieser Website in Ihrem Browser — das Banner erscheint erneut. Google bietet außerdem ein ',
     p64optout: 'Deaktivierungs-Add-on',
@@ -545,7 +533,7 @@ const de: CookiesContent = {
 };
 
 const pt: CookiesContent = {
-  lastUpdated: "Última atualização: 22 de dezembro de 2026",
+  lastUpdated: 'Última atualização: 19 de abril de 2026',
   title: 'Política de Cookies',
   intro:
     'A presente Política de Cookies explica como a Aevia utiliza os cookies e rastreadores em todos os seus serviços digitais, em conformidade com a Diretiva ePrivacy (2002/58/CE revista), o Regulamento Geral sobre a Proteção de Dados (RGPD) e as recomendações da Autoridade Francesa de Proteção de Dados (CNIL).',
@@ -596,7 +584,7 @@ const pt: CookiesContent = {
     link33: 'Política de privacidade da Stripe',
     h34: '3.4 Cookies de terceiros — Meta / API de mensagens (apenas Aevia Inbox)',
     p34a: 'No âmbito da Aevia Inbox, a integração dos canais WhatsApp, Instagram e Facebook Messenger requer uma ligação às API da Meta. Esta ligação pode implicar a colocação de cookies da Meta durante a autenticação OAuth ou a utilização das interfaces Meta Business.',
-    p34b: "A Aevia não utiliza o Píxel da Meta. As API da Meta servem para transmitir as mensagens no âmbito da Aevia Inbox e, para medir a nossa própria publicidade, para a API de Conversões da Meta descrita na secção 6.3.",
+    p34b: 'A Aevia não utiliza o Píxel da Meta para fins de remarketing ou publicidade direcionada. As interações com as API da Meta limitam-se à transmissão das mensagens no âmbito da utilização operacional da Aevia Inbox.',
     link34: 'Política de cookies da Meta',
     h35: '3.5 Armazenamento local (localStorage / sessionStorage)',
     colKey: 'Chave',
@@ -630,10 +618,7 @@ const pt: CookiesContent = {
     p62: 'Pode configurar o seu navegador para aceitar, recusar ou eliminar os cookies a qualquer momento. Tenha em conta que a desativação dos cookies necessários ao funcionamento pode alterar o seu acesso aos serviços da Aevia (nomeadamente a autenticação).',
     browserGuide: 'Guia oficial',
     h63: '6.3 Oposição ao seguimento publicitário',
-    p63pub: "A Aevia Inbox (inbox.aevia.services) mede a eficácia da nossa própria publicidade: os nossos servidores comunicam à Meta, à OpenAI e à Google três etapas do seu percurso (pedido de acesso antecipado, criação de conta, primeiro pagamento), com o seu e-mail cifrado por hash, e a página de acesso antecipado carrega o píxel de medição da OpenAI (ChatGPT Ads) apenas se tiver aceitado. Decide o banner da Inbox: se recusar, nada é enviado; sem escolha da sua parte, nada é enviado no Espaço Económico Europeu, no Reino Unido e na Suíça, e noutros locais apenas o e-mail e o identificador de conta cifrados.",
-    p63lien: "O detalhe, e como se opor: política de privacidade da Aevia Inbox",
-    p63href: "https://inbox.aevia.services/pt/legal/privacy#aevia-ads-conversions",
-    p63: 'O site aevia.services não instala nenhum cookie publicitário nem de remarketing. Se pretender opor-se ao seguimento comportamental por terceiros em geral, pode utilizar as seguintes ferramentas:',
+    p63: 'A Aevia não utiliza atualmente cookies publicitários ou de remarketing. Se pretender opor-se ao seguimento comportamental por terceiros em geral, pode utilizar as seguintes ferramentas:',
     h64: '6.4 Recusar o Google Analytics 4',
     p64a: 'A forma mais simples é clicar em Recusar tudo no banner: a tag nunca é carregada, nenhum cookie é colocado e nada é transmitido ao Google. Para reverter um consentimento já dado, apague os dados deste site no seu navegador — o banner reaparecerá. O Google oferece também um ',
     p64optout: 'módulo de desativação',

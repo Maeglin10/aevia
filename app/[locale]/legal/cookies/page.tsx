@@ -191,9 +191,6 @@ export default function CookiesPage() {
           ))}
         </div>
         <h3 className={`${H3} mb-2 mt-6`}>{c.s6.h63}</h3>
-        {/* 22/12 : conversions d'Aevia côté serveur (Inbox) — dites ici, détaillées dans la politique d'Inbox. */}
-        <p className={P}>{c.s6.p63pub}</p>
-        <a href={c.s6.p63href} className={`text-xs ${EXT} mb-4 inline-block`}>{c.s6.p63lien} &rarr;</a>
         <p className={P}>{c.s6.p63}</p>
         <div className="space-y-2 text-sm">
           <div className="flex items-center gap-3"><span className="text-zinc-400 w-56 shrink-0">Your Online Choices (UE)</span><a href="https://www.youronlinechoices.eu" target="_blank" rel="noopener noreferrer" className={`${EXT} text-xs`}>youronlinechoices.eu &rarr;</a></div>

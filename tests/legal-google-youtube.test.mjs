@@ -121,9 +121,8 @@ test("les deux pages portent la date de cette mise à jour", () => {
   for (const l of LANGUES) {
     // La politique a été remise à jour le 13/12 (clauses TikTok, Shopify,
     // Amazon, Meta… — voir legal-plateformes.test.mjs), puis le 14/12 (Amazon
-    // et Mercado Libre séparés), puis le 22/12 (mesure de nos propres
-    // publicités, voir conversions-aevia.test.mjs) ; les CGU restent au 10/12.
-    assert.match(PRIVACY_CONTENT[l].lastUpdated, /22.*2026/, l);
+    // et Mercado Libre séparés) ; les CGU restent au 10/12.
+    assert.match(PRIVACY_CONTENT[l].lastUpdated, /14.*2026/, l);
     assert.match(TERMS_CONTENT[l].lastUpdated, /10.*2026/, l);
   }
 });
