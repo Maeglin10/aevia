@@ -52,3 +52,24 @@ test("l'adresse postale n'apparaît que dans address_value des mentions légales
   }
   assert.deepEqual(fautes, []);
 });
+
+/*
+  Relecture du 22/12 : le test ci-dessus lisait les SOURCES et ne voyait pas
+  que le layout passe messages/<langue>.json au provider client — donc dans
+  le HTML de CHAQUE page. On vérifie ici ce que le provider REÇOIT, et que le
+  layout passe bien par le filtre.
+*/
+test("le provider client ne reçoit jamais l'adresse postale (toutes langues)", async () => {
+  await import("./charger-ts.mjs");
+  const { messagesPourLeClient } = await import("../lib/messages-client.ts");
+  for (const l of LANGUES) {
+    const brut = JSON.parse(readFileSync(join(RACINE, "messages", `${l}.json`), "utf8"));
+    const recu = JSON.stringify(messagesPourLeClient(brut));
+    assert.doesNotMatch(recu, /Théodore Monod/, l);
+    assert.ok(brut.legal_mentions.address_value.includes("Théodore Monod"), `${l} : le serveur garde l'adresse`);
+    assert.ok(JSON.parse(recu).legal_mentions.siret_label, `${l} : le reste des mentions passe`);
+  }
+  const layout = readFileSync(join(RACINE, "app", "[locale]", "layout.tsx"), "utf8");
+  assert.match(layout, /<NextIntlClientProvider locale=\{locale\} messages=\{messagesPourLeClient\(messages\)\}>/);
+  assert.equal((layout.match(/<NextIntlClientProvider/g) || []).length, 1);
+});

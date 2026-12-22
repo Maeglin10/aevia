@@ -6,6 +6,7 @@ import { CookieBanner } from '@/components/CookieBanner';
 import { ConsentAwareAnalytics } from '@/components/ConsentAwareAnalytics';
 import { SiteFooter } from '@/components/SiteFooter';
 import { aeviaWebchatApiUrl } from '@/lib/aeviaBackend';
+import { messagesPourLeClient } from "@/lib/messages-client";
 const BASE = 'https://aevia.services';
 
 const LOCALES = routing.locales as readonly string[];
@@ -93,7 +94,8 @@ export default async function LocaleLayout({
   if (!LOCALES.includes(locale)) notFound();
   const messages = (await import(`../../messages/${locale}.json`)).default;
   return (
-    <NextIntlClientProvider locale={locale} messages={messages}>
+    // Adresse postale retirée : elle ne doit être lue que sur /legal/mentions (lib/messages-client.ts).
+    <NextIntlClientProvider locale={locale} messages={messagesPourLeClient(messages)}>
       <ConsentAwareAnalytics />
       {children}
       <SiteFooter />
