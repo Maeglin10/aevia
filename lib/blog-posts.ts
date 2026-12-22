@@ -5156,6 +5156,10 @@ const SEULEMENT_EN_FRANCAIS = new Set([
   "creer-site-internet-bourg-en-bresse-ia",
   "service-client-ia-lyon-automatisation-pme",
   "audit-securite-site-web-marseille-ia",
+  // 22/12/2026 : la réglementation FRANÇAISE de la carte d'un restaurant
+  // (arrêtés et décrets français). Même raison que les articles de ville :
+  // elle ne répond à aucune question d'un lecteur hispanophone ou germanophone.
+  "mentions-obligatoires-carte-restaurant",
 ]);
 
 /*
@@ -5178,8 +5182,18 @@ const RUBRIQUES: Record<string, Record<string, string>> = {
   },
 };
 
-/** Newest first, so the blog index and llms.txt lead with recent work. */
-export const BLOG_POSTS: BlogPost[] = [...BLOG_POSTS_2026, ...LEGACY_POSTS].map((post) => {
+/**
+ * Newest first, so the blog index and llms.txt lead with recent work.
+ *
+ * Trié par date depuis le 22/12/2026 : les lots du 25/11 et du 13/12 étaient
+ * ajoutés EN FIN de BLOG_POSTS_2026, si bien que l'article « à la une » de
+ * l'index du blog restait celui du 20/11 et que les plus récents finissaient
+ * en bas de page, loin du premier écran que lit un robot. Tri stable : à date
+ * égale, l'ordre d'écriture est conservé.
+ */
+export const BLOG_POSTS: BlogPost[] = [...BLOG_POSTS_2026, ...LEGACY_POSTS]
+  .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
+  .map((post) => {
   const ajouts = Object.fromEntries(
     Object.entries(TRADUCTIONS_AJOUTEES).flatMap(([langue, parArticle]) =>
       parArticle[post.slug] ? [[langue, parArticle[post.slug]]] : [],

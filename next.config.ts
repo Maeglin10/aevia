@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from 'next-intl/plugin';
 import { AEVIA_BACKEND_HOTES_CSP } from './lib/aeviaBackend';
-import { redirectionsLegales } from './lib/redirectionsLegales';
+import { redirectionsLegales, redirectionsRss } from './lib/redirectionsLegales';
 
 const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
 
@@ -43,6 +43,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       })),
       ...redirectionsLegales(),
+      ...redirectionsRss(),
     ];
   },
   async headers() {

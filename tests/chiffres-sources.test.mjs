@@ -105,6 +105,17 @@ const ARTICLES_VERIFIES = [
   "standard-telephonique-ia-vs-secretariat-telephonique",
   "agent-vocal-ia-garage-automobile",
   "whatsapp-business-api-ou-application-difference",
+  // Lot du 22/12/2026 : écrits sous cette règle dès le départ.
+  "message-absence-whatsapp-business-exemples",
+  "reponse-automatique-instagram-messenger-exemples",
+  "site-non-securise-que-faire",
+  "site-pirate-que-faire",
+  "mails-arrivent-dans-les-spams",
+  "tester-securite-site-web-gratuit",
+  "menu-restaurant-qr-code-gratuit",
+  "prix-site-internet-restaurant",
+  "repondeur-telephonique-ia-gratuit",
+  "mentions-obligatoires-carte-restaurant",
 ];
 const STATISTIQUE = /\d\s?%|en moyenne|on average|de media|im Durchschnitt|em média|chiffres réels|real figures/i;
 

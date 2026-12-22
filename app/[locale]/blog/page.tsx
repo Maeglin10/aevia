@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Clock, Tag, BookOpen } from "lucide-react";
 import { BLOG_POSTS, formatDate, localizePost, localesForPost } from "@/lib/blog-posts";
 import { habillage, styleRubrique } from "@/lib/blog-habillage";
+import { liensProduitsIndexBlog } from "@/lib/besoins";
 
 /*
   L'index du blog, dans la langue de la page.
@@ -51,6 +52,15 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
             </span>
           </h1>
           <p className="text-zinc-400 text-lg max-w-xl leading-relaxed">{ui.chapeau}</p>
+          {/* Les pages de prix des trois produits, à un saut de l'index (22/12). */}
+          <nav aria-label={ui.produits} className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+            <span className="text-zinc-400">{ui.produits} :</span>
+            {liensProduitsIndexBlog(locale).map(({ href, cle }) => (
+              <a key={cle} href={href} className="text-red-300 hover:text-red-200 underline-offset-4 hover:underline">
+                {ui[cle]}
+              </a>
+            ))}
+          </nav>
         </div>
       </section>
 

@@ -5,6 +5,16 @@ import { ALLERGENES } from "./articles-1126/allergenes";
 import { ASSISTANT_WHATSAPP_RESTAURANT } from "./articles-1213/assistant-whatsapp-restaurant";
 import { CHATBOT_SHOPIFY } from "./articles-1213/chatbot-shopify";
 import { INSTAGRAM_BOUTIQUE } from "./articles-1213/instagram-boutique";
+import { MESSAGE_ABSENCE_WHATSAPP } from "./articles-1222/message-absence-whatsapp";
+import { REPONSE_AUTO_INSTAGRAM } from "./articles-1222/reponse-auto-instagram";
+import { SITE_NON_SECURISE } from "./articles-1222/site-non-securise";
+import { SITE_PIRATE } from "./articles-1222/site-pirate";
+import { MAILS_SPAMS } from "./articles-1222/mails-spams";
+import { TESTER_SECURITE } from "./articles-1222/tester-securite";
+import { MENU_QR_CODE } from "./articles-1222/menu-qr-code";
+import { SITE_RESTAURANT_PRIX } from "./articles-1222/site-restaurant-prix";
+import { REPONDEUR_IA } from "./articles-1222/repondeur-ia";
+import { MENTIONS_CARTE } from "./articles-1222/mentions-carte";
 
 /**
  * Articles added from August 2026 onward.
@@ -4644,4 +4654,16 @@ Calcula medio día para definir la lista de motivos y sus duraciones, las reglas
   ASSISTANT_WHATSAPP_RESTAURANT,
   CHATBOT_SHOPIFY,
   INSTAGRAM_BOUTIQUE,
+  // Lot du 22/12/2026 (lib/articles-1222/) : requêtes à demande mesurée (saisie
+  // semi-automatique de Google) et pages de résultats prenables, relevées le 22/12.
+  MESSAGE_ABSENCE_WHATSAPP,
+  REPONSE_AUTO_INSTAGRAM,
+  SITE_NON_SECURISE,
+  SITE_PIRATE,
+  MAILS_SPAMS,
+  TESTER_SECURITE,
+  MENU_QR_CODE,
+  SITE_RESTAURANT_PRIX,
+  REPONDEUR_IA,
+  MENTIONS_CARTE,
 ];
