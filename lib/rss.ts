@@ -1,6 +1,6 @@
 /*
   Construction du flux RSS 2.0 du blog (app/[locale]/rss.xml/route.ts).
-  Séparée de la route pour être testée sans Next (tests/rss.test.mjs).
+  Séparée de la route pour être testée sans Next (tests/a-propos.test.mjs).
 */
 import type { BlogPost } from './blog-posts'
 

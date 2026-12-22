@@ -56,7 +56,7 @@ export function HomeProductsSchema() {
       */
       {
         "@type": "WebPage",
-        "@id": `${BASE}/${langue}#page`,
+        "@id": `${BASE}/${langue}#webpage`,
         url: `${BASE}/${langue}`,
         name: "Aevia",
         inLanguage: langue === "pt" ? "pt-BR" : langue,

@@ -154,3 +154,14 @@ test("LinkedIn : le vrai profil partout, jamais l'adresse courte", () => {
   const pied = readFileSync(new URL("../components/SiteFooter.tsx", import.meta.url), "utf8");
   assert.ok(pied.includes(A.LINKEDIN), "le pied de page pointe vers le vrai profil");
 });
+
+/* Relecture du 22/12 : une seule convention d'@id de page sur les 4 sites, « #webpage ». */
+test("@id des pages : convention #webpage (À propos, accueil, places de marché)", () => {
+  const graphe = JSON.stringify(A.jsonLdAPropos("fr"));
+  assert.match(graphe, /about#webpage"/);
+  assert.doesNotMatch(graphe, /#page"/);
+  for (const f of ["components/HomeProductsSchema.tsx", "lib/marketplaces.ts", "lib/a-propos.ts"]) {
+    const s = readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
+    assert.doesNotMatch(s, /#page`/, f);
+  }
+});

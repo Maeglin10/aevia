@@ -433,7 +433,7 @@ export function jsonLdAPropos(l: LangueAPropos) {
     "@graph": [
       {
         "@type": "AboutPage",
-        "@id": `${url}#page`,
+        "@id": `${url}#webpage`,
         url,
         name: t.titreMeta,
         description: t.chapeau,
