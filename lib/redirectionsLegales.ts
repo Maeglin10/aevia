@@ -32,3 +32,26 @@ export function redirectionsLegales(): Redirection[] {
     },
   ];
 }
+
+/*
+  Le flux RSS du blog vit à /<langue>/rss.xml (app/[locale]/rss.xml/route.ts).
+
+  Relevé en production le 22/12/2026 : `aevia.services/rss` répondait 307
+  vers `/fr/rss` (le middleware de langue ajoute la langue à tout chemin sans
+  point), et `/fr/rss` répondait 404. `/rss.xml` et `/feed.xml`, eux, ne
+  passent pas par le middleware (chemin avec un point) : 404 direct. Ce sont
+  pourtant les adresses qu'un lecteur de flux essaie en premier.
+
+  - /<langue>/rss, /<langue>/feed, /<langue>/feed.xml → /<langue>/rss.xml ;
+  - /rss et /feed (sans langue) : le middleware ajoute la langue du visiteur,
+    puis la règle ci-dessus mène au flux dans SA langue ;
+  - /rss.xml et /feed.xml (sans langue, hors middleware) → /fr/rss.xml, la
+    langue par défaut du hub (x-default).
+*/
+export function redirectionsRss(): Redirection[] {
+  const langues = LANGUES_HUB.join("|");
+  return [
+    { source: `/:langue(${langues})/:flux(rss|feed|feed\\.xml)`, destination: "/:langue/rss.xml", permanent: true },
+    { source: "/:flux(rss\\.xml|feed\\.xml)", destination: "/fr/rss.xml", permanent: true },
+  ];
+}
