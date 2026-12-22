@@ -15,6 +15,26 @@ import { TEXTES_OFFRE, TEXTES_PRET, CHEMIN_OFFRE, estLangueOffre, urlTarifsInbox
 */
 const SLUGS_EN_AVANT = [
   /*
+    22/12 — le lot d'articles écrits sur des requêtes à demande mesurée
+    (saisie semi-automatique de Google, 22/12) : message d'absence WhatsApp,
+    réponse automatique Instagram, prix d'un site de restaurant, menu en QR
+    code, répondeur IA, site « non sécurisé »… La Search Console du 22/12
+    donnait 9 pages vues en 90 jours sur tout le domaine : ces articles
+    n'ont de chance d'être explorés vite qu'à un saut de l'accueil.
+    `mentions-obligatoires-carte-restaurant` n'existe qu'en français : les
+    autres langues passent simplement à l'article suivant.
+  */
+  "message-absence-whatsapp-business-exemples",
+  "prix-site-internet-restaurant",
+  "mentions-obligatoires-carte-restaurant",
+  "reponse-automatique-instagram-messenger-exemples",
+  "repondeur-telephonique-ia-gratuit",
+  "menu-restaurant-qr-code-gratuit",
+  "site-non-securise-que-faire",
+  "tester-securite-site-web-gratuit",
+  "mails-arrivent-dans-les-spams",
+  "site-pirate-que-faire",
+  /*
     13/12 — les trois pages piliers (WhatsApp restaurant, Shopify, Instagram
     boutique) : les requêtes où l'on veut être cité par les IA. En tête, pour
     qu'un robot qui ne lit que l'accueil les atteigne en un saut.
@@ -40,6 +60,8 @@ const SLUGS_EN_AVANT = [
   "prise-rendez-vous-ia-cabinet-dentaire",
   "standard-telephonique-ia-vs-secretariat-telephonique",
 ];
+/** Neuf cartes (trois rangées de trois) depuis le 22/12, six auparavant. */
+const NB_CARTES = 9;
 const CANDIDATS = SLUGS_EN_AVANT
   .map((slug) => BLOG_POSTS.find((p) => p.slug === slug))
   .filter((p): p is (typeof BLOG_POSTS)[number] => Boolean(p));
@@ -60,7 +82,7 @@ const CANDIDATS = SLUGS_EN_AVANT
 */
 function articlesEnAvant(langue: string) {
   const traduits = CANDIDATS.filter((p) => localesForPost(p).includes(langue));
-  const liste = (traduits.length >= 6 ? traduits : CANDIDATS).slice(0, 6);
+  const liste = (traduits.length >= NB_CARTES ? traduits : CANDIDATS).slice(0, NB_CARTES);
   return liste.map((p) => {
     const l = localesForPost(p).includes(langue) ? langue : "fr";
     return { post: localizePost(p, l), href: `/${l}/blog/${p.slug}`, langue: l };

@@ -49,3 +49,17 @@ export function liensProduitsPied(langue: string): { href: string; cle: "templat
     { href: `https://inbox.aevia.services/${LANGUE_INBOX[langue] ?? "en"}/solutions`, cle: "inboxSupport" },
   ];
 }
+
+/**
+ * Les pages de prix des trois produits, en tête de l'index du blog (22/12/2026).
+ * Avant, l'index ne menait à aucune page produit : un robot arrivé par le blog
+ * repartait sans jamais voir un prix.
+ */
+export function liensProduitsIndexBlog(langue: string): { href: string; cle: "inboxTarifs" | "launchTarifs" | "securityAudit" }[] {
+  return [
+    { href: `https://inbox.aevia.services/${LANGUE_INBOX[langue] ?? "en"}/pricing`, cle: "inboxTarifs" },
+    { href: "https://launch.aevia.services/pricing", cle: "launchTarifs" },
+    // L'accueil de Security n'a pas de préfixe de langue (/es, /de… = 404 le 22/12).
+    { href: "https://security.aevia.services/", cle: "securityAudit" },
+  ];
+}

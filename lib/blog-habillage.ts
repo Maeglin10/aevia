@@ -32,6 +32,11 @@ export type Habillage = {
   seulementFr: string;
   versionFr: string;
   accueil: string;
+  /** Index : les pages de prix des trois produits (22/12/2026). */
+  produits: string;
+  inboxTarifs: string;
+  launchTarifs: string;
+  securityAudit: string;
 };
 
 export const HABILLAGE: Record<string, Habillage> = {
@@ -54,6 +59,10 @@ export const HABILLAGE: Record<string, Habillage> = {
     seulementFr: "",
     versionFr: "",
     accueil: "Accueil",
+    produits: "Nos produits",
+    inboxTarifs: "Aevia Inbox : les tarifs",
+    launchTarifs: "Aevia Launch : le prix d'un site",
+    securityAudit: "Aevia Security : l'audit gratuit",
   },
   en: {
     lecture: "read",
@@ -75,6 +84,10 @@ export const HABILLAGE: Record<string, Habillage> = {
       "This article is written for businesses in France, so it is only available in French.",
     versionFr: "Back to the English blog",
     accueil: "Home",
+    produits: "Our products",
+    inboxTarifs: "Aevia Inbox pricing",
+    launchTarifs: "Aevia Launch website pricing",
+    securityAudit: "Aevia Security free audit",
   },
   es: {
     lecture: "de lectura",
@@ -96,6 +109,10 @@ export const HABILLAGE: Record<string, Habillage> = {
       "Este artículo está escrito para empresas de Francia, por eso solo está disponible en francés.",
     versionFr: "Volver al blog en español",
     accueil: "Inicio",
+    produits: "Nuestros productos",
+    inboxTarifs: "Aevia Inbox: precios",
+    launchTarifs: "Aevia Launch: precio de una web",
+    securityAudit: "Aevia Security: auditoría gratuita",
   },
   de: {
     lecture: "Lesezeit",
@@ -117,6 +134,10 @@ export const HABILLAGE: Record<string, Habillage> = {
       "Dieser Artikel richtet sich an Unternehmen in Frankreich und ist deshalb nur auf Französisch verfügbar.",
     versionFr: "Zurück zum deutschen Blog",
     accueil: "Startseite",
+    produits: "Unsere Produkte",
+    inboxTarifs: "Aevia Inbox: Preise",
+    launchTarifs: "Aevia Launch: Preis einer Website",
+    securityAudit: "Aevia Security: kostenloses Audit",
   },
   pt: {
     lecture: "de leitura",
@@ -138,6 +159,10 @@ export const HABILLAGE: Record<string, Habillage> = {
       "Este artigo foi escrito para empresas da França, por isso está disponível apenas em francês.",
     versionFr: "Voltar ao blog em português",
     accueil: "Início",
+    produits: "Nossos produtos",
+    inboxTarifs: "Aevia Inbox: preços",
+    launchTarifs: "Aevia Launch: preço de um site",
+    securityAudit: "Aevia Security: auditoria gratuita",
   },
 };
 
