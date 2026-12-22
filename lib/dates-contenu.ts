@@ -38,11 +38,12 @@ export const DATES_PAR_FAMILLE = {
   // du répertoire SIRENE et téléphone de l'éditeur.
   mentions: '2026-12-22',
   // app/[locale]/legal/privacy : titres traduits, sous-traitants, marketplaces.
-  confidentialite: '2026-12-14',
+  // 22/12 : mesure de nos propres publicités (conversions vers les régies).
+  confidentialite: '2026-12-22',
   // app/[locale]/legal/terms, 10/12.
   cgv: '2026-12-10',
-  // app/[locale]/legal/cookies, 07/12.
-  cookies: '2026-12-07',
+  // app/[locale]/legal/cookies, 07/12. 22/12 : mesure de nos propres publicités.
+  cookies: '2026-12-22',
   // app/[locale]/contact : une page par langue, 24/11.
   contact: '2026-11-24',
 } as const

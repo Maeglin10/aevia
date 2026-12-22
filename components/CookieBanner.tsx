@@ -18,7 +18,7 @@ const T = {
     aria: "Gestion des cookies",
   },
   en: {
-    text: "We use functional cookies to improve your experience. No tracking cookies without your consent.",
+    text: "We use functional cookies to improve your experience. This site sets no tracking cookies without your consent.",
     more: "Learn more", accept: "Accept all", reject: "Decline all", customize: "Customize",
     title: "Cookie preferences",
     essential: "Essential", essential_desc: "Required for the site to work (session, security).",
@@ -28,7 +28,7 @@ const T = {
     aria: "Cookie consent",
   },
   es: {
-    text: "Usamos cookies funcionales para mejorar tu experiencia. Sin cookies de rastreo sin tu consentimiento.",
+    text: "Usamos cookies funcionales para mejorar tu experiencia. Este sitio no instala cookies de rastreo sin tu consentimiento.",
     more: "Más información", accept: "Aceptar todo", reject: "Rechazar todo", customize: "Personalizar",
     title: "Mis preferencias de cookies",
     essential: "Esenciales", essential_desc: "Necesarias para el funcionamiento del sitio.",
@@ -38,7 +38,7 @@ const T = {
     aria: "Consentimiento de cookies",
   },
   de: {
-    text: "Wir verwenden funktionale Cookies. Keine Tracking-Cookies ohne Ihre Zustimmung.",
+    text: "Wir verwenden funktionale Cookies. Diese Website setzt keine Tracking-Cookies ohne Ihre Zustimmung.",
     more: "Mehr erfahren", accept: "Alle akzeptieren", reject: "Alle ablehnen", customize: "Anpassen",
     title: "Cookie-Einstellungen",
     essential: "Wesentlich", essential_desc: "Für den Betrieb der Website erforderlich.",
@@ -48,7 +48,7 @@ const T = {
     aria: "Cookie-Zustimmung",
   },
   pt: {
-    text: "Usamos cookies funcionais para melhorar sua experiência. Sem cookies de rastreamento sem seu consentimento.",
+    text: "Usamos cookies funcionais para melhorar sua experiência. Este site não instala cookies de rastreamento sem seu consentimento.",
     more: "Saber mais", accept: "Aceitar tudo", reject: "Recusar tudo", customize: "Personalizar",
     title: "Minhas preferências de cookies",
     essential: "Essenciais", essential_desc: "Necessários para o funcionamento do site.",
