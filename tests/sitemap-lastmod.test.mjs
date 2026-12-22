@@ -16,6 +16,7 @@ import { fileURLToPath } from "node:url";
 
 const RACINE = fileURLToPath(new URL("..", import.meta.url));
 const { default: sitemap, DATES_PAR_FAMILLE } = await import("../app/sitemap.ts");
+const { BLOG_POSTS } = await import("../lib/blog-posts.ts");
 const entrees = sitemap();
 const jour = (d) => new Date(d).toISOString().slice(0, 10);
 const dateDe = (motif) => {
@@ -36,7 +37,11 @@ test("chaque famille de pages porte sa propre date", () => {
   // Les pages juridiques et le contact ne suivent plus la date des articles.
   const blog = dateDe(/\/fr\/blog$/);
   assert.notEqual(dateDe(/\/fr\/contact$/), blog);
-  assert.notEqual(dateDe(/\/fr\/legal\/mentions$/), blog);
+  // Les mentions légales ont VRAIMENT changé le 22/12/2026, le jour d'un lot
+  // d'articles : l'égalité des deux dates est alors un fait, pas une fuite.
+  // Ce qui compte : la date du blog est celle de son article le plus récent,
+  // et celle des mentions sa propre constante (vérifié plus haut).
+  assert.equal(blog, BLOG_POSTS.reduce((max, p) => (p.date > max ? p.date : max), ""));
   assert.ok(new Set(entrees.map((e) => jour(e.lastModified))).size >= 5, "au moins cinq dates distinctes");
 });
 
