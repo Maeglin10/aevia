@@ -111,7 +111,7 @@ export interface PrivacyContent {
 }
 
 const fr: PrivacyContent = {
-  lastUpdated: 'Dernière mise à jour : 14 décembre 2026',
+  lastUpdated: "Dernière mise à jour : 22 décembre 2026",
   title: 'Politique de Confidentialité',
   intro:
     'La présente Politique de Confidentialité décrit la manière dont Aevia collecte, utilise, conserve et protège vos données personnelles conformément au Règlement Général sur la Protection des Données (RGPD — Règlement UE 2016/679) et à la loi française Informatique et Libertés.',
@@ -286,6 +286,7 @@ const fr: PrivacyContent = {
       { title: 'Art. 6.1.c — Obligation légale', desc: 'Conservation des données de facturation (10 ans conformément au Code de commerce français), lutte contre la fraude, obligations fiscales.' },
       { title: 'Art. 6.1.f — Intérêt légitime', desc: 'Amélioration de nos services, sécurité technique de nos infrastructures, détection de comportements abusifs, statistiques d\'usage agrégées.' },
       { title: 'Art. 6.1.a — Consentement', desc: 'Envoi de communications marketing et newsletters. Vous pouvez retirer votre consentement à tout moment via le lien de désinscription présent dans chaque email.' },
+      { title: "Art. 6.1.a et 6.1.f — Mesure de nos propres publicités (Aevia Inbox)", desc: "Nos serveurs signalent à Meta, OpenAI et Google trois étapes du parcours sur Aevia Inbox (demande d'accès anticipé, création de compte, premier paiement d'un abonnement), avec l'adresse e-mail hachée, pour mesurer nos propres campagnes. Dans l'Espace économique européen, au Royaume-Uni et en Suisse : uniquement avec votre consentement (« Accepter » sur le bandeau cookies d'Inbox). Ailleurs, si vous n'avez fait aucun choix : intérêt légitime, adresse e-mail et identifiant de compte hachés seulement, sans adresse IP ni navigateur. Si vous refusez, rien n'est envoyé." },
     ],
   },
   s5: {
@@ -324,13 +325,14 @@ const fr: PrivacyContent = {
       { name: "Functional Software, Inc. (Sentry)", tag: "Suivi des erreurs", desc: "Signalement des erreurs techniques des serveurs d'Aevia Inbox : adresse appelée, message d'erreur et contexte technique. Les en-têtes d'authentification et les cookies sont retirés avant l'envoi.", transfer: "Transfert international : États-Unis — encadré par les Clauses Contractuelles Types (CCT).", href: "https://sentry.io/privacy/", linkLabel: "Politique de confidentialité Sentry" },
       { name: 'Google LLC', tag: 'Authentification (Google Sign-In)', desc: "Service d'authentification « Se connecter avec Google » (Google OAuth 2.0). Lorsque vous l'utilisez, nous recevons votre email, votre nom et votre photo de profil pour créer et sécuriser votre compte Aevia unique. La simple connexion ne demande aucune autorisation sensible ; les autorisations demandées lorsque vous connectez un service Google dans Aevia Inbox (Agenda, Analytics, Search Console, Drive, YouTube) sont détaillées aux points 3.8 et 3.9. L'usage des données respecte la Google API Services User Data Policy (Limited Use).", transfer: 'Transfert international : États-Unis — Google opère sous les Clauses Contractuelles Types (CCT).', href: 'https://policies.google.com/privacy', linkLabel: 'Politique de confidentialité Google' },
       { name: 'Google Analytics 4 — Google Ireland Ltd', tag: 'Statistiques', desc: "Mesure d'audience. Le tag n'est chargé qu'après votre acceptation explicite du bandeau : si vous refusez, aucun cookie de mesure n'est déposé et rien n'est transmis à Google. Si vous acceptez, les cookies _ga et _ga_* sont posés pour 13 mois et les données peuvent être traitées hors de l'Union européenne par Google LLC, sur la base du Data Privacy Framework. L'anonymisation d'IP est activée.", transfer: '', href: 'https://policies.google.com/privacy', linkLabel: 'Politique de confidentialité Google' },
+      { name: "Meta, OpenAI et Google (Google Ads)", tag: "Mesure publicitaire — Aevia Inbox", desc: "Destinataires des signalements de conversion décrits en section 4 (API Conversions de Meta, API Conversions de ChatGPT Ads, Google Ads) : adresse e-mail et identifiant de compte hachés (SHA-256), pays, et pour le premier paiement le montant et la devise ; adresse IP et navigateur seulement si vous avez accepté le bandeau. Ces régies traitent ces données selon leurs propres politiques de confidentialité.", transfer: "Transfert international : notamment États-Unis, selon les conditions de chaque régie.", href: "https://inbox.aevia.services/fr/legal/privacy#aevia-ads-conversions", linkLabel: "Détail et opposition — politique de confidentialité d'Aevia Inbox" },
     ],
   },
   s7: {
     heading: '7. Transferts de données hors Union européenne',
     p1a: 'Certains de nos sous-traitants (Stripe, Anthropic, OpenAI, Google, Groq, Railway, Upstash, Vercel, Meta, Twilio, Deepgram, Cloudflare, Sentry) sont établis aux États-Unis. Ces transferts sont encadrés par des ',
     p1cct: 'Clauses Contractuelles Types (CCT)',
-    p1b: " adoptées par la Commission européenne conformément à l'article 46 du RGPD, garantissant un niveau de protection équivalent à celui offert au sein de l'Espace économique européen. Notre base de données principale (Neon) est en revanche hébergée dans l'Union européenne (Francfort), sans transfert hors UE.",
+    p1b: " adoptées par la Commission européenne conformément à l'article 46 du RGPD, garantissant un niveau de protection équivalent à celui offert au sein de l'Espace économique européen. Notre base de données principale (Neon) est en revanche hébergée dans l'Union européenne (Francfort), sans transfert hors UE. Les données de mesure publicitaire envoyées à Meta, OpenAI et Google (section 4) peuvent aussi être traitées aux États-Unis par ces régies, selon leurs propres conditions.",
     p2a: 'Pour obtenir une copie des garanties mises en place ou plus d\'informations sur ces transferts, vous pouvez nous contacter à privacy@aevia.services.',
   },
   s8: {
@@ -400,7 +402,7 @@ const fr: PrivacyContent = {
 };
 
 const en: PrivacyContent = {
-  lastUpdated: 'Last updated: 14 December 2026',
+  lastUpdated: "Last updated: 22 December 2026",
   title: 'Privacy Policy',
   intro:
     'This Privacy Policy describes how Aevia collects, uses, stores and protects your personal data in accordance with the General Data Protection Regulation (GDPR — EU Regulation 2016/679) and the French Data Protection Act.',
@@ -575,6 +577,7 @@ const en: PrivacyContent = {
       { title: 'Art. 6.1.c — Legal obligation', desc: 'Retention of billing data (10 years under the French Commercial Code), fraud prevention, tax obligations.' },
       { title: 'Art. 6.1.f — Legitimate interest', desc: 'Improving our services, technical security of our infrastructure, detecting abusive behaviour, aggregated usage statistics.' },
       { title: 'Art. 6.1.a — Consent', desc: 'Sending marketing communications and newsletters. You may withdraw your consent at any time via the unsubscribe link in every email.' },
+      { title: "Art. 6.1.a and 6.1.f — Measuring our own advertising (Aevia Inbox)", desc: "Our servers report three steps of your journey on Aevia Inbox (early-access request, account creation, first subscription payment) to Meta, OpenAI and Google, with your hashed email address, to measure our own campaigns. In the European Economic Area, the United Kingdom and Switzerland: only with your consent (\"Accept\" on the Inbox cookie banner). Elsewhere, if you have made no choice: legitimate interest, hashed email address and account identifier only, without IP address or browser data. If you decline, nothing is sent." },
     ],
   },
   s5: {
@@ -613,13 +616,14 @@ const en: PrivacyContent = {
       { name: "Functional Software, Inc. (Sentry)", tag: "Error monitoring", desc: "Reporting of technical errors on the Aevia Inbox servers: requested address, error message and technical context. Authentication headers and cookies are removed before sending.", transfer: "International transfer: United States — framed by the Standard Contractual Clauses (SCCs).", href: "https://sentry.io/privacy/", linkLabel: "Sentry Privacy Policy" },
       { name: 'Google LLC', tag: 'Authentication (Google Sign-In)', desc: '“Sign in with Google” authentication service (Google OAuth 2.0). When you use it, we receive your email, name and profile picture to create and secure your single Aevia account. Sign-in alone requests no sensitive permission; the permissions requested when you connect a Google service in Aevia Inbox (Calendar, Analytics, Search Console, Drive, YouTube) are detailed in sections 3.8 and 3.9. Data use complies with the Google API Services User Data Policy (Limited Use).', transfer: 'International transfer: United States — Google operates under Standard Contractual Clauses (SCCs).', href: 'https://policies.google.com/privacy', linkLabel: 'Google Privacy Policy' },
       { name: 'Google Analytics 4 — Google Ireland Ltd', tag: 'Statistics', desc: 'Audience measurement. The tag is loaded only after your explicit acceptance of the banner: if you refuse, no measurement cookie is placed and nothing is sent to Google. If you accept, the _ga and _ga_* cookies are placed for 13 months and data may be processed outside the European Union by Google LLC, on the basis of the Data Privacy Framework. IP anonymisation is enabled.', transfer: '', href: 'https://policies.google.com/privacy', linkLabel: 'Google Privacy Policy' },
+      { name: "Meta, OpenAI and Google (Google Ads)", tag: "Advertising measurement — Aevia Inbox", desc: "Recipients of the conversion reports described in section 4 (Meta Conversions API, ChatGPT Ads Conversions API, Google Ads): hashed (SHA-256) email address and account identifier, country, and for the first payment the amount and currency; IP address and browser data only if you accepted the banner. These ad platforms process this data under their own privacy policies.", transfer: "International transfer: notably the United States, under each platform's own terms.", href: "https://inbox.aevia.services/en/legal/privacy#aevia-ads-conversions", linkLabel: "Details and opt-out — Aevia Inbox privacy policy" },
     ],
   },
   s7: {
     heading: '7. Data transfers outside the European Union',
     p1a: 'Some of our processors (Stripe, Anthropic, OpenAI, Google, Groq, Railway, Upstash, Vercel, Meta, Twilio, Deepgram, Cloudflare, Sentry) are established in the United States. These transfers are framed by ',
     p1cct: 'Standard Contractual Clauses (SCCs)',
-    p1b: ' adopted by the European Commission in accordance with Article 46 of the GDPR, guaranteeing a level of protection equivalent to that offered within the European Economic Area. Our main database (Neon), by contrast, is hosted in the European Union (Frankfurt), with no transfer outside the EU.',
+    p1b: ' adopted by the European Commission in accordance with Article 46 of the GDPR, guaranteeing a level of protection equivalent to that offered within the European Economic Area. Our main database (Neon), by contrast, is hosted in the European Union (Frankfurt), with no transfer outside the EU. Advertising measurement data sent to Meta, OpenAI and Google (section 4) may also be processed in the United States by these platforms, under their own terms.',
     p2a: 'To obtain a copy of the safeguards in place or more information about these transfers, you can contact us at privacy@aevia.services.',
   },
   s8: {
@@ -689,7 +693,7 @@ const en: PrivacyContent = {
 };
 
 const es: PrivacyContent = {
-  lastUpdated: 'Última actualización: 14 de diciembre de 2026',
+  lastUpdated: "Última actualización: 22 de diciembre de 2026",
   title: 'Política de Privacidad',
   intro:
     'La presente Política de Privacidad describe cómo Aevia recopila, utiliza, conserva y protege sus datos personales de conformidad con el Reglamento General de Protección de Datos (RGPD — Reglamento UE 2016/679) y la ley francesa de Protección de Datos.',
@@ -864,6 +868,7 @@ const es: PrivacyContent = {
       { title: 'Art. 6.1.c — Obligación legal', desc: 'Conservación de los datos de facturación (10 años conforme al Código de Comercio francés), lucha contra el fraude, obligaciones fiscales.' },
       { title: 'Art. 6.1.f — Interés legítimo', desc: 'Mejora de nuestros servicios, seguridad técnica de nuestras infraestructuras, detección de comportamientos abusivos, estadísticas de uso agregadas.' },
       { title: 'Art. 6.1.a — Consentimiento', desc: 'Envío de comunicaciones de marketing y boletines. Puede retirar su consentimiento en cualquier momento a través del enlace de baja presente en cada correo.' },
+      { title: "Art. 6.1.a y 6.1.f — Medición de nuestra propia publicidad (Aevia Inbox)", desc: "Nuestros servidores comunican a Meta, OpenAI y Google tres etapas de su recorrido en Aevia Inbox (solicitud de acceso anticipado, creación de cuenta, primer pago de una suscripción), con su dirección de correo electrónico cifrada mediante hash, para medir nuestras propias campañas. En el Espacio Económico Europeo, el Reino Unido y Suiza: solo con su consentimiento («Aceptar» en el banner de cookies de Inbox). En otros lugares, si no ha elegido nada: interés legítimo, solo el correo electrónico y el identificador de cuenta cifrados mediante hash, sin dirección IP ni datos del navegador. Si lo rechaza, no se envía nada." },
     ],
   },
   s5: {
@@ -902,13 +907,14 @@ const es: PrivacyContent = {
       { name: "Functional Software, Inc. (Sentry)", tag: "Seguimiento de errores", desc: "Notificación de los errores técnicos de los servidores de Aevia Inbox: dirección solicitada, mensaje de error y contexto técnico. Las cabeceras de autenticación y las cookies se eliminan antes del envío.", transfer: "Transferencia internacional: Estados Unidos — enmarcada en las Cláusulas Contractuales Tipo (CCT).", href: "https://sentry.io/privacy/", linkLabel: "Política de privacidad de Sentry" },
       { name: 'Google LLC', tag: 'Autenticación (Google Sign-In)', desc: 'Servicio de autenticación «Iniciar sesión con Google» (Google OAuth 2.0). Cuando lo utiliza, recibimos su correo, su nombre y su foto de perfil para crear y proteger su cuenta Aevia única. El simple inicio de sesión no solicita ningún permiso sensible; los permisos solicitados cuando usted conecta un servicio de Google en Aevia Inbox (Calendar, Analytics, Search Console, Drive, YouTube) se detallan en los apartados 3.8 y 3.9. El uso de los datos respeta la Google API Services User Data Policy (Limited Use).', transfer: 'Transferencia internacional: Estados Unidos — Google opera bajo las Cláusulas Contractuales Tipo (CCT).', href: 'https://policies.google.com/privacy', linkLabel: 'Política de privacidad de Google' },
       { name: 'Google Analytics 4 — Google Ireland Ltd', tag: 'Estadísticas', desc: 'Medición de audiencia. La etiqueta solo se carga tras su aceptación explícita del banner: si la rechaza, no se deposita ninguna cookie de medición y no se transmite nada a Google. Si la acepta, las cookies _ga y _ga_* se colocan durante 13 meses y los datos pueden tratarse fuera de la Unión Europea por Google LLC, sobre la base del Data Privacy Framework. La anonimización de IP está activada.', transfer: '', href: 'https://policies.google.com/privacy', linkLabel: 'Política de privacidad de Google' },
+      { name: "Meta, OpenAI y Google (Google Ads)", tag: "Medición publicitaria — Aevia Inbox", desc: "Destinatarios de las comunicaciones de conversión descritas en la sección 4 (API de Conversiones de Meta, API de Conversiones de ChatGPT Ads, Google Ads): correo electrónico e identificador de cuenta cifrados mediante hash (SHA-256), país y, para el primer pago, el importe y la moneda; dirección IP y datos del navegador solo si aceptó el banner. Estas plataformas publicitarias tratan estos datos según sus propias políticas de privacidad.", transfer: "Transferencia internacional: en particular a Estados Unidos, según las condiciones de cada plataforma.", href: "https://inbox.aevia.services/es/legal/privacy#aevia-ads-conversions", linkLabel: "Detalle y oposición — política de privacidad de Aevia Inbox" },
     ],
   },
   s7: {
     heading: '7. Transferencias de datos fuera de la Unión Europea',
     p1a: 'Algunos de nuestros encargados del tratamiento (Stripe, Anthropic, OpenAI, Google, Groq, Railway, Upstash, Vercel, Meta, Twilio, Deepgram, Cloudflare, Sentry) están establecidos en Estados Unidos. Estas transferencias se enmarcan en las ',
     p1cct: 'Cláusulas Contractuales Tipo (CCT)',
-    p1b: ' adoptadas por la Comisión Europea de conformidad con el artículo 46 del RGPD, que garantizan un nivel de protección equivalente al ofrecido dentro del Espacio Económico Europeo. Nuestra base de datos principal (Neon), en cambio, está alojada en la Unión Europea (Fráncfort), sin transferencia fuera de la UE.',
+    p1b: ' adoptadas por la Comisión Europea de conformidad con el artículo 46 del RGPD, que garantizan un nivel de protección equivalente al ofrecido dentro del Espacio Económico Europeo. Nuestra base de datos principal (Neon), en cambio, está alojada en la Unión Europea (Fráncfort), sin transferencia fuera de la UE. Los datos de medición publicitaria enviados a Meta, OpenAI y Google (sección 4) también pueden ser tratados en Estados Unidos por dichas plataformas, según sus propias condiciones.',
     p2a: 'Para obtener una copia de las garantías establecidas o más información sobre estas transferencias, puede contactarnos en privacy@aevia.services.',
   },
   s8: {
@@ -978,7 +984,7 @@ const es: PrivacyContent = {
 };
 
 const de: PrivacyContent = {
-  lastUpdated: 'Zuletzt aktualisiert: 14. Dezember 2026',
+  lastUpdated: "Zuletzt aktualisiert: 22. Dezember 2026",
   title: 'Datenschutzerklärung',
   intro:
     'Diese Datenschutzerklärung beschreibt, wie Aevia Ihre personenbezogenen Daten gemäß der Datenschutz-Grundverordnung (DSGVO — Verordnung EU 2016/679) und dem französischen Datenschutzgesetz erhebt, verwendet, speichert und schützt.',
@@ -1153,6 +1159,7 @@ const de: PrivacyContent = {
       { title: 'Art. 6.1.c — Rechtliche Verpflichtung', desc: 'Aufbewahrung der Abrechnungsdaten (10 Jahre gemäß dem französischen Handelsgesetzbuch), Betrugsbekämpfung, steuerliche Pflichten.' },
       { title: 'Art. 6.1.f — Berechtigtes Interesse', desc: 'Verbesserung unserer Dienste, technische Sicherheit unserer Infrastruktur, Erkennung missbräuchlichen Verhaltens, aggregierte Nutzungsstatistiken.' },
       { title: 'Art. 6.1.a — Einwilligung', desc: 'Versand von Marketingmitteilungen und Newslettern. Sie können Ihre Einwilligung jederzeit über den Abmeldelink in jeder E-Mail widerrufen.' },
+      { title: "Art. 6.1.a und 6.1.f — Messung unserer eigenen Werbung (Aevia Inbox)", desc: "Unsere Server melden Meta, OpenAI und Google drei Schritte Ihres Wegs bei Aevia Inbox (Anfrage für den frühen Zugang, Kontoerstellung, erste Zahlung eines Abonnements) mit Ihrer gehashten E-Mail-Adresse, um unsere eigenen Kampagnen zu messen. Im Europäischen Wirtschaftsraum, im Vereinigten Königreich und in der Schweiz: nur mit Ihrer Einwilligung („Akzeptieren“ im Cookie-Banner von Inbox). Anderswo, wenn Sie keine Wahl getroffen haben: berechtigtes Interesse, nur gehashte E-Mail-Adresse und Kontokennung, ohne IP-Adresse und Browserdaten. Wenn Sie ablehnen, wird nichts gesendet." },
     ],
   },
   s5: {
@@ -1191,13 +1198,14 @@ const de: PrivacyContent = {
       { name: "Functional Software, Inc. (Sentry)", tag: "Fehlerüberwachung", desc: "Meldung technischer Fehler der Server von Aevia Inbox: aufgerufene Adresse, Fehlermeldung und technischer Kontext. Authentifizierungs-Header und Cookies werden vor dem Versand entfernt.", transfer: "Internationale Übermittlung: USA — abgesichert durch die Standardvertragsklauseln (SVK).", href: "https://sentry.io/privacy/", linkLabel: "Datenschutzerklärung von Sentry" },
       { name: 'Google LLC', tag: 'Authentifizierung (Google Sign-In)', desc: 'Authentifizierungsdienst „Mit Google anmelden“ (Google OAuth 2.0). Bei der Nutzung erhalten wir Ihre E-Mail, Ihren Namen und Ihr Profilbild, um Ihr eindeutiges Aevia-Konto zu erstellen und zu sichern. Die bloße Anmeldung fordert keine sensible Berechtigung an; die Berechtigungen, die angefordert werden, wenn Sie einen Google-Dienst in Aevia Inbox verbinden (Kalender, Analytics, Search Console, Drive, YouTube), sind in den Abschnitten 3.8 und 3.9 aufgeführt. Die Datennutzung entspricht der Google API Services User Data Policy (Limited Use).', transfer: 'Internationale Übermittlung: USA — Google arbeitet unter Standardvertragsklauseln (SVK).', href: 'https://policies.google.com/privacy', linkLabel: 'Datenschutzerklärung von Google' },
       { name: 'Google Analytics 4 — Google Ireland Ltd', tag: 'Statistiken', desc: 'Reichweitenmessung. Das Tag wird erst nach Ihrer ausdrücklichen Annahme des Banners geladen: Wenn Sie ablehnen, wird kein Mess-Cookie gesetzt und nichts an Google übermittelt. Wenn Sie zustimmen, werden die Cookies _ga und _ga_* für 13 Monate gesetzt und die Daten können von Google LLC außerhalb der Europäischen Union auf Grundlage des Data Privacy Framework verarbeitet werden. Die IP-Anonymisierung ist aktiviert.', transfer: '', href: 'https://policies.google.com/privacy', linkLabel: 'Datenschutzerklärung von Google' },
+      { name: "Meta, OpenAI und Google (Google Ads)", tag: "Werbemessung — Aevia Inbox", desc: "Empfänger der in Abschnitt 4 beschriebenen Conversion-Meldungen (Meta Conversions API, ChatGPT Ads Conversions API, Google Ads): gehashte (SHA-256) E-Mail-Adresse und Kontokennung, Land und bei der ersten Zahlung Betrag und Währung; IP-Adresse und Browserdaten nur, wenn Sie das Banner akzeptiert haben. Diese Werbeplattformen verarbeiten die Daten nach ihren eigenen Datenschutzrichtlinien.", transfer: "Internationale Übermittlung: insbesondere in die Vereinigten Staaten, nach den Bedingungen der jeweiligen Plattform.", href: "https://inbox.aevia.services/en/legal/privacy#aevia-ads-conversions", linkLabel: "Einzelheiten und Widerspruch — Datenschutzerklärung von Aevia Inbox" },
     ],
   },
   s7: {
     heading: '7. Datenübermittlungen außerhalb der Europäischen Union',
     p1a: 'Einige unserer Auftragsverarbeiter (Stripe, Anthropic, OpenAI, Google, Groq, Railway, Upstash, Vercel, Meta, Twilio, Deepgram, Cloudflare, Sentry) sind in den USA ansässig. Diese Übermittlungen sind durch ',
     p1cct: 'Standardvertragsklauseln (SVK)',
-    p1b: ' abgesichert, die von der Europäischen Kommission gemäß Artikel 46 DSGVO angenommen wurden und ein Schutzniveau gewährleisten, das dem im Europäischen Wirtschaftsraum gebotenen entspricht. Unsere Hauptdatenbank (Neon) wird hingegen in der Europäischen Union (Frankfurt) gehostet, ohne Übermittlung außerhalb der EU.',
+    p1b: ' abgesichert, die von der Europäischen Kommission gemäß Artikel 46 DSGVO angenommen wurden und ein Schutzniveau gewährleisten, das dem im Europäischen Wirtschaftsraum gebotenen entspricht. Unsere Hauptdatenbank (Neon) wird hingegen in der Europäischen Union (Frankfurt) gehostet, ohne Übermittlung außerhalb der EU. Die an Meta, OpenAI und Google gesendeten Daten zur Werbemessung (Abschnitt 4) können von diesen Plattformen ebenfalls in den Vereinigten Staaten verarbeitet werden, nach deren eigenen Bedingungen.',
     p2a: 'Um eine Kopie der getroffenen Garantien oder weitere Informationen zu diesen Übermittlungen zu erhalten, können Sie uns unter privacy@aevia.services kontaktieren.',
   },
   s8: {
@@ -1267,7 +1275,7 @@ const de: PrivacyContent = {
 };
 
 const pt: PrivacyContent = {
-  lastUpdated: 'Última atualização: 14 de dezembro de 2026',
+  lastUpdated: "Última atualização: 22 de dezembro de 2026",
   title: 'Política de Privacidade',
   intro:
     'A presente Política de Privacidade descreve como a Aevia recolhe, utiliza, conserva e protege os seus dados pessoais em conformidade com o Regulamento Geral sobre a Proteção de Dados (RGPD — Regulamento UE 2016/679) e a lei francesa de Proteção de Dados.',
@@ -1442,6 +1450,7 @@ const pt: PrivacyContent = {
       { title: 'Art. 6.1.c — Obrigação legal', desc: 'Conservação dos dados de faturação (10 anos em conformidade com o Código Comercial francês), luta contra a fraude, obrigações fiscais.' },
       { title: 'Art. 6.1.f — Interesse legítimo', desc: 'Melhoria dos nossos serviços, segurança técnica das nossas infraestruturas, deteção de comportamentos abusivos, estatísticas de utilização agregadas.' },
       { title: 'Art. 6.1.a — Consentimento', desc: 'Envio de comunicações de marketing e newsletters. Pode retirar o seu consentimento a qualquer momento através do link de cancelamento presente em cada e-mail.' },
+      { title: "Art. 6.1.a e 6.1.f — Medição da nossa própria publicidade (Aevia Inbox)", desc: "Os nossos servidores comunicam à Meta, à OpenAI e à Google três etapas do seu percurso na Aevia Inbox (pedido de acesso antecipado, criação de conta, primeiro pagamento de uma subscrição), com o seu endereço de e-mail cifrado por hash, para medir as nossas próprias campanhas. No Espaço Económico Europeu, no Reino Unido e na Suíça: apenas com o seu consentimento («Aceitar» no banner de cookies da Inbox). Noutros locais, se não tiver feito nenhuma escolha: interesse legítimo, apenas o e-mail e o identificador de conta cifrados por hash, sem endereço IP nem dados do navegador. Se recusar, nada é enviado." },
     ],
   },
   s5: {
@@ -1480,13 +1489,14 @@ const pt: PrivacyContent = {
       { name: "Functional Software, Inc. (Sentry)", tag: "Monitorização de erros", desc: "Comunicação dos erros técnicos dos servidores do Aevia Inbox: endereço pedido, mensagem de erro e contexto técnico. Os cabeçalhos de autenticação e os cookies são removidos antes do envio.", transfer: "Transferência internacional: Estados Unidos — enquadrada pelas Cláusulas Contratuais-Tipo (CCT).", href: "https://sentry.io/privacy/", linkLabel: "Política de privacidade da Sentry" },
       { name: 'Google LLC', tag: 'Autenticação (Google Sign-In)', desc: 'Serviço de autenticação «Iniciar sessão com o Google» (Google OAuth 2.0). Quando o utiliza, recebemos o seu e-mail, o seu nome e a sua foto de perfil para criar e proteger a sua conta Aevia única. O simples início de sessão não solicita nenhuma autorização sensível; as autorizações solicitadas quando liga um serviço Google no Aevia Inbox (Calendar, Analytics, Search Console, Drive, YouTube) estão detalhadas nos pontos 3.8 e 3.9. A utilização dos dados respeita a Google API Services User Data Policy (Limited Use).', transfer: 'Transferência internacional: Estados Unidos — o Google opera sob Cláusulas Contratuais-Tipo (CCT).', href: 'https://policies.google.com/privacy', linkLabel: 'Política de privacidade da Google' },
       { name: 'Google Analytics 4 — Google Ireland Ltd', tag: 'Estatísticas', desc: 'Medição de audiência. A tag só é carregada após a sua aceitação explícita do banner: se recusar, nenhum cookie de medição é colocado e nada é transmitido ao Google. Se aceitar, os cookies _ga e _ga_* são colocados durante 13 meses e os dados podem ser tratados fora da União Europeia pela Google LLC, com base no Data Privacy Framework. A anonimização de IP está ativada.', transfer: '', href: 'https://policies.google.com/privacy', linkLabel: 'Política de privacidade da Google' },
+      { name: "Meta, OpenAI e Google (Google Ads)", tag: "Medição publicitária — Aevia Inbox", desc: "Destinatários das comunicações de conversão descritas na secção 4 (API de Conversões da Meta, API de Conversões do ChatGPT Ads, Google Ads): e-mail e identificador de conta cifrados por hash (SHA-256), país e, no primeiro pagamento, o montante e a moeda; endereço IP e dados do navegador apenas se aceitou o banner. Estas plataformas publicitárias tratam estes dados segundo as suas próprias políticas de privacidade.", transfer: "Transferência internacional: nomeadamente para os Estados Unidos, segundo as condições de cada plataforma.", href: "https://inbox.aevia.services/pt/legal/privacy#aevia-ads-conversions", linkLabel: "Detalhe e oposição — política de privacidade da Aevia Inbox" },
     ],
   },
   s7: {
     heading: '7. Transferências de dados para fora da União Europeia',
     p1a: 'Alguns dos nossos subcontratantes (Stripe, Anthropic, OpenAI, Google, Groq, Railway, Upstash, Vercel, Meta, Twilio, Deepgram, Cloudflare, Sentry) estão estabelecidos nos Estados Unidos. Estas transferências são enquadradas por ',
     p1cct: 'Cláusulas Contratuais-Tipo (CCT)',
-    p1b: ' adotadas pela Comissão Europeia em conformidade com o artigo 46.º do RGPD, garantindo um nível de proteção equivalente ao oferecido no Espaço Económico Europeu. A nossa base de dados principal (Neon), por outro lado, está alojada na União Europeia (Frankfurt), sem transferência para fora da UE.',
+    p1b: ' adotadas pela Comissão Europeia em conformidade com o artigo 46.º do RGPD, garantindo um nível de proteção equivalente ao oferecido no Espaço Económico Europeu. A nossa base de dados principal (Neon), por outro lado, está alojada na União Europeia (Frankfurt), sem transferência para fora da UE. Os dados de medição publicitária enviados à Meta, à OpenAI e à Google (secção 4) podem também ser tratados nos Estados Unidos por essas plataformas, segundo as suas próprias condições.',
     p2a: 'Para obter uma cópia das garantias implementadas ou mais informações sobre estas transferências, pode contactar-nos em privacy@aevia.services.',
   },
   s8: {
