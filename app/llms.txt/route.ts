@@ -69,7 +69,9 @@ const FOOTER = `## Contact & mentions légales
 - Fondateur : Valentin Milliand, développeur fullstack
 - Siège : Bourg-en-Bresse (01000), Ain, Auvergne-Rhône-Alpes, France
 - Registre officiel : https://annuaire-entreprises.data.gouv.fr/entreprise/852546225
-- Détails complets : ${BASE}/llms-full.txt`
+- [À propos d'Aevia](${BASE}/fr/about) : qui vend, depuis quand, et les liens pour le vérifier (cinq langues)
+- [Flux RSS du blog](${BASE}/fr/rss.xml) (aussi /en, /es, /de, /pt)
+- [Détails complets](${BASE}/llms-full.txt)`
 
 /** Articles grouped by category, newest first, so a model can see the shape of our expertise. */
 function articleIndex(): string {

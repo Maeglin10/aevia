@@ -2,6 +2,7 @@
 
 import { liensProduitsPied } from "@/lib/besoins";
 import { LIEN_PIED_OFFRE } from "@/lib/offre-fondateur-lien";
+import { LIEN_PIED_A_PROPOS } from "@/lib/a-propos-court";
 import { Fragment } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
@@ -101,6 +102,10 @@ export function SiteFooter() {
             <Link href={`/${langue}/contact`} className="text-sm transition-colors hover:text-white">
               {f("contact")}
             </Link>
+            {/* 22/12 : qui vend, depuis quand, comment le vérifier (lib/a-propos.ts). */}
+            <Link href={`/${langue}/about`} className="text-sm transition-colors hover:text-white">
+              {LIEN_PIED_A_PROPOS[langue] ?? LIEN_PIED_A_PROPOS.fr}
+            </Link>
             {/* 13/12 : l'offre Commerce fondateur, liée depuis chaque page. */}
             <Link
               href={`/${LIEN_PIED_OFFRE[langue] ? langue : "fr"}/founder-offer`}
@@ -109,7 +114,7 @@ export function SiteFooter() {
               {LIEN_PIED_OFFRE[langue] ?? LIEN_PIED_OFFRE.fr}
             </Link>
             <a
-              href="https://linkedin.com/in/valentin-milliand"
+              href="https://www.linkedin.com/in/valentin-milliand-16205a13b/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"

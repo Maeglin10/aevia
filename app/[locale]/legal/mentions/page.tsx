@@ -113,6 +113,13 @@ export default function MentionsPage() {
           <p>
             <span className="text-zinc-400">{t("siren_label")} :</span> 852 546 225 — {t("rcs_value")}
           </p>
+          {/* 22/12 : SIRET, adresse et téléphone de l'éditeur, comme les mentions
+              légales d'Inbox (décision de Valentin du 11/11 : adresse du
+              répertoire SIRENE, LCEN art. 1-1). Ailleurs sur le hub, l'adresse
+              n'est pas affichée. */}
+          <p>
+            <span className="text-zinc-400">{t("siret_label")} :</span> 852 546 225 00040
+          </p>
           <p>
             <span className="text-zinc-400">{t("vat_label")} :</span> {t("vat_value")}
           </p>
@@ -127,6 +134,12 @@ export default function MentionsPage() {
           </p>
           <p>
             <span className="text-zinc-400">{t("address_label")} :</span> {t("address_value")}
+          </p>
+          <p>
+            <span className="text-zinc-400">{t("phone_label")} :</span>{" "}
+            <a href="tel:+33743751980" className="text-red-400 hover:text-red-300 transition-colors">
+              +33 7 43 75 19 80
+            </a>
           </p>
         </div>
       </section>

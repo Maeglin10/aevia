@@ -333,7 +333,7 @@ export function jsonLdMarketplaces(l: LangueOffre) {
     "@graph": [
       {
         "@type": "WebPage",
-        "@id": `${urlMarketplaces(l)}#page`,
+        "@id": `${urlMarketplaces(l)}#webpage`,
         url: urlMarketplaces(l),
         name: t.titreMeta,
         description: t.descriptionMeta,

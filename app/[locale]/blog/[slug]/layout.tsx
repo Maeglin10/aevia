@@ -52,7 +52,7 @@ export async function generateMetadata({
       locale: OG_LOCALE[hasOwnTranslation ? locale : "fr"] ?? "fr_FR",
       siteName: "Aevia",
       publishedTime: post.date,
-      authors: ["Aevia"],
+      authors: ["Valentin Milliand"],
       section: post.category,
     },
     twitter: {
@@ -90,7 +90,15 @@ export default async function ArticleLayout({
       mainEntityOfPage: { "@type": "WebPage", "@id": url },
       // Même nœud que l'Organization du hub (`app/layout.tsx`) : une seule
       // entité éditrice, jamais une « Aevia » redécrite à chaque article.
-      author: { "@type": "Organization", "@id": `${BASE}/#organization`, name: "Aevia", url: BASE },
+      // 22/12 : l'auteur est une personne nommée — le fondateur, même `@id`
+      // que le `founder` de app/layout.tsx et que la page À propos, signé en
+      // clair sous le titre. L'éditeur reste l'organisation.
+      author: {
+        "@type": "Person",
+        "@id": "https://valentinmilliand.vercel.app/#person",
+        name: "Valentin Milliand",
+        url: "https://valentinmilliand.vercel.app",
+      },
       publisher: {
         "@type": "Organization",
         "@id": `${BASE}/#organization`,
