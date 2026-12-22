@@ -27,7 +27,7 @@ export const DATE_A_PROPOS = "2026-12-22";
 const BASE = "https://aevia.services";
 export const PORTFOLIO = "https://valentinmilliand.vercel.app";
 export const GITHUB = "https://github.com/Maeglin10";
-export const LINKEDIN = "https://www.linkedin.com/in/valentin-milliand";
+export const LINKEDIN = "https://www.linkedin.com/in/valentin-milliand-16205a13b/";
 export const ANNUAIRE = "https://annuaire-entreprises.data.gouv.fr/entreprise/852546225";
 export const FICHE_GOOGLE = "https://share.google/olhxyISOJZjAame0Q";
 

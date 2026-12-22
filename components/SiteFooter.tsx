@@ -114,7 +114,7 @@ export function SiteFooter() {
               {LIEN_PIED_OFFRE[langue] ?? LIEN_PIED_OFFRE.fr}
             </Link>
             <a
-              href="https://linkedin.com/in/valentin-milliand"
+              href="https://www.linkedin.com/in/valentin-milliand-16205a13b/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"

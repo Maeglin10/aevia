@@ -138,3 +138,19 @@ test("découverte IA : prix Inbox exacts, À propos et RSS déclarés", () => {
   assert.match(D.AI_TXT, /RSS: https:\/\/aevia\.services\/fr\/rss\.xml/);
   assert.ok(D.FAQ.some((f) => f.question === C.FAQ_CONFIANCE.fr.q));
 });
+
+/*
+  2026-12-22 — correction de Valentin : son profil est
+  /in/valentin-milliand-16205a13b/. L'adresse courte /in/valentin-milliand
+  (pied de page, sameAs du fondateur, page À propos) mène à quelqu'un d'autre
+  ou à rien : un sameAs faux attache l'entité au mauvais profil.
+*/
+test("LinkedIn : le vrai profil partout, jamais l'adresse courte", () => {
+  assert.equal(A.LINKEDIN, "https://www.linkedin.com/in/valentin-milliand-16205a13b/");
+  for (const f of ["app/layout.tsx", "components/SiteFooter.tsx", "lib/a-propos.ts", "lib/decouverte-ia.ts"]) {
+    const s = readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
+    assert.doesNotMatch(s, /linkedin\.com\/in\/valentin-milliand(?!-16205a13b)/, f);
+  }
+  const pied = readFileSync(new URL("../components/SiteFooter.tsx", import.meta.url), "utf8");
+  assert.ok(pied.includes(A.LINKEDIN), "le pied de page pointe vers le vrai profil");
+});

@@ -126,7 +126,7 @@ const organizationSchema = {
     url: 'https://valentinmilliand.vercel.app',
     // LinkedIn : le même profil que le pied de page du hub et le JSON-LD du
     // portfolio (22/12). La page À propos (lib/a-propos.ts) le déclare aussi.
-    sameAs: ['https://github.com/Maeglin10', 'https://www.linkedin.com/in/valentin-milliand'],
+    sameAs: ['https://github.com/Maeglin10', 'https://www.linkedin.com/in/valentin-milliand-16205a13b/'],
   },
   address: {
     // The official registry (SIREN 852546225) records the seat in
