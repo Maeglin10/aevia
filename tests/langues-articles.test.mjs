@@ -95,12 +95,13 @@ for (const langue of AUTRES) {
   }
 }
 
-test("les articles réservés au français sont exactement les trois de référencement local", () => {
+test("les articles réservés au français : les trois de référencement local et la réglementation française de la carte", () => {
   assert.deepEqual(
     BLOG_POSTS.filter((p) => p.seulementEnFrancais).map((p) => p.slug).sort(),
     [
       "audit-securite-site-web-marseille-ia",
       "creer-site-internet-bourg-en-bresse-ia",
+      "mentions-obligatoires-carte-restaurant",
       "service-client-ia-lyon-automatisation-pme",
     ],
   );
