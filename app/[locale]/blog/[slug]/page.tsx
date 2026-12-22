@@ -11,6 +11,7 @@ import {
 } from "@/lib/blog-posts";
 import { habillage, styleRubrique } from "@/lib/blog-habillage";
 import { contientSectionFaq } from "@/lib/blog-faq-visible";
+import { PAR_AUTEUR } from "@/lib/a-propos-court";
 
 /*
   Composant SERVEUR depuis le 20/11.
@@ -243,8 +244,13 @@ export default async function ArticlePage({
             </span>
             <span className="flex items-center gap-1.5 text-xs text-zinc-400">
               <Calendar size={11} />
-              {formatDate(post.date, locale)}
+              <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
             </span>
+            {/* 22/12 : un auteur nommé et vérifiable (page À propos), le même
+                que l'`author` du JSON-LD de l'article. */}
+            <Link href={`/${locale}/about`} rel="author" className="text-xs text-zinc-400 hover:text-white">
+              {PAR_AUTEUR[locale] ?? PAR_AUTEUR.fr} Valentin Milliand
+            </Link>
             <span className="flex items-center gap-1.5 text-xs text-zinc-400">
               <Clock size={11} />
               {post.readingTime} {ui.lecture}

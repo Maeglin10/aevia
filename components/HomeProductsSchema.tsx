@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
+import { DATES_PAR_FAMILLE } from "@/lib/dates-contenu";
 
 const BASE = "https://aevia.services";
 const ORG = { "@id": `${BASE}/#organization` };
@@ -47,6 +48,22 @@ export function HomeProductsSchema() {
         url: `${BASE}/`,
         inLanguage: langue,
         publisher: ORG,
+      },
+      /*
+        22/12 : l'accueil déclare sa date de mise à jour — la même que celle
+        affichée sous le titre de la FAQ et que le `lastmod` du plan de site
+        (lib/dates-contenu.ts). L'audit GEO ne trouvait aucune date sur la page.
+      */
+      {
+        "@type": "WebPage",
+        "@id": `${BASE}/${langue}#page`,
+        url: `${BASE}/${langue}`,
+        name: "Aevia",
+        inLanguage: langue === "pt" ? "pt-BR" : langue,
+        isPartOf: { "@id": `${BASE}/#website` },
+        about: ORG,
+        publisher: ORG,
+        dateModified: DATES_PAR_FAMILLE.accueil,
       },
       {
         "@type": "Service",

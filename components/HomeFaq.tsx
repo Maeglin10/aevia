@@ -1,6 +1,8 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { FAQ_CONFIANCE, LIBELLE_MIS_A_JOUR } from "@/lib/a-propos-court";
+import { DATES_PAR_FAMILLE } from "@/lib/dates-contenu";
 
 type Item = { q: string; a: string };
 
@@ -33,7 +35,21 @@ type Item = { q: string; a: string };
  */
 export function HomeFaq() {
   const t = useTranslations("faq");
-  const items = t.raw("items") as Item[];
+  const langue = useLocale();
+  /*
+    22/12 : « Aevia est-il fiable ? » s'ajoute aux questions de messages/*.json.
+    Elle vit dans lib/a-propos-court.ts : un changement de messages/*.json
+    compte comme un changement des mentions légales (tests/sitemap-lastmod).
+  */
+  const confiance = FAQ_CONFIANCE[langue as keyof typeof FAQ_CONFIANCE];
+  const items = [...(t.raw("items") as Item[]), ...(confiance ? [confiance] : [])];
+  const jour = DATES_PAR_FAMILLE.accueil;
+  const dateLisible = new Date(jour).toLocaleDateString(langue === "pt" ? "pt-BR" : langue, {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -55,7 +71,13 @@ export function HomeFaq() {
         <h2 id="faq-titre" className="text-2xl font-bold text-white mb-3">
           {t("title")}
         </h2>
-        <p className="text-zinc-400 text-sm leading-relaxed mb-8">{t("intro")}</p>
+        <p className="text-zinc-400 text-sm leading-relaxed mb-8">
+          {t("intro")}{" "}
+          {/* Même date que le `lastmod` du plan de site et le `dateModified` du JSON-LD. */}
+          <span>
+            {LIBELLE_MIS_A_JOUR[langue] ?? LIBELLE_MIS_A_JOUR.fr} <time dateTime={jour}>{dateLisible}</time>.
+          </span>
+        </p>
         {/* Pas de <dl> : un <dt> n'a pas le droit de contenir un titre, et
             les questions doivent rester des <h3> pour structurer la page. */}
         <div className="divide-y divide-zinc-800 border-y border-zinc-800">

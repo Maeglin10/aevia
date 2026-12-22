@@ -4,6 +4,8 @@ import { VS_PAGES, languesIndexablesVs } from '@/lib/vs-content'
 import { BLOG_POSTS, blogIndexLocales, localesForPost } from '@/lib/blog-posts'
 import { LANGUES_OFFRE, DATE_ANNONCE, urlOffre } from '@/lib/offre-fondateur'
 import { DATE_MARKETPLACES, urlMarketplaces } from '@/lib/marketplaces'
+import { DATES_PAR_FAMILLE } from '@/lib/dates-contenu'
+import { LANGUES_A_PROPOS, DATE_A_PROPOS, urlAPropos } from '@/lib/a-propos'
 
 const BASE = 'https://aevia.services'
 
@@ -37,42 +39,9 @@ const BASE = 'https://aevia.services'
   que lorsqu'un changement mérite qu'un robot revienne. La bouger à chaque
   déploiement nous ramènerait au défaut que le commentaire ci-dessus décrit.
 */
-// 12/11 : FAQ et titres de l'accueil, canonique de l'index du blog,
-// liens du pied de page dans la langue — voir branche lot-2026-11-12-seo.
-// 13/11 : bloc « par besoin » et cartes d'articles traduites sur l'accueil,
-// prix corrigés dans les articles et les comparatifs.
-// 20/11 : articles en allemand et en portugais (Brésil), habillage du blog
-// traduit, liens « par besoin » vers les pages dans la langue du lecteur.
-// 13/12 : offre Commerce fondateur sur l'accueil et le pied de page, bloc
-// « e-commerce et messagerie », comparatifs corrigés (HubSpot, liens Tarifs).
-/*
-  Une date PAR FAMILLE de pages (revue Fable, point 12, 14/12/2026).
-
-  Une seule date pour tout le site disait à Google que les mentions légales,
-  la page contact et les comparatifs avaient changé le jour où un article
-  paraissait. Chaque famille porte maintenant la date de son dernier
-  changement de contenu réel, lue dans `git log` des fichiers qui la
-  composent. Toujours à la main, pour la raison écrite plus haut.
-*/
-export const DATES_PAR_FAMILLE = {
-  // app/[locale]/page.tsx : bloc e-commerce (Shopify mis en place au
-  // démarrage), liens contact dans la langue.
-  accueil: '2026-12-14',
-  // lib/vs-content.ts : prix relevés le 15/12, sources et réserves le 16/12.
-  comparatifs: '2026-12-16',
-  // app/[locale]/docs/inbox : réserve HubRise.
-  docs: '2026-12-14',
-  // messages/*.json (registre du commerce), 07/12.
-  mentions: '2026-12-07',
-  // app/[locale]/legal/privacy : titres traduits, sous-traitants, marketplaces.
-  confidentialite: '2026-12-14',
-  // app/[locale]/legal/terms, 10/12.
-  cgv: '2026-12-10',
-  // app/[locale]/legal/cookies, 07/12.
-  cookies: '2026-12-07',
-  // app/[locale]/contact : une page par langue, 24/11.
-  contact: '2026-11-24',
-} as const
+// Les dates vivent dans lib/dates-contenu.ts depuis le 22/12 : l'accueil
+// affiche la sienne (« Mis à jour le … ») et la déclare en `dateModified`.
+export { DATES_PAR_FAMILLE }
 
 const date = (jour: string) => new Date(jour)
 
@@ -238,6 +207,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
       alternates: {
         languages: Object.fromEntries(LANGUES_OFFRE.map((l) => [l, urlMarketplaces(l)])),
+      },
+    })),
+    // Page À propos (2026-12-22), cinq langues.
+    ...LANGUES_A_PROPOS.map((locale) => ({
+      url: urlAPropos(locale),
+      lastModified: new Date(DATE_A_PROPOS),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+      alternates: {
+        languages: Object.fromEntries(LANGUES_A_PROPOS.map((l) => [l, urlAPropos(l)])),
       },
     })),
     // Une page contact par langue (2026-11-24) — /contact n'existait qu'en français.

@@ -124,7 +124,9 @@ const organizationSchema = {
     name: 'Valentin Milliand',
     jobTitle: 'Fondateur, développeur fullstack',
     url: 'https://valentinmilliand.vercel.app',
-    sameAs: ['https://github.com/Maeglin10'],
+    // LinkedIn : le même profil que le pied de page du hub et le JSON-LD du
+    // portfolio (22/12). La page À propos (lib/a-propos.ts) le déclare aussi.
+    sameAs: ['https://github.com/Maeglin10', 'https://www.linkedin.com/in/valentin-milliand'],
   },
   address: {
     // The official registry (SIREN 852546225) records the seat in
@@ -272,6 +274,8 @@ export default async function RootLayout({
       className={`${hanken.variable} ${spaceGrotesk.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
+        {/* 22/12 : le flux RSS du blog dans la langue de la page (app/[locale]/rss.xml). */}
+        <link rel="alternate" type="application/rss+xml" title="Blog Aevia" href={`https://aevia.services/${lang}/rss.xml`} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}

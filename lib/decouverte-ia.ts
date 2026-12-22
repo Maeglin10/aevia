@@ -6,6 +6,8 @@
  * rester alignés sur app/llms.txt/route.ts et le JSON-LD de app/layout.tsx :
  * mêmes produits, mêmes adresses, mêmes engagements.
  */
+import { FAQ_CONFIANCE } from './a-propos-court'
+
 export const BASE = 'https://aevia.services'
 
 export const RESUME = {
@@ -19,6 +21,8 @@ export const RESUME = {
   siren: '852546225',
   disambiguation:
     "Aevia désigne aussi une filiale du groupe Eiffage (énergie, infrastructures). Ce site n'a aucun lien avec elle.",
+  about: `${BASE}/fr/about`,
+  rss: `${BASE}/fr/rss.xml`,
   llms: `${BASE}/llms.txt`,
   llmsFull: `${BASE}/llms-full.txt`,
 }
@@ -34,7 +38,7 @@ export const SERVICES = [
     name: 'Aevia Inbox',
     url: 'https://inbox.aevia.services',
     description:
-      "Service client par IA : un agent répond au téléphone, sur WhatsApp, Instagram, Messenger, par e-mail et sur le chat du site, prend les réservations et les commandes, et transfère à un humain tout ce qui doit l'être (réclamation, remboursement). Essai de 14 jours, à partir de 79 € par mois.",
+      "Service client par IA : un agent répond au téléphone, sur WhatsApp, Instagram, Messenger, par e-mail et sur le chat du site, prend les réservations et les commandes, et transfère à un humain tout ce qui doit l'être (réclamation, remboursement). De 79 € à 999 € par mois selon le volume, plus 100 € de mise en service ; sans engagement, 14 jours satisfait ou remboursé.",
   },
   {
     name: 'Aevia Security',
@@ -55,15 +59,17 @@ export const FAQ = [
       'Sous 48 heures pour les formules Landing, Essentiel et Pro, sous 5 à 7 jours pour une boutique en ligne sur mesure (Premium), à compter du paiement et de la réception des informations.',
   },
   {
-    question: "Combien coûte Aevia Inbox, et peut-on l'essayer ?",
+    question: "Combien coûte Aevia Inbox ?",
     answer:
-      "Aevia Inbox démarre à 79 € par mois, sans engagement, avec 14 jours d'essai. Des frais de mise en place de 100 € s'ajoutent à l'abonnement.",
+      "De 79 € à 999 € par mois selon le volume (Starter, Growth, Pro, Business, Scale), plus 100 € de frais de mise en service uniques. Sans engagement, 14 jours satisfait ou remboursé sur le premier abonnement.",
   },
   {
     question: "L'agent IA d'Aevia Inbox peut-il rembourser un client ?",
     answer:
       "Non. Un remboursement est toujours décidé par une personne : l'agent recueille la demande et la transmet au commerçant.",
   },
+  // Même réponse que la FAQ de l'accueil (lib/a-propos-court.ts).
+  { question: FAQ_CONFIANCE.fr.q, answer: FAQ_CONFIANCE.fr.a },
   {
     question: "Aevia est-il lié à la filiale d'Eiffage du même nom ?",
     answer: RESUME.disambiguation,
@@ -81,5 +87,7 @@ Summary: ${BASE}/ai/summary.json
 Services: ${BASE}/ai/service.json
 FAQ: ${BASE}/ai/faq.json
 LLMs: ${BASE}/llms.txt
+About: ${RESUME.about}
+RSS: ${RESUME.rss}
 Contact: ${RESUME.contact}
 `
