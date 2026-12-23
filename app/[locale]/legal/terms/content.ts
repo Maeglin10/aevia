@@ -23,7 +23,8 @@ export interface TermsContent {
     countryLabel: string;
     country: string;
     addressLabel: string;
-    address: string;
+    /** Texte du lien vers /legal/mentions : l'adresse n'est écrite que là-bas. */
+    addressLink: string;
     contactLabel: string;
     siteLabel: string;
     b2b: string;
@@ -94,7 +95,7 @@ const fr: TermsContent = {
     countryLabel: "Pays d'établissement",
     country: 'France',
     addressLabel: 'Adresse',
-    address: 'Adresse du siège social communiquée sur demande à valentinmilliand@aevia.services',
+    addressLink: 'Voir les mentions légales',
     contactLabel: 'Contact',
     siteLabel: 'Site principal',
     b2b: "Aevia édite des services numériques exclusivement à destination d'une clientèle professionnelle (B2B). Les présentes CGU/CGV sont conclues entre Aevia et toute personne physique ou morale agissant dans le cadre de son activité professionnelle (ci-après le « Client »). La réglementation applicable aux consommateurs (notamment certaines dispositions du Code de la consommation) peut néanmoins s'appliquer si le Client est une personne physique utilisant les services à des fins non strictement professionnelles.",
@@ -275,7 +276,7 @@ const en: TermsContent = {
     countryLabel: 'Country of establishment',
     country: 'France',
     addressLabel: 'Address',
-    address: 'Registered-office address provided on request to valentinmilliand@aevia.services',
+    addressLink: 'See the legal notice',
     contactLabel: 'Contact',
     siteLabel: 'Main site',
     b2b: 'Aevia publishes digital services exclusively for a professional (B2B) clientele. These Terms are concluded between Aevia and any natural or legal person acting in the course of their professional activity (hereinafter the "Client"). Consumer regulations (notably certain provisions of the French Consumer Code) may nonetheless apply if the Client is a natural person using the services for purposes that are not strictly professional.',
@@ -455,7 +456,7 @@ const es: TermsContent = {
     countryLabel: 'País de establecimiento',
     country: 'Francia',
     addressLabel: 'Dirección',
-    address: 'Dirección del domicilio social facilitada previa solicitud a valentinmilliand@aevia.services',
+    addressLink: 'Ver el aviso legal',
     contactLabel: 'Contacto',
     siteLabel: 'Sitio principal',
     b2b: 'Aevia edita servicios digitales exclusivamente para una clientela profesional (B2B). Las presentes condiciones se celebran entre Aevia y toda persona física o jurídica que actúe en el marco de su actividad profesional (en adelante, el «Cliente»). No obstante, la normativa aplicable a los consumidores (en particular ciertas disposiciones del Código de Consumo) puede aplicarse si el Cliente es una persona física que utiliza los servicios con fines no estrictamente profesionales.',
@@ -635,7 +636,7 @@ const de: TermsContent = {
     countryLabel: 'Land der Niederlassung',
     country: 'Frankreich',
     addressLabel: 'Adresse',
-    address: 'Anschrift des Firmensitzes auf Anfrage unter valentinmilliand@aevia.services',
+    addressLink: 'Siehe Impressum',
     contactLabel: 'Kontakt',
     siteLabel: 'Hauptwebsite',
     b2b: 'Aevia bietet digitale Dienste ausschließlich für eine gewerbliche Kundschaft (B2B) an. Diese Bedingungen werden zwischen Aevia und jeder natürlichen oder juristischen Person geschlossen, die im Rahmen ihrer gewerblichen Tätigkeit handelt (nachfolgend „Kunde"). Verbraucherschutzvorschriften (insbesondere bestimmte Bestimmungen des französischen Verbrauchergesetzbuchs) können dennoch gelten, wenn der Kunde eine natürliche Person ist, die die Dienste zu nicht ausschließlich gewerblichen Zwecken nutzt.',
@@ -815,7 +816,7 @@ const pt: TermsContent = {
     countryLabel: 'País de estabelecimento',
     country: 'França',
     addressLabel: 'Endereço',
-    address: 'Endereço da sede social fornecido mediante pedido para valentinmilliand@aevia.services',
+    addressLink: 'Ver o aviso legal',
     contactLabel: 'Contacto',
     siteLabel: 'Site principal',
     b2b: 'A Aevia edita serviços digitais exclusivamente destinados a uma clientela profissional (B2B). As presentes condições são celebradas entre a Aevia e qualquer pessoa singular ou coletiva que atue no âmbito da sua atividade profissional (doravante o «Cliente»). A regulamentação aplicável aos consumidores (nomeadamente certas disposições do Código do Consumo) pode, contudo, aplicar-se se o Cliente for uma pessoa singular que utiliza os serviços para fins não estritamente profissionais.',

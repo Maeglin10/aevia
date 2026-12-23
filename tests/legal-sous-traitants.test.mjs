@@ -33,6 +33,7 @@
 import "./charger-ts.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 const { PRIVACY_CONTENT } = await import("../app/[locale]/legal/privacy/content.ts");
 
 const AJOUTES = ["Twilio", "Deepgram", "Cloudflare", "Sentry", "ElevenLabs", "Resend"];
@@ -89,7 +90,7 @@ for (const [langue, c] of Object.entries(PRIVACY_CONTENT)) {
 
   test(`${langue} : Daily est listé avec la garantie qu'il déclare, pas avec des CCT`, () => {
     const d = trouver("Daily");
-    assert.equal(d?.name, "Daily.co, Inc.");
+    assert.match(d?.name ?? "", /^Daily, Co\. \(.*Deepgram.*\)$/);
     assert.ok(d, `Daily absent (${langue})`);
     assert.match(d.href, /^https:\/\/www\.daily\.co\//);
     assert.match(d.transfer, /Data Privacy Framework/);
@@ -123,5 +124,25 @@ for (const [langue, c] of Object.entries(PRIVACY_CONTENT)) {
   test(`${langue} : ElevenLabs au téléphone est dit optionnel`, () => {
     const e = c.s6.processors.find((p) => p.name.includes("ElevenLabs"));
     assert.match(e.desc, /optionnelle|optional|opcional/);
+  });
+}
+
+/*
+  L'adresse n'est écrite que dans les mentions légales (24/12/2026). La
+  politique et les CGV y renvoient, au lieu de « communiquée sur demande »,
+  faux depuis que les mentions la publient.
+*/
+const { TERMS_CONTENT } = await import("../app/[locale]/legal/terms/content.ts");
+for (const [page, contenu] of [["privacy", PRIVACY_CONTENT], ["terms", TERMS_CONTENT]]) {
+  test(`${page} : l'adresse renvoie aux mentions légales de la langue, sans la recopier`, () => {
+    const source = readFileSync(new URL(`../app/[locale]/legal/${page}/page.tsx`, import.meta.url), "utf8");
+    assert.match(source, /href=\{`\/\$\{locale\}\/legal\/mentions`\}[^>]*>\{c\.s1\.addressLink\}/);
+    assert.deepEqual(Object.keys(contenu).sort(), ["de", "en", "es", "fr", "pt"]);
+    for (const [l, c] of Object.entries(contenu)) {
+      assert.ok(c.s1.addressLink?.trim(), l);
+      const texte = JSON.stringify(c.s1);
+      assert.doesNotMatch(texte, /sur demande|on request|previa solicitud|auf Anfrage|mediante pedido/, l);
+      assert.doesNotMatch(JSON.stringify(c), /01000|Monod/, `${l} : adresse recopiée`);
+    }
   });
 }
