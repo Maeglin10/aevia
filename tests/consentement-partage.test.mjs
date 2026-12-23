@@ -185,3 +185,14 @@ test('politique cookies : aevia_consentement nommé (domaine, durée) dans les c
     assert.match(ligne.duration, /^6 /, l);
   }
 });
+
+test('cookie d’hôte et cookie de domaine en double : le refus l’emporte', () => {
+  for (const [hote, domaine] of [['accepted', 'declined'], ['declined', 'accepted']]) {
+    reinitialiser();
+    const v = visiter('aevia.services');
+    v.document.cookie = `aevia_consentement=${hote}; Path=/`;
+    v.document.cookie = `aevia_consentement=${domaine}; Path=/; Domain=.aevia.services`;
+    assert.equal(M.choixPartage(v.document.cookie), 'declined');
+    assert.equal(M.synchroniserChoix(CLE)?.analytics, false);
+  }
+});

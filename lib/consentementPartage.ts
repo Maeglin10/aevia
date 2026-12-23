@@ -53,9 +53,17 @@ function lireCookie(chaine: string, nom: string): string | null {
   return null;
 }
 
+/** Cookies en double (hôte et domaine) : un seul `declined` suffit à refuser. */
 export function choixPartage(chaine: string): ChoixPartage | null {
-  const v = lireCookie(chaine, COOKIE_CONSENTEMENT);
-  return v === 'accepted' || v === 'declined' ? v : null;
+  let choix: ChoixPartage | null = null;
+  for (const morceau of chaine.split(';')) {
+    const [nom, ...reste] = morceau.trim().split('=');
+    if (nom !== COOKIE_CONSENTEMENT) continue;
+    const v = reste.join('=');
+    if (v === 'declined') return v;
+    if (v === 'accepted') choix = v;
+  }
+  return choix;
 }
 
 export function choixDepuis(p: Preferences): ChoixPartage {

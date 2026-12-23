@@ -43,7 +43,8 @@ export const DATES_PAR_FAMILLE = {
   // app/[locale]/legal/terms, 10/12.
   cgv: '2026-12-10',
   // app/[locale]/legal/cookies, 07/12. 22/12 : mesure de nos propres publicités.
-  cookies: '2026-12-22',
+  // 23/12 : cookie aevia_consentement, commun aux sites.
+  cookies: '2026-12-23',
   // app/[locale]/contact : une page par langue, 24/11.
   contact: '2026-11-24',
 } as const
