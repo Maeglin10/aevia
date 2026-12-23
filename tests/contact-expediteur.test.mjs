@@ -26,5 +26,5 @@ test("destinataire = boîte de l'entreprise, jamais une adresse personnelle", ()
 test("un refus de Resend n'est pas annoncé comme un envoi réussi", () => {
   assert.match(source, /const\s*\{\s*error:\s*(\w+)\s*\}\s*=\s*await resend\.emails\.send/);
   const nom = source.match(/const\s*\{\s*error:\s*(\w+)\s*\}/)[1];
-  assert.match(source, new RegExp(`if\\s*\\(${nom}\\)\\s*\\{[\\s\\S]*?status:\\s*50\\d`));
+  assert.match(source, new RegExp(`if\\s*\\(${nom}\\)\\s*\\{[^}]*return NextResponse\\.json\\(\\{\\s*error:[^}]*\\},\\s*\\{\\s*status:\\s*50\\d`));
 });
