@@ -39,7 +39,8 @@ export const DATES_PAR_FAMILLE = {
   mentions: '2026-12-22',
   // app/[locale]/legal/privacy : titres traduits, sous-traitants, marketplaces.
   // 22/12 : mesure de nos propres publicités (conversions vers les régies).
-  confidentialite: '2026-12-22',
+  // 23/12 : ElevenLabs, Daily, Resend ; produits de chaque IA corrigés.
+  confidentialite: '2026-12-23',
   // app/[locale]/legal/terms, 10/12.
   cgv: '2026-12-10',
   // app/[locale]/legal/cookies, 07/12. 22/12 : mesure de nos propres publicités.
