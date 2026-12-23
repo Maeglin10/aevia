@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { getLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { imageOg } from "@/lib/og-image";
+import { personneFondateur } from "@/lib/fondateur";
+import { textesOrganisation } from "@/lib/organisation-textes";
 import { Geist_Mono, Hanken_Grotesk, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
@@ -88,7 +90,8 @@ export const metadata: Metadata = {
   },
 };
 
-const organizationSchema = {
+// Textes dans la langue de la page : lib/organisation-textes.ts (23/12).
+const organizationSchema = (langue: string) => ({
   '@context': 'https://schema.org',
   '@type': 'Organization',
   '@id': 'https://aevia.services/#organization',
@@ -100,28 +103,16 @@ const organizationSchema = {
   // prove nothing to a search engine; the government registries do.
   legalName: 'VALENTIN MILLIAND (AEVIA WS)',
   alternateName: ['Aevia WS', 'Aevia Services'],
-  disambiguatingDescription:
-    "Aevia (Aevia WS) est un éditeur de logiciels français indépendant fondé en 2019 à Bourg-en-Bresse par Valentin Milliand, spécialisé dans les sites web, l'accueil téléphonique par IA et l'audit de sécurité pour TPE et PME. Sans lien avec la société Aevia du groupe Eiffage, qui exerce dans l'énergie et les infrastructures.",
+  disambiguatingDescription: textesOrganisation(langue).disambiguatingDescription,
   url: 'https://aevia.services',
   logo: 'https://aevia.services/brand/aevia-logo.png',
-  description:
-    "Plateforme tout-en-un pour TPE, PME et indépendants : site web professionnel, service client par IA (téléphone, WhatsApp, Instagram, email) disponible 24h/24, et audit de sécurité web. Basée à Bourg-en-Bresse (Ain), France.",
+  description: textesOrganisation(langue).description,
   email: 'valentinmilliand@aevia.services',
   telephone: '+33743751980',
   foundingDate: '2019-07-01',
-  // Le portfolio du fondateur est le seul autre site qui parle de lui : le
-  // relier ici (et l'inverse, côté portfolio) fait des deux une seule entité
-  // au lieu de deux pages sans lien entrant.
-  founder: {
-    '@type': 'Person',
-    '@id': 'https://valentinmilliand.vercel.app/#person',
-    name: 'Valentin Milliand',
-    jobTitle: 'Fondateur, développeur fullstack',
-    url: 'https://valentinmilliand.vercel.app',
-    // LinkedIn : le même profil que le pied de page du hub et le JSON-LD du
-    // portfolio (22/12). La page À propos (lib/a-propos.ts) le déclare aussi.
-    sameAs: ['https://github.com/Maeglin10', 'https://www.linkedin.com/in/valentin-milliand-16205a13b/'],
-  },
+  // La personne complète sur chaque page : Launch et Security désignent ce
+  // même `@id` comme auteur (lib/fondateur.ts).
+  founder: personneFondateur(langue),
   address: {
     // The official registry (SIREN 852546225) records the seat in
     // Bourg-en-Bresse, 01000. Claiming Lyon here contradicted the public record
@@ -145,18 +136,8 @@ const organizationSchema = {
   isicV4: '6201',
   knowsLanguage: ['fr', 'en', 'es', 'de', 'pt'],
   identifier: { '@type': 'PropertyValue', propertyID: 'SIREN', value: '852546225' },
-  slogan: 'Trouvez des clients en ligne, et ne les ratez plus.',
-  knowsAbout: [
-    'Standard téléphonique IA',
-    'Agent vocal IA',
-    'Prise de réservation automatique par téléphone',
-    'Prise de rendez-vous automatique',
-    'Service client par IA',
-    'Inbox unifiée WhatsApp Instagram email',
-    'Création de site web professionnel',
-    'Audit de sécurité web',
-    'Automatisation de la relation client pour TPE et PME',
-  ],
+  slogan: textesOrganisation(langue).slogan,
+  knowsAbout: textesOrganisation(langue).knowsAbout,
   contactPoint: {
     '@type': 'ContactPoint',
     telephone: '+33743751980',
@@ -188,7 +169,7 @@ const organizationSchema = {
     { '@type': 'Offer', name: 'Aevia Security', url: 'https://security.aevia.services' },
     { '@type': 'Offer', name: 'Aevia Inbox', url: 'https://inbox.aevia.services' },
   ],
-}
+})
 
 /*
   L'activité de zone desservie, distincte de l'organisation.
@@ -207,7 +188,7 @@ const organizationSchema = {
   Le numéro et le nom doivent rester identiques à ceux de la fiche Google : un
   numéro qui diffère et le rapprochement ne se fait pas.
 */
-const zoneDesservieSchema = {
+const zoneDesservieSchema = (langue: string) => ({
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
   '@id': 'https://aevia.services/#activite',
@@ -224,13 +205,8 @@ const zoneDesservieSchema = {
   // fiche Google déclare encore ces zones, c'est elle qu'il faut aligner.
   areaServed: [{ '@type': 'Place', name: 'Worldwide' }],
   availableLanguage: ['fr', 'en', 'es', 'de', 'pt'],
-  knowsAbout: [
-    'Création de site web professionnel',
-    'Standard téléphonique par intelligence artificielle',
-    'Inbox unifiée WhatsApp Instagram Messenger email',
-    'Audit de sécurité de domaine',
-  ],
-};
+  knowsAbout: textesOrganisation(langue).activite,
+});
 
 /*
   Les nœuds Service / SoftwareApplication des trois produits vivaient ici, donc
@@ -272,11 +248,11 @@ export default async function RootLayout({
         <link rel="alternate" type="application/rss+xml" title="Blog Aevia" href={`https://aevia.services/${lang}/rss.xml`} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema(lang)) }}
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(zoneDesservieSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(zoneDesservieSchema(lang)) }}
         />
       </head>
       <body className="min-h-full flex flex-col bg-[#09090b] text-white">

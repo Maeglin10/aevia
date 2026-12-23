@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getBlogPost, localizePost, localesForPost } from "@/lib/blog-posts";
 import { etiquetteLangue, habillage } from "@/lib/blog-habillage";
 import { questionsFaqVisibles } from "@/lib/blog-faq-visible";
+import { personneFondateur } from "@/lib/fondateur";
 import { carteTwitter, imageOg } from "@/lib/og-image";
 
 const OG_LOCALE: Record<string, string> = { fr: "fr_FR", en: "en_US", es: "es_ES", de: "de_DE", pt: "pt_BR" };
@@ -93,12 +94,7 @@ export default async function ArticleLayout({
       // 22/12 : l'auteur est une personne nommée — le fondateur, même `@id`
       // que le `founder` de app/layout.tsx et que la page À propos, signé en
       // clair sous le titre. L'éditeur reste l'organisation.
-      author: {
-        "@type": "Person",
-        "@id": "https://valentinmilliand.vercel.app/#person",
-        name: "Valentin Milliand",
-        url: "https://valentinmilliand.vercel.app",
-      },
+      author: personneFondateur(locale),
       publisher: {
         "@type": "Organization",
         "@id": `${BASE}/#organization`,

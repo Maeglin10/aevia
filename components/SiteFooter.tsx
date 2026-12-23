@@ -60,19 +60,16 @@ import { GithubIcon } from "@/components/GithubIcon";
  * fr, en, es et pt ; son `/de` redirige vers `/en`, donc l'allemand y va
  * directement.
  *
- * ## Le nom du fondateur mène à son portfolio
+ * ## Le nom du fondateur mène à la page À propos
  *
- * Le portfolio de Valentin Milliand ne recevait aucun lien depuis le Hub, et
- * le Hub aucun depuis lui. Les deux sites décrivent la même personne ; le
- * lien (et le `founder` du JSON-LD) les relie.
+ * Il menait à son portfolio sur *.vercel.app (300 pages) : plus aucun lien vers
+ * un hôte vercel.app depuis le 23/12. Voir lib/fondateur.ts.
  */
 /*
   20/11 : la page Inbox dans la langue du lecteur — le portugais du hub est
   BRÉSILIEN et va vers /pt-br — et les guides de Security, qui existent
   désormais sous /<langue>/guides. Même table que l'accueil (lib/besoins.ts).
 */
-export const PORTFOLIO_URL = "https://valentinmilliand.vercel.app";
-
 export function SiteFooter() {
   const f = useTranslations("footer");
   const langue = useLocale();
@@ -177,9 +174,9 @@ export function SiteFooter() {
 
         <p className="text-center text-xs text-zinc-400">
           {f("copyright")} ·{" "}
-          <a href={PORTFOLIO_URL} className="transition-colors hover:text-white">
+          <Link href={`/${langue}/about`} className="transition-colors hover:text-white">
             Valentin Milliand
-          </a>
+          </Link>
         </p>
 
         {/*

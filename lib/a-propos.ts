@@ -17,15 +17,16 @@
     légales), pas d'avis ni de chiffre de clientèle.
 */
 
+import { FONDATEUR_ID, personneFondateur } from "./fondateur";
+
 export const LANGUES_A_PROPOS = ["fr", "en", "es", "de", "pt"] as const;
 export type LangueAPropos = (typeof LANGUES_A_PROPOS)[number];
 
 export const CHEMIN_A_PROPOS = "about";
 /** Date du dernier changement de CONTENU de la page (sitemap, JSON-LD, ligne visible). */
-export const DATE_A_PROPOS = "2026-12-22";
+export const DATE_A_PROPOS = "2026-12-23";
 
 const BASE = "https://aevia.services";
-export const PORTFOLIO = "https://valentinmilliand.vercel.app";
 export const GITHUB = "https://github.com/Maeglin10";
 export const LINKEDIN = "https://www.linkedin.com/in/valentin-milliand-16205a13b/";
 export const ANNUAIRE = "https://annuaire-entreprises.data.gouv.fr/entreprise/852546225";
@@ -86,7 +87,6 @@ export function textesAPropos(l: LangueAPropos): TexteAPropos {
               "Valentin Milliand conçoit, code et exploite les trois produits, et il est joignable directement par email et par téléphone : il n'y a pas de centre d'appels entre vous et la personne qui a écrit le logiciel.",
             ],
             liens: [
-              { texte: "Portfolio de Valentin Milliand", href: PORTFOLIO },
               { texte: "GitHub", href: GITHUB },
               { texte: "LinkedIn", href: LINKEDIN },
             ],
@@ -154,7 +154,6 @@ export function textesAPropos(l: LangueAPropos): TexteAPropos {
               "Valentin Milliand designs, codes and runs all three products, and he can be reached directly by email and phone: there is no call centre between you and the person who wrote the software.",
             ],
             liens: [
-              { texte: "Valentin Milliand's portfolio", href: PORTFOLIO },
               { texte: "GitHub", href: GITHUB },
               { texte: "LinkedIn", href: LINKEDIN },
             ],
@@ -222,7 +221,6 @@ export function textesAPropos(l: LangueAPropos): TexteAPropos {
               "Valentin Milliand diseña, programa y opera los tres productos, y se le puede contactar directamente por email y por teléfono: no hay un centro de llamadas entre usted y la persona que escribió el software.",
             ],
             liens: [
-              { texte: "Portfolio de Valentin Milliand", href: PORTFOLIO },
               { texte: "GitHub", href: GITHUB },
               { texte: "LinkedIn", href: LINKEDIN },
             ],
@@ -290,7 +288,6 @@ export function textesAPropos(l: LangueAPropos): TexteAPropos {
               "Valentin Milliand entwirft, programmiert und betreibt alle drei Produkte und ist direkt per E-Mail und Telefon erreichbar: Zwischen Ihnen und der Person, die die Software geschrieben hat, steht kein Callcenter.",
             ],
             liens: [
-              { texte: "Portfolio von Valentin Milliand", href: PORTFOLIO },
               { texte: "GitHub", href: GITHUB },
               { texte: "LinkedIn", href: LINKEDIN },
             ],
@@ -358,7 +355,6 @@ export function textesAPropos(l: LangueAPropos): TexteAPropos {
               "Valentin Milliand projeta, programa e opera os três produtos, e pode ser contatado diretamente por e-mail e por telefone: não há central de atendimento entre você e a pessoa que escreveu o software.",
             ],
             liens: [
-              { texte: "Portfólio de Valentin Milliand", href: PORTFOLIO },
               { texte: "GitHub", href: GITHUB },
               { texte: "LinkedIn", href: LINKEDIN },
             ],
@@ -414,17 +410,6 @@ export function textesAPropos(l: LangueAPropos): TexteAPropos {
   }
 }
 
-/** La personne, une seule fois : même `@id` que le `founder` de app/layout.tsx. */
-export const PERSONNE_FONDATEUR = {
-  "@type": "Person",
-  "@id": `${PORTFOLIO}/#person`,
-  name: "Valentin Milliand",
-  jobTitle: "Fondateur, développeur fullstack",
-  url: PORTFOLIO,
-  worksFor: { "@id": `${BASE}/#organization` },
-  sameAs: [GITHUB, LINKEDIN],
-} as const;
-
 export function jsonLdAPropos(l: LangueAPropos) {
   const t = textesAPropos(l);
   const url = urlAPropos(l);
@@ -441,12 +426,12 @@ export function jsonLdAPropos(l: LangueAPropos) {
         isPartOf: { "@id": `${BASE}/#website` },
         about: { "@id": `${BASE}/#organization` },
         mainEntity: { "@id": `${BASE}/#organization` },
-        author: { "@id": PERSONNE_FONDATEUR["@id"] },
+        author: { "@id": FONDATEUR_ID },
         publisher: { "@id": `${BASE}/#organization` },
         dateModified: DATE_A_PROPOS,
         datePublished: DATE_A_PROPOS,
       },
-      PERSONNE_FONDATEUR,
+      personneFondateur(l),
       {
         "@type": "BreadcrumbList",
         itemListElement: [

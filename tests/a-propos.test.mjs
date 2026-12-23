@@ -17,6 +17,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const A = await import("../lib/a-propos.ts");
+const F = await import("../lib/fondateur.ts");
 const C = await import("../lib/a-propos-court.ts");
 const { DATES_PAR_FAMILLE } = await import("../lib/dates-contenu.ts");
 const { default: sitemap } = await import("../app/sitemap.ts");
@@ -67,9 +68,9 @@ test("À propos : JSON-LD daté, personne identique au fondateur du layout, same
     assert.equal(page.dateModified, A.DATE_A_PROPOS);
     assert.equal(page.url, A.urlAPropos(l));
     const personne = g.find((n) => n["@type"] === "Person");
-    assert.ok(layout.includes(`'@id': '${personne["@id"]}'`), "même @id que le founder du layout");
+    assert.deepEqual(personne, F.personneFondateur(l), "même nœud que le founder du layout");
+    assert.match(layout, /founder: personneFondateur\(langue\)/);
     assert.ok(personne.sameAs.includes(A.LINKEDIN) && personne.sameAs.includes(A.GITHUB));
-    assert.ok(layout.includes(A.LINKEDIN), "le founder du layout déclare aussi LinkedIn");
     assert.ok(g.some((n) => n["@type"] === "BreadcrumbList"));
   }
 });
@@ -110,7 +111,7 @@ test("FAQ « Aevia est-il fiable ? » : mêmes nombres dans les cinq langues, pr
 
 test("articles : auteur = la personne du fondateur, signée en clair", () => {
   const layout = lire("app/[locale]/blog/[slug]/layout.tsx");
-  assert.match(layout, /"@type": "Person",\s*"@id": "https:\/\/valentinmilliand\.vercel\.app\/#person"/);
+  assert.match(layout, /author: personneFondateur\(locale\)/);
   assert.doesNotMatch(layout, /author: \{ "@type": "Organization"/);
   assert.match(lire("app/[locale]/blog/[slug]/page.tsx"), /rel="author"[\s\S]{0,200}Valentin Milliand/);
 });
@@ -147,7 +148,7 @@ test("découverte IA : prix Inbox exacts, À propos et RSS déclarés", () => {
 */
 test("LinkedIn : le vrai profil partout, jamais l'adresse courte", () => {
   assert.equal(A.LINKEDIN, "https://www.linkedin.com/in/valentin-milliand-16205a13b/");
-  for (const f of ["app/layout.tsx", "components/SiteFooter.tsx", "lib/a-propos.ts", "lib/decouverte-ia.ts"]) {
+  for (const f of ["lib/fondateur.ts", "components/SiteFooter.tsx", "lib/a-propos.ts", "lib/decouverte-ia.ts"]) {
     const s = readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
     assert.doesNotMatch(s, /linkedin\.com\/in\/valentin-milliand(?!-16205a13b)/, f);
   }

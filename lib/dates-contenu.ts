@@ -32,8 +32,9 @@ export const DATES_PAR_FAMILLE = {
   accueil: '2026-12-22',
   // lib/vs-content.ts : prix relevés le 15/12, sources et réserves le 16/12.
   comparatifs: '2026-12-16',
-  // app/[locale]/docs/inbox : réserve HubRise.
-  docs: '2026-12-14',
+  // app/[locale]/docs/inbox : réserve HubRise. 23/12 : rapport complet et PDF
+  // de Security réservés au compte.
+  docs: '2026-12-23',
   // messages/*.json (registre du commerce), 07/12. 22/12 : SIRET, adresse
   // du répertoire SIRENE et téléphone de l'éditeur.
   mentions: '2026-12-22',

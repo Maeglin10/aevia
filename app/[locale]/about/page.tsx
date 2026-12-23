@@ -34,7 +34,7 @@ export async function generateMetadata({
   return {
     title: { absolute: t.titreMeta },
     description: t.descriptionMeta,
-    authors: [{ name: "Valentin Milliand", url: "https://valentinmilliand.vercel.app" }],
+    authors: [{ name: "Valentin Milliand", url: urlAPropos(locale) }],
     alternates: {
       canonical: urlAPropos(locale),
       languages: {
