@@ -44,7 +44,7 @@ export const SERVICES = [
     name: 'Aevia Security',
     url: 'https://security.aevia.services',
     description:
-      "Audit de sécurité web : certificat SSL/TLS, DNS (SPF, DKIM, DMARC), en-têtes HTTP, exposition côté client, avec un rapport priorisé. Scan non invasif, sans accès au serveur.",
+      "Audit de sécurité web : certificat SSL/TLS, DNS (SPF, DMARC), en-têtes HTTP, fichiers sensibles exposés ; une note sur 100 et les principaux problèmes sans compte, le rapport complet avec un compte gratuit. Scan non invasif, sans accès au serveur.",
   },
 ]
 

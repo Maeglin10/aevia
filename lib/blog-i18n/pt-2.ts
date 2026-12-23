@@ -249,7 +249,7 @@ A boa notícia: você não precisa ser especialista em segurança para ter uma v
 Ferramentas como o **Aevia Security** permitem, em menos de 60 segundos, escanear o seu domínio e obter:
 
 - Uma nota geral de segurança de 0 a 100
-- O detalhamento dos problemas identificados, por ordem de gravidade
+- Os principais problemas encontrados
 - Com uma conta gratuita, recomendações concretas para cada falha
 
 É um bom ponto de partida para saber onde você está antes de ir mais longe.

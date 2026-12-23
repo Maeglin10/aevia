@@ -56,3 +56,47 @@ test("articles : les recommandations d'Aevia Security sont liées au compte", ()
   }
   assert.ok(vus >= 5);
 });
+
+/*
+  Vérifié dans le code de Security le 23/12/2026 : note sur 100 (jamais A+ à
+  F), aucun abonnement, DKIM non contrôlé, rapport lié au compte (GET
+  /audit/:id derrière AeviaAuthGuard, filtré par userId), sondes sans IA.
+*/
+test("documentation Security : forfaits sans abonnement, rapport privé", () => {
+  const doc = lire("app/[locale]/docs/security/page.tsx").replace(/\s+/g, " ");
+  assert.doesNotMatch(doc, /abonnements? mensuels?|surveillance récurrente|URL partageable|\bCVE\b/);
+  assert.match(doc, /Il n&apos;y a pas d&apos;abonnement/);
+  assert.match(doc, /security\.aevia\.services\/pricing/);
+});
+
+test("article Marseille : seulement ce que Security donne", () => {
+  const p = BLOG_POSTS.find((x) => x.slug === "audit-securite-site-web-marseille-ia");
+  const tout = JSON.stringify([p.title, p.excerpt, localizePost(p, "fr").content, p.faq ?? []]) + lire("lib/blog-faq-ajouts.ts");
+  assert.doesNotMatch(tout, /A\+ à F|propulsé par l'IA|réalisé par l'IA|l'IA simule|plans? d'action étape|60 secondes avec l'IA/);
+  assert.match(p.content, /note sur 100/);
+  assert.match(p.content, /Avec un compte gratuit, vous obtenez le rapport complet, rédigé par IA/);
+});
+
+test("tester-securite : sans inscription, la note et les principaux problèmes ; le rapport avec un compte", () => {
+  const p = BLOG_POSTS.find((x) => x.slug === "tester-securite-site-web-gratuit");
+  const COURT = { fr: /principaux problèmes/, en: /main issues/, es: /principales problemas/, de: /wichtigsten? Probleme/, pt: /principais problemas/ };
+  const SANS = /sans inscription|no sign-up|sin registro|ohne Registrierung|sem cadastro/;
+  for (const l of ["fr", "en", "es", "de", "pt"]) {
+    const lignes = localizePost(p, l).content.split("\n");
+    const promesses = lignes.filter((x) => SANS.test(x) && (/security\.aevia/.test(x) || /^\| .*(Audit|audit|Auditor)/.test(x)));
+    assert.ok(promesses.length >= 2, l);
+    for (const x of promesses) assert.match(x, COURT[l], `${l} : ${x}`);
+    const outil = lignes.find((x) => x.startsWith("| [Aevia Security]"));
+    assert.match(outil, COMPTE[l]);
+    assert.match(outil, COURT[l]);
+  }
+});
+
+test("articles : Aevia Security ne contrôle pas DKIM", () => {
+  for (const p of BLOG_POSTS) {
+    for (const l of localesForPost(p)) {
+      assert.doesNotMatch(localizePost(p, l).content, /\*\*Aevia Security\*\*[^\n]*SPF, DKIM/, `${p.slug}/${l}`);
+    }
+  }
+  assert.doesNotMatch(lire("lib/decouverte-ia.ts"), /DNS \(SPF, DKIM/);
+});

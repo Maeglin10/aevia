@@ -744,7 +744,7 @@ Gehen Sie auf **haveibeenpwned.com** und geben Sie Ihre geschäftliche E-Mail-Ad
 
 Wenn ja — und bei vielen E-Mail-Adressen, die seit mehreren Jahren aktiv sind, ist das der Fall —, ändern Sie sofort die Passwörter aller mit dieser Adresse verknüpften Dienste und aktivieren Sie überall 2FA.
 
-Tools wie **Aevia Security** ermöglichen es außerdem, die Gesamtsicherheit Ihrer Domain zu prüfen, einschließlich der Überprüfung Ihrer E-Mail-Einträge (SPF, DKIM, DMARC), die Ihre Domain vor Spoofing schützen.`,
+Tools wie **Aevia Security** ermöglichen es außerdem, die Gesamtsicherheit Ihrer Domain zu prüfen, einschließlich der Überprüfung Ihrer E-Mail-Einträge (SPF und DMARC), die Ihre Domain vor Spoofing schützen.`,
   },
   "tunnel-conversion-landing-page": {
     title: "Conversion-Funnel: So machen Sie aus Besuchern Kunden",

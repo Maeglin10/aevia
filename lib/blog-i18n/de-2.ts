@@ -249,7 +249,7 @@ Die gute Nachricht: Sie müssen kein Sicherheitsexperte sein, um sich ein klares
 Tools wie **Aevia Security** scannen Ihre Domain in weniger als 60 Sekunden und liefern Ihnen:
 
 - Einen Gesamt-Sicherheitswert von maximal 100 Punkten
-- Die Details der gefundenen Probleme, nach Kritikalität sortiert
+- Die wichtigsten gefundenen Probleme
 - Mit einem kostenlosen Konto konkrete Empfehlungen für jede einzelne Lücke
 
 Das ist ein guter Ausgangspunkt, um zu wissen, wo Sie stehen, bevor Sie weitergehen.
