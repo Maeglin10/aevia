@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getBlogPost, localizePost, localesForPost } from "@/lib/blog-posts";
 import { etiquetteLangue, habillage } from "@/lib/blog-habillage";
 import { questionsFaqVisibles } from "@/lib/blog-faq-visible";
+import { descriptionCourte, titreCourt } from "@/lib/meta-longueur";
 import { personneFondateur } from "@/lib/fondateur";
 import { carteTwitter, imageOg } from "@/lib/og-image";
 
@@ -36,9 +37,10 @@ export async function generateMetadata({
   const canonical = hasOwnTranslation ? url : `${BASE}/fr/blog/${slug}`;
 
   // Point 14 : <title> ≤ 60 et description ≤ 155 caractères quand l'article
-  // en fournit (metaTitle / metaDescription), sinon le titre et l'extrait.
-  const titreMeta = post.metaTitle ?? post.title;
-  const descriptionMeta = post.metaDescription ?? post.excerpt;
+  // en fournit (metaTitle / metaDescription), sinon le titre et l'extrait,
+  // raccourcis sans couper un mot (lib/meta-longueur.ts). Le H1 ne change pas.
+  const titreMeta = titreCourt(post.metaTitle ?? post.title);
+  const descriptionMeta = descriptionCourte(post.metaDescription ?? post.excerpt);
   // Un article sans traduction s'affiche en français : son image aussi.
   const image = imageOg(hasOwnTranslation ? locale : "fr", { slug, titre: post.title });
   return {

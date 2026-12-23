@@ -67,7 +67,7 @@ test("articles piliers du 13/12 : metaTitle ≤ 60 et metaDescription ≤ 155 da
     }
   }
   const layout = lire("app/[locale]/blog/[slug]/layout.tsx");
-  assert.match(layout, /const titreMeta = post\.metaTitle \?\? post\.title;/);
+  assert.match(layout, /const titreMeta = titreCourt\(post\.metaTitle \?\? post\.title\);/);
   assert.match(layout, /title: titreMeta,\n\s+description: descriptionMeta,/);
 });
 

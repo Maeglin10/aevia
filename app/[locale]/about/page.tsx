@@ -10,6 +10,7 @@ import {
   urlAPropos,
 } from "@/lib/a-propos";
 import { formatDate } from "@/lib/blog-posts";
+import { descriptionCourte } from "@/lib/meta-longueur";
 import { ogLocale } from "@/lib/og-locale";
 import { carteTwitter, imageOg } from "@/lib/og-image";
 
@@ -31,9 +32,10 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!estLangueAPropos(locale)) return {};
   const t = textesAPropos(locale);
+  const description = descriptionCourte(t.descriptionMeta);
   return {
     title: { absolute: t.titreMeta },
-    description: t.descriptionMeta,
+    description,
     authors: [{ name: "Valentin Milliand", url: urlAPropos(locale) }],
     alternates: {
       canonical: urlAPropos(locale),
@@ -45,13 +47,13 @@ export async function generateMetadata({
     openGraph: {
       type: "profile",
       title: t.titreMeta,
-      description: t.descriptionMeta,
+      description,
       url: urlAPropos(locale),
       siteName: "Aevia",
       locale: ogLocale(locale),
       images: [imageOg(locale)],
     },
-    twitter: carteTwitter(t.titreMeta, t.descriptionMeta, imageOg(locale)),
+    twitter: carteTwitter(t.titreMeta, description, imageOg(locale)),
     robots: { index: true, follow: true },
   };
 }
