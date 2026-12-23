@@ -3,6 +3,7 @@
 import { useState, useEffect, startTransition } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLocale } from 'next-intl';
+import { enregistrerChoix, synchroniserChoix } from '@/lib/consentementPartage';
 
 const CONSENT_KEY = 'aevia-consent';
 
@@ -88,7 +89,8 @@ export function CookieBanner() {
     try {
       // startTransition : afficher la bannière après le montage, sans rendu
       // en cascade (react-hooks/set-state-in-effect).
-      if (!localStorage.getItem(CONSENT_KEY)) startTransition(() => setVisible(true));
+      // Un choix fait sur un autre site d'Aevia vaut ici aussi.
+      if (!synchroniserChoix(CONSENT_KEY)) startTransition(() => setVisible(true));
     } catch {}
 
     // RGPD art. 7-3 — le retrait du consentement doit être aussi simple que
@@ -113,7 +115,7 @@ export function CookieBanner() {
 
   const save = (prefs: { analytics: boolean; marketing: boolean }) => {
     try {
-      localStorage.setItem(CONSENT_KEY, JSON.stringify({ essential: true, ...prefs, ts: Date.now() }));
+      enregistrerChoix(CONSENT_KEY, prefs);
       window.dispatchEvent(new Event('aevia-consent-updated'));
     } catch {}
     setVisible(false);
