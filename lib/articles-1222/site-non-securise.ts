@@ -202,7 +202,7 @@ Le certificat n'est qu'une partie de la sécurité d'un site : [notre guide de l
 
 ## Faire corriger, et à quel prix
 
-- **L'audit d'Aevia Security est gratuit**, sans inscription : en une minute environ, il vérifie le certificat SSL/TLS, le DNS, les en-têtes HTTP, les fuites d'identifiants et les Core Web Vitals.
+- **L'audit d'Aevia Security est gratuit**, sans inscription : en une minute environ, il vérifie le certificat SSL/TLS, le DNS, les en-têtes HTTP et les Core Web Vitals, et regarde si votre domaine apparaît dans des fuites de données connues.
 - **Correction SSL/TLS : 149 €**, au forfait et sans abonnement, pour remettre le certificat et le HTTPS en ordre.
 - **Activation HSTS : 99 €**, une fois que le HTTPS fonctionne partout.
 - **Les forfaits valent pour un accès standard** (DNS ou registrar, hébergement ou administration du site) ; sinon, c'est sur devis. Tous les prix sont sur [la page Tarifs d'Aevia Security](https://security.aevia.services/pricing).
@@ -366,7 +366,7 @@ The certificate is only one part of a website's security: [our guide to website 
 
 ## Getting it fixed, and what it costs
 
-- **The Aevia Security audit is free**, with no sign-up: in about one minute, it checks the SSL/TLS certificate, DNS, HTTP headers, leaked credentials and Core Web Vitals.
+- **The Aevia Security audit is free**, with no sign-up: in about one minute, it checks the SSL/TLS certificate, DNS, HTTP headers and Core Web Vitals, and whether your domain appears in known data breaches.
 - **SSL/TLS fix: €149**, flat fee with no subscription, to put the certificate and HTTPS back in order.
 - **HSTS activation: €99**, once HTTPS works everywhere.
 - **Flat fees apply to standard access** (DNS or registrar, hosting or site admin); otherwise, it is quoted. All prices are on [the Aevia Security pricing page](https://security.aevia.services/pricing).
@@ -530,7 +530,7 @@ El certificado es solo una parte de la seguridad de una web: [nuestra guía de l
 
 ## Hacer que lo corrijan, y a qué precio
 
-- **La auditoría de Aevia Security es gratuita**, sin registro: en un minuto aproximadamente, revisa el certificado SSL/TLS, el DNS, los encabezados HTTP, las filtraciones de credenciales y las Core Web Vitals.
+- **La auditoría de Aevia Security es gratuita**, sin registro: en un minuto aproximadamente, revisa el certificado SSL/TLS, el DNS, los encabezados HTTP y las Core Web Vitals, y comprueba si tu dominio aparece en filtraciones de datos conocidas.
 - **Corrección SSL/TLS: 149 €**, precio cerrado y sin suscripción, para poner en orden el certificado y el HTTPS.
 - **Activación de HSTS: 99 €**, una vez que el HTTPS funcione en todas partes.
 - **Los precios cerrados valen para un acceso estándar** (DNS o registrador, hosting o administración de la web); si no, es con presupuesto. Todos los precios están en [la página de precios de Aevia Security](https://security.aevia.services/pricing).
@@ -694,7 +694,7 @@ Das Zertifikat ist nur ein Teil der Sicherheit einer Website: [Unser Leitfaden z
 
 ## Beheben lassen, und zu welchem Preis
 
-- **Das Audit von Aevia Security ist kostenlos**, ohne Anmeldung: In etwa einer Minute prüft es das SSL/TLS-Zertifikat, das DNS, die HTTP-Header, geleakte Zugangsdaten und die Core Web Vitals.
+- **Das Audit von Aevia Security ist kostenlos**, ohne Anmeldung: In etwa einer Minute prüft es das SSL/TLS-Zertifikat, das DNS, die HTTP-Header und die Core Web Vitals und ob Ihre Domain in bekannten Datenlecks auftaucht.
 - **SSL/TLS-Korrektur: 149 €**, pauschal und ohne Abonnement, um Zertifikat und HTTPS in Ordnung zu bringen.
 - **HSTS-Aktivierung: 99 €**, sobald HTTPS überall funktioniert.
 - **Die Pauschalen gelten für einen Standardzugang** (DNS oder Registrar, Hosting oder Website-Verwaltung); sonst gibt es ein Angebot. Alle Preise stehen auf [der Preisseite von Aevia Security](https://security.aevia.services/pricing).
@@ -858,7 +858,7 @@ O certificado é só uma parte da segurança de um site: [nosso guia de auditori
 
 ## Mandar corrigir, e por quanto
 
-- **A auditoria da Aevia Security é gratuita**, sem cadastro: em cerca de um minuto, ela verifica o certificado SSL/TLS, o DNS, os cabeçalhos HTTP, os vazamentos de credenciais e as Core Web Vitals.
+- **A auditoria da Aevia Security é gratuita**, sem cadastro: em cerca de um minuto, ela verifica o certificado SSL/TLS, o DNS, os cabeçalhos HTTP e as Core Web Vitals, e se o seu domínio aparece em vazamentos de dados conhecidos.
 - **Correção SSL/TLS: 149 €**, preço fechado e sem assinatura, para colocar o certificado e o HTTPS em ordem.
 - **Ativação do HSTS: 99 €**, quando o HTTPS já funcionar em todo lugar.
 - **Os preços fechados valem para um acesso padrão** (DNS ou registrador, hospedagem ou administração do site); senão, é sob orçamento. Todos os preços estão na [página de preços da Aevia Security](https://security.aevia.services/pricing).

@@ -170,7 +170,7 @@ Tant que Google signale votre site, Chrome affiche un avertissement et beaucoup 
 
 Aevia ne nettoie pas les sites piratés : ce n'est pas dans sa grille. Pour le nettoyage, voyez votre hébergeur, un prestataire spécialisé, ou le diagnostic de Cybermalveillance.gouv.fr qui oriente vers des professionnels. Ce que la grille d'Aevia Security couvre, sans abonnement :
 
-- **Audit gratuit**, sans inscription, résultat en 60 secondes environ : fuites d'identifiants, en-têtes HTTP, certificat SSL. Utile pour vérifier le site une fois nettoyé.
+- **Audit gratuit**, sans inscription, résultat en 60 secondes environ : en-têtes HTTP, certificat SSL, et présence de votre domaine dans des fuites de données connues. Utile pour vérifier le site une fois nettoyé.
 - **Réponse à une fuite d'identifiants** : 199 €.
 - **Durcissement des en-têtes** : 199 €.
 - **Pack durcissement complet** : de 1 490 à 2 490 €.
@@ -308,7 +308,7 @@ As long as Google flags your site, Chrome shows a warning and many visitors turn
 
 Aevia does not clean hacked websites: it is not on its price list. For the clean-up, ask your host, a specialist provider, or, in France, the Cybermalveillance.gouv.fr diagnostic, which points you to professionals. What the Aevia Security price list covers, with no subscription:
 
-- **Free audit**, no sign-up, results in about 60 seconds: leaked credentials, HTTP headers, SSL certificate. Useful to check the site once it is clean.
+- **Free audit**, no sign-up, results in about 60 seconds: HTTP headers, SSL certificate, and whether your domain appears in known data breaches. Useful to check the site once it is clean.
 - **Leaked credentials response**: €199.
 - **Header hardening**: €199.
 - **Full hardening pack**: from €1,490 to €2,490.
@@ -446,7 +446,7 @@ Mientras Google marque tu sitio, Chrome muestra una advertencia y muchos visitan
 
 Aevia no limpia sitios hackeados: no está en su lista de precios. Para la limpieza, recurre a tu hosting, a un proveedor especializado o, en Francia, al diagnóstico de Cybermalveillance.gouv.fr, que orienta hacia profesionales. Lo que cubre la lista de precios de Aevia Security, sin suscripción:
 
-- **Auditoría gratuita**, sin registro, resultado en unos 60 segundos: filtraciones de credenciales, encabezados HTTP, certificado SSL. Útil para comprobar el sitio una vez limpio.
+- **Auditoría gratuita**, sin registro, resultado en unos 60 segundos: encabezados HTTP, certificado SSL y si tu dominio aparece en filtraciones de datos conocidas. Útil para comprobar el sitio una vez limpio.
 - **Respuesta a una filtración de credenciales**: 199 €.
 - **Refuerzo de los encabezados**: 199 €.
 - **Paquete de refuerzo completo**: de 1.490 € a 2.490 €.
@@ -584,7 +584,7 @@ Solange Google Ihre Website markiert, zeigt Chrome eine Warnung, und viele Besuc
 
 Aevia bereinigt keine gehackten Websites: Das steht nicht in seiner Preisliste. Für die Bereinigung wenden Sie sich an Ihren Hoster, an einen spezialisierten Dienstleister oder, in Frankreich, an die Diagnose von Cybermalveillance.gouv.fr, die an Fachleute vermittelt. Was die Preisliste von Aevia Security abdeckt, ohne Abonnement:
 
-- **Kostenloses Audit**, ohne Anmeldung, Ergebnis in etwa 60 Sekunden: geleakte Zugangsdaten, HTTP-Header, SSL-Zertifikat. Nützlich, um die Website nach der Bereinigung zu prüfen.
+- **Kostenloses Audit**, ohne Anmeldung, Ergebnis in etwa 60 Sekunden: HTTP-Header, SSL-Zertifikat und ob Ihre Domain in bekannten Datenlecks auftaucht. Nützlich, um die Website nach der Bereinigung zu prüfen.
 - **Reaktion auf geleakte Zugangsdaten**: 199 €.
 - **Härtung der Header**: 199 €.
 - **Komplettpaket Härtung**: 1.490 € bis 2.490 €.
@@ -722,7 +722,7 @@ Enquanto o Google sinalizar o seu site, o Chrome mostra um alerta e muitos visit
 
 A Aevia não limpa sites hackeados: isso não está na sua tabela de preços. Para a limpeza, procure sua hospedagem, um prestador especializado ou, na França, o diagnóstico do Cybermalveillance.gouv.fr, que encaminha para profissionais. O que a tabela de preços do Aevia Security cobre, sem assinatura:
 
-- **Auditoria gratuita**, sem cadastro, resultado em cerca de 60 segundos: vazamentos de credenciais, cabeçalhos HTTP, certificado SSL. Útil para verificar o site depois da limpeza.
+- **Auditoria gratuita**, sem cadastro, resultado em cerca de 60 segundos: cabeçalhos HTTP, certificado SSL e se o seu domínio aparece em vazamentos de dados conhecidos. Útil para verificar o site depois da limpeza.
 - **Resposta a um vazamento de credenciais**: 199 €.
 - **Reforço dos cabeçalhos**: 199 €.
 - **Pacote de reforço completo**: de 1.490 € a 2.490 €.

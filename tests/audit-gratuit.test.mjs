@@ -100,3 +100,26 @@ test("articles : Aevia Security ne contrôle pas DKIM", () => {
   }
   assert.doesNotMatch(lire("lib/decouverte-ia.ts"), /DNS \(SPF, DKIM/);
 });
+
+// Le code cherche le DOMAINE dans les fuites publiées (HIBP `breaches?Domain=`),
+// pas les comptes. « Réponse à une fuite d'identifiants » reste : c'est le nom d'un forfait.
+test("articles : l'audit gratuit cherche le domaine dans des fuites connues, pas des identifiants", () => {
+  const FUITE = { fr: /domaine apparaît|présence de votre domaine/, en: /domain appears in known data breaches/, es: /dominio aparece en filtraciones de datos conocidas/, de: /Domain in bekannten Datenlecks auftaucht/, pt: /domínio aparece em vazamentos de dados conhecidos/ };
+  const AUDIT = /^- \*\*[^*]*(audit|auditor)[^*]*\*\*/i;
+  const IDENTIFIANTS = /fuites d'identifiants|leaked credentials|credential leaks|filtraciones de credenciales|geleakte Zugangsdaten|Zugangsdaten-Lecks|vazamentos de credenciais/;
+  for (const slug of ["site-pirate-que-faire", "site-non-securise-que-faire", "mails-arrivent-dans-les-spams"]) {
+    const p = BLOG_POSTS.find((x) => x.slug === slug);
+    for (const l of ["fr", "en", "es", "de", "pt"]) {
+      const lignes = localizePost(p, l).content.split("\n").filter((x) => AUDIT.test(x));
+      assert.ok(lignes.some((x) => FUITE[l].test(x)), `${slug}/${l}`);
+      for (const x of lignes) assert.doesNotMatch(x, IDENTIFIANTS, `${slug}/${l}`);
+    }
+  }
+});
+
+test("fichiers pour les IA : un audit et des forfaits, pas de surveillance", () => {
+  for (const f of ["app/llms.txt/route.ts", "app/llms-full.txt/route.ts", "lib/decouverte-ia.ts"]) {
+    assert.doesNotMatch(lire(f), /surveillance de sécurité/i, f);
+    assert.match(lire(f), /corrections au forfait/, f);
+  }
+});

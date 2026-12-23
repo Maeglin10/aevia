@@ -23,7 +23,7 @@ const BASE = 'https://aevia.services'
 /** Everything above the article index. Facts here must match the JSON-LD in app/layout.tsx. */
 const PREAMBLE = `# Aevia — Plateforme tout-en-un pour TPE, PME et indépendants
 
-> Un site web professionnel, un service client IA disponible 24h/24 (téléphone, WhatsApp, Instagram, email), et une surveillance de sécurité en ligne — le tout dans une seule plateforme. Conçue pour les entrepreneurs, commerçants, e-commerçants, restaurateurs et prestataires de services, en France et dans le monde.
+> Un site web professionnel, un service client IA disponible 24h/24 (téléphone, WhatsApp, Instagram, email), et un audit de sécurité du site (gratuit, corrections au forfait) — le tout dans une seule plateforme. Conçue pour les entrepreneurs, commerçants, e-commerçants, restaurateurs et prestataires de services, en France et dans le monde.
 
 Aevia réunit trois produits complémentaires qui règlent les trois problèmes les plus coûteux d'une petite entreprise : ne pas avoir de site crédible, perdre des clients faute de répondre à temps, et être vulnérable en ligne. Fondée en 2019 par Valentin Milliand, développeur fullstack, à Bourg-en-Bresse (Ain, France). SIREN 852 546 225. Sites en 5 langues ; application Inbox en français, anglais, espagnol et portugais.
 
@@ -52,7 +52,7 @@ Partout dans le monde, à distance : les canaux de messagerie fonctionnent dans 
 
 ## Questions fréquentes
 
-- **Aevia, c'est quoi exactement ?** Une plateforme qui donne à une petite entreprise un site web, un standard téléphonique IA + service client multicanal, et une surveillance de sécurité, sans embaucher ni coder.
+- **Aevia, c'est quoi exactement ?** Une plateforme qui donne à une petite entreprise un site web, un standard téléphonique IA + service client multicanal, et un audit de sécurité gratuit (trois audits par mois avec un compte, corrections au forfait, sans abonnement), sans embaucher ni coder.
 - **Combien coûte le service client IA ?** Cinq formules mensuelles : Starter 79€, Growth 99€, Pro 199€, Business 399€, Scale 999€, plus 100€ de mise en service unique. Le prix est le même pour les messages seuls, la voix seule ou les deux ; il suit le volume inclus (messages ou minutes de voix), pas le nombre de canaux.
 - **L'IA peut-elle vraiment prendre des réservations au téléphone ?** Oui — l'agent vocal comprend la demande, vérifie les disponibilités en temps réel et crée la réservation dans le calendrier du commerce.
 - **Et prendre une commande à emporter au téléphone ?** Oui, pour les restaurants : l'agent lit la carte renseignée, n'accepte que les plats qui y figurent, relit le récapitulatif au client avant de valider, enregistre la commande avec le numéro de l'appelant et peut lui envoyer un SMS de confirmation (numéros français). Il n'encaisse pas : le paiement se fait au retrait ou à la livraison.

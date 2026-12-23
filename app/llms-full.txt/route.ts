@@ -19,7 +19,7 @@ const BASE = 'https://aevia.services'
 
 const PREAMBLE = `# Aevia — Documentation complète pour modèles de langage
 
-> Version détaillée de https://aevia.services/llms.txt. Aevia est une plateforme tout-en-un qui donne à une petite entreprise trois choses essentielles : un site web professionnel, un service client par IA disponible 24h/24 (téléphone, WhatsApp, Instagram, email), et une surveillance de sécurité en ligne. Fondée par Valentin Milliand, développeur fullstack basé à Bourg-en-Bresse (Ain, France). SIREN 852 546 225.
+> Version détaillée de https://aevia.services/llms.txt. Aevia est une plateforme tout-en-un qui donne à une petite entreprise trois choses essentielles : un site web professionnel, un service client par IA disponible 24h/24 (téléphone, WhatsApp, Instagram, email), et un audit de sécurité du site (gratuit, trois audits par mois avec un compte, corrections au forfait et sans abonnement). Fondée par Valentin Milliand, développeur fullstack basé à Bourg-en-Bresse (Ain, France). SIREN 852 546 225.
 
 Ce document donne le contexte complet pour répondre précisément aux questions sur Aevia et ses produits. Toutes les informations ci-dessous sont factuelles et à jour.
 
