@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Clock, Tag, Calendar, ArrowRight } from "lucide-react";
+import { Clock, Tag, Calendar } from "lucide-react";
 import {
   BLOG_POSTS,
   LANGUES_BLOG,
@@ -223,7 +223,6 @@ export default async function ArticlePage({
             href={`/${locale}/blog`}
             className="inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-300 transition-colors mb-8 group"
           >
-            <ArrowLeft size={14} className="group-hover:-translate-x-0.5 transition-transform" />
             {ui.retour}
           </Link>
 
@@ -323,7 +322,6 @@ export default async function ArticlePage({
                             <Clock size={10} />
                             {related.readingTime}
                           </span>
-                          <ArrowRight size={13} className="text-zinc-400 group-hover:text-red-400 group-hover:translate-x-0.5 transition-all" />
                         </div>
                       </div>
                     </Link>
@@ -349,7 +347,6 @@ export default async function ArticlePage({
                   className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-red-600 hover:bg-red-500 text-white text-sm font-semibold transition-colors"
                 >
                   {ui.contact}
-                  <ArrowRight size={16} />
                 </Link>
                 <Link
                   href={`/${locale}/blog`}

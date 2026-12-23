@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import {
   LANGUES_OFFRE,
   TEXTES_OFFRE,
@@ -92,7 +92,6 @@ export default async function PageOffreFondateur({ params }: { params: Promise<{
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-inbox hover:bg-inbox-dark text-white text-sm font-semibold transition-colors"
             >
               {t.boutonContact}
-              <ArrowRight size={16} />
             </Link>
           </div>
         </div>
@@ -190,7 +189,6 @@ export default async function PageOffreFondateur({ params }: { params: Promise<{
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-inbox hover:bg-inbox-dark text-white text-sm font-semibold transition-colors"
           >
             {t.boutonContact}
-            <ArrowRight size={16} />
           </Link>
         </div>
       </section>

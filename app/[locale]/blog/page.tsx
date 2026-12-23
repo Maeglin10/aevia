@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Clock, Tag, BookOpen } from "lucide-react";
+import { Clock, Tag, BookOpen } from "lucide-react";
 import { BLOG_POSTS, formatDate, localizePost, localesForPost } from "@/lib/blog-posts";
 import { habillage, styleRubrique } from "@/lib/blog-habillage";
 import { liensProduitsIndexBlog } from "@/lib/besoins";
@@ -105,7 +105,6 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
                   </p>
                   <div className="inline-flex items-center gap-2 text-sm font-semibold text-red-400 group-hover:text-red-300 transition-colors">
                     {ui.lire}
-                    <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
               </article>
@@ -149,7 +148,6 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
                               {post.readingTime}
                             </span>
                           </div>
-                          <ArrowRight size={14} className="text-zinc-400 group-hover:text-red-400 group-hover:translate-x-0.5 transition-all" />
                         </div>
                       </div>
                     </article>
@@ -174,7 +172,6 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
                 className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-red-600 hover:bg-red-500 text-white text-sm font-semibold transition-colors"
               >
                 {ui.contact}
-                <ArrowRight size={16} />
               </Link>
             </div>
           </div>

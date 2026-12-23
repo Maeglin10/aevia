@@ -161,7 +161,7 @@ export default function DocsLaunchPage() {
           <li><a href="https://launch.aevia.services/themes/modeles" className="text-red-400 hover:text-red-300">Tous les modèles, classés par métier</a></li>
           <li><a href="https://launch.aevia.services/themes" className="text-red-400 hover:text-red-300">La galerie filtrable</a></li>
           <li><a href="https://launch.aevia.services/showcase" className="text-red-400 hover:text-red-300">Réalisations</a></li>
-          <li><a href="https://launch.aevia.services/pricing" className="text-zinc-400 hover:text-zinc-300">Tarifs →</a></li>
+          <li><a href="https://launch.aevia.services/pricing" className="text-zinc-400 hover:text-zinc-300">Tarifs</a></li>
         </ul>
       </section>
     </main>

@@ -143,7 +143,7 @@ export default function DocsSecurityPage() {
           <li><a href="https://security.aevia.services/guides/dkim" className="text-red-400 hover:text-red-300">DKIM — signer ses e-mails</a></li>
           <li><a href="https://security.aevia.services/guides/mta-sts" className="text-red-400 hover:text-red-300">MTA-STS — chiffrer le courrier entrant</a></li>
           <li><a href="https://security.aevia.services/guides/en-tetes-http" className="text-red-400 hover:text-red-300">En-têtes HTTP — six lignes qui ferment la plupart des portes</a></li>
-          <li><a href="https://security.aevia.services/guides" className="text-zinc-400 hover:text-zinc-300">Tous les guides →</a></li>
+          <li><a href="https://security.aevia.services/guides" className="text-zinc-400 hover:text-zinc-300">Tous les guides</a></li>
         </ul>
       </section>
     </main>

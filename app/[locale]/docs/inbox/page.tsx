@@ -188,7 +188,7 @@ export default function DocsInboxPage() {
           <li><a href="https://inbox.aevia.services/fr/solutions/whatsapp-business" className="text-red-400 hover:text-red-300">WhatsApp Business — répondre sans y passer la journée</a></li>
           <li><a href="https://inbox.aevia.services/fr/solutions/reservation-restaurant" className="text-red-400 hover:text-red-300">Réservations de restaurant, sans standardiste</a></li>
           <li><a href="https://inbox.aevia.services/fr/solutions/boite-mail-partagee" className="text-red-400 hover:text-red-300">Boîte mail partagée, sans doublon</a></li>
-          <li><a href="https://inbox.aevia.services/fr/solutions" className="text-zinc-400 hover:text-zinc-300">Tous les cas d&apos;usage →</a></li>
+          <li><a href="https://inbox.aevia.services/fr/solutions" className="text-zinc-400 hover:text-zinc-300">Tous les cas d&apos;usage</a></li>
         </ul>
       </section>
     </main>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MessageSquare, Sparkles, Shield, ArrowRight } from "lucide-react";
+import { MessageSquare, Sparkles, Shield } from "lucide-react";
 import { ogLocale } from "@/lib/og-locale";
 
 const BASE = "https://aevia.services";
@@ -123,7 +123,6 @@ export default async function DocsOverviewPage({
                 téléphone, avec agents spécialisés pour qualifier, vendre, informer et réserver.
               </p>
             </div>
-            <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-inbox-light group-hover:translate-x-0.5 transition-all shrink-0 mt-1" />
           </Link>
 
           <Link
@@ -141,7 +140,6 @@ export default async function DocsOverviewPage({
                 sous 48 heures.
               </p>
             </div>
-            <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-red-400 group-hover:translate-x-0.5 transition-all shrink-0 mt-1" />
           </Link>
 
           <Link
@@ -159,7 +157,6 @@ export default async function DocsOverviewPage({
                 Core Web Vitals, SEO, accessibilité) avec rapport généré par IA.
               </p>
             </div>
-            <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-emerald-400 group-hover:translate-x-0.5 transition-all shrink-0 mt-1" />
           </Link>
         </div>
       </section>
