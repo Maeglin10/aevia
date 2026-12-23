@@ -23,6 +23,8 @@
   - Unipile : le connecteur LinkedIn est retiré de l'interface depuis le
     2026-08-21 ;
   - HeyGen, Creatify, D-ID : aucune clé en production ;
+  - Upstash : retiré le 23/12/2026, aucune variable REDIS, UPSTASH ou KV en
+    prod (Railway et Vercel), DISABLE_QUEUE posée ;
   - Telnyx : aucune clé sur le dos ni sur le service voix ;
   - fal.ai : routes réservées au super-administrateur, aucune donnée client.
   Nommer un sous-traitant qui ne traite rien fausse la politique autant
@@ -34,7 +36,7 @@ import assert from "node:assert/strict";
 const { PRIVACY_CONTENT } = await import("../app/[locale]/legal/privacy/content.ts");
 
 const AJOUTES = ["Twilio", "Deepgram", "Cloudflare", "Sentry", "ElevenLabs", "Resend"];
-const ABSENTS = ["Unipile", "HeyGen", "Creatify", "D-ID", "Telnyx", "fal.ai"];
+const ABSENTS = ["Upstash", "Unipile", "HeyGen", "Creatify", "D-ID", "Telnyx", "fal.ai"];
 
 for (const [langue, c] of Object.entries(PRIVACY_CONTENT)) {
   test(`${langue} : les sous-traitants vérifiés sont listés, avec lien et transfert`, () => {
@@ -49,7 +51,7 @@ for (const [langue, c] of Object.entries(PRIVACY_CONTENT)) {
   });
 
   test(`${langue} : aucun sous-traitant qui ne traite rien`, () => {
-    const texte = JSON.stringify(c.s6);
+    const texte = JSON.stringify([c.s6, c.s7]);
     for (const n of ABSENTS) assert.ok(!texte.includes(n), `${n} ne doit pas être listé (${langue})`);
   });
 }
@@ -87,6 +89,7 @@ for (const [langue, c] of Object.entries(PRIVACY_CONTENT)) {
 
   test(`${langue} : Daily est listé avec la garantie qu'il déclare, pas avec des CCT`, () => {
     const d = trouver("Daily");
+    assert.equal(d?.name, "Daily.co, Inc.");
     assert.ok(d, `Daily absent (${langue})`);
     assert.match(d.href, /^https:\/\/www\.daily\.co\//);
     assert.match(d.transfer, /Data Privacy Framework/);
@@ -112,5 +115,13 @@ for (const [langue, c] of Object.entries(PRIVACY_CONTENT)) {
 
   test(`${langue} : Cloudflare annonce aussi le stockage R2 et Turnstile`, () => {
     assert.match(trouver("Cloudflare").desc, /R2[\s\S]*Turnstile/);
+  });
+}
+
+for (const [langue, c] of Object.entries(PRIVACY_CONTENT)) {
+  // voice-service/bot_cascade.py : ElevenLabs sur demande, jamais la voix par défaut.
+  test(`${langue} : ElevenLabs au téléphone est dit optionnel`, () => {
+    const e = c.s6.processors.find((p) => p.name.includes("ElevenLabs"));
+    assert.match(e.desc, /optionnelle|optional|opcional/);
   });
 }
