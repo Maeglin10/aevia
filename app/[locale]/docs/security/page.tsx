@@ -61,9 +61,9 @@ export default function DocsSecurityPage() {
         Aevia Security
       </h1>
       <p className="text-zinc-400 leading-relaxed mb-10">
-        Aevia Security audite un site web en quelques dizaines de secondes et restitue un score de
-        0 à 100 avec un rapport détaillé et des recommandations de correction générées par IA. Une
-        URL suffit pour lancer un audit.
+        Aevia Security audite un site web en quelques dizaines de secondes et restitue une note
+        sur 100 et les principaux problèmes trouvés, gratuitement et sans compte. Avec un compte
+        gratuit, le rapport complet ajoute des recommandations de correction rédigées par IA.
       </p>
 
       <section className="mb-10">
@@ -114,7 +114,7 @@ export default function DocsSecurityPage() {
           Rapport généré par IA
         </h2>
         <p className="text-sm leading-relaxed">
-          Une fois l&apos;audit terminé, un service IA dédié synthétise les résultats bruts en un
+          Avec un compte gratuit, une fois l&apos;audit terminé, un service IA dédié synthétise les résultats bruts en un
           rapport lisible : ce qui pose problème, pourquoi, et comment le corriger — sans jargon
           technique inutile. Le rapport est consultable via une URL partageable, et peut être
           exporté en PDF.

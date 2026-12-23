@@ -3037,7 +3037,7 @@ Les optimisations de base :
 - **Activez la mise en cache** au niveau du serveur et du navigateur
 - **Minimisez les scripts tiers** — chaque plugin, widget ou tracker ajoute du poids
 
-Pas sûr de la vitesse de votre site ? Des outils comme Aevia Security vous donnent en quelques secondes un score de performance ainsi que des recommandations concrètes pour y remédier.
+Pas sûr de la vitesse de votre site ? Des outils comme Aevia Security vous donnent en quelques secondes un score de performance et, avec un compte gratuit, des recommandations concrètes pour y remédier.
 
 ---
 
@@ -3134,7 +3134,7 @@ The basic optimizations:
 - **Enable caching** at the server and browser level
 - **Minimize third-party scripts** — every plugin, widget or tracker adds weight
 
-Not sure about your site's speed? Tools like Aevia Security give you a performance score in seconds, plus concrete recommendations to fix it.
+Not sure about your site's speed? Tools like Aevia Security give you a performance score in seconds and, with a free account, concrete recommendations to fix it.
 
 ---
 
@@ -3231,7 +3231,7 @@ Las optimizaciones básicas:
 - **Activa el cacheo** a nivel de servidor y de navegador
 - **Minimiza los scripts de terceros** — cada plugin, widget o tracker añade peso
 
-¿No estás seguro de la velocidad de tu web? Herramientas como Aevia Security te dan en segundos una puntuación de rendimiento, además de recomendaciones concretas para solucionarlo.
+¿No estás seguro de la velocidad de tu web? Herramientas como Aevia Security te dan en segundos una puntuación de rendimiento y, con una cuenta gratuita, recomendaciones concretas para solucionarlo.
 
 ---
 
@@ -3312,7 +3312,7 @@ Des outils comme **Aevia Security** permettent en moins de 60 secondes de scanne
 
 - Un score global de sécurité sur 100
 - Le détail des problèmes identifiés, par ordre de criticité
-- Des recommandations concrètes pour chaque faille
+- Avec un compte gratuit, des recommandations concrètes pour chaque faille
 
 C'est un bon point de départ pour savoir où vous en êtes avant d'aller plus loin.
 
@@ -3406,7 +3406,7 @@ Tools like **Aevia Security** can, in under 60 seconds, scan your domain and giv
 
 - An overall security score out of 100
 - The detail of identified issues, ranked by criticality
-- Concrete recommendations for each flaw
+- With a free account, concrete recommendations for each flaw
 
 It is a good starting point to know where you stand before going further.
 
@@ -3500,7 +3500,7 @@ Herramientas como **Aevia Security** permiten en menos de 60 segundos escanear t
 
 - Una puntuación global de seguridad sobre 100
 - El detalle de los problemas identificados, por orden de criticidad
-- Recomendaciones concretas para cada fallo
+- Con una cuenta gratuita, recomendaciones concretas para cada fallo
 
 Es un buen punto de partida para saber cómo estás antes de ir más lejos.
 

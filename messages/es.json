@@ -39,10 +39,10 @@
     "inbox_cta": "Descubrir la atención con IA",
     "security_name": "Auditoría de seguridad",
     "security_tagline": "¿No sabes si tu sitio está bien protegido?",
-    "security_desc": "Escribe la dirección de tu sitio: en 60 segundos recibes un informe claro con una nota sobre 100, las fallas encontradas y qué hacer para corregirlas. Sin instalar nada.",
+    "security_desc": "Escribe la dirección de tu sitio: en 60 segundos recibes gratis una nota sobre 100 y los principales problemas encontrados. Con una cuenta gratuita, el informe completo también te dice cómo corregirlos. Sin instalar nada.",
     "security_f1": "Una nota de seguridad sobre 100",
-    "security_f2": "Un informe PDF descargable",
-    "security_f3": "Las correcciones a hacer, por orden de importancia",
+    "security_f2": "Los principales problemas encontrados, por correo",
+    "security_f3": "Con una cuenta gratuita: el informe completo, en PDF",
     "security_f4": "También revisa velocidad y posicionamiento",
     "security_cta": "Probar mi sitio"
   },
@@ -157,7 +157,7 @@
       },
       {
         "q": "¿La auditoría de seguridad es realmente gratuita?",
-        "a": "Sí. Introduces la dirección de tu web y tu email, sin crear cuenta ni instalar nada: en un minuto aproximadamente recibes una nota sobre 100 y la lista de correcciones, por orden de importancia. Si quieres que las hagamos por ti, cada corrección tiene un precio fijo, desde 99 € (activación de HSTS) hasta 1.490–2.490 € (paquete de refuerzo completo), sin suscripción."
+        "a": "Sí. Introduces la dirección de tu web y tu email, sin crear cuenta ni instalar nada: en un minuto aproximadamente recibes una nota sobre 100 y los principales problemas encontrados. El informe completo, con qué hacer en cada punto, se obtiene con una cuenta gratuita. Si quieres que las hagamos por ti, cada corrección tiene un precio fijo, desde 99 € (activación de HSTS) hasta 1.490–2.490 € (paquete de refuerzo completo), sin suscripción."
       },
       {
         "q": "¿Tengo que contratar los tres servicios?",

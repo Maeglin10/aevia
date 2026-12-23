@@ -175,7 +175,7 @@ Die grundlegenden Optimierungen:
 - **Aktivieren Sie das Caching** auf Server- und Browserebene
 - **Reduzieren Sie Skripte von Drittanbietern** — jedes Plugin, jedes Widget, jeder Tracker bringt zusätzliches Gewicht
 
-Sie sind sich nicht sicher, wie schnell Ihre Website ist? Tools wie Aevia Security liefern Ihnen in wenigen Sekunden einen Performance-Wert sowie konkrete Empfehlungen zur Verbesserung.
+Sie sind sich nicht sicher, wie schnell Ihre Website ist? Tools wie Aevia Security liefern Ihnen in wenigen Sekunden einen Performance-Wert und, mit einem kostenlosen Konto, konkrete Empfehlungen zur Verbesserung.
 
 ---
 
@@ -250,7 +250,7 @@ Tools wie **Aevia Security** scannen Ihre Domain in weniger als 60 Sekunden und 
 
 - Einen Gesamt-Sicherheitswert von maximal 100 Punkten
 - Die Details der gefundenen Probleme, nach Kritikalität sortiert
-- Konkrete Empfehlungen für jede einzelne Lücke
+- Mit einem kostenlosen Konto konkrete Empfehlungen für jede einzelne Lücke
 
 Das ist ein guter Ausgangspunkt, um zu wissen, wo Sie stehen, bevor Sie weitergehen.
 

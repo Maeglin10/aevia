@@ -39,10 +39,10 @@
     "inbox_cta": "Discover the AI customer desk",
     "security_name": "Security check",
     "security_tagline": "Not sure your website is properly protected?",
-    "security_desc": "Enter your website address: in 60 seconds you get a clear report with a score out of 100, the weaknesses found and what to do about them. Nothing to install.",
+    "security_desc": "Enter your website address: in 60 seconds you get a free score out of 100 and the main issues found. With a free account, the full report also tells you how to fix them. Nothing to install.",
     "security_f1": "A security score out of 100",
-    "security_f2": "A downloadable PDF report",
-    "security_f3": "The fixes to make, most important first",
+    "security_f2": "The main issues found, by email",
+    "security_f3": "With a free account: the full report, as a PDF",
     "security_f4": "Speed and SEO checked too",
     "security_cta": "Test my website"
   },
@@ -157,7 +157,7 @@
       },
       {
         "q": "Is the security audit really free?",
-        "a": "Yes. You enter your website address and your email, with no account to create and nothing to install: in about a minute you get a score out of 100 and the list of fixes, in order of importance. If you want us to apply them, each fix has a fixed price, from €99 (enabling HSTS) to €1,490–2,490 (full hardening pack), with no subscription."
+        "a": "Yes. You enter your website address and your email, with no account to create and nothing to install: in about a minute you get a score out of 100 and the main issues found. The full report, with what to do for each point, comes with a free account. If you want us to apply them, each fix has a fixed price, from €99 (enabling HSTS) to €1,490–2,490 (full hardening pack), with no subscription."
       },
       {
         "q": "Do I need all three services?",
