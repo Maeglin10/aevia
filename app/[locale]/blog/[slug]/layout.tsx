@@ -1,3 +1,4 @@
+import { serialiserJsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import { getBlogPost, localizePost, localesForPost } from "@/lib/blog-posts";
 import { etiquetteLangue, habillage } from "@/lib/blog-habillage";
@@ -137,7 +138,7 @@ export default async function ArticleLayout({
       {jsonLd && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serialiserJsonLd(jsonLd) }}
         />
       )}
       {children}

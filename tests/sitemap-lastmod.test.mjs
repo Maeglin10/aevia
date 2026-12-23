@@ -51,7 +51,8 @@ test("aucune date de famille n'est plus ancienne que le dernier commit de ses fi
     // ne change pas le contenu lu par le robot.
     // Le bloc des mentions, pas tout le fichier : corriger une carte de
     // l'accueil dans messages/*.json ne change pas les mentions légales.
-    mentions: ['-L/"legal_mentions"/,/^  }/:messages/fr.json'],
+    // Les cinq langues : une mention corrigée en anglais seulement compte aussi.
+    mentions: ["fr", "en", "es", "de", "pt"].map((l) => `-L/"legal_mentions"/,/^  }/:messages/${l}.json`),
     cgv: ["app/[locale]/legal/terms/content.ts"],
     cookies: ["app/[locale]/legal/cookies/content.ts"],
     contact: ["lib/contact-textes.ts"],

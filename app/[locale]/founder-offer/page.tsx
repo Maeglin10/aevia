@@ -1,3 +1,4 @@
+import { serialiserJsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -70,7 +71,7 @@ export default async function PageOffreFondateur({ params }: { params: Promise<{
     <div className="min-h-screen" data-page={CHEMIN_OFFRE}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdOffre(locale)) }}
+        dangerouslySetInnerHTML={{ __html: serialiserJsonLd(jsonLdOffre(locale)) }}
       />
 
       <section className="relative pt-32 pb-12 px-6 overflow-hidden">

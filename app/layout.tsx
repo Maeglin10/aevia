@@ -1,3 +1,4 @@
+import { serialiserJsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import { getLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
@@ -250,11 +251,11 @@ export default async function RootLayout({
         <link rel="alternate" type="application/rss+xml" title="Blog Aevia" href={`https://aevia.services/${lang}/rss.xml`} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema(lang)) }}
+          dangerouslySetInnerHTML={{ __html: serialiserJsonLd(organizationSchema(lang)) }}
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(zoneDesservieSchema(lang)) }}
+          dangerouslySetInnerHTML={{ __html: serialiserJsonLd(zoneDesservieSchema(lang)) }}
         />
       </head>
       <body className="min-h-full flex flex-col bg-[#09090b] text-white">

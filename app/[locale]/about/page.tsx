@@ -1,3 +1,4 @@
+import { serialiserJsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -69,7 +70,7 @@ export default async function PageAPropos({ params }: { params: Promise<{ locale
     <div className="min-h-screen" data-page="about">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdAPropos(locale)) }}
+        dangerouslySetInnerHTML={{ __html: serialiserJsonLd(jsonLdAPropos(locale)) }}
       />
       <article className="mx-auto max-w-3xl px-6 pt-32 pb-24">
         <nav aria-label="Breadcrumb" className="mb-6 text-xs text-zinc-400">

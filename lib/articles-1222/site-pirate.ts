@@ -177,7 +177,7 @@ Aevia ne nettoie pas les sites piratés : ce n'est pas dans sa grille. Pour le n
 
 Les forfaits valent pour un accès standard (nom de domaine, hébergement ou administration du site) ; sinon, c'est sur devis. Le détail est sur [la page Tarifs d'Aevia Security](https://security.aevia.services/pricing). Pour un site créé avec Aevia Launch, l'hébergement et la maintenance à 20 € par mois incluent les mises à jour de sécurité, le certificat HTTPS et les corrections, sans engagement ([tarifs d'Aevia Launch](https://launch.aevia.services/pricing)).
 
-**Votre site est propre ? Vérifiez-le : lancez l'[audit gratuit d'Aevia Security](https://security.aevia.services/), sans inscription, et voyez en une minute ce qu'un attaquant verrait de l'extérieur.**`,
+**Votre site est propre ? Vérifiez-le : lancez l'[audit gratuit d'Aevia Security](https://security.aevia.services/), sans compte (seul un e-mail est demandé), et voyez en une minute ce qu'un attaquant verrait de l'extérieur.**`,
   faq: [
     {
       q: "Faut-il supprimer tout de suite un site piraté ?",
@@ -315,7 +315,7 @@ Aevia does not clean hacked websites: it is not on its price list. For the clean
 
 The fixed prices apply to standard access (domain name, hosting or site admin); otherwise, it is quoted. Details are on [the Aevia Security pricing page](https://security.aevia.services/pricing). For a site built with Aevia Launch, hosting and maintenance at €20 per month include security updates, the HTTPS certificate and fixes, with no commitment ([Aevia Launch pricing](https://launch.aevia.services/pricing)).
 
-**Is your site clean? Check it: run the [free Aevia Security audit](https://security.aevia.services/), no sign-up, and see in one minute what an attacker would see from the outside.**`,
+**Is your site clean? Check it: run the [free Aevia Security audit](https://security.aevia.services/), no account needed (only an email is required), and see in one minute what an attacker would see from the outside.**`,
       faq: [
         {
           q: "Should I delete a hacked website right away?",
@@ -453,7 +453,7 @@ Aevia no limpia sitios hackeados: no está en su lista de precios. Para la limpi
 
 Los precios fijos valen para un acceso estándar (dominio, hosting o administración del sitio); si no, se hace un presupuesto. El detalle está en [la página de precios de Aevia Security](https://security.aevia.services/pricing). Para un sitio creado con Aevia Launch, el hosting y el mantenimiento a 20 € al mes incluyen las actualizaciones de seguridad, el certificado HTTPS y las correcciones, sin permanencia ([precios de Aevia Launch](https://launch.aevia.services/pricing)).
 
-**¿Tu sitio está limpio? Compruébalo: lanza la [auditoría gratuita de Aevia Security](https://security.aevia.services/), sin registro, y ve en un minuto lo que un atacante vería desde fuera.**`,
+**¿Tu sitio está limpio? Compruébalo: lanza la [auditoría gratuita de Aevia Security](https://security.aevia.services/), sin cuenta (solo se pide un correo), y ve en un minuto lo que un atacante vería desde fuera.**`,
       faq: [
         {
           q: "¿Hay que borrar de inmediato una web hackeada?",
@@ -591,7 +591,7 @@ Aevia bereinigt keine gehackten Websites: Das steht nicht in seiner Preisliste. 
 
 Die Festpreise gelten für einen Standardzugang (Domain, Hosting oder Website-Verwaltung); andernfalls gibt es ein Angebot. Die Details stehen auf [der Preisseite von Aevia Security](https://security.aevia.services/pricing). Für eine mit Aevia Launch erstellte Website umfassen Hosting und Wartung für 20 € pro Monat die Sicherheitsupdates, das HTTPS-Zertifikat und Korrekturen, ohne Mindestlaufzeit ([Preise von Aevia Launch](https://launch.aevia.services/pricing)).
 
-**Ist Ihre Website sauber? Prüfen Sie es: Starten Sie das [kostenlose Audit von Aevia Security](https://security.aevia.services/), ohne Anmeldung, und sehen Sie in einer Minute, was ein Angreifer von außen sehen würde.**`,
+**Ist Ihre Website sauber? Prüfen Sie es: Starten Sie das [kostenlose Audit von Aevia Security](https://security.aevia.services/), ohne Konto (nur eine E-Mail-Adresse wird verlangt), und sehen Sie in einer Minute, was ein Angreifer von außen sehen würde.**`,
       faq: [
         {
           q: "Sollte ich eine gehackte Website sofort löschen?",
@@ -729,7 +729,7 @@ A Aevia não limpa sites hackeados: isso não está na sua tabela de preços. Pa
 
 Os preços fixos valem para um acesso padrão (domínio, hospedagem ou painel do site); caso contrário, é sob orçamento. Os detalhes estão na [página de preços do Aevia Security](https://security.aevia.services/pricing). Para um site criado com o Aevia Launch, a hospedagem e a manutenção por 20 € por mês incluem as atualizações de segurança, o certificado HTTPS e as correções, sem fidelidade ([preços do Aevia Launch](https://launch.aevia.services/pricing)).
 
-**Seu site está limpo? Confira: rode a [auditoria gratuita do Aevia Security](https://security.aevia.services/), sem cadastro, e veja em um minuto o que um atacante veria de fora.**`,
+**Seu site está limpo? Confira: rode a [auditoria gratuita do Aevia Security](https://security.aevia.services/), sem conta (só é pedido um e-mail), e veja em um minuto o que um atacante veria de fora.**`,
       faq: [
         {
           q: "É preciso apagar na hora um site hackeado?",

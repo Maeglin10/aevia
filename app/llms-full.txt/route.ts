@@ -92,7 +92,7 @@ URL : https://security.aevia.services
 Audit de sécurité web instantané (environ 60 secondes) qui analyse un site sur quatre dimensions : sécurité (SSL/TLS, DNS, headers HTTP, HSTS, CSP), performances (Core Web Vitals LCP/CLS/INP/TTFB via Google PageSpeed Insights), SEO (balises meta, structure, Open Graph, sitemap) et empreinte carbone. Sans compte, le résultat est une note sur 100 et les principaux problèmes trouvés. Avec un compte gratuit : le rapport complet, rédigé par IA en langage clair et exportable en PDF.
 
 Tarifs — l'audit est gratuit ; les corrections sont vendues à prix fixe, sans abonnement (security.aevia.services/pricing) :
-- **Audit** : gratuit, sans inscription.
+- **Audit** : gratuit, sans compte : seul un e-mail est demandé.
 - **Activation HSTS** : 99 €.
 - **Correction SSL / TLS** : 149 €.
 - **Durcissement des en-têtes HTTP** : 199 €.

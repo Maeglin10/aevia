@@ -1,3 +1,4 @@
+import { serialiserJsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import { canoniqueVs, getVsEntry, languesIndexablesVs, VS_LIBELLES, type Locale } from "@/lib/vs-content";
 import { ogLocale } from "@/lib/og-locale";
@@ -90,7 +91,7 @@ export default async function VsLayout({
       {jsonLd && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serialiserJsonLd(jsonLd) }}
         />
       )}
       {children}

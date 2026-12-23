@@ -137,7 +137,7 @@ Un certificat est émis pour des noms précis. S'il couvre \`mon-restaurant.fr\`
 4. **Passez votre domaine dans [SSL Labs](https://www.ssllabs.com/ssltest/)**, l'outil gratuit de Qualys : il affiche le certificat, les noms couverts, la date d'expiration et la chaîne de confiance.
 5. **Ouvrez la console du navigateur** (touche F12 dans Chrome sous Windows, onglet Console) sur la page qui pose problème : chaque élément chargé en HTTP y est signalé comme contenu mixte.
 
-L'audit gratuit d'Aevia Security fait ces vérifications en une seule passe, sans inscription. Pour comparer les outils gratuits entre eux, voyez [notre guide pour tester la sécurité d'un site gratuitement](/fr/blog/tester-securite-site-web-gratuit).
+L'audit gratuit d'Aevia Security fait ces vérifications en une seule passe, sans compte : seul un e-mail est demandé. Pour comparer les outils gratuits entre eux, voyez [notre guide pour tester la sécurité d'un site gratuitement](/fr/blog/tester-securite-site-web-gratuit).
 
 ## La correction, cause par cause
 
@@ -301,7 +301,7 @@ A certificate is issued for specific names. If it covers \`my-restaurant.com\` b
 4. **Run your domain through [SSL Labs](https://www.ssllabs.com/ssltest/)**, Qualys's free tool: it shows the certificate, the names covered, the expiry date and the chain of trust.
 5. **Open the browser console** (F12 in Chrome on Windows, Console tab) on the problem page: every item loaded over HTTP is reported there as mixed content.
 
-The free Aevia Security audit runs these checks in a single pass, with no sign-up. To compare free tools with each other, see [our guide to testing a website's security for free](/en/blog/tester-securite-site-web-gratuit).
+The free Aevia Security audit runs these checks in a single pass, with no account: only an email is required. To compare free tools with each other, see [our guide to testing a website's security for free](/en/blog/tester-securite-site-web-gratuit).
 
 ## The fix, cause by cause
 
@@ -465,7 +465,7 @@ Un certificado se emite para nombres concretos. Si cubre \`mi-restaurante.com\` 
 4. **Analiza tu dominio en [SSL Labs](https://www.ssllabs.com/ssltest/)**, la herramienta gratuita de Qualys: muestra el certificado, los nombres cubiertos, la fecha de vencimiento y la cadena de confianza.
 5. **Abre la consola del navegador** (tecla F12 en Chrome en Windows, pestaña Console) en la página con problemas: cada elemento cargado por HTTP aparece ahí como contenido mixto.
 
-La auditoría gratuita de Aevia Security hace estas comprobaciones de una sola vez, sin registro. Para comparar las herramientas gratuitas entre sí, consulta [nuestra guía para probar gratis la seguridad de una web](/es/blog/tester-securite-site-web-gratuit).
+La auditoría gratuita de Aevia Security hace estas comprobaciones de una sola vez, sin cuenta: solo se pide un correo. Para comparar las herramientas gratuitas entre sí, consulta [nuestra guía para probar gratis la seguridad de una web](/es/blog/tester-securite-site-web-gratuit).
 
 ## La solución, causa por causa
 
@@ -629,7 +629,7 @@ Ein Zertifikat wird für bestimmte Namen ausgestellt. Deckt es \`mein-restaurant
 4. **Prüfen Sie Ihre Domain mit [SSL Labs](https://www.ssllabs.com/ssltest/)**, dem kostenlosen Werkzeug von Qualys: Es zeigt das Zertifikat, die abgedeckten Namen, das Ablaufdatum und die Vertrauenskette.
 5. **Öffnen Sie die Browserkonsole** (Taste F12 in Chrome unter Windows, Reiter Console) auf der betroffenen Seite: Jedes über HTTP geladene Element wird dort als Mixed Content gemeldet.
 
-Das kostenlose Audit von Aevia Security erledigt diese Prüfungen in einem Durchgang, ohne Anmeldung. Einen Vergleich kostenloser Werkzeuge finden Sie in [unserem Leitfaden zum kostenlosen Testen der Website-Sicherheit](/de/blog/tester-securite-site-web-gratuit).
+Das kostenlose Audit von Aevia Security erledigt diese Prüfungen in einem Durchgang, ohne Konto: Nur eine E-Mail-Adresse wird verlangt. Einen Vergleich kostenloser Werkzeuge finden Sie in [unserem Leitfaden zum kostenlosen Testen der Website-Sicherheit](/de/blog/tester-securite-site-web-gratuit).
 
 ## Die Lösung, Ursache für Ursache
 
@@ -793,7 +793,7 @@ Um certificado é emitido para nomes específicos. Se ele cobre \`meu-restaurant
 4. **Passe o seu domínio no [SSL Labs](https://www.ssllabs.com/ssltest/)**, a ferramenta gratuita da Qualys: ela mostra o certificado, os nomes cobertos, a data de validade e a cadeia de confiança.
 5. **Abra o console do navegador** (tecla F12 no Chrome no Windows, aba Console) na página com problema: cada elemento carregado por HTTP aparece ali como conteúdo misto.
 
-A auditoria gratuita da Aevia Security faz essas verificações de uma vez só, sem cadastro. Para comparar as ferramentas gratuitas entre si, veja [nosso guia para testar a segurança de um site de graça](/pt/blog/tester-securite-site-web-gratuit).
+A auditoria gratuita da Aevia Security faz essas verificações de uma vez só, sem conta: só é pedido um e-mail. Para comparar as ferramentas gratuitas entre si, veja [nosso guia para testar a segurança de um site de graça](/pt/blog/tester-securite-site-web-gratuit).
 
 ## A solução, causa por causa
 

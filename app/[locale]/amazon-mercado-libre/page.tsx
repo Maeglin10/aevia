@@ -1,3 +1,4 @@
+import { serialiserJsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -79,7 +80,7 @@ export default async function PageMarketplaces({ params }: { params: Promise<{ l
     <div className="min-h-screen" data-page={CHEMIN_MARKETPLACES}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdMarketplaces(locale)) }}
+        dangerouslySetInnerHTML={{ __html: serialiserJsonLd(jsonLdMarketplaces(locale)) }}
       />
 
       <section className="relative pt-32 pb-10 px-6 overflow-hidden">
