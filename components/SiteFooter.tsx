@@ -2,6 +2,8 @@
 
 import { liensProduitsPied } from "@/lib/besoins";
 import { LIEN_PIED_OFFRE } from "@/lib/offre-fondateur-lien";
+import { LIEN_TRUSTPILOT, TRUSTPILOT } from "@/lib/avis-trustpilot";
+import { LIBELLE_COMPARATIFS, LIEN_MARKETPLACES, liensComparatifs } from "@/lib/comparatifs-court";
 import { LIEN_PIED_A_PROPOS } from "@/lib/a-propos-court";
 import { Fragment } from "react";
 import Link from "next/link";
@@ -82,6 +84,8 @@ export function SiteFooter() {
     { href: `/${langue}/legal/mentions`, texte: f("mentions") },
   ];
 
+  const comparatifs = liensComparatifs(langue);
+
   return (
     <footer className="border-t border-zinc-800 px-5 py-8 sm:px-6 sm:py-10">
       <div className="mx-auto flex max-w-5xl flex-col items-center gap-5 sm:gap-6">
@@ -153,6 +157,10 @@ export function SiteFooter() {
             </a>
           ))}
 
+          <Link href={`/${langue}/${LIEN_MARKETPLACES.chemin}`} className="transition-colors hover:text-white">
+            {LIEN_MARKETPLACES.texte}
+          </Link>
+
           <span aria-hidden className="hidden text-zinc-700 sm:inline">
             ·
           </span>
@@ -172,11 +180,30 @@ export function SiteFooter() {
           </button>
         </div>
 
+        {/* Comparatifs : en français et en anglais, les deux langues où ils existent. */}
+        {comparatifs.length > 0 && (
+          <nav
+            aria-label={LIBELLE_COMPARATIFS[langue]}
+            className="flex w-full flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-zinc-400"
+          >
+            <span>{LIBELLE_COMPARATIFS[langue]}</span>
+            {comparatifs.map((l) => (
+              <Link key={l.href} href={l.href} className="transition-colors hover:text-white">
+                {l.texte}
+              </Link>
+            ))}
+          </nav>
+        )}
+
         <p className="text-center text-xs text-zinc-400">
           {f("copyright")} ·{" "}
           <Link href={`/${langue}/about`} className="transition-colors hover:text-white">
             Valentin Milliand
           </Link>
+          {" · "}
+          <a href={TRUSTPILOT} target="_blank" rel="noopener" className="transition-colors hover:text-white">
+            {LIEN_TRUSTPILOT[langue] ?? LIEN_TRUSTPILOT.fr}
+          </a>
         </p>
 
         {/*

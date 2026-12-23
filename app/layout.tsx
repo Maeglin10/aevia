@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { imageOg } from "@/lib/og-image";
+import { TRUSTPILOT } from "@/lib/avis-trustpilot";
 import { personneFondateur } from "@/lib/fondateur";
 import { textesOrganisation } from "@/lib/organisation-textes";
 import { Geist_Mono, Hanken_Grotesk, Space_Grotesk } from "next/font/google";
@@ -159,6 +160,7 @@ const organizationSchema = (langue: string) => ({
     'https://annuaire-entreprises.data.gouv.fr/entreprise/852546225',
     'https://www.pappers.fr/entreprise/852546225',
     'https://www.societe.com/societe/-852546225.html',
+    TRUSTPILOT,
     'https://github.com/Maeglin10',
     'https://launch.aevia.services',
     'https://inbox.aevia.services',
