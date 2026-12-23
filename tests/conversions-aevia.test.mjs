@@ -27,7 +27,7 @@ const INBOX = { fr: "fr", en: "en", es: "es", de: "en", pt: "pt" };
 test("confidentialité : base légale, destinataires et transfert de la mesure publicitaire, 5 langues", () => {
   for (const l of LANGUES) {
     const c = PRIVACY_CONTENT[l];
-    assert.match(c.lastUpdated, /22.*2026/, l);
+    assert.match(c.lastUpdated, /2[23].*2026/, l);
     const base = c.s4.bases.at(-1);
     assert.match(base.title, /6\.1\.a.*6\.1\.f/, l);
     for (const regie of ["Meta", "OpenAI", "Google"]) assert.ok(base.desc.includes(regie), `${l} base : ${regie}`);
@@ -42,7 +42,7 @@ test("confidentialité : base légale, destinataires et transfert de la mesure p
 test("cookies : plus de « aucun cookie publicitaire » pour tout Aevia, renvoi vers l'ancre d'Inbox", () => {
   for (const l of LANGUES) {
     const c = COOKIES_CONTENT[l];
-    assert.match(c.lastUpdated, /22.*2026/, l);
+    assert.match(c.lastUpdated, /2[23].*2026/, l);
     assert.match(c.s6.p63, /aevia\.services/, `${l} : la phrase vise le site, pas tout Aevia`);
     assert.doesNotMatch(c.s6.p63, /à ce jour|currently|actualmente|derzeit|atualmente/, l);
     assert.match(c.s6.p63pub, /Meta.*OpenAI.*Google/, l);

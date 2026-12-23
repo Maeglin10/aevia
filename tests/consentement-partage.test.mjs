@@ -165,3 +165,23 @@ test('le bandeau et la mesure passent par le choix partagé', () => {
   assert.doesNotMatch(b, /localStorage\.setItem/);
   assert.match(lire('components/ConsentAwareAnalytics.tsx'), /synchroniserChoix\(CONSENT_KEY\)/);
 });
+
+test('le bandeau dit ce que « Tout accepter » autorise, et où, dans les cinq langues', () => {
+  const textes = [...lire('components/CookieBanner.tsx').matchAll(/\n    text: "(.*)",\n/g)].map((m) => m[1]);
+  assert.equal(textes.length, 5);
+  for (const t of textes) {
+    for (const mot of ['Google Analytics', 'Google Ads', 'Meta', 'OpenAI', '*.aevia.services']) {
+      assert.ok(t.includes(mot), `${mot} absent : ${t}`);
+    }
+  }
+});
+
+test('politique cookies : aevia_consentement nommé (domaine, durée) dans les cinq langues', async () => {
+  const { COOKIES_CONTENT } = await import('../app/[locale]/legal/cookies/content.ts');
+  for (const l of ['fr', 'en', 'es', 'de', 'pt']) {
+    const ligne = COOKIES_CONTENT[l].s3.rows31.find((r) => r.name === 'aevia_consentement');
+    assert.ok(ligne, l);
+    assert.match(ligne.purpose, /\.aevia\.services/, l);
+    assert.match(ligne.duration, /^6 /, l);
+  }
+});
