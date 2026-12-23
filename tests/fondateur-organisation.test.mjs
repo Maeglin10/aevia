@@ -35,7 +35,7 @@ test("fondateur : @id stable, page À propos dans la langue, rendu par le layout
     assert.equal(p.name, "Valentin Milliand");
   }
   assert.match(layout, /founder: personneFondateur\(langue\)/);
-  assert.match(layout, /JSON\.stringify\(organizationSchema\(lang\)\)/);
+  assert.match(layout, /serialiserJsonLd\(organizationSchema\(lang\)\)/);
 });
 
 test("aucun hôte *.vercel.app dans les pages, les composants, les textes", () => {
