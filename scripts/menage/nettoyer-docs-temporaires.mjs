@@ -9,8 +9,9 @@
     node scripts/menage/nettoyer-docs-temporaires.mjs              à blanc
     node scripts/menage/nettoyer-docs-temporaires.mjs --appliquer  `git rm`
 
-  Avant --appliquer : verser ce qui doit survivre dans la doc durable. Le
-  script dit quels fichiers citent encore un document à retirer.
+  Avant --appliquer : verser ce qui doit survivre dans la doc durable. Un
+  document encore cité hors de docs/temporaire/ est GARDÉ et signalé, jamais
+  retiré : corriger la citation (le SHA de fusion, le fait lui-même), relancer.
   Copie identique dans aevia-inbox, aevia, aevia-launch et aevia-security.
 */
 import { execFileSync } from 'node:child_process';
@@ -61,27 +62,40 @@ function principal(args) {
   const { aRetirer, gardes, sansDate } = trier(liste(), maintenant);
   const nonSuivis = liste('--others', '--exclude-standard');
 
-  for (const f of aRetirer) {
-    console.log(`À RETIRER  ${f} (${ageEnJours(dateDuNom(f), maintenant)} jours)`);
-    let cite = '';
+  // Par nom de fichier : attrape aussi les liens relatifs et un ancien chemin.
+  const citePar = (f) => {
     try {
-      // Sans « docs/ » : attrape aussi les liens relatifs.
-      cite = git('grep', '-lF', '-e', f.slice('docs/'.length), '--', '.', `:!${DOSSIER}`).trim();
+      return git('grep', '-lF', '-e', basename(f), '--', '.', `:!${DOSSIER}`).trim().split('\n');
     } catch (e) {
-      if (e.status !== 1) throw e; // 1 = aucune citation
+      if (e.status === 1) return []; // 1 = aucune citation
+      throw e;
     }
-    if (cite) console.log(`           encore cité par : ${cite.split('\n').join(', ')}`);
+  };
+
+  const retirables = [];
+  for (const f of aRetirer) {
+    const age = `${ageEnJours(dateDuNom(f), maintenant)} jours`;
+    const citations = citePar(f);
+    if (citations.length) {
+      console.log(`GARDÉ      ${f} (${age}), encore cité par : ${citations.join(', ')}`);
+    } else {
+      retirables.push(f);
+      console.log(`À RETIRER  ${f} (${age})`);
+    }
   }
   for (const f of sansDate) console.log(`SANS DATE  ${f} (jamais supprimé : le renommer AAAA-MM-JJ-<sujet>)`);
   for (const f of nonSuivis) console.log(`NON SUIVI  ${f} (ignoré : pas dans git)`);
-  console.log(`${aRetirer.length} à retirer, ${gardes.length} gardés, ${sansDate.length} sans date.`);
+  const cites = aRetirer.length - retirables.length;
+  console.log(
+    `${retirables.length} à retirer, ${cites} trop vieux mais encore cités, ${gardes.length} récents, ${sansDate.length} sans date.`,
+  );
 
-  if (!aRetirer.length) return 0;
+  if (!retirables.length) return 0;
   if (!args.includes('--appliquer')) {
     console.log('À blanc : rien supprimé. Relancer avec --appliquer.');
     return 0;
   }
-  git('rm', '-q', '--', ...aRetirer);
+  git('rm', '-q', '--', ...retirables);
   console.log('Retirés par `git rm` : relire `git status`, puis committer.');
   return 0;
 }
