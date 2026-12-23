@@ -6,7 +6,7 @@
   décrit le module tel qu'il est codé, rien de plus.
 
   D'OÙ VIENT CHAQUE FAIT : skybot-inbox, branche `marketplace/2026-12-13`
-  (docs/chantiers/marketplace/etat-2026-12-13.md et le code de
+  (docs/chantiers/marketplace-ecommerce/etat.md et le code de
   src/marketplace/) :
   - Mercado Libre : 9 pays (src/marketplace/regions/sites-mercadolibre.ts) ;
     questions avant achat et messages après-vente dans Inbox ; réponse de
