@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getBlogPost, localizePost, localesForPost } from "@/lib/blog-posts";
 import { etiquetteLangue, habillage } from "@/lib/blog-habillage";
 import { questionsFaqVisibles } from "@/lib/blog-faq-visible";
+import { carteTwitter, imageOg } from "@/lib/og-image";
 
 const OG_LOCALE: Record<string, string> = { fr: "fr_FR", en: "en_US", es: "es_ES", de: "de_DE", pt: "pt_BR" };
 
@@ -37,6 +38,8 @@ export async function generateMetadata({
   // en fournit (metaTitle / metaDescription), sinon le titre et l'extrait.
   const titreMeta = post.metaTitle ?? post.title;
   const descriptionMeta = post.metaDescription ?? post.excerpt;
+  // Un article sans traduction s'affiche en français : son image aussi.
+  const image = imageOg(hasOwnTranslation ? locale : "fr", { slug, titre: post.title });
   return {
     title: titreMeta,
     description: descriptionMeta,
@@ -54,12 +57,9 @@ export async function generateMetadata({
       publishedTime: post.date,
       authors: ["Valentin Milliand"],
       section: post.category,
+      images: [image],
     },
-    twitter: {
-      card: "summary_large_image",
-      title: titreMeta,
-      description: descriptionMeta,
-    },
+    twitter: carteTwitter(titreMeta, descriptionMeta, image),
   };
 }
 
@@ -106,7 +106,7 @@ export default async function ArticleLayout({
         url: BASE,
         logo: { "@type": "ImageObject", url: `${BASE}/brand/aevia-logo.png` },
       },
-      image: `${BASE}/og.png`,
+      image: imageOg(localesForPost(rawPost!).includes(locale) ? locale : "fr", { slug, titre: post.title }).url,
     });
 
     graph.push({

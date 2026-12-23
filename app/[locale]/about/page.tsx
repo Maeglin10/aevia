@@ -11,6 +11,7 @@ import {
 } from "@/lib/a-propos";
 import { formatDate } from "@/lib/blog-posts";
 import { ogLocale } from "@/lib/og-locale";
+import { carteTwitter, imageOg } from "@/lib/og-image";
 
 /*
   Page « À propos » (22/12/2026), cinq langues. Composant SERVEUR : tout le
@@ -48,8 +49,9 @@ export async function generateMetadata({
       url: urlAPropos(locale),
       siteName: "Aevia",
       locale: ogLocale(locale),
-      images: [{ url: "/og.png", width: 1200, height: 630 }],
+      images: [imageOg(locale)],
     },
+    twitter: carteTwitter(t.titreMeta, t.descriptionMeta, imageOg(locale)),
     robots: { index: true, follow: true },
   };
 }

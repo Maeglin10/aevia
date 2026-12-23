@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
+import { imageOg } from "@/lib/og-image";
 import { Geist_Mono, Hanken_Grotesk, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
@@ -68,21 +69,14 @@ export const metadata: Metadata = {
     title: "Aevia — Suite digitale pour entreprises ambitieuses",
     description:
       "Landing pages premium, sécurité web automatisée, et messagerie omnicanale. La suite complète pour développer votre business en ligne.",
-    images: [
-      {
-        url: "/og.png",
-        width: 1200,
-        height: 630,
-        alt: "Aevia — Suite digitale",
-      },
-    ],
+    images: [imageOg("fr")],
   },
   twitter: {
     card: "summary_large_image",
     title: "Aevia — Suite digitale pour entreprises ambitieuses",
     description:
       "Landing pages premium, sécurité web automatisée, et messagerie omnicanale. La suite complète pour développer votre business en ligne.",
-    images: ["/og.png"],
+    images: [imageOg("fr").url],
   },
   robots: {
     index: true,

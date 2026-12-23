@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ogLocale } from "@/lib/og-locale";
+import { carteTwitter, imageOg } from "@/lib/og-image";
 
 // Titre et description propres à cette page : sans ce bloc elle héritait
 // du titre du layout racine, et sept pages du Hub partageaient le même
@@ -33,7 +34,8 @@ export async function generateMetadata({
     title: "Documentation Aevia Security — audit de domaine, remédiation | Aevia",
     description:
       "Ce que scanne Aevia Security (SPF, DMARC, MTA-STS, DNSSEC, en-têtes HTTP, CVE) et comment la remédiation guidée corrige les failles trouvées.",
-    alternates: { canonical: canonique },
+    // En français seulement : le français et l'x-default, jamais une traduction qui n'existe pas.
+    alternates: { canonical: canonique, languages: { fr: canonique, "x-default": `${BASE}/fr/docs/security` } },
     ...(locale === "fr" ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       title: "Documentation Aevia Security — audit de domaine, remédiation | Aevia",
@@ -41,8 +43,13 @@ export async function generateMetadata({
         "Ce que scanne Aevia Security (SPF, DMARC, MTA-STS, DNSSEC, en-têtes HTTP, CVE) et comment la remédiation guidée corrige les failles trouvées.",
       url: canonique,
       locale: ogLocale("fr"),
-      images: ["/og.png"],
+      images: [imageOg("fr")],
     },
+    twitter: carteTwitter(
+      "Documentation Aevia Security — audit de domaine, remédiation | Aevia",
+      "Ce que scanne Aevia Security (SPF, DMARC, MTA-STS, DNSSEC, en-têtes HTTP, CVE) et comment la remédiation guidée corrige les failles trouvées.",
+      imageOg("fr"),
+    ),
   };
 }
 

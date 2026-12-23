@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ogLocale } from "@/lib/og-locale";
+import { carteTwitter, imageOg } from "@/lib/og-image";
 
 // Titre et description propres à cette page : sans ce bloc elle héritait
 // du titre du layout racine, et sept pages du Hub partageaient le même
@@ -33,7 +34,8 @@ export async function generateMetadata({
     title: "Documentation Aevia Launch — site en ligne sous 48 h | Aevia",
     description:
       "Comment Aevia Launch construit un site professionnel à partir d'un formulaire : thèmes, contenu généré, domaine, Search Console et Analytics branchés.",
-    alternates: { canonical: canonique },
+    // En français seulement : le français et l'x-default, jamais une traduction qui n'existe pas.
+    alternates: { canonical: canonique, languages: { fr: canonique, "x-default": `${BASE}/fr/docs/launch` } },
     ...(locale === "fr" ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       title: "Documentation Aevia Launch — site en ligne sous 48 h | Aevia",
@@ -41,8 +43,13 @@ export async function generateMetadata({
         "Comment Aevia Launch construit un site professionnel à partir d'un formulaire : thèmes, contenu généré, domaine, Search Console et Analytics branchés.",
       url: canonique,
       locale: ogLocale("fr"),
-      images: ["/og.png"],
+      images: [imageOg("fr")],
     },
+    twitter: carteTwitter(
+      "Documentation Aevia Launch — site en ligne sous 48 h | Aevia",
+      "Comment Aevia Launch construit un site professionnel à partir d'un formulaire : thèmes, contenu généré, domaine, Search Console et Analytics branchés.",
+      imageOg("fr"),
+    ),
   };
 }
 

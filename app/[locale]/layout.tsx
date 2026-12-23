@@ -7,6 +7,7 @@ import { ConsentAwareAnalytics } from '@/components/ConsentAwareAnalytics';
 import { SiteFooter } from '@/components/SiteFooter';
 import { aeviaWebchatApiUrl } from '@/lib/aeviaBackend';
 import { messagesPourLeClient } from "@/lib/messages-client";
+import { carteTwitter, imageOg } from "@/lib/og-image";
 const BASE = 'https://aevia.services';
 
 const LOCALES = routing.locales as readonly string[];
@@ -69,9 +70,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       siteName: 'Aevia',
       title,
       description,
+      images: [imageOg(lang)],
     },
     // Pas de `creator` : le compte X qui figurait ici n'est pas à Aevia (relevé le 13/12).
-    twitter: { card: 'summary_large_image', title, description },
+    twitter: carteTwitter(title, description, imageOg(lang)),
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-video-preview': -1, 'max-image-preview': 'large', 'max-snippet': -1 } },
     alternates: {
       canonical: url,
