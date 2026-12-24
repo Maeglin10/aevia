@@ -22,7 +22,7 @@ Les comptes et les paiements vivent dans ces dépôts, pas dans le Hub.
 
 À garder identiques sur toutes les surfaces qui les affichent (page, JSON-LD du layout, `llms.txt` / `llms-full.txt`, docs, textes légaux) :
 
-- **Inbox** — 5 paliers mensuels **49 / 99 / 199 / 399 / 999 €** (Starter → Scale) **+ 100 € de setup** unique.
+- **Inbox** — 5 paliers mensuels **79 / 99 / 199 / 399 / 999 €** (Starter → Scale) **+ 100 € de setup** unique.
 - **Launch** — paiement **unique** **399 / 599 / 899 / 1499 €** + **maintenance 20 €/mois**.
 - **Security** — **à la carte, prix fixe, sans abonnement** : scan gratuit · SSL 149 € · en-têtes 199 € · DNS SPF/DKIM/DMARC 349 € · CSP 499 € · Core Web Vitals 790 € · durcissement 1490–2490 €.
   - ⚠️ **Security n'est pas un abonnement.** Tout texte le décrivant en « abonnement mensuel » (ex. 0/29/89 €/mois) reflète un **modèle SaaS abandonné** (depuis le 2026-07-25) et est à corriger.
@@ -35,4 +35,5 @@ Les comptes et les paiements vivent dans ces dépôts, pas dans le Hub.
 
 ## Désambiguïsation « Aevia »
 
+- **« Avia »** — nom de marque envisagé en avril 2026 (plan du 2026-04-15), abandonné : on écrit **Aevia**. Les modules « marketplace » et « live » de la même époque sont archivés.
 - **« Aevia » (Eiffage)** — homonyme sans rapport : **Aevia** est une filiale « génie électrique / énergie » du groupe **Eiffage** (à ne pas confondre avec **Eiffe**/autres). Notre entité est **Aevia WS**. La désambiguïsation se fait par le **SIREN 852 546 225** et les liens `sameAs` vers les registres, déjà présents dans le JSON-LD du layout.

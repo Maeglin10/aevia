@@ -153,7 +153,7 @@ test("la politique porte une date postérieure au 14 décembre 2026 (Amazon et M
 /*
   Amazon et Mercado Libre SÉPARÉS et alignés sur le code (revue Fable,
   point 2, arbitrage du 14/12/2026 ; skybot-inbox, branche
-  marketplace/2026-12-13, docs/chantiers/marketplace/etat-2026-12-13.md) :
+  marketplace/2026-12-13, docs/chantiers/marketplace-ecommerce/etat.md) :
   - Amazon : Listings + Orders SANS données personnelles restreintes (pas de
     RDT), aucune API de lecture des messages (relais e-mail seulement),
     réponse automatique refusée par le code (400, `relais_amazon`).

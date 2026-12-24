@@ -15,15 +15,12 @@ Index de la doc du dépôt. Le Hub est la **vitrine** de la suite Aevia (voir le
 - [`../.claude/HISTORY.md`](../.claude/HISTORY.md) — journal de session append-only.
 - [`../AGENTS.md`](../AGENTS.md) — garde-fou Next 16 (« ce n'est pas le Next.js que tu connais »).
 
-## Audits & gabarits — [`audit/`](audit/)
+## Gabarit
 
-| Fichier | Nature |
-|---|---|
-| [`audit/PROMPT_AUDIT.md`](audit/PROMPT_AUDIT.md) | Gabarit **unique** d'audit produit/qualité (fusion des 2 anciens prompts). |
-| [`audit/DOC_LEGAL_AUDIT_2026-08.md`](audit/DOC_LEGAL_AUDIT_2026-08.md) | Audit doc + conformité légale (2026-08). |
-| [`audit/AUDIT_REPORT_HUB_2026-08-07.md`](audit/AUDIT_REPORT_HUB_2026-08-07.md) | Audit léger + mesure navigateur (archive datée). |
-| [`audit/AUDIT_PRODUIT_2026-07-31.md`](audit/AUDIT_PRODUIT_2026-07-31.md) | Audit produit profond (archive datée). |
+- [`audit/PROMPT_AUDIT.md`](audit/PROMPT_AUDIT.md) — gabarit **unique** d'audit produit/qualité (fusion des 2 anciens prompts).
 
-## Archives — [`archive/`](archive/)
+## Documentation temporaire — [`temporaire/`](temporaire/)
 
-- [`archive/plans/`](archive/plans/) — plans d'avril 2026 exécutés / abandonnés (historique).
+Audits, plans et comptes rendus, nommés `AAAA-MM-JJ-<sujet>.md`, retirés au bout de 30 jours
+(l'historique git les garde). Ce qui doit survivre va d'abord dans la doc vivante. Règle et
+commande : [`../.claude/CLAUDE.md`](../.claude/CLAUDE.md).

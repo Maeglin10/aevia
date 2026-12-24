@@ -41,6 +41,14 @@ Live URL: **aevia.services/fr** — vérifier : `curl -sI https://aevia.services
 - `package.json name` = "portfolio" (legacy, ne pas changer)
 - `app/page.tsx` + `app/about` = pages portfolio-mode (legacy, coexistent avec `app/[locale]`)
 
+## Documentation temporaire (décision du 2026-12-23)
+- Toute doc de travail (audit, compte rendu, registre de lot, relevé, plan d'une tâche) va dans
+  `docs/temporaire/AAAA-MM-JJ-<sujet>.md` (sous-dossiers permis) ; la date du nom = date de création.
+- Au bout de 30 jours elle est retirée (l'historique git la garde). Ce qui doit survivre est versé
+  **avant** dans la doc durable (`docs/`) ou la mémoire (`~/skybot-inbox/docs/memoire/`) ; la doc
+  durable ne pointe pas vers un document temporaire.
+- Nettoyage mensuel : `node scripts/menage/nettoyer-docs-temporaires.mjs` (à blanc), puis `--appliquer`.
+
 ## Skills & Workflow Claude Code
 
 ### Protocole de session (obligatoire)
