@@ -3,6 +3,7 @@ import Link from "next/link";
 import { MessageSquare, Sparkles, Shield } from "lucide-react";
 import { ogLocale } from "@/lib/og-locale";
 import { carteTwitter, imageOg } from "@/lib/og-image";
+import { FilAriane } from "@/components/FilAriane";
 
 const BASE = "https://aevia.services";
 
@@ -63,6 +64,7 @@ export default async function DocsOverviewPage({
 
   return (
     <main className="max-w-3xl mx-auto px-6 py-16 text-zinc-300 [&_p]:max-w-[60ch]">
+      <FilAriane locale="fr" etapes={[{ nom: "Documentation", chemin: "/docs" }]} />
       <p className="text-xs text-zinc-400 mb-2 uppercase tracking-wider font-medium">Documentation</p>
       <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4 tracking-tight">
         Qu&apos;est-ce qu&apos;Aevia ?

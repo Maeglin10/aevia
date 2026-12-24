@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ogLocale } from "@/lib/og-locale";
 import { carteTwitter, imageOg } from "@/lib/og-image";
+import { FilAriane } from "@/components/FilAriane";
 
 // Titre et description propres à cette page : sans ce bloc elle héritait
 // du titre du layout racine, et sept pages du Hub partageaient le même
@@ -56,6 +57,7 @@ export async function generateMetadata({
 export default function DocsLaunchPage() {
   return (
     <main className="max-w-3xl mx-auto px-6 py-16 text-zinc-300 [&_p]:max-w-[60ch]">
+      <FilAriane locale="fr" etapes={[{ nom: "Documentation", chemin: "/docs" }, { nom: "Aevia Launch", chemin: "/docs/launch" }]} />
       <p className="text-xs text-zinc-400 mb-2 uppercase tracking-wider font-medium">Documentation · Aevia Launch</p>
       <h1 className="text-3xl sm:text-4xl font-bold text-white mb-3 tracking-tight">
         Aevia Launch

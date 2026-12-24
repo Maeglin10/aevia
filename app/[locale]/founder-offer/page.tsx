@@ -1,3 +1,4 @@
+import { FilAriane } from "@/components/FilAriane";
 import { serialiserJsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -73,6 +74,7 @@ export default async function PageOffreFondateur({ params }: { params: Promise<{
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serialiserJsonLd(jsonLdOffre(locale)) }}
       />
+      <FilAriane locale={locale} etapes={[{ nom: t.nomOffre, chemin: `/${CHEMIN_OFFRE}` }]} />
 
       <section className="relative pt-32 pb-12 px-6 overflow-hidden">
         <div className="absolute inset-0 -z-10">

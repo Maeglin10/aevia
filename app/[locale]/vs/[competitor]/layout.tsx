@@ -1,4 +1,5 @@
 import { serialiserJsonLd } from "@/lib/json-ld";
+import { FilAriane } from "@/components/FilAriane";
 import type { Metadata } from "next";
 import { canoniqueVs, getVsEntry, languesIndexablesVs, VS_LIBELLES, type Locale } from "@/lib/vs-content";
 import { ogLocale } from "@/lib/og-locale";
@@ -92,6 +93,12 @@ export default async function VsLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serialiserJsonLd(jsonLd) }}
+        />
+      )}
+      {entry && (
+        <FilAriane
+          locale={copy === entry.copy[locale as Locale] ? locale : "fr"}
+          etapes={[{ nom: `Aevia vs ${entry.competitorName}`, chemin: `/vs/${entry.slug}` }]}
         />
       )}
       {children}
