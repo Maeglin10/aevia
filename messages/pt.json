@@ -39,10 +39,10 @@
     "inbox_cta": "Conhecer o atendimento com IA",
     "security_name": "Auditoria de segurança",
     "security_tagline": "Não sabe se o seu site está bem protegido?",
-    "security_desc": "Digite o endereço do seu site: em 60 segundos você recebe um relatório claro com uma nota de 0 a 100, as falhas encontradas e o que fazer para corrigi-las. Nada para instalar.",
+    "security_desc": "Digite o endereço do seu site: em 60 segundos você recebe grátis uma nota de 0 a 100 e os principais problemas encontrados. Com uma conta gratuita, o relatório completo também mostra como corrigi-los. Nada para instalar.",
     "security_f1": "Uma nota de segurança de 0 a 100",
-    "security_f2": "Um relatório em PDF para baixar",
-    "security_f3": "As correções a fazer, por ordem de importância",
+    "security_f2": "Os principais problemas encontrados, por e-mail",
+    "security_f3": "Com uma conta gratuita: o relatório completo, em PDF",
     "security_f4": "Velocidade e SEO verificados também",
     "security_cta": "Testar o meu site"
   },
@@ -157,7 +157,7 @@
       },
       {
         "q": "A auditoria de segurança é mesmo gratuita?",
-        "a": "Sim. Introduz o endereço do seu site e o seu email, sem criar conta nem instalar nada: em cerca de um minuto recebe uma nota sobre 100 e a lista de correções, por ordem de importância. Se quiser que as façamos por si, cada correção tem um preço fixo, de 99 € (ativação de HSTS) a 1.490–2.490 € (pacote de reforço completo), sem subscrição."
+        "a": "Sim. Introduz o endereço do seu site e o seu email, sem criar conta nem instalar nada: em cerca de um minuto recebe uma nota de 0 a 100 e os principais problemas encontrados. O relatório completo, com o que fazer em cada ponto, vem com uma conta gratuita. Se quiser que as façamos por si, cada correção tem um preço fixo, de 99 € (ativação de HSTS) a 1.490–2.490 € (pacote de reforço completo), sem subscrição."
       },
       {
         "q": "Tenho de contratar os três serviços?",

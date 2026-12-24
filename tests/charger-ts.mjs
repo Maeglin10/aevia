@@ -17,6 +17,8 @@ const EXTENSIONS = [".ts", ".tsx", "/index.ts"];
 
 registerHooks({
   resolve(specifier, context, nextResolve) {
+    // Les paquets (CommonJS compris) se résolvent seuls : ce crochet ne sert qu'aux sources du site.
+    if (context.parentURL?.includes("/node_modules/")) return nextResolve(specifier, context);
     let base = null;
     if (specifier.startsWith("@/")) {
       base = path.join(RACINE, specifier.slice(2));

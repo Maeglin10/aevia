@@ -14,7 +14,7 @@ export const RESUME = {
   name: 'Aevia',
   url: BASE,
   description:
-    "Plateforme tout-en-un pour TPE, PME et indépendants : site web professionnel (Aevia Launch), service client par IA joignable 24h/24 au téléphone, sur WhatsApp, Instagram et par e-mail (Aevia Inbox), et surveillance de sécurité du site (Aevia Security).",
+    "Plateforme tout-en-un pour TPE, PME et indépendants : site web professionnel (Aevia Launch), service client par IA joignable 24h/24 au téléphone, sur WhatsApp, Instagram et par e-mail (Aevia Inbox), et audit de sécurité gratuit du site, avec corrections au forfait (Aevia Security).",
   language: ['fr', 'en', 'es', 'pt-BR', 'de'],
   areaServed: 'France, Europe et Amérique latine',
   contact: 'valentinmilliand@aevia.services',
@@ -44,7 +44,7 @@ export const SERVICES = [
     name: 'Aevia Security',
     url: 'https://security.aevia.services',
     description:
-      "Audit de sécurité web : certificat SSL/TLS, DNS (SPF, DKIM, DMARC), en-têtes HTTP, exposition côté client, avec un rapport priorisé. Scan non invasif, sans accès au serveur.",
+      "Audit de sécurité web : certificat SSL/TLS, DNS (SPF, DMARC), en-têtes HTTP, fichiers sensibles exposés ; une note sur 100 et les principaux problèmes sans compte, le rapport complet avec un compte gratuit. Scan non invasif, sans accès au serveur.",
   },
 ]
 

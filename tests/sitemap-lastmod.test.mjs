@@ -49,7 +49,10 @@ test("aucune date de famille n'est plus ancienne que le dernier commit de ses fi
   const fichiers = {
     // Fichiers de TEXTE : un changement de métadonnées seules (og:locale…)
     // ne change pas le contenu lu par le robot.
-    mentions: ["messages"],
+    // Le bloc des mentions, pas tout le fichier : corriger une carte de
+    // l'accueil dans messages/*.json ne change pas les mentions légales.
+    // Les cinq langues : une mention corrigée en anglais seulement compte aussi.
+    mentions: ["fr", "en", "es", "de", "pt"].map((l) => `-L/"legal_mentions"/,/^  }/:messages/${l}.json`),
     cgv: ["app/[locale]/legal/terms/content.ts"],
     cookies: ["app/[locale]/legal/cookies/content.ts"],
     contact: ["lib/contact-textes.ts"],
@@ -59,7 +62,7 @@ test("aucune date de famille n'est plus ancienne que le dernier commit de ses fi
   for (const [famille, chemins] of Object.entries(fichiers)) {
     let dernier;
     try {
-      dernier = execFileSync("git", ["log", "-1", "--format=%cs", "--", ...chemins], { cwd: RACINE, encoding: "utf8" }).trim();
+      dernier = execFileSync("git", ["log", "-s", "-1", "--format=%cs", ...(chemins[0].startsWith("-L") ? chemins : ["--", ...chemins])], { cwd: RACINE, encoding: "utf8" }).trim();
     } catch {
       return; // pas de dépôt git (archive) : rien à comparer
     }

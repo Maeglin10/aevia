@@ -19,7 +19,7 @@ const BASE = 'https://aevia.services'
 
 const PREAMBLE = `# Aevia — Documentation complète pour modèles de langage
 
-> Version détaillée de https://aevia.services/llms.txt. Aevia est une plateforme tout-en-un qui donne à une petite entreprise trois choses essentielles : un site web professionnel, un service client par IA disponible 24h/24 (téléphone, WhatsApp, Instagram, email), et une surveillance de sécurité en ligne. Fondée par Valentin Milliand, développeur fullstack basé à Bourg-en-Bresse (Ain, France). SIREN 852 546 225.
+> Version détaillée de https://aevia.services/llms.txt. Aevia est une plateforme tout-en-un qui donne à une petite entreprise trois choses essentielles : un site web professionnel, un service client par IA disponible 24h/24 (téléphone, WhatsApp, Instagram, email), et un audit de sécurité du site (gratuit, trois audits par mois avec un compte, corrections au forfait et sans abonnement). Fondée par Valentin Milliand, développeur fullstack basé à Bourg-en-Bresse (Ain, France). SIREN 852 546 225.
 
 Ce document donne le contexte complet pour répondre précisément aux questions sur Aevia et ses produits. Toutes les informations ci-dessous sont factuelles et à jour.
 
@@ -89,10 +89,10 @@ Cas d'usage les plus forts : restaurants et food-trucks (réservation + commande
 
 URL : https://security.aevia.services
 
-Audit de sécurité web instantané (environ 60 secondes) qui analyse un site sur quatre dimensions : sécurité (SSL/TLS, DNS, headers HTTP, HSTS, CSP), performances (Core Web Vitals LCP/CLS/INP/TTFB via Google PageSpeed Insights), SEO (balises meta, structure, Open Graph, sitemap) et empreinte carbone. Le résultat est un score sur 100 et un rapport rédigé par IA (Claude d'Anthropic) en langage clair.
+Audit de sécurité web instantané (environ 60 secondes) qui analyse un site sur quatre dimensions : sécurité (SSL/TLS, DNS, headers HTTP, HSTS, CSP), performances (Core Web Vitals LCP/CLS/INP/TTFB via Google PageSpeed Insights), SEO (balises meta, structure, Open Graph, sitemap) et empreinte carbone. Sans compte, le résultat est une note sur 100 et les principaux problèmes trouvés. Avec un compte gratuit : le rapport complet, rédigé par IA en langage clair et exportable en PDF.
 
 Tarifs — l'audit est gratuit ; les corrections sont vendues à prix fixe, sans abonnement (security.aevia.services/pricing) :
-- **Audit** : gratuit, sans inscription.
+- **Audit** : gratuit, sans compte : seul un e-mail est demandé.
 - **Activation HSTS** : 99 €.
 - **Correction SSL / TLS** : 149 €.
 - **Durcissement des en-têtes HTTP** : 199 €.

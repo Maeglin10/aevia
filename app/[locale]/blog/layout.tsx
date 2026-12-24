@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { blogIndexLocales } from "@/lib/blog-posts";
 import { ogLocale } from "@/lib/og-locale";
+import { carteTwitter, imageOg } from "@/lib/og-image";
 
 const BASE = "https://aevia.services";
 
@@ -81,9 +82,12 @@ export async function generateMetadata({
       type: "website",
       url,
       locale: ogLocale(aSesArticles ? locale : "fr"),
+      siteName: "Aevia",
       title: copy.title,
       description: copy.description,
+      images: [imageOg(aSesArticles ? locale : "fr")],
     },
+    twitter: carteTwitter(copy.title, copy.description, imageOg(aSesArticles ? locale : "fr")),
   };
 }
 

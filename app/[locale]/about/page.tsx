@@ -1,3 +1,4 @@
+import { serialiserJsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -10,7 +11,9 @@ import {
   urlAPropos,
 } from "@/lib/a-propos";
 import { formatDate } from "@/lib/blog-posts";
+import { descriptionCourte } from "@/lib/meta-longueur";
 import { ogLocale } from "@/lib/og-locale";
+import { carteTwitter, imageOg } from "@/lib/og-image";
 
 /*
   Page « À propos » (22/12/2026), cinq langues. Composant SERVEUR : tout le
@@ -30,10 +33,11 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!estLangueAPropos(locale)) return {};
   const t = textesAPropos(locale);
+  const description = descriptionCourte(t.descriptionMeta);
   return {
     title: { absolute: t.titreMeta },
-    description: t.descriptionMeta,
-    authors: [{ name: "Valentin Milliand", url: "https://valentinmilliand.vercel.app" }],
+    description,
+    authors: [{ name: "Valentin Milliand", url: urlAPropos(locale) }],
     alternates: {
       canonical: urlAPropos(locale),
       languages: {
@@ -44,12 +48,13 @@ export async function generateMetadata({
     openGraph: {
       type: "profile",
       title: t.titreMeta,
-      description: t.descriptionMeta,
+      description,
       url: urlAPropos(locale),
       siteName: "Aevia",
       locale: ogLocale(locale),
-      images: [{ url: "/og.png", width: 1200, height: 630 }],
+      images: [imageOg(locale)],
     },
+    twitter: carteTwitter(t.titreMeta, description, imageOg(locale)),
     robots: { index: true, follow: true },
   };
 }
@@ -65,7 +70,7 @@ export default async function PageAPropos({ params }: { params: Promise<{ locale
     <div className="min-h-screen" data-page="about">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdAPropos(locale)) }}
+        dangerouslySetInnerHTML={{ __html: serialiserJsonLd(jsonLdAPropos(locale)) }}
       />
       <article className="mx-auto max-w-3xl px-6 pt-32 pb-24">
         <nav aria-label="Breadcrumb" className="mb-6 text-xs text-zinc-400">

@@ -1,3 +1,4 @@
+import { serialiserJsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -14,6 +15,7 @@ import {
   urlCgvInbox,
 } from "@/lib/offre-fondateur";
 import { ogLocale } from "@/lib/og-locale";
+import { carteTwitter, imageOg } from "@/lib/og-image";
 
 /*
   Page publique de l'offre « Commerce fondateur » (13/12/2026), dans les cinq
@@ -52,8 +54,9 @@ export async function generateMetadata({
       url: urlOffre(locale),
       siteName: "Aevia",
       locale: ogLocale(locale),
-      images: [{ url: "/og.png", width: 1200, height: 630 }],
+      images: [imageOg(locale)],
     },
+    twitter: carteTwitter(t.titreMeta, t.descriptionMeta, imageOg(locale)),
     robots: { index: true, follow: true },
   };
 }
@@ -68,7 +71,7 @@ export default async function PageOffreFondateur({ params }: { params: Promise<{
     <div className="min-h-screen" data-page={CHEMIN_OFFRE}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdOffre(locale)) }}
+        dangerouslySetInnerHTML={{ __html: serialiserJsonLd(jsonLdOffre(locale)) }}
       />
 
       <section className="relative pt-32 pb-12 px-6 overflow-hidden">

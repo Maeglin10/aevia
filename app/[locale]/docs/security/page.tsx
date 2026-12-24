@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ogLocale } from "@/lib/og-locale";
+import { carteTwitter, imageOg } from "@/lib/og-image";
 
 // Titre et description propres à cette page : sans ce bloc elle héritait
 // du titre du layout racine, et sept pages du Hub partageaient le même
@@ -32,17 +33,23 @@ export async function generateMetadata({
   return {
     title: "Documentation Aevia Security — audit de domaine, remédiation | Aevia",
     description:
-      "Ce que scanne Aevia Security (SPF, DMARC, MTA-STS, DNSSEC, en-têtes HTTP, CVE) et comment la remédiation guidée corrige les failles trouvées.",
-    alternates: { canonical: canonique },
+      "Ce que vérifie Aevia Security (SPF, DMARC, MTA-STS, DNSSEC, en-têtes HTTP), ce que donne l'audit gratuit et comment les corrections se vendent, au forfait.",
+    // En français seulement : le français et l'x-default, jamais une traduction qui n'existe pas.
+    alternates: { canonical: canonique, languages: { fr: canonique, "x-default": `${BASE}/fr/docs/security` } },
     ...(locale === "fr" ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       title: "Documentation Aevia Security — audit de domaine, remédiation | Aevia",
       description:
-        "Ce que scanne Aevia Security (SPF, DMARC, MTA-STS, DNSSEC, en-têtes HTTP, CVE) et comment la remédiation guidée corrige les failles trouvées.",
+        "Ce que vérifie Aevia Security (SPF, DMARC, MTA-STS, DNSSEC, en-têtes HTTP), ce que donne l'audit gratuit et comment les corrections se vendent, au forfait.",
       url: canonique,
       locale: ogLocale("fr"),
-      images: ["/og.png"],
+      images: [imageOg("fr")],
     },
+    twitter: carteTwitter(
+      "Documentation Aevia Security — audit de domaine, remédiation | Aevia",
+      "Ce que vérifie Aevia Security (SPF, DMARC, MTA-STS, DNSSEC, en-têtes HTTP), ce que donne l'audit gratuit et comment les corrections se vendent, au forfait.",
+      imageOg("fr"),
+    ),
   };
 }
 
@@ -54,9 +61,9 @@ export default function DocsSecurityPage() {
         Aevia Security
       </h1>
       <p className="text-zinc-400 leading-relaxed mb-10">
-        Aevia Security audite un site web en quelques dizaines de secondes et restitue un score de
-        0 à 100 avec un rapport détaillé et des recommandations de correction générées par IA. Une
-        URL suffit pour lancer un audit.
+        Aevia Security audite un site web en quelques dizaines de secondes et restitue une note
+        sur 100 et les principaux problèmes trouvés, gratuitement et sans compte. Avec un compte
+        gratuit, le rapport complet ajoute des recommandations de correction rédigées par IA.
       </p>
 
       <section className="mb-10">
@@ -107,9 +114,9 @@ export default function DocsSecurityPage() {
           Rapport généré par IA
         </h2>
         <p className="text-sm leading-relaxed">
-          Une fois l&apos;audit terminé, un service IA dédié synthétise les résultats bruts en un
+          Avec un compte gratuit, une fois l&apos;audit terminé, un service IA dédié synthétise les résultats bruts en un
           rapport lisible : ce qui pose problème, pourquoi, et comment le corriger — sans jargon
-          technique inutile. Le rapport est consultable via une URL partageable, et peut être
+          technique inutile. Le rapport est privé, lié à votre compte, et peut être
           exporté en PDF.
         </p>
       </section>
@@ -119,9 +126,12 @@ export default function DocsSecurityPage() {
           Formules
         </h2>
         <p className="text-sm leading-relaxed">
-          Un audit ponctuel est accessible gratuitement. Des abonnements mensuels donnent accès au
-          suivi dans le temps (historique des audits, surveillance récurrente) et à des
-          fonctionnalités avancées de reporting.
+          L&apos;audit est gratuit. Sans compte, vous recevez la note et les principaux problèmes par
+          e-mail. Avec un compte gratuit, vous pouvez lancer trois audits par mois et retrouver
+          leurs rapports dans votre historique. Il n&apos;y a pas d&apos;abonnement : les
+          corrections se vendent au forfait, en paiement unique, de 99 € à 2 490 €. Le détail est
+          sur la{" "}
+          <a href="https://security.aevia.services/pricing" className="text-red-400 hover:text-red-300">page Tarifs d&apos;Aevia Security</a>.
         </p>
       </section>
       {/*

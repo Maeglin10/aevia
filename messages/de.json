@@ -39,10 +39,10 @@
     "inbox_cta": "KI-Kundenservice entdecken",
     "security_name": "Sicherheitscheck",
     "security_tagline": "Sie wissen nicht, ob Ihre Website gut geschützt ist?",
-    "security_desc": "Geben Sie die Adresse Ihrer Website ein: In 60 Sekunden erhalten Sie einen verständlichen Bericht mit einer Note von 0 bis 100, den gefundenen Schwachstellen und was zu tun ist. Keine Installation nötig.",
+    "security_desc": "Geben Sie die Adresse Ihrer Website ein: In 60 Sekunden erhalten Sie kostenlos eine Note von 0 bis 100 und die wichtigsten gefundenen Probleme. Mit einem kostenlosen Konto zeigt der vollständige Bericht auch, wie Sie sie beheben. Keine Installation nötig.",
     "security_f1": "Eine Sicherheitsnote von 0 bis 100",
-    "security_f2": "Ein PDF-Bericht zum Herunterladen",
-    "security_f3": "Die nötigen Korrekturen, nach Wichtigkeit",
+    "security_f2": "Die wichtigsten gefundenen Probleme, per E-Mail",
+    "security_f3": "Mit kostenlosem Konto: der vollständige Bericht als PDF",
     "security_f4": "Geschwindigkeit und SEO werden mitgeprüft",
     "security_cta": "Meine Website testen"
   },
@@ -157,7 +157,7 @@
       },
       {
         "q": "Ist das Sicherheitsaudit wirklich kostenlos?",
-        "a": "Ja. Sie geben die Adresse Ihrer Website und Ihre E-Mail ein, ohne Konto und ohne Installation: In etwa einer Minute erhalten Sie eine Note von 100 und die Liste der Korrekturen nach Priorität. Wenn wir sie für Sie umsetzen sollen, hat jede Korrektur einen Festpreis, von 99 € (HSTS-Aktivierung) bis 1.490–2.490 € (komplettes Härtungspaket), ohne Abonnement."
+        "a": "Ja. Sie geben die Adresse Ihrer Website und Ihre E-Mail ein, ohne Konto und ohne Installation: In etwa einer Minute erhalten Sie eine Note von 0 bis 100 und die wichtigsten gefundenen Probleme. Den vollständigen Bericht mit den nötigen Schritten zu jedem Punkt erhalten Sie mit einem kostenlosen Konto. Wenn wir sie für Sie umsetzen sollen, hat jede Korrektur einen Festpreis, von 99 € (HSTS-Aktivierung) bis 1.490–2.490 € (komplettes Härtungspaket), ohne Abonnement."
       },
       {
         "q": "Muss ich alle drei Dienste nehmen?",

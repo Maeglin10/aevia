@@ -1,7 +1,11 @@
+import { serialiserJsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import { getBlogPost, localizePost, localesForPost } from "@/lib/blog-posts";
 import { etiquetteLangue, habillage } from "@/lib/blog-habillage";
 import { questionsFaqVisibles } from "@/lib/blog-faq-visible";
+import { descriptionCourte, titreCourt } from "@/lib/meta-longueur";
+import { personneFondateur } from "@/lib/fondateur";
+import { carteTwitter, imageOg } from "@/lib/og-image";
 
 const OG_LOCALE: Record<string, string> = { fr: "fr_FR", en: "en_US", es: "es_ES", de: "de_DE", pt: "pt_BR" };
 
@@ -34,9 +38,12 @@ export async function generateMetadata({
   const canonical = hasOwnTranslation ? url : `${BASE}/fr/blog/${slug}`;
 
   // Point 14 : <title> ≤ 60 et description ≤ 155 caractères quand l'article
-  // en fournit (metaTitle / metaDescription), sinon le titre et l'extrait.
-  const titreMeta = post.metaTitle ?? post.title;
-  const descriptionMeta = post.metaDescription ?? post.excerpt;
+  // en fournit (metaTitle / metaDescription), sinon le titre et l'extrait,
+  // raccourcis sans couper un mot (lib/meta-longueur.ts). Le H1 ne change pas.
+  const titreMeta = titreCourt(post.metaTitle ?? post.title);
+  const descriptionMeta = descriptionCourte(post.metaDescription ?? post.excerpt);
+  // Un article sans traduction s'affiche en français : son image aussi.
+  const image = imageOg(hasOwnTranslation ? locale : "fr", { slug, titre: post.title });
   return {
     title: titreMeta,
     description: descriptionMeta,
@@ -54,12 +61,9 @@ export async function generateMetadata({
       publishedTime: post.date,
       authors: ["Valentin Milliand"],
       section: post.category,
+      images: [image],
     },
-    twitter: {
-      card: "summary_large_image",
-      title: titreMeta,
-      description: descriptionMeta,
-    },
+    twitter: carteTwitter(titreMeta, descriptionMeta, image),
   };
 }
 
@@ -93,12 +97,7 @@ export default async function ArticleLayout({
       // 22/12 : l'auteur est une personne nommée — le fondateur, même `@id`
       // que le `founder` de app/layout.tsx et que la page À propos, signé en
       // clair sous le titre. L'éditeur reste l'organisation.
-      author: {
-        "@type": "Person",
-        "@id": "https://valentinmilliand.vercel.app/#person",
-        name: "Valentin Milliand",
-        url: "https://valentinmilliand.vercel.app",
-      },
+      author: personneFondateur(locale),
       publisher: {
         "@type": "Organization",
         "@id": `${BASE}/#organization`,
@@ -106,7 +105,7 @@ export default async function ArticleLayout({
         url: BASE,
         logo: { "@type": "ImageObject", url: `${BASE}/brand/aevia-logo.png` },
       },
-      image: `${BASE}/og.png`,
+      image: imageOg(localesForPost(rawPost!).includes(locale) ? locale : "fr", { slug, titre: post.title }).url,
     });
 
     graph.push({
@@ -139,7 +138,7 @@ export default async function ArticleLayout({
       {jsonLd && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serialiserJsonLd(jsonLd) }}
         />
       )}
       {children}

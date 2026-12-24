@@ -39,10 +39,10 @@
     "inbox_cta": "Découvrir l'accueil client IA",
     "security_name": "Audit sécurité",
     "security_tagline": "Vous ne savez pas si votre site est bien protégé ?",
-    "security_desc": "Entrez l'adresse de votre site : en 60 secondes, vous recevez un rapport clair avec une note sur 100, les failles trouvées et ce qu'il faut faire pour les corriger. Rien à installer.",
+    "security_desc": "Entrez l'adresse de votre site : en 60 secondes, vous recevez gratuitement une note sur 100 et les principaux problèmes trouvés. Avec un compte gratuit, le rapport complet dit aussi quoi faire pour les corriger. Rien à installer.",
     "security_f1": "Une note de sécurité sur 100",
-    "security_f2": "Un rapport PDF à télécharger",
-    "security_f3": "Les corrections à faire, par ordre d'importance",
+    "security_f2": "Les principaux problèmes trouvés, par e-mail",
+    "security_f3": "Avec un compte gratuit : le rapport complet, en PDF",
     "security_f4": "Vitesse et référencement vérifiés aussi",
     "security_cta": "Tester mon site"
   },
@@ -157,7 +157,7 @@
       },
       {
         "q": "L'audit de sécurité est-il vraiment gratuit ?",
-        "a": "Oui. Vous entrez l'adresse de votre site et votre email, sans créer de compte ni rien installer : en une minute environ, vous recevez une note sur 100 et la liste des corrections, par ordre d'importance. Si vous voulez qu'on les fasse pour vous, chaque correction a un prix fixe, de 99 € (activation HSTS) à 1 490–2 490 € (pack de durcissement complet), sans abonnement."
+        "a": "Oui. Vous entrez l'adresse de votre site et votre email, sans créer de compte ni rien installer : en une minute environ, vous recevez une note sur 100 et les principaux problèmes trouvés. Le rapport complet, avec quoi faire pour chaque point, s'obtient avec un compte gratuit. Si vous voulez qu'on les fasse pour vous, chaque correction a un prix fixe, de 99 € (activation HSTS) à 1 490–2 490 € (pack de durcissement complet), sans abonnement."
       },
       {
         "q": "Faut-il prendre les trois services ?",

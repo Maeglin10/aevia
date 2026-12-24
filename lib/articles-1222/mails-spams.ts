@@ -208,7 +208,7 @@ Si plusieurs personnes répondent depuis la même adresse de contact, une [boît
 
 ## Faire vérifier et corriger par Aevia Security
 
-- **Audit gratuit**, sans inscription, résultat en 60 secondes environ : il contrôle le certificat, les en-têtes, les fuites d'identifiants et le DNS de votre domaine, dont vos enregistrements SPF et DMARC.
+- **Audit gratuit**, sans inscription, résultat en 60 secondes environ : il contrôle le certificat, les en-têtes et le DNS de votre domaine, dont vos enregistrements SPF et DMARC, et vérifie si votre domaine apparaît dans des fuites de données connues.
 - **Forfait SPF / DKIM / DMARC à 349 €**, sans abonnement, pour la mise en place des trois enregistrements. Le prix vaut pour un accès standard (DNS ou registrar, hébergement ou administration du site) ; sinon, sur devis.
 - **Guides gratuits** pour le faire vous-même : [SPF](https://security.aevia.services/guides/spf), [DKIM](https://security.aevia.services/guides/dkim) et [DMARC](https://security.aevia.services/guides/dmarc).
 
@@ -374,7 +374,7 @@ If several people reply from the same contact address, a [shared inbox](https://
 
 ## Have Aevia Security check and fix it
 
-- **Free audit**, no sign-up, results in about 60 seconds: it checks the certificate, the headers, credential leaks and your domain's DNS, including your SPF and DMARC records.
+- **Free audit**, no sign-up, results in about 60 seconds: it checks the certificate, the headers and your domain's DNS, including your SPF and DMARC records, and whether your domain appears in known data breaches.
 - **SPF / DKIM / DMARC package at €349**, no subscription, to set up all three records. The price applies to standard access (DNS or registrar, hosting or website admin); otherwise, on quote.
 - **Free guides** to do it yourself: [SPF](https://security.aevia.services/guides/spf), [DKIM](https://security.aevia.services/guides/dkim) and [DMARC](https://security.aevia.services/guides/dmarc).
 
@@ -540,7 +540,7 @@ Si varias personas responden desde la misma dirección de contacto, un [buzón c
 
 ## Que Aevia Security lo revise y lo corrija
 
-- **Auditoría gratuita**, sin registro, resultado en unos 60 segundos: revisa el certificado, los encabezados, las filtraciones de credenciales y el DNS de tu dominio, incluidos tus registros SPF y DMARC.
+- **Auditoría gratuita**, sin registro, resultado en unos 60 segundos: revisa el certificado, los encabezados y el DNS de tu dominio, incluidos tus registros SPF y DMARC, y comprueba si tu dominio aparece en filtraciones de datos conocidas.
 - **Paquete SPF / DKIM / DMARC por 349 €**, sin suscripción, para configurar los tres registros. El precio vale para un acceso estándar (DNS o registrador, hosting o administración de la web); si no, bajo presupuesto.
 - **Guías gratuitas** para hacerlo tú mismo: [SPF](https://security.aevia.services/guides/spf), [DKIM](https://security.aevia.services/guides/dkim) y [DMARC](https://security.aevia.services/guides/dmarc).
 
@@ -706,7 +706,7 @@ Antworten mehrere Personen von derselben Kontaktadresse, vermeidet ein [gemeinsa
 
 ## Von Aevia Security prüfen und korrigieren lassen
 
-- **Kostenloses Audit**, ohne Anmeldung, Ergebnis in etwa 60 Sekunden: Es prüft Zertifikat, Header, Zugangsdaten-Lecks und das DNS Ihrer Domain, einschließlich Ihrer SPF- und DMARC-Einträge.
+- **Kostenloses Audit**, ohne Anmeldung, Ergebnis in etwa 60 Sekunden: Es prüft Zertifikat, Header und das DNS Ihrer Domain, einschließlich Ihrer SPF- und DMARC-Einträge, und ob Ihre Domain in bekannten Datenlecks auftaucht.
 - **Paket SPF / DKIM / DMARC für 349 €**, ohne Abonnement, für die Einrichtung aller drei Einträge. Der Preis gilt für einen Standardzugang (DNS oder Registrar, Hosting oder Website-Verwaltung); sonst nach Angebot.
 - **Kostenlose Anleitungen**, um es selbst zu erledigen: [SPF](https://security.aevia.services/guides/spf), [DKIM](https://security.aevia.services/guides/dkim) und [DMARC](https://security.aevia.services/guides/dmarc).
 
@@ -872,7 +872,7 @@ Se várias pessoas respondem pelo mesmo endereço de atendimento, uma [caixa de 
 
 ## Deixar a Aevia Security verificar e corrigir
 
-- **Auditoria gratuita**, sem cadastro, resultado em cerca de 60 segundos: ela confere o certificado, os cabeçalhos, os vazamentos de credenciais e o DNS do seu domínio, incluindo os seus registros SPF e DMARC.
+- **Auditoria gratuita**, sem cadastro, resultado em cerca de 60 segundos: ela confere o certificado, os cabeçalhos e o DNS do seu domínio, incluindo os seus registros SPF e DMARC, e verifica se o seu domínio aparece em vazamentos de dados conhecidos.
 - **Pacote SPF / DKIM / DMARC por 349 €**, sem assinatura, para configurar os três registros. O preço vale para um acesso padrão (DNS ou registrador, hospedagem ou administração do site); caso contrário, sob orçamento.
 - **Guias gratuitos** para fazer você mesmo: [SPF](https://security.aevia.services/guides/spf), [DKIM](https://security.aevia.services/guides/dkim) e [DMARC](https://security.aevia.services/guides/dmarc).
 

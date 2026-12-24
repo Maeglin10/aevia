@@ -170,14 +170,14 @@ Tant que Google signale votre site, Chrome affiche un avertissement et beaucoup 
 
 Aevia ne nettoie pas les sites piratés : ce n'est pas dans sa grille. Pour le nettoyage, voyez votre hébergeur, un prestataire spécialisé, ou le diagnostic de Cybermalveillance.gouv.fr qui oriente vers des professionnels. Ce que la grille d'Aevia Security couvre, sans abonnement :
 
-- **Audit gratuit**, sans inscription, résultat en 60 secondes environ : fuites d'identifiants, en-têtes HTTP, certificat SSL. Utile pour vérifier le site une fois nettoyé.
+- **Audit gratuit**, sans inscription, résultat en 60 secondes environ : en-têtes HTTP, certificat SSL, et présence de votre domaine dans des fuites de données connues. Utile pour vérifier le site une fois nettoyé.
 - **Réponse à une fuite d'identifiants** : 199 €.
 - **Durcissement des en-têtes** : 199 €.
 - **Pack durcissement complet** : de 1 490 à 2 490 €.
 
 Les forfaits valent pour un accès standard (nom de domaine, hébergement ou administration du site) ; sinon, c'est sur devis. Le détail est sur [la page Tarifs d'Aevia Security](https://security.aevia.services/pricing). Pour un site créé avec Aevia Launch, l'hébergement et la maintenance à 20 € par mois incluent les mises à jour de sécurité, le certificat HTTPS et les corrections, sans engagement ([tarifs d'Aevia Launch](https://launch.aevia.services/pricing)).
 
-**Votre site est propre ? Vérifiez-le : lancez l'[audit gratuit d'Aevia Security](https://security.aevia.services/), sans inscription, et voyez en une minute ce qu'un attaquant verrait de l'extérieur.**`,
+**Votre site est propre ? Vérifiez-le : lancez l'[audit gratuit d'Aevia Security](https://security.aevia.services/), sans compte (seul un e-mail est demandé), et voyez en une minute ce qu'un attaquant verrait de l'extérieur.**`,
   faq: [
     {
       q: "Faut-il supprimer tout de suite un site piraté ?",
@@ -308,14 +308,14 @@ As long as Google flags your site, Chrome shows a warning and many visitors turn
 
 Aevia does not clean hacked websites: it is not on its price list. For the clean-up, ask your host, a specialist provider, or, in France, the Cybermalveillance.gouv.fr diagnostic, which points you to professionals. What the Aevia Security price list covers, with no subscription:
 
-- **Free audit**, no sign-up, results in about 60 seconds: leaked credentials, HTTP headers, SSL certificate. Useful to check the site once it is clean.
+- **Free audit**, no sign-up, results in about 60 seconds: HTTP headers, SSL certificate, and whether your domain appears in known data breaches. Useful to check the site once it is clean.
 - **Leaked credentials response**: €199.
 - **Header hardening**: €199.
 - **Full hardening pack**: from €1,490 to €2,490.
 
 The fixed prices apply to standard access (domain name, hosting or site admin); otherwise, it is quoted. Details are on [the Aevia Security pricing page](https://security.aevia.services/pricing). For a site built with Aevia Launch, hosting and maintenance at €20 per month include security updates, the HTTPS certificate and fixes, with no commitment ([Aevia Launch pricing](https://launch.aevia.services/pricing)).
 
-**Is your site clean? Check it: run the [free Aevia Security audit](https://security.aevia.services/), no sign-up, and see in one minute what an attacker would see from the outside.**`,
+**Is your site clean? Check it: run the [free Aevia Security audit](https://security.aevia.services/), no account needed (only an email is required), and see in one minute what an attacker would see from the outside.**`,
       faq: [
         {
           q: "Should I delete a hacked website right away?",
@@ -446,14 +446,14 @@ Mientras Google marque tu sitio, Chrome muestra una advertencia y muchos visitan
 
 Aevia no limpia sitios hackeados: no está en su lista de precios. Para la limpieza, recurre a tu hosting, a un proveedor especializado o, en Francia, al diagnóstico de Cybermalveillance.gouv.fr, que orienta hacia profesionales. Lo que cubre la lista de precios de Aevia Security, sin suscripción:
 
-- **Auditoría gratuita**, sin registro, resultado en unos 60 segundos: filtraciones de credenciales, encabezados HTTP, certificado SSL. Útil para comprobar el sitio una vez limpio.
+- **Auditoría gratuita**, sin registro, resultado en unos 60 segundos: encabezados HTTP, certificado SSL y si tu dominio aparece en filtraciones de datos conocidas. Útil para comprobar el sitio una vez limpio.
 - **Respuesta a una filtración de credenciales**: 199 €.
 - **Refuerzo de los encabezados**: 199 €.
 - **Paquete de refuerzo completo**: de 1.490 € a 2.490 €.
 
 Los precios fijos valen para un acceso estándar (dominio, hosting o administración del sitio); si no, se hace un presupuesto. El detalle está en [la página de precios de Aevia Security](https://security.aevia.services/pricing). Para un sitio creado con Aevia Launch, el hosting y el mantenimiento a 20 € al mes incluyen las actualizaciones de seguridad, el certificado HTTPS y las correcciones, sin permanencia ([precios de Aevia Launch](https://launch.aevia.services/pricing)).
 
-**¿Tu sitio está limpio? Compruébalo: lanza la [auditoría gratuita de Aevia Security](https://security.aevia.services/), sin registro, y ve en un minuto lo que un atacante vería desde fuera.**`,
+**¿Tu sitio está limpio? Compruébalo: lanza la [auditoría gratuita de Aevia Security](https://security.aevia.services/), sin cuenta (solo se pide un correo), y ve en un minuto lo que un atacante vería desde fuera.**`,
       faq: [
         {
           q: "¿Hay que borrar de inmediato una web hackeada?",
@@ -584,14 +584,14 @@ Solange Google Ihre Website markiert, zeigt Chrome eine Warnung, und viele Besuc
 
 Aevia bereinigt keine gehackten Websites: Das steht nicht in seiner Preisliste. Für die Bereinigung wenden Sie sich an Ihren Hoster, an einen spezialisierten Dienstleister oder, in Frankreich, an die Diagnose von Cybermalveillance.gouv.fr, die an Fachleute vermittelt. Was die Preisliste von Aevia Security abdeckt, ohne Abonnement:
 
-- **Kostenloses Audit**, ohne Anmeldung, Ergebnis in etwa 60 Sekunden: geleakte Zugangsdaten, HTTP-Header, SSL-Zertifikat. Nützlich, um die Website nach der Bereinigung zu prüfen.
+- **Kostenloses Audit**, ohne Anmeldung, Ergebnis in etwa 60 Sekunden: HTTP-Header, SSL-Zertifikat und ob Ihre Domain in bekannten Datenlecks auftaucht. Nützlich, um die Website nach der Bereinigung zu prüfen.
 - **Reaktion auf geleakte Zugangsdaten**: 199 €.
 - **Härtung der Header**: 199 €.
 - **Komplettpaket Härtung**: 1.490 € bis 2.490 €.
 
 Die Festpreise gelten für einen Standardzugang (Domain, Hosting oder Website-Verwaltung); andernfalls gibt es ein Angebot. Die Details stehen auf [der Preisseite von Aevia Security](https://security.aevia.services/pricing). Für eine mit Aevia Launch erstellte Website umfassen Hosting und Wartung für 20 € pro Monat die Sicherheitsupdates, das HTTPS-Zertifikat und Korrekturen, ohne Mindestlaufzeit ([Preise von Aevia Launch](https://launch.aevia.services/pricing)).
 
-**Ist Ihre Website sauber? Prüfen Sie es: Starten Sie das [kostenlose Audit von Aevia Security](https://security.aevia.services/), ohne Anmeldung, und sehen Sie in einer Minute, was ein Angreifer von außen sehen würde.**`,
+**Ist Ihre Website sauber? Prüfen Sie es: Starten Sie das [kostenlose Audit von Aevia Security](https://security.aevia.services/), ohne Konto (nur eine E-Mail-Adresse wird verlangt), und sehen Sie in einer Minute, was ein Angreifer von außen sehen würde.**`,
       faq: [
         {
           q: "Sollte ich eine gehackte Website sofort löschen?",
@@ -722,14 +722,14 @@ Enquanto o Google sinalizar o seu site, o Chrome mostra um alerta e muitos visit
 
 A Aevia não limpa sites hackeados: isso não está na sua tabela de preços. Para a limpeza, procure sua hospedagem, um prestador especializado ou, na França, o diagnóstico do Cybermalveillance.gouv.fr, que encaminha para profissionais. O que a tabela de preços do Aevia Security cobre, sem assinatura:
 
-- **Auditoria gratuita**, sem cadastro, resultado em cerca de 60 segundos: vazamentos de credenciais, cabeçalhos HTTP, certificado SSL. Útil para verificar o site depois da limpeza.
+- **Auditoria gratuita**, sem cadastro, resultado em cerca de 60 segundos: cabeçalhos HTTP, certificado SSL e se o seu domínio aparece em vazamentos de dados conhecidos. Útil para verificar o site depois da limpeza.
 - **Resposta a um vazamento de credenciais**: 199 €.
 - **Reforço dos cabeçalhos**: 199 €.
 - **Pacote de reforço completo**: de 1.490 € a 2.490 €.
 
 Os preços fixos valem para um acesso padrão (domínio, hospedagem ou painel do site); caso contrário, é sob orçamento. Os detalhes estão na [página de preços do Aevia Security](https://security.aevia.services/pricing). Para um site criado com o Aevia Launch, a hospedagem e a manutenção por 20 € por mês incluem as atualizações de segurança, o certificado HTTPS e as correções, sem fidelidade ([preços do Aevia Launch](https://launch.aevia.services/pricing)).
 
-**Seu site está limpo? Confira: rode a [auditoria gratuita do Aevia Security](https://security.aevia.services/), sem cadastro, e veja em um minuto o que um atacante veria de fora.**`,
+**Seu site está limpo? Confira: rode a [auditoria gratuita do Aevia Security](https://security.aevia.services/), sem conta (só é pedido um e-mail), e veja em um minuto o que um atacante veria de fora.**`,
       faq: [
         {
           q: "É preciso apagar na hora um site hackeado?",

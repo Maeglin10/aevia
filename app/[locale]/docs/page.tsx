@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MessageSquare, Sparkles, Shield, ArrowRight } from "lucide-react";
 import { ogLocale } from "@/lib/og-locale";
+import { carteTwitter, imageOg } from "@/lib/og-image";
 
 const BASE = "https://aevia.services";
 
@@ -33,7 +34,8 @@ export async function generateMetadata({
     title: "Documentation Aevia — les trois produits de la suite | Aevia",
     description:
       "Ce qu'est Aevia : Aevia Inbox pour les messages et les appels, Aevia Launch pour le site web, Aevia Security pour l'audit. Trois produits indépendants pour TPE et PME.",
-    alternates: { canonical: canonique },
+    // En français seulement : le français et l'x-default, jamais une traduction qui n'existe pas.
+    alternates: { canonical: canonique, languages: { fr: canonique, "x-default": `${BASE}/fr/docs` } },
     ...(locale === "fr" ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       title: "Documentation Aevia — les trois produits de la suite | Aevia",
@@ -41,8 +43,13 @@ export async function generateMetadata({
         "Ce qu'est Aevia : Aevia Inbox pour les messages et les appels, Aevia Launch pour le site web, Aevia Security pour l'audit.",
       url: canonique,
       locale: ogLocale("fr"),
-      images: ["/og.png"],
+      images: [imageOg("fr")],
     },
+    twitter: carteTwitter(
+      "Documentation Aevia — les trois produits de la suite | Aevia",
+      "Ce qu'est Aevia : Aevia Inbox pour les messages et les appels, Aevia Launch pour le site web, Aevia Security pour l'audit.",
+      imageOg("fr"),
+    ),
   };
 }
 

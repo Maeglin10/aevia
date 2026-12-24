@@ -1,5 +1,6 @@
 "use client";
 
+import { serialiserJsonLd } from "@/lib/json-ld";
 import { useLocale, useTranslations } from "next-intl";
 import { DATES_PAR_FAMILLE } from "@/lib/dates-contenu";
 
@@ -125,7 +126,7 @@ export function HomeProductsSchema() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: serialiserJsonLd(schema) }}
     />
   );
 }

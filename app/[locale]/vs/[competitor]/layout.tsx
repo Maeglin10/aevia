@@ -1,6 +1,8 @@
+import { serialiserJsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import { canoniqueVs, getVsEntry, languesIndexablesVs, VS_LIBELLES, type Locale } from "@/lib/vs-content";
 import { ogLocale } from "@/lib/og-locale";
+import { carteTwitter, imageOg } from "@/lib/og-image";
 
 const BASE = "https://aevia.services";
 
@@ -24,6 +26,7 @@ export async function generateMetadata({
   */
   const url = canoniqueVs(competitor, locale, Object.keys(entry.copy));
   const indexables = languesIndexablesVs(entry);
+  const image = imageOg(entry.copy[lang] ? lang : "fr");
   return {
     title: copy.metaTitle,
     description: copy.metaDescription,
@@ -46,12 +49,9 @@ export async function generateMetadata({
       url,
       siteName: "Aevia",
       locale: ogLocale(entry?.copy[lang] ? lang : "fr"),
+      images: [image],
     },
-    twitter: {
-      card: "summary_large_image",
-      title: copy.metaTitle,
-      description: copy.metaDescription,
-    },
+    twitter: carteTwitter(copy.metaTitle, copy.metaDescription, image),
   };
 }
 
@@ -91,7 +91,7 @@ export default async function VsLayout({
       {jsonLd && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serialiserJsonLd(jsonLd) }}
         />
       )}
       {children}

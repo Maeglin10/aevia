@@ -2171,7 +2171,7 @@ Allez sur **haveibeenpwned.com** et entrez votre adresse email professionnelle. 
 
 Si c'est le cas — et pour beaucoup d'adresses emails actives depuis plusieurs années, c'est le cas — changez immédiatement les mots de passe de tous les services liés à cette adresse et activez le 2FA partout.
 
-Des outils comme **Aevia Security** permettent également d'auditer la sécurité globale de votre domaine, incluant la vérification de vos enregistrements email (SPF, DKIM, DMARC) qui protègent votre domaine contre l'usurpation.`,
+Des outils comme **Aevia Security** permettent également d'auditer la sécurité globale de votre domaine, incluant la vérification de vos enregistrements email (SPF et DMARC) qui protègent votre domaine contre l'usurpation.`,
     i18n: {
       en: {
         title: "Password security: protect your business accounts in 2026",
@@ -2259,7 +2259,7 @@ Go to **haveibeenpwned.com** and enter your business email address. This service
 
 If it was — and for many addresses active for several years, it was — immediately change the passwords of every service tied to that address and enable 2FA everywhere.
 
-Tools like **Aevia Security** can also audit your domain's overall security, including checking your email records (SPF, DKIM, DMARC) that protect your domain against spoofing.`,
+Tools like **Aevia Security** can also audit your domain's overall security, including checking your email records (SPF and DMARC) that protect your domain against spoofing.`,
       },
       es: {
         title: "Seguridad de contraseñas: protege tus cuentas profesionales en 2026",
@@ -2347,7 +2347,7 @@ Ve a **haveibeenpwned.com** e introduce tu dirección de email profesional. Este
 
 Si es el caso — y para muchas direcciones activas desde hace varios años, lo es — cambia de inmediato las contraseñas de todos los servicios ligados a esa dirección y activa el 2FA en todas partes.
 
-Herramientas como **Aevia Security** también permiten auditar la seguridad global de tu dominio, incluida la verificación de tus registros de email (SPF, DKIM, DMARC) que protegen tu dominio contra la suplantación.`,
+Herramientas como **Aevia Security** también permiten auditar la seguridad global de tu dominio, incluida la verificación de tus registros de email (SPF y DMARC) que protegen tu dominio contra la suplantación.`,
       },
     },
   },
@@ -3037,7 +3037,7 @@ Les optimisations de base :
 - **Activez la mise en cache** au niveau du serveur et du navigateur
 - **Minimisez les scripts tiers** — chaque plugin, widget ou tracker ajoute du poids
 
-Pas sûr de la vitesse de votre site ? Des outils comme Aevia Security vous donnent en quelques secondes un score de performance ainsi que des recommandations concrètes pour y remédier.
+Pas sûr de la vitesse de votre site ? Des outils comme Aevia Security vous donnent en quelques secondes un score de performance et, avec un compte gratuit, des recommandations concrètes pour y remédier.
 
 ---
 
@@ -3134,7 +3134,7 @@ The basic optimizations:
 - **Enable caching** at the server and browser level
 - **Minimize third-party scripts** — every plugin, widget or tracker adds weight
 
-Not sure about your site's speed? Tools like Aevia Security give you a performance score in seconds, plus concrete recommendations to fix it.
+Not sure about your site's speed? Tools like Aevia Security give you a performance score in seconds and, with a free account, concrete recommendations to fix it.
 
 ---
 
@@ -3231,7 +3231,7 @@ Las optimizaciones básicas:
 - **Activa el cacheo** a nivel de servidor y de navegador
 - **Minimiza los scripts de terceros** — cada plugin, widget o tracker añade peso
 
-¿No estás seguro de la velocidad de tu web? Herramientas como Aevia Security te dan en segundos una puntuación de rendimiento, además de recomendaciones concretas para solucionarlo.
+¿No estás seguro de la velocidad de tu web? Herramientas como Aevia Security te dan en segundos una puntuación de rendimiento y, con una cuenta gratuita, recomendaciones concretas para solucionarlo.
 
 ---
 
@@ -3311,8 +3311,8 @@ La bonne nouvelle : vous n'avez pas besoin d'être expert en sécurité pour obt
 Des outils comme **Aevia Security** permettent en moins de 60 secondes de scanner votre domaine et d'obtenir :
 
 - Un score global de sécurité sur 100
-- Le détail des problèmes identifiés, par ordre de criticité
-- Des recommandations concrètes pour chaque faille
+- Les principaux problèmes trouvés
+- Avec un compte gratuit, des recommandations concrètes pour chaque faille
 
 C'est un bon point de départ pour savoir où vous en êtes avant d'aller plus loin.
 
@@ -3405,8 +3405,8 @@ The good news: you do not need to be a security expert to get a clear picture of
 Tools like **Aevia Security** can, in under 60 seconds, scan your domain and give you:
 
 - An overall security score out of 100
-- The detail of identified issues, ranked by criticality
-- Concrete recommendations for each flaw
+- The main issues found
+- With a free account, concrete recommendations for each flaw
 
 It is a good starting point to know where you stand before going further.
 
@@ -3499,8 +3499,8 @@ La buena noticia: no necesitas ser experto en seguridad para tener una visión c
 Herramientas como **Aevia Security** permiten en menos de 60 segundos escanear tu dominio y obtener:
 
 - Una puntuación global de seguridad sobre 100
-- El detalle de los problemas identificados, por orden de criticidad
-- Recomendaciones concretas para cada fallo
+- Los principales problemas encontrados
+- Con una cuenta gratuita, recomendaciones concretas para cada fallo
 
 Es un buen punto de partida para saber cómo estás antes de ir más lejos.
 
@@ -3980,12 +3980,12 @@ Maximisez la satisfaction de vos clients et libérez vos équipes des tâches ch
   },
   {
     slug: "audit-securite-site-web-marseille-ia",
-    title: "Audit sécurité de site web à Marseille : détectez vos failles en 60 secondes avec l'IA",
+    title: "Audit sécurité de site web à Marseille : détectez vos failles en 60 secondes",
     excerpt: "Découvrez comment réaliser un audit sécurité de votre site web à Marseille en 60 secondes avec Aevia Security pour protéger votre PME en PACA contre les cyberattaques.",
     date: "2026-06-29",
     readingTime: "6 min",
     category: "Cybersécurité",
-    content: `Les entreprises du Sud de la France et du bassin phocéen sont devenues des cibles privilégiées pour les cybercriminels. En région Provence-Alpes-Côte d'Azur (PACA), les attaques informatiques ne visent plus uniquement les grands groupes du secteur maritime ou logistique : les TPE et PME locales sont désormais en première ligne. Au niveau national, l'ANSSI constate que les PME, TPE et ETI restent la catégorie d'entités la plus touchée par les rançongiciels parmi les attaques portées à sa connaissance en 2025 ([Panorama de la cybermenace 2025](https://cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-002/)). Face à cette menace grandissante, réaliser un **audit sécurité site web Marseille** régulier est devenu un impératif de gestion. En 2025, grâce à l'intelligence artificielle, l'évaluation complète de votre niveau de protection ne prend plus que 60 secondes.
+    content: `Les entreprises du Sud de la France et du bassin phocéen sont devenues des cibles privilégiées pour les cybercriminels. En région Provence-Alpes-Côte d'Azur (PACA), les attaques informatiques ne visent plus uniquement les grands groupes du secteur maritime ou logistique : les TPE et PME locales sont désormais en première ligne. Au niveau national, l'ANSSI constate que les PME, TPE et ETI restent la catégorie d'entités la plus touchée par les rançongiciels parmi les attaques portées à sa connaissance en 2025 ([Panorama de la cybermenace 2025](https://cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-002/)). Face à cette menace grandissante, réaliser un **audit sécurité site web Marseille** régulier est devenu un impératif de gestion. Un premier contrôle automatique, depuis l'extérieur, ne prend qu'environ 60 secondes.
 
 ---
 
@@ -4010,7 +4010,7 @@ Voici les quatre piliers de contrôle indispensables lors d'un diagnostic :
 1. **La configuration DNS et la protection de domaine** : L'audit contrôle les enregistrements DNS (SPF, DKIM, DMARC) pour vérifier que votre nom de domaine ne peut pas être usurpé par des cybercriminels pour envoyer des emails d'hameçonnage (phishing) au nom de votre PME marseillaise.
 2. **Le certificat SSL/TLS et le chiffrement** : Vérification de la validité du certificat, de la robustesse des clés de chiffrement et des protocoles autorisés pour garantir l'étanchéité des échanges d'informations confidentielles (mots de passe, numéros de carte bancaire, formulaires).
 3. **Les en-têtes de sécurité (HTTP Security Headers)** : Analyse de la présence des en-têtes de sécurité cruciaux tels que Content Security Policy (CSP), Strict-Transport-Security (HSTS) ou X-Frame-Options, qui empêchent le détournement de votre site ou les attaques par injection de code malveillant (XSS et Clickjacking).
-4. **La recherche de données fuitées (Data Breaches)** : Analyse croisée avec les bases de données mondiales de fuites de données pour vérifier si les adresses email et mots de passe de vos collaborateurs marseillais n'ont pas déjà été compromis lors d'incidents passés sur d'autres plateformes.
+4. **La recherche de données fuitées (Data Breaches)** : Recherche de votre nom de domaine dans les fuites de données connues et publiées. Pour savoir quelles adresses de vos collaborateurs sont touchées, il faut prouver que le domaine est à vous sur [Have I Been Pwned](https://haveibeenpwned.com/).
 
 ---
 
@@ -4018,11 +4018,11 @@ Voici les quatre piliers de contrôle indispensables lors d'un diagnostic :
 
 Pour permettre aux dirigeants et responsables IT de protéger rapidement leurs actifs numériques sans recourir à des processus lourds et coûteux, Aevia a mis au point **Aevia Security**.
 
-Pensé spécifiquement pour la **sécurité informatique PACA**, Aevia Security propose un scanner de vulnérabilité autonome propulsé par l'IA :
+Pour la **sécurité informatique PACA** comme partout ailleurs, Aevia Security propose un audit automatique, gratuit et sans inscription :
 
 - **Aucune installation requise** : Vous n'avez aucun plugin à installer sur votre serveur, aucun agent à déployer et aucune ligne de code à ajouter à votre site web.
-- **Analyse non intrusive et instantanée** : Il vous suffit de saisir l'adresse URL de votre site d'entreprise. En moins de 60 secondes, l'IA simule le comportement de scannage des cybercriminels pour dresser un bilan de santé sécurité complet et objectif.
-- **Rapport lisible et vulgarisé** : Exit le jargon technique incompréhensible. Aevia Security vous fournit une note globale claire (de A+ à F) assortie d'explications concrètes sur l'impact de chaque faille identifiée.
+- **Analyse non intrusive, en une minute environ** : Il vous suffit de saisir l'adresse de votre site et votre e-mail. L'audit lit ce que votre site montre à tout le monde : certificat SSL/TLS, enregistrements DNS (dont SPF et DMARC), en-têtes HTTP, fichiers sensibles exposés, fuites de données connues du domaine et vitesse. Il ne contrôle pas DKIM.
+- **Une note sur 100 et les principaux problèmes** : C'est ce que vous recevez sans compte. Avec un compte gratuit, vous obtenez le rapport complet, rédigé par IA à partir des mesures : ce qui a été constaté, son impact en langage clair et les points à améliorer.
 
 ---
 
@@ -4032,9 +4032,9 @@ Chez les petites entreprises, à Marseille comme ailleurs, plusieurs vulnérabil
 
 Voici les constats les plus fréquents et leurs solutions immédiates :
 
-- **Absence de protection DMARC** : Sans enregistrement DMARC correctement configuré, il devient plus facile d'envoyer des e-mails qui semblent venir de votre domaine, et vos clients sont exposés à des arnaques au faux ordre de virement. *Correction* : Ajout de lignes de configuration DNS recommandées par l'outil en quelques minutes auprès de votre hébergeur.
+- **Absence de protection DMARC** : Sans enregistrement DMARC correctement configuré, il devient plus facile d'envoyer des e-mails qui semblent venir de votre domaine, et vos clients sont exposés à des arnaques au faux ordre de virement. *Correction* : Ajout d'un enregistrement DNS chez votre hébergeur ou votre registrar, expliqué dans [notre guide DMARC](https://security.aevia.services/guides/dmarc).
 - **En-têtes de sécurité manquants** : La quasi-totalité des sites web réalisés sur des CMS classiques n'activent pas par défaut les en-têtes HSTS ou CSP. *Correction* : Activation de règles de sécurité au niveau du serveur web ou du pare-feu applicatif (WAF).
-- **Plugins et scripts tiers obsolètes** : Des extensions inutilisées ou non mises à jour depuis des mois constituent la première cause de piratage des sites vitrines. *Correction* : Désactivation des composants superflus et mise en place de mises à jour de sécurité automatisées.
+- **Plugins et scripts tiers obsolètes** : Des extensions inutilisées ou non mises à jour depuis des mois constituent la première cause de piratage des sites vitrines. *Correction* : Désactivation des composants superflus et mise en place de mises à jour de sécurité automatisées. L'audit d'Aevia Security ne voit pas ces extensions : vérifiez-les dans l'administration de votre site.
 
 ---
 
@@ -4043,8 +4043,8 @@ Voici les constats les plus fréquents et leurs solutions immédiates :
 Le manque de protection constaté dans de nombreuses entreprises locales ne découle pas d’un désintérêt pour le sujet, mais de trois croyances erronées solidement ancrées :
 
 - *« Mon entreprise est trop petite pour intéresser des pirates. »* C'est faux : les robots scannent l'intégralité d'internet sans distinction de taille. Une PME marseillaise vulnérable est une cible facile et automatisée.
-- *« La sécurité informatique coûte des milliers d'euros. »* C'était vrai par le passé. Aujourd'hui, un audit sécurité site web Marseille réalisé par l'IA permet d'obtenir des diagnostics précis pour une fraction du coût d'un cabinet de conseil spécialisé.
-- *« Je n'ai pas d'équipe informatique en interne pour gérer ça. »* Aevia Security transforme les recommandations techniques en plans d'action étape par étape, que vous pouvez transmettre directement à votre webmaster ou appliquer vous-même en toute simplicité.
+- *« La sécurité informatique coûte des milliers d'euros. »* C'était vrai par le passé. Aujourd'hui, un premier audit sécurité site web Marseille est gratuit, et les corrections d'Aevia Security sont vendues au forfait, de 99 € à 2 490 €, sans abonnement.
+- *« Je n'ai pas d'équipe informatique en interne pour gérer ça. »* Avec un compte gratuit, le rapport d'Aevia Security liste les points à améliorer en langage clair : vous pouvez le transmettre à votre webmaster, ou nous confier les corrections au forfait.
 
 ---
 
