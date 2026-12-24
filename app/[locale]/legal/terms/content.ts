@@ -80,7 +80,7 @@ export interface TermsContent {
 }
 
 const fr: TermsContent = {
-  lastUpdated: 'Dernière mise à jour : 23 décembre 2026',
+  lastUpdated: 'Dernière mise à jour : 24 décembre 2026',
   title: "Conditions Générales d'Utilisation et de Vente",
   intro:
     "Les présentes Conditions Générales d'Utilisation et de Vente (CGU/CGV) régissent l'accès et l'utilisation des services proposés par Aevia ainsi que les relations commerciales entre Aevia et ses clients. En accédant à nos services, vous acceptez sans réserve les présentes conditions.",
@@ -261,7 +261,7 @@ const fr: TermsContent = {
 };
 
 const en: TermsContent = {
-  lastUpdated: 'Last updated: 23 December 2026',
+  lastUpdated: 'Last updated: 24 December 2026',
   title: 'Terms of Use and Sale',
   intro:
     'These Terms of Use and Sale govern access to and use of the services offered by Aevia, as well as the commercial relationship between Aevia and its clients. By accessing our services, you accept these terms without reservation.',
@@ -441,7 +441,7 @@ const en: TermsContent = {
 };
 
 const es: TermsContent = {
-  lastUpdated: 'Última actualización: 23 de diciembre de 2026',
+  lastUpdated: 'Última actualización: 24 de diciembre de 2026',
   title: 'Condiciones Generales de Uso y de Venta',
   intro:
     'Las presentes Condiciones Generales de Uso y de Venta regulan el acceso y el uso de los servicios ofrecidos por Aevia, así como la relación comercial entre Aevia y sus clientes. Al acceder a nuestros servicios, usted acepta sin reservas las presentes condiciones.',
@@ -621,7 +621,7 @@ const es: TermsContent = {
 };
 
 const de: TermsContent = {
-  lastUpdated: 'Zuletzt aktualisiert: 23. Dezember 2026',
+  lastUpdated: 'Zuletzt aktualisiert: 24. Dezember 2026',
   title: 'Allgemeine Nutzungs- und Verkaufsbedingungen',
   intro:
     'Diese Allgemeinen Nutzungs- und Verkaufsbedingungen regeln den Zugang zu und die Nutzung der von Aevia angebotenen Dienste sowie die Geschäftsbeziehung zwischen Aevia und seinen Kunden. Mit dem Zugriff auf unsere Dienste akzeptieren Sie diese Bedingungen vorbehaltlos.',
@@ -801,7 +801,7 @@ const de: TermsContent = {
 };
 
 const pt: TermsContent = {
-  lastUpdated: 'Última atualização: 23 de dezembro de 2026',
+  lastUpdated: 'Última atualização: 24 de dezembro de 2026',
   title: 'Condições Gerais de Utilização e de Venda',
   intro:
     'As presentes Condições Gerais de Utilização e de Venda regem o acesso e a utilização dos serviços propostos pela Aevia, bem como a relação comercial entre a Aevia e os seus clientes. Ao aceder aos nossos serviços, aceita sem reservas as presentes condições.',

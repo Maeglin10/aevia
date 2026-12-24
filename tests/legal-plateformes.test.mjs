@@ -147,7 +147,7 @@ test("instructions de suppression Meta ouvertes à tous, avec l'adresse de suivi
 test("la politique porte une date postérieure au 14 décembre 2026 (Amazon et Mercado Libre séparés)", () => {
   // 14/12 : Amazon et Mercado Libre séparés ; 22/12 : mesure de nos propres publicités ;
   // 23/12 : sous-traitants ajoutés.
-  for (const l of LANGUES) assert.match(PRIVACY_CONTENT[l].lastUpdated, /23.*2026/, l);
+  for (const l of LANGUES) assert.match(PRIVACY_CONTENT[l].lastUpdated, /24.*2026/, l);
 });
 
 /*

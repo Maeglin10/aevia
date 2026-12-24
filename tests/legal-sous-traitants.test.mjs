@@ -120,10 +120,13 @@ for (const [langue, c] of Object.entries(PRIVACY_CONTENT)) {
 }
 
 for (const [langue, c] of Object.entries(PRIVACY_CONTENT)) {
-  // voice-service/bot_cascade.py : ElevenLabs sur demande, jamais la voix par défaut.
-  test(`${langue} : ElevenLabs au téléphone est dit optionnel`, () => {
+  // 24/12 : aucun repli ElevenLabs au téléphone en prod (VOICE_PIPELINE=gemini,
+  // VARIANTE_TELEPHONE absente, bot_cascade.py refusé par server.py). ElevenLabs
+  // ne sert qu'à certaines démos de l'agent vocal : ne pas annoncer de voix de secours.
+  test(`${langue} : ElevenLabs n'est pas annoncé comme voix de secours au téléphone`, () => {
     const e = c.s6.processors.find((p) => p.name.includes("ElevenLabs"));
-    assert.match(e.desc, /optionnelle|optional|opcional/);
+    assert.doesNotMatch(e.desc, /secours|fallback|respaldo|Ersatzstimme|alternativa opcional|t[ée]l[ée]phoni|phone agent|Telefonagent/i);
+    assert.match(e.desc, /d[ée]mo(n)?stra/i);
   });
 }
 

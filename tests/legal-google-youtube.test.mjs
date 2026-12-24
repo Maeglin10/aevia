@@ -125,7 +125,7 @@ test("les deux pages portent la date de cette mise à jour", () => {
     // publicités, voir conversions-aevia.test.mjs), puis le 23/12
     // (sous-traitants, voir legal-sous-traitants.test.mjs). Les CGU, du 10/12,
     // passent au 23/12 : l'adresse du siège y renvoie aux mentions légales.
-    assert.match(PRIVACY_CONTENT[l].lastUpdated, /23.*2026/, l);
-    assert.match(TERMS_CONTENT[l].lastUpdated, /23.*2026/, l);
+    assert.match(PRIVACY_CONTENT[l].lastUpdated, /24.*2026/, l);
+    assert.match(TERMS_CONTENT[l].lastUpdated, /24.*2026/, l);
   }
 });
