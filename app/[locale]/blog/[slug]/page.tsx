@@ -10,6 +10,7 @@ import {
   localesForPost,
 } from "@/lib/blog-posts";
 import { habillage, styleRubrique } from "@/lib/blog-habillage";
+import { articlesLies } from "@/lib/articles-lies";
 import { formaterLigne } from "@/lib/blog-format";
 import { contientSectionFaq } from "@/lib/blog-faq-visible";
 import { PAR_AUTEUR } from "@/lib/a-propos-court";
@@ -197,11 +198,7 @@ export default async function ArticlePage({
   const enFrancais = !estTraduit && locale !== "fr";
   const style = styleRubrique(post.categoryKey);
   // Les suggestions : des articles qui existent dans la langue de la page.
-  const relatedPosts = BLOG_POSTS.filter(
-    (p) => p.slug !== post.slug && localesForPost(p).includes(locale),
-  )
-    .slice(0, 2)
-    .map((p) => localizePost(p, locale));
+  const relatedPosts = articlesLies(post.slug, locale).map((p) => localizePost(p, locale));
 
   return (
     <div className="min-h-screen">

@@ -3,6 +3,8 @@ import { Clock, Tag, BookOpen } from "lucide-react";
 import { BLOG_POSTS, formatDate, localizePost, localesForPost } from "@/lib/blog-posts";
 import { habillage, styleRubrique } from "@/lib/blog-habillage";
 import { liensProduitsIndexBlog } from "@/lib/besoins";
+import { jsonLdIndexBlog } from "@/lib/fil-ariane";
+import { serialiserJsonLd } from "@/lib/json-ld";
 
 /*
   L'index du blog, dans la langue de la page.
@@ -32,6 +34,10 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
 
   return (
     <div className="min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serialiserJsonLd(jsonLdIndexBlog(locale, posts)) }}
+      />
       {/* ── Hero ──────────────────────────────────────────────────────────── */}
       <section className="relative pt-32 pb-16 px-6 overflow-hidden">
         <div className="absolute inset-0 -z-10">
