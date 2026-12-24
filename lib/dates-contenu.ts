@@ -41,9 +41,11 @@ export const DATES_PAR_FAMILLE = {
   mentions: '2026-12-22',
   // app/[locale]/legal/privacy : titres traduits, sous-traitants, marketplaces.
   // 22/12 : mesure de nos propres publicités (conversions vers les régies).
-  confidentialite: '2026-12-22',
-  // app/[locale]/legal/terms, 10/12.
-  cgv: '2026-12-10',
+  // 23/12 : ElevenLabs, Daily, Resend ; produits de chaque IA corrigés.
+  // 24/12 : ElevenLabs n'est plus dit voix de secours au téléphone (démos seulement).
+  confidentialite: '2026-12-24',
+  // app/[locale]/legal/terms, 10/12. 23/12 : adresse du siège renvoyée aux mentions légales (commité le 24/12).
+  cgv: '2026-12-24',
   // app/[locale]/legal/cookies, 07/12. 22/12 : mesure de nos propres publicités.
   // 23/12 : cookie aevia_consentement, commun aux sites.
   cookies: '2026-12-23',

@@ -78,7 +78,7 @@ export default function TermsPage() {
           <p><span className="text-zinc-400">{c.s1.sirenLabel} :</span> {c.s1.sirenValue}</p>
           <p><span className="text-zinc-400">{c.s1.vatLabel} :</span> {c.s1.vatValue}</p>
           <p><span className="text-zinc-400">{c.s1.countryLabel} :</span> {c.s1.country}</p>
-          <p><span className="text-zinc-400">{c.s1.addressLabel} :</span> {c.s1.address}</p>
+          <p><span className="text-zinc-400">{c.s1.addressLabel} :</span> <a href={`/${locale}/legal/mentions`} className="text-red-400 hover:text-red-300 transition-colors">{c.s1.addressLink}</a></p>
           <p><span className="text-zinc-400">{c.s1.contactLabel} :</span> {mail("valentinmilliand@aevia.services")}</p>
           <p><span className="text-zinc-400">{c.s1.siteLabel} :</span> <a href="https://aevia.services" className="text-red-400 hover:text-red-300 transition-colors">aevia.services</a></p>
         </div>
