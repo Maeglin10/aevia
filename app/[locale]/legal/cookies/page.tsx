@@ -129,21 +129,21 @@ export default function CookiesPage() {
             <ul className="list-disc list-inside text-zinc-400 space-y-1 ml-2 text-xs">{c.s3.dataItems.map((i) => <li key={i}>{i}</li>)}</ul>
             <p className="text-zinc-400 text-xs mt-3">{c.s3.dataNote}</p>
           </div>
-          <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className={`text-xs ${EXT} inline-block`}>{c.s3.link32} &rarr;</a>
+          <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className={`text-xs ${EXT} inline-block`}>{c.s3.link32}</a>
         </div>
 
         <div className="mb-6">
           <div className="flex items-center gap-3 mb-3"><h3 className={H3}>{c.s3.h33}</h3><Badge tone="amber">{c.s3.badgeConsent}</Badge></div>
           <p className="text-sm leading-relaxed text-zinc-400 mb-4">{c.s3.p33}</p>
           <CookieTable col2={c.s3.colPublisher} rows={c.s3.rows33} cols={cols} />
-          <a href="https://stripe.com/fr/privacy" target="_blank" rel="noopener noreferrer" className={`text-xs ${EXT} mt-3 inline-block`}>{c.s3.link33} &rarr;</a>
+          <a href="https://stripe.com/fr/privacy" target="_blank" rel="noopener noreferrer" className={`text-xs ${EXT} mt-3 inline-block`}>{c.s3.link33}</a>
         </div>
 
         <div className="mb-6">
           <div className="flex items-center gap-3 mb-3"><h3 className={H3}>{c.s3.h34}</h3><Badge tone="amber">{c.s3.badgeConsent}</Badge></div>
           <p className={P}>{c.s3.p34a}</p>
           <p className={P}>{c.s3.p34b}</p>
-          <a href="https://www.facebook.com/policy/cookies/" target="_blank" rel="noopener noreferrer" className={`text-xs ${EXT} inline-block`}>{c.s3.link34} &rarr;</a>
+          <a href="https://www.facebook.com/policy/cookies/" target="_blank" rel="noopener noreferrer" className={`text-xs ${EXT} inline-block`}>{c.s3.link34}</a>
         </div>
 
         <div className="mb-6">
@@ -186,18 +186,18 @@ export default function CookiesPage() {
           {BROWSERS.map((b) => (
             <div key={b.name} className="flex items-center gap-3 py-2 border-b border-zinc-800/60 last:border-0">
               <span className="text-zinc-300 text-sm w-40 shrink-0">{b.name}</span>
-              <a href={b.url} target="_blank" rel="noopener noreferrer" className={`${EXT} text-xs`}>{c.s6.browserGuide} &rarr;</a>
+              <a href={b.url} target="_blank" rel="noopener noreferrer" className={`${EXT} text-xs`}>{c.s6.browserGuide}</a>
             </div>
           ))}
         </div>
         <h3 className={`${H3} mb-2 mt-6`}>{c.s6.h63}</h3>
         {/* 22/12 : conversions d'Aevia côté serveur (Inbox) — dites ici, détaillées dans la politique d'Inbox. */}
         <p className={P}>{c.s6.p63pub}</p>
-        <a href={c.s6.p63href} className={`text-xs ${EXT} mb-4 inline-block`}>{c.s6.p63lien} &rarr;</a>
+        <a href={c.s6.p63href} className={`text-xs ${EXT} mb-4 inline-block`}>{c.s6.p63lien}</a>
         <p className={P}>{c.s6.p63}</p>
         <div className="space-y-2 text-sm">
-          <div className="flex items-center gap-3"><span className="text-zinc-400 w-56 shrink-0">Your Online Choices (UE)</span><a href="https://www.youronlinechoices.eu" target="_blank" rel="noopener noreferrer" className={`${EXT} text-xs`}>youronlinechoices.eu &rarr;</a></div>
-          <div className="flex items-center gap-3"><span className="text-zinc-400 w-56 shrink-0">NAI Opt-Out (USA)</span><a href="https://optout.networkadvertising.org" target="_blank" rel="noopener noreferrer" className={`${EXT} text-xs`}>networkadvertising.org &rarr;</a></div>
+          <div className="flex items-center gap-3"><span className="text-zinc-400 w-56 shrink-0">Your Online Choices (UE)</span><a href="https://www.youronlinechoices.eu" target="_blank" rel="noopener noreferrer" className={`${EXT} text-xs`}>youronlinechoices.eu</a></div>
+          <div className="flex items-center gap-3"><span className="text-zinc-400 w-56 shrink-0">NAI Opt-Out (USA)</span><a href="https://optout.networkadvertising.org" target="_blank" rel="noopener noreferrer" className={`${EXT} text-xs`}>networkadvertising.org</a></div>
         </div>
         <h3 className={`${H3} mb-2 mt-6`}>{c.s6.h64}</h3>
         <p className="text-sm leading-relaxed text-zinc-400">
@@ -244,9 +244,9 @@ export default function CookiesPage() {
           <p className="text-zinc-400"><span className="text-zinc-300">{c.s10.controllerLabel} :</span> {c.s10.controllerValue}</p>
           <div className="pt-2 border-t border-zinc-800 mt-2 space-y-1">
             <p className="text-zinc-400 text-xs">{c.s10.relatedLabel}</p>
-            <a href={`/${locale}/legal/privacy`} className={`${EXT} text-xs block`}>{c.s10.privacyLink} &rarr;</a>
-            <a href={`/${locale}/legal/terms`} className={`${EXT} text-xs block`}>{c.s10.termsLink} &rarr;</a>
-            <a href={`/${locale}/legal/mentions`} className={`${EXT} text-xs block`}>{c.s10.mentionsLink} &rarr;</a>
+            <a href={`/${locale}/legal/privacy`} className={`${EXT} text-xs block`}>{c.s10.privacyLink}</a>
+            <a href={`/${locale}/legal/terms`} className={`${EXT} text-xs block`}>{c.s10.termsLink}</a>
+            <a href={`/${locale}/legal/mentions`} className={`${EXT} text-xs block`}>{c.s10.mentionsLink}</a>
           </div>
         </div>
       </section>

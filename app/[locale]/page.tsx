@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { BLOG_POSTS, localizePost, localesForPost } from "@/lib/blog-posts";
-import { ArrowRight } from "lucide-react";
 import { useTranslations, useLocale } from "next-intl";
 import { HomeFaq } from "@/components/HomeFaq";
 import { HomeProductsSchema } from "@/components/HomeProductsSchema";
@@ -251,7 +250,6 @@ export default function Home() {
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition-colors"
               >
                 {h("cta_primary")}
-                <ArrowRight className="w-4 h-4" />
               </a>
               <Link
                 href={`/${langue}/contact`}
@@ -349,7 +347,7 @@ export default function Home() {
                     {isLive ? (
                       <>
                         <a href={product.href} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2 px-4 py-2 rounded-full ${product.bouton} text-white text-sm font-semibold transition-colors`}>
-                          {product.cta} <ArrowRight className="w-3.5 h-3.5" />
+                          {product.cta}
                         </a>
                       </>
                     ) : (
@@ -379,7 +377,7 @@ export default function Home() {
             href={`/${langueOffre}/${CHEMIN_OFFRE}`}
             className="inline-flex shrink-0 items-center gap-2 px-6 py-3 rounded-full bg-inbox hover:bg-inbox-dark text-white text-sm font-semibold transition-colors"
           >
-            {offre.bandeauBouton} <ArrowRight className="w-4 h-4" />
+            {offre.bandeauBouton}
           </Link>
         </div>
       </section>
@@ -409,7 +407,7 @@ export default function Home() {
             ))}
           </div>
           <a href={urlTarifsInbox(langueOffre)} className="inline-flex items-center gap-2 mt-6 text-sm font-semibold text-inbox-light hover:text-white">
-            {pret.lien} <ArrowRight className="w-4 h-4" />
+            {pret.lien}
           </a>
         </div>
       </section>
@@ -504,7 +502,7 @@ export default function Home() {
           <div className="flex items-baseline justify-between mb-8">
             <h2 className="text-2xl font-bold text-white">{b("title")}</h2>
             <Link href={`/${langue}/blog`} className="text-sm text-zinc-400 hover:text-zinc-200 transition-colors">
-              {b("all")} →
+              {b("all")}
             </Link>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -538,7 +536,7 @@ export default function Home() {
                 <p className="text-zinc-400 max-w-md mx-auto mb-8">{c("desc")}</p>
                 <div className="flex flex-wrap items-center justify-center gap-4">
                   <Link href={`/${langue}/contact`} className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition-colors">
-                    {c("contact")} <ArrowRight className="w-4 h-4" />
+                    {c("contact")}
                   </Link>
                 </div>
               </div>

@@ -287,7 +287,7 @@ export default function PrivacyPage() {
               <p className="text-zinc-400 leading-relaxed mb-2">{p.desc}</p>
               {p.transfer ? <p className="text-zinc-400 text-xs">{p.transfer}</p> : null}
               <a href={p.href} target="_blank" rel="noopener noreferrer" className="text-xs text-red-400 hover:text-red-300 transition-colors mt-1 inline-block">
-                {p.linkLabel} &rarr;
+                {p.linkLabel}
               </a>
             </div>
           ))}
