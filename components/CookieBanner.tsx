@@ -3,12 +3,13 @@
 import { useState, useEffect, startTransition } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLocale } from 'next-intl';
+import { enregistrerChoix, synchroniserChoix } from '@/lib/consentementPartage';
 
 const CONSENT_KEY = 'aevia-consent';
 
 const T = {
   fr: {
-    text: "Les cookies d'authentification et de sécurité sont nécessaires au service. Nous aimerions aussi mesurer l'audience avec Google Analytics 4 — il ne se charge que si vous acceptez, et refuser n'enlève rien au produit.",
+    text: "Les cookies nécessaires au service sont toujours actifs. « Tout accepter » autorise la mesure d'audience et la publicité (Google Analytics, Google Ads, Meta, OpenAI), y compris l'envoi par nos serveurs de vos inscriptions et achats (avec votre e-mail haché). Votre choix vaut sur tous les sites *.aevia.services.",
     more: "En savoir plus", accept: "Tout accepter", reject: "Tout refuser", customize: "Personnaliser",
     title: "Mes préférences cookies",
     essential: "Essentiels", essential_desc: "Nécessaires au fonctionnement du site (session, sécurité).",
@@ -18,7 +19,7 @@ const T = {
     aria: "Gestion des cookies",
   },
   en: {
-    text: "We use functional cookies to improve your experience. This site sets no tracking cookies without your consent.",
+    text: "Cookies required for the service are always on. This site sets no tracking cookies without your consent. “Accept all” allows audience measurement and advertising (Google Analytics, Google Ads, Meta, OpenAI), including our servers sending them your sign-ups and purchases (with your hashed e-mail). Your choice applies to all *.aevia.services sites.",
     more: "Learn more", accept: "Accept all", reject: "Decline all", customize: "Customize",
     title: "Cookie preferences",
     essential: "Essential", essential_desc: "Required for the site to work (session, security).",
@@ -28,7 +29,7 @@ const T = {
     aria: "Cookie consent",
   },
   es: {
-    text: "Usamos cookies funcionales para mejorar tu experiencia. Este sitio no instala cookies de rastreo sin tu consentimiento.",
+    text: "Las cookies necesarias para el servicio están siempre activas. «Aceptar todo» autoriza la medición de audiencia y la publicidad (Google Analytics, Google Ads, Meta, OpenAI), incluido el envío por nuestros servidores de tus registros y compras (con tu correo con hash). Tu elección vale en todos los sitios *.aevia.services.",
     more: "Más información", accept: "Aceptar todo", reject: "Rechazar todo", customize: "Personalizar",
     title: "Mis preferencias de cookies",
     essential: "Esenciales", essential_desc: "Necesarias para el funcionamiento del sitio.",
@@ -38,7 +39,7 @@ const T = {
     aria: "Consentimiento de cookies",
   },
   de: {
-    text: "Wir verwenden funktionale Cookies. Diese Website setzt keine Tracking-Cookies ohne Ihre Zustimmung.",
+    text: "Die für den Dienst nötigen Cookies sind immer aktiv. „Alle akzeptieren“ erlaubt Reichweitenmessung und Werbung (Google Analytics, Google Ads, Meta, OpenAI), auch die Übermittlung Ihrer Registrierungen und Käufe durch unsere Server (mit Ihrer gehashten E-Mail). Ihre Wahl gilt für alle Websites unter *.aevia.services.",
     more: "Mehr erfahren", accept: "Alle akzeptieren", reject: "Alle ablehnen", customize: "Anpassen",
     title: "Cookie-Einstellungen",
     essential: "Wesentlich", essential_desc: "Für den Betrieb der Website erforderlich.",
@@ -48,7 +49,7 @@ const T = {
     aria: "Cookie-Zustimmung",
   },
   pt: {
-    text: "Usamos cookies funcionais para melhorar sua experiência. Este site não instala cookies de rastreamento sem seu consentimento.",
+    text: "Os cookies necessários ao serviço estão sempre ativos. “Aceitar tudo” autoriza a medição de audiência e a publicidade (Google Analytics, Google Ads, Meta, OpenAI), incluindo o envio pelos nossos servidores das suas inscrições e compras (com o seu e-mail em hash). A sua escolha vale em todos os sites *.aevia.services.",
     more: "Saber mais", accept: "Aceitar tudo", reject: "Recusar tudo", customize: "Personalizar",
     title: "Minhas preferências de cookies",
     essential: "Essenciais", essential_desc: "Necessários para o funcionamento do site.",
@@ -88,7 +89,8 @@ export function CookieBanner() {
     try {
       // startTransition : afficher la bannière après le montage, sans rendu
       // en cascade (react-hooks/set-state-in-effect).
-      if (!localStorage.getItem(CONSENT_KEY)) startTransition(() => setVisible(true));
+      // Un choix fait sur un autre site d'Aevia vaut ici aussi.
+      if (!synchroniserChoix(CONSENT_KEY)) startTransition(() => setVisible(true));
     } catch {}
 
     // RGPD art. 7-3 — le retrait du consentement doit être aussi simple que
@@ -113,7 +115,7 @@ export function CookieBanner() {
 
   const save = (prefs: { analytics: boolean; marketing: boolean }) => {
     try {
-      localStorage.setItem(CONSENT_KEY, JSON.stringify({ essential: true, ...prefs, ts: Date.now() }));
+      enregistrerChoix(CONSENT_KEY, prefs);
       window.dispatchEvent(new Event('aevia-consent-updated'));
     } catch {}
     setVisible(false);

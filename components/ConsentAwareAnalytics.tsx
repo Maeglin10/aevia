@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Script from 'next/script';
+import { synchroniserChoix } from '@/lib/consentementPartage';
 
 const GA_ID = 'G-9XTKCZLYVF';
 const CONSENT_KEY = 'aevia-consent';
@@ -11,10 +12,7 @@ export function ConsentAwareAnalytics() {
 
   useEffect(() => {
     function check() {
-      try {
-        const raw = localStorage.getItem(CONSENT_KEY);
-        if (raw) setAllowed(JSON.parse(raw).analytics === true);
-      } catch {}
+      setAllowed(synchroniserChoix(CONSENT_KEY)?.analytics === true);
     }
     check();
     window.addEventListener('storage', check);
