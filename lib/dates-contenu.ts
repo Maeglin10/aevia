@@ -29,8 +29,9 @@ export const DATES_PAR_FAMILLE = {
   // app/[locale]/page.tsx : bloc e-commerce (Shopify mis en place au
   // démarrage), liens contact dans la langue. 22/12 : question « Aevia
   // est-il fiable ? » dans la FAQ (lib/a-propos-court.ts). 23/12 : ce que
-  // l'audit de sécurité donne sans compte.
-  accueil: '2026-12-23',
+  // l'audit de sécurité donne sans compte. 28/12 : lien vers la page
+  // « Aevia est-il fiable ? » sous la FAQ.
+  accueil: '2026-12-28',
   // lib/vs-content.ts : prix relevés le 15/12, sources et réserves le 16/12.
   comparatifs: '2026-12-16',
   // app/[locale]/docs/inbox : réserve HubRise. 23/12 : rapport complet et PDF
@@ -49,6 +50,7 @@ export const DATES_PAR_FAMILLE = {
   // app/[locale]/legal/cookies, 07/12. 22/12 : mesure de nos propres publicités.
   // 23/12 : cookie aevia_consentement, commun aux sites.
   cookies: '2026-12-23',
-  // app/[locale]/contact : une page par langue, 24/11.
-  contact: '2026-11-24',
+  // app/[locale]/contact : une page par langue, 24/11. 28/12 : un titre
+  // propre à chaque langue (fr = en et es = pt auparavant).
+  contact: '2026-12-28',
 } as const

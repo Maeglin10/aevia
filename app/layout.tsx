@@ -4,6 +4,7 @@ import { getLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { imageOg } from "@/lib/og-image";
 import { TRUSTPILOT } from "@/lib/avis-trustpilot";
+import { URLS_FICHES } from "@/lib/fiches-annuaires";
 import { personneFondateur } from "@/lib/fondateur";
 import { textesOrganisation } from "@/lib/organisation-textes";
 import { Geist_Mono, Hanken_Grotesk, Space_Grotesk } from "next/font/google";
@@ -162,6 +163,8 @@ const organizationSchema = (langue: string) => ({
     'https://www.pappers.fr/entreprise/852546225',
     'https://www.societe.com/societe/-852546225.html',
     TRUSTPILOT,
+    // Annuaires tiers, chacun lu avant d'entrer ici (lib/fiches-annuaires.ts).
+    ...URLS_FICHES,
     'https://github.com/Maeglin10',
     'https://launch.aevia.services',
     'https://inbox.aevia.services',

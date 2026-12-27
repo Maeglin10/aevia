@@ -7,6 +7,7 @@ import { DATE_MARKETPLACES, urlMarketplaces } from '@/lib/marketplaces'
 import { DATES_PAR_FAMILLE } from '@/lib/dates-contenu'
 import { avecXDefault } from '@/lib/plan-de-site'
 import { LANGUES_A_PROPOS, DATE_A_PROPOS, urlAPropos } from '@/lib/a-propos'
+import { LANGUES_FIABILITE, DATE_FIABILITE, urlFiabilite } from '@/lib/fiabilite'
 
 const BASE = 'https://aevia.services'
 
@@ -219,6 +220,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
       alternates: {
         languages: Object.fromEntries(LANGUES_A_PROPOS.map((l) => [l, urlAPropos(l)])),
+      },
+    })),
+    // « Aevia est-il fiable ? » (2026-12-28), cinq langues.
+    ...LANGUES_FIABILITE.map((locale) => ({
+      url: urlFiabilite(locale),
+      lastModified: new Date(DATE_FIABILITE),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+      alternates: {
+        languages: Object.fromEntries(LANGUES_FIABILITE.map((l) => [l, urlFiabilite(l)])),
       },
     })),
     // Une page contact par langue (2026-11-24) — /contact n'existait qu'en français.
