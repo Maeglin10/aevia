@@ -95,6 +95,23 @@ test("page trouvable : plan de site, À propos, FAQ de l'accueil, llms.txt", () 
   assert.match(lire("app/llms.txt/route.ts"), /\/en\/is-aevia-legit/);
 });
 
+test("FAQ de l'accueil : essai gratuit, garantie et 100 € ensemble, dans les cinq langues", () => {
+  const essai = {
+    fr: /14 jours d'essai gratuit dès l'inscription.*14 jours satisfait ou remboursé/,
+    en: /14-day free trial from sign-up.*14-day money-back/,
+    es: /14 días de prueba gratis desde el registro.*14 días de garantía/,
+    de: /14 Tage kostenlos testen ab der Anmeldung.*14 Tagen Geld-zurück/,
+    pt: /14 dias de teste grátis a partir do cadastro.*14 dias de garantia/,
+  };
+  for (const l of LANGUES) {
+    const { items } = JSON.parse(lire(`messages/${l}.json`)).faq;
+    const a = items.find((x) => /999/.test(x.a)).a;
+    assert.match(a, essai[l], l);
+    assert.match(a, /€100|100 €/, l);
+    assert.doesNotMatch(JSON.stringify(items), /sans carte|no card|without a card|sin tarjeta|ohne Kreditkarte|sem cartão|no setup fee/i, l);
+  }
+});
+
 test("contact : un <title> propre à chaque langue", () => {
   const titres = [...lire("lib/contact-textes.ts").matchAll(/^\s+titreMeta: "(.+)",$/gm)].map((m) => m[1]);
   assert.equal(titres.length, 5);
