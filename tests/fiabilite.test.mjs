@@ -7,7 +7,8 @@
   - les cinq langues portent les mêmes nombres et les mêmes liens de preuve ;
   - ce que la page affirme est écrit dans les CGV et la politique de
     confidentialité (14 jours, Francfort, Amsterdam, Stripe) ;
-  - aucun essai gratuit d'Inbox, aucune note, aucun client revendiqué, aucune
+  - l'essai gratuit de 14 jours d'Inbox, la garantie et la mise en service sont
+    dits dans les cinq langues ; aucune note, aucun client revendiqué, aucune
     adresse postale ;
   - le `sameAs` ne reçoit que des fiches lues, datées.
 */
@@ -40,7 +41,7 @@ test("JSON-LD FAQPage = questions affichées, page rendue par le serveur", () =>
 });
 
 test("cinq langues : mêmes nombres et mêmes preuves que le français, textes distincts", () => {
-  const cibles = (l) => F.textesFiabilite(l).questions.map((q) => (q.liens ?? []).map((x) => x.href.replace(`/${l}/`, "/")));
+  const cibles = (l) => F.textesFiabilite(l).questions.map((q) => (q.liens ?? []).map((x) => x.href.replace(/\/(fr|en|es|de|pt|pt-br)\//, "/")));
   const chiffres = (l) => F.textesFiabilite(l).questions.map((q) => nombres(q.q + q.r));
   for (const l of LANGUES) {
     assert.deepEqual(chiffres(l), chiffres("fr"), l);
@@ -62,15 +63,13 @@ test("chaque affirmation se retrouve dans les pages juridiques", () => {
   for (const mot of ["14 jours", "Francfort", "Amsterdam", "Stripe", "PCI DSS niveau 1", "privacy@aevia.services", "852 546 225"]) assert.ok(fr.includes(mot), mot);
 });
 
-test("rien d'inventé : ni note, ni clientèle, ni essai gratuit d'Inbox, ni adresse postale", () => {
+test("rien d'inventé : ni note, ni clientèle, ni adresse postale", () => {
   for (const l of LANGUES) {
     const t = tout(l) + JSON.stringify(F.jsonLdFiabilite(l));
     assert.doesNotMatch(t, /aggregateRating|ratingValue|reviewCount|★|\d[\d.,]* ?\/ ?5\b/i, l);
     assert.doesNotMatch(t, /\d+\s*(clients|customers|clientes|Kunden)|nos clients|our customers|nuestros clientes|unsere Kunden|nossos clientes/i, l);
     assert.doesNotMatch(t, /Théodore|Monod|\brue\b/i, l);
   }
-  const essai = { fr: /^Pas pour Aevia Inbox/, en: /^Not for Aevia Inbox/, es: /^Para Aevia Inbox, no/, de: /^Für Aevia Inbox nicht/, pt: /^Para o Aevia Inbox, não/ };
-  for (const l of LANGUES) assert.ok(F.textesFiabilite(l).questions.some((q) => essai[l].test(q.r)), l);
 });
 
 test("fiches : lues et datées, versées dans le sameAs, aucune adresse d'espace vendeur", () => {
@@ -101,4 +100,27 @@ test("contact : un <title> propre à chaque langue", () => {
   assert.equal(titres.length, 5);
   assert.equal(new Set(titres).size, 5, "deux langues partagent leur titre");
   for (const t of titres) assert.ok(t.length <= 60, t);
+});
+
+/*
+  28/12 : la première version disait qu'Inbox n'avait pas d'essai gratuit.
+  C'est faux : la page Tarifs l'affiche et l'inscription crée un compte
+  TRIAL de 14 jours. L'essai, la garantie et les frais vont ensemble.
+*/
+test("essai gratuit 14 jours : page, FAQPage et llms.txt, avec la garantie et les 100 €", () => {
+  const essai = {
+    fr: /^Oui\. .*gratuitement pendant 14 jours dès l'inscription/,
+    en: /^Yes\. .*14-day free trial from sign-up/,
+    es: /^Sí\. .*gratis durante 14 días desde el registro/,
+    de: /^Ja\. .*ab der Anmeldung 14 Tage kostenlos testen/,
+    pt: /^Sim\. .*14 dias de teste grátis a partir do cadastro/,
+  };
+  for (const l of LANGUES) {
+    const faq = F.jsonLdFiabilite(l)["@graph"].find((n) => n["@type"] === "FAQPage");
+    const r = faq.mainEntity.map((q) => q.acceptedAnswer.text).filter((t) => essai[l].test(t));
+    assert.equal(r.length, 1, l);
+    assert.deepEqual(nombres(r[0]), ["100", "14", "14"], l);
+    assert.doesNotMatch(tout(l), /sans carte|no card|without a card|sin tarjeta|ohne Kreditkarte|sem cartão|no setup fee|sans frais/i, l);
+  }
+  assert.match(lire("app/llms.txt/route.ts"), /is-aevia-legit\) : .*14 jours d'essai gratuit dès l'inscription.*100 € de mise en service/);
 });

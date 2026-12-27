@@ -39,7 +39,7 @@ export const estLangueAPropos = (l: string): l is LangueAPropos =>
 export const urlAPropos = (l: LangueAPropos) => `${BASE}/${l}/${CHEMIN_A_PROPOS}`;
 
 /** Inbox n'a pas d'allemand ; le portugais du hub est brésilien. */
-const LANGUE_INBOX: Record<LangueAPropos, string> = { fr: "fr", en: "en", es: "es", de: "en", pt: "pt-br" };
+export const LANGUE_INBOX: Record<LangueAPropos, string> = { fr: "fr", en: "en", es: "es", de: "en", pt: "pt-br" };
 
 export interface Lien {
   texte: string;

@@ -10,9 +10,12 @@
     politique de confidentialité, tarifs) ou ce qu'un registre public confirme ;
   - pas d'adresse postale (mentions légales seulement), pas de note, pas de
     nombre de clients ; l'absence d'avis est dite telle quelle ;
-  - Aevia Inbox n'a PAS d'essai gratuit : 14 jours satisfait ou remboursé.
+  - Aevia Inbox : 14 jours d'essai gratuit dès l'inscription (page Tarifs ;
+    `trialEndsAt` dans src/auth/auth.service.ts d'Inbox), PUIS 14 jours pour
+    être remboursé après le premier paiement, et 100 € de mise en service.
+    Ne pas écrire « sans carte bancaire » : rien ne le garantit.
 */
-import { ANNUAIRE, FICHE_GOOGLE, LANGUES_A_PROPOS, type LangueAPropos, type Lien } from "./a-propos";
+import { ANNUAIRE, FICHE_GOOGLE, LANGUE_INBOX, LANGUES_A_PROPOS, type LangueAPropos, type Lien } from "./a-propos";
 import { CHEMIN_FIABILITE } from "./fiabilite-court";
 import { FICHES_ANNUAIRES } from "./fiches-annuaires";
 import { FONDATEUR_ID } from "./fondateur";
@@ -49,6 +52,7 @@ export function textesFiabilite(l: LangueFiabilite): TexteFiabilite {
   const legal = (page: string) => `/${l}/legal/${page}`;
   const contact = `/${l}/contact`;
   const apropos = `/${l}/about`;
+  const tarifsInbox = `https://inbox.aevia.services/${LANGUE_INBOX[l]}/pricing`;
   switch (l) {
     case "fr":
       return {
@@ -92,8 +96,11 @@ export function textesFiabilite(l: LangueFiabilite): TexteFiabilite {
           },
           {
             q: "Y a-t-il un essai gratuit ?",
-            r: "Pas pour Aevia Inbox : l'abonnement est payant dès le départ, sans engagement, et remboursé en entier sur demande dans les 14 jours qui suivent la première souscription. Aevia Launch montre un aperçu gratuit du site avant tout paiement, sans carte bancaire. L'audit d'Aevia Security est gratuit.",
-            liens: [{ texte: "Conditions générales", href: legal("terms") }],
+            r: "Oui. Aevia Inbox s'essaie gratuitement pendant 14 jours dès l'inscription. Ensuite, l'abonnement est sans engagement, avec 100 € de mise en service à régler une seule fois. Pour un premier abonnement, vous avez encore 14 jours après le premier paiement pour demander le remboursement par email, sans vous justifier. Aevia Launch montre un aperçu gratuit du site avant tout paiement, et l'audit d'Aevia Security est gratuit.",
+            liens: [
+              { texte: "Tarifs Aevia Inbox", href: tarifsInbox },
+              { texte: "Conditions générales", href: legal("terms") },
+            ],
           },
           {
             q: "Où trouver des avis sur Aevia ?",
@@ -154,8 +161,11 @@ export function textesFiabilite(l: LangueFiabilite): TexteFiabilite {
           },
           {
             q: "Is there a free trial?",
-            r: "Not for Aevia Inbox: the subscription is paid from the start, with no commitment, and refunded in full on request within 14 days of the first subscription. Aevia Launch shows a free preview of the website before any payment, with no card needed. The Aevia Security audit is free.",
-            liens: [{ texte: "Terms and conditions", href: legal("terms") }],
+            r: "Yes. Aevia Inbox has a 14-day free trial from sign-up. After that, the subscription has no commitment, with a one-off €100 setup fee. On a first subscription, you also have 14 days after the first payment to ask for a refund by email, with no questions asked. Aevia Launch shows a free preview of the website before any payment, and the Aevia Security audit is free.",
+            liens: [
+              { texte: "Aevia Inbox pricing", href: tarifsInbox },
+              { texte: "Terms and conditions", href: legal("terms") },
+            ],
           },
           {
             q: "Where can I find Aevia reviews?",
@@ -216,8 +226,11 @@ export function textesFiabilite(l: LangueFiabilite): TexteFiabilite {
           },
           {
             q: "¿Hay una prueba gratuita?",
-            r: "Para Aevia Inbox, no: la suscripción es de pago desde el principio, sin permanencia, y se reembolsa por completo si lo pide en los 14 días siguientes a la primera suscripción. Aevia Launch muestra una vista previa gratuita de la web antes de cualquier pago, sin tarjeta. La auditoría de Aevia Security es gratuita.",
-            liens: [{ texte: "Condiciones generales", href: legal("terms") }],
+            r: "Sí. Aevia Inbox se prueba gratis durante 14 días desde el registro. Después, la suscripción es sin permanencia, con 100 € de puesta en marcha que se pagan una sola vez. En una primera suscripción, tiene además 14 días desde el primer pago para pedir el reembolso por email, sin justificarse. Aevia Launch muestra una vista previa gratuita de la web antes de cualquier pago, y la auditoría de Aevia Security es gratuita.",
+            liens: [
+              { texte: "Precios de Aevia Inbox", href: tarifsInbox },
+              { texte: "Condiciones generales", href: legal("terms") },
+            ],
           },
           {
             q: "¿Dónde encontrar opiniones sobre Aevia?",
@@ -278,8 +291,11 @@ export function textesFiabilite(l: LangueFiabilite): TexteFiabilite {
           },
           {
             q: "Gibt es eine kostenlose Testphase?",
-            r: "Für Aevia Inbox nicht: Das Abonnement ist von Anfang an kostenpflichtig, ohne Vertragsbindung, und wird auf Anfrage innerhalb von 14 Tagen nach dem ersten Abschluss vollständig erstattet. Aevia Launch zeigt vor jeder Zahlung eine kostenlose Vorschau der Website, ohne Kreditkarte. Das Audit von Aevia Security ist kostenlos.",
-            liens: [{ texte: "Allgemeine Geschäftsbedingungen", href: legal("terms") }],
+            r: "Ja. Aevia Inbox lässt sich ab der Anmeldung 14 Tage kostenlos testen. Danach ist das Abonnement ohne Vertragsbindung, mit einer einmaligen Einrichtungsgebühr von 100 €. Beim ersten Abonnement haben Sie zusätzlich 14 Tage nach der ersten Zahlung, um per E-Mail und ohne Begründung die Erstattung zu verlangen. Aevia Launch zeigt vor jeder Zahlung eine kostenlose Vorschau der Website, und das Audit von Aevia Security ist kostenlos.",
+            liens: [
+              { texte: "Preise Aevia Inbox", href: tarifsInbox },
+              { texte: "Allgemeine Geschäftsbedingungen", href: legal("terms") },
+            ],
           },
           {
             q: "Wo finde ich Bewertungen zu Aevia?",
@@ -340,8 +356,11 @@ export function textesFiabilite(l: LangueFiabilite): TexteFiabilite {
           },
           {
             q: "Há um teste grátis?",
-            r: "Para o Aevia Inbox, não: a assinatura é paga desde o início, sem fidelidade, e reembolsada por inteiro a pedido nos 14 dias seguintes à primeira assinatura. O Aevia Launch mostra uma prévia gratuita do site antes de qualquer pagamento, sem cartão. A auditoria do Aevia Security é gratuita.",
-            liens: [{ texte: "Termos e condições", href: legal("terms") }],
+            r: "Sim. O Aevia Inbox tem 14 dias de teste grátis a partir do cadastro. Depois, a assinatura é sem fidelidade, com 100 € de implantação pagos uma única vez. Na primeira assinatura, você ainda tem 14 dias após o primeiro pagamento para pedir o reembolso por e-mail, sem se justificar. O Aevia Launch mostra uma prévia gratuita do site antes de qualquer pagamento, e a auditoria do Aevia Security é gratuita.",
+            liens: [
+              { texte: "Preços do Aevia Inbox", href: tarifsInbox },
+              { texte: "Termos e condições", href: legal("terms") },
+            ],
           },
           {
             q: "Onde encontrar avaliações da Aevia?",
