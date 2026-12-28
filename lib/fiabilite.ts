@@ -17,6 +17,7 @@
 */
 import { ANNUAIRE, FICHE_GOOGLE, LANGUE_INBOX, LANGUES_A_PROPOS, type LangueAPropos, type Lien } from "./a-propos";
 import { CHEMIN_FIABILITE } from "./fiabilite-court";
+import { TRUSTPILOT } from "./avis-trustpilot";
 import { FICHES_ANNUAIRES } from "./fiches-annuaires";
 import { FONDATEUR_ID } from "./fondateur";
 
@@ -45,8 +46,10 @@ export interface TexteFiabilite {
   fil: { accueil: string; page: string };
 }
 
-const fichesVisibles = (): Lien[] =>
-  FICHES_ANNUAIRES.filter((f) => f.visible).map((f) => ({ texte: f.nom, href: f.url }));
+const fichesVisibles = (): Lien[] => [
+  { texte: "Trustpilot", href: TRUSTPILOT },
+  ...FICHES_ANNUAIRES.filter((f) => f.visible).map((f) => ({ texte: f.nom, href: f.url })),
+];
 
 export function textesFiabilite(l: LangueFiabilite): TexteFiabilite {
   const legal = (page: string) => `/${l}/legal/${page}`;
@@ -104,7 +107,7 @@ export function textesFiabilite(l: LangueFiabilite): TexteFiabilite {
           },
           {
             q: "Où trouver des avis sur Aevia ?",
-            r: "Il n'y a pas encore d'avis de clients à lire, et nous préférons le dire plutôt que d'en inventer. Aevia a une fiche d'établissement Google et une fiche SaaSHub, où un client peut laisser le sien. Aucune note n'est affichée sur ce site.",
+            r: "Il n'y a pas encore d'avis de clients à lire, et nous préférons le dire plutôt que d'en inventer. Aevia a une fiche d'établissement Google et des fiches sur plusieurs annuaires de logiciels, où un client peut laisser le sien. Aucune note n'est affichée sur ce site.",
             liens: [{ texte: "Fiche d'établissement Google", href: FICHE_GOOGLE }, ...fichesVisibles()],
           },
           {
@@ -169,7 +172,7 @@ export function textesFiabilite(l: LangueFiabilite): TexteFiabilite {
           },
           {
             q: "Where can I find Aevia reviews?",
-            r: "There are no customer reviews to read yet, and we would rather say so than invent them. Aevia has a Google Business Profile and a SaaSHub listing, where a customer can leave one. No rating is shown on this website.",
+            r: "There are no customer reviews to read yet, and we would rather say so than invent them. Aevia has a Google Business Profile and listings on several software directories, where a customer can leave one. No rating is shown on this website.",
             liens: [{ texte: "Google Business Profile", href: FICHE_GOOGLE }, ...fichesVisibles()],
           },
           {
@@ -234,7 +237,7 @@ export function textesFiabilite(l: LangueFiabilite): TexteFiabilite {
           },
           {
             q: "¿Dónde encontrar opiniones sobre Aevia?",
-            r: "Todavía no hay opiniones de clientes que leer, y preferimos decirlo antes que inventarlas. Aevia tiene un perfil de Google Business y una ficha en SaaSHub, donde un cliente puede dejar la suya. En este sitio no se muestra ninguna nota.",
+            r: "Todavía no hay opiniones de clientes que leer, y preferimos decirlo antes que inventarlas. Aevia tiene un perfil de Google Business y fichas en varios directorios de software, donde un cliente puede dejar la suya. En este sitio no se muestra ninguna nota.",
             liens: [{ texte: "Perfil de Google Business", href: FICHE_GOOGLE }, ...fichesVisibles()],
           },
           {
@@ -299,7 +302,7 @@ export function textesFiabilite(l: LangueFiabilite): TexteFiabilite {
           },
           {
             q: "Wo finde ich Bewertungen zu Aevia?",
-            r: "Es gibt noch keine Kundenbewertungen zu lesen, und das sagen wir lieber, als welche zu erfinden. Aevia hat ein Google-Unternehmensprofil und einen Eintrag bei SaaSHub, wo Kunden eine Bewertung hinterlassen können. Auf dieser Website wird keine Note angezeigt.",
+            r: "Es gibt noch keine Kundenbewertungen zu lesen, und das sagen wir lieber, als welche zu erfinden. Aevia hat ein Google-Unternehmensprofil und Einträge in mehreren Softwareverzeichnissen, wo Kunden eine Bewertung hinterlassen können. Auf dieser Website wird keine Note angezeigt.",
             liens: [{ texte: "Google-Unternehmensprofil", href: FICHE_GOOGLE }, ...fichesVisibles()],
           },
           {
@@ -364,7 +367,7 @@ export function textesFiabilite(l: LangueFiabilite): TexteFiabilite {
           },
           {
             q: "Onde encontrar avaliações da Aevia?",
-            r: "Ainda não há avaliações de clientes para ler, e preferimos dizer isso a inventá-las. A Aevia tem um perfil da empresa no Google e uma ficha no SaaSHub, onde um cliente pode deixar a sua. Nenhuma nota é exibida neste site.",
+            r: "Ainda não há avaliações de clientes para ler, e preferimos dizer isso a inventá-las. A Aevia tem um perfil da empresa no Google e fichas em vários diretórios de software, onde um cliente pode deixar a sua. Nenhuma nota é exibida neste site.",
             liens: [{ texte: "Perfil da empresa no Google", href: FICHE_GOOGLE }, ...fichesVisibles()],
           },
           {

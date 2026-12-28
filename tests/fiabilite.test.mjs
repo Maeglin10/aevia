@@ -73,10 +73,26 @@ test("rien d'inventé : ni note, ni clientèle, ni adresse postale", () => {
 });
 
 test("fiches : lues et datées, versées dans le sameAs, aucune adresse d'espace vendeur", () => {
-  assert.deepEqual(A.URLS_FICHES, ["https://www.saashub.com/aevia-services", "https://www.uneed.best/tool/aevia"]);
+  assert.deepEqual(A.URLS_FICHES, [
+    "https://www.g2.com/products/aevia/reviews",
+    "https://www.capterra.com/p/10321720/Aevia/",
+    "https://www.getapp.com/all-software/a/aevia/",
+    "https://www.softwareadvice.com/product/829264-Aevia/",
+    "https://alternativeto.net/software/aevia/about/",
+    "https://www.crunchbase.com/organization/aevia-f965",
+    "https://www.saashub.com/aevia-services",
+    "https://www.uneed.best/tool/aevia",
+  ]);
+  assert.match(lire("lib/fiches-annuaires.ts"), /vérifiées manuellement 2026-12-28 \(anti-robot 403\)/);
   for (const f of A.FICHES_ANNUAIRES) {
     assert.match(f.verifieeLe, /^2026-\d\d-\d\d$/);
     assert.doesNotMatch(f.url, /\/\/(my|vendors?|app|admin)\.|[?&]|vercel\.app/);
+  }
+  // Les fiches à avis, et elles seules, sont liées depuis la réponse sur les avis.
+  for (const l of LANGUES) {
+    const liens = F.textesFiabilite(l).questions.flatMap((q) => q.liens ?? []).map((x) => x.href);
+    for (const f of A.FICHES_ANNUAIRES) assert.equal(liens.includes(f.url), f.visible, `${l} ${f.nom}`);
+    assert.ok(liens.some((u) => u.includes("trustpilot.com")), l);
   }
   assert.match(/\n  sameAs: \[([\s\S]*?)\n  \],/.exec(lire("app/layout.tsx"))[1], /^\s+\.\.\.URLS_FICHES,$/m);
 });
