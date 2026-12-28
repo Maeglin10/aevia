@@ -134,7 +134,13 @@ test("découverte IA : prix Inbox exacts, À propos et RSS déclarés", () => {
   const faq = JSON.stringify(D.FAQ);
   assert.match(faq, /De 79 € à 999 € par mois/);
   assert.match(faq, /100 € de frais de mise en service/);
-  assert.doesNotMatch(faq, /démarre à 79|14 jours d'essai/);
+  // Le 22/12, la phrase « démarre à 79 €… avec 14 jours d'essai » a été bannie
+  // parce qu'elle taisait le haut de la grille et la garantie. L'essai, lui, n'a
+  // jamais été retiré : il est exigé, avec la garantie et les 100 €.
+  assert.doesNotMatch(faq, /démarre à 79/);
+  const prix = D.FAQ.find((f) => f.question === "Combien coûte Aevia Inbox ?").answer;
+  assert.match(prix, /100 € de frais de mise en service.*14 jours d'essai gratuit dès l'inscription.*14 jours satisfait ou remboursé après le premier paiement/);
+  assert.doesNotMatch(faq, /sans carte|sans frais de mise en service/i);
   assert.match(D.AI_TXT, /About: https:\/\/aevia\.services\/fr\/about/);
   assert.match(D.AI_TXT, /RSS: https:\/\/aevia\.services\/fr\/rss\.xml/);
   assert.ok(D.FAQ.some((f) => f.question === C.FAQ_CONFIANCE.fr.q));

@@ -61,7 +61,7 @@ export const FAQ = [
   {
     question: "Combien coûte Aevia Inbox ?",
     answer:
-      "De 79 € à 999 € par mois selon le volume (Starter, Growth, Pro, Business, Scale), plus 100 € de frais de mise en service uniques. Sans engagement, 14 jours satisfait ou remboursé sur le premier abonnement.",
+      "De 79 € à 999 € par mois selon le volume (Starter, Growth, Pro, Business, Scale), plus 100 € de frais de mise en service uniques. 14 jours d'essai gratuit dès l'inscription, puis un abonnement sans engagement, avec 14 jours satisfait ou remboursé après le premier paiement du premier abonnement.",
   },
   {
     question: "L'agent IA d'Aevia Inbox peut-il rembourser un client ?",

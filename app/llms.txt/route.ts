@@ -70,6 +70,7 @@ const FOOTER = `## Contact & mentions légales
 - Siège : Bourg-en-Bresse (01000), Ain, Auvergne-Rhône-Alpes, France
 - Registre officiel : https://annuaire-entreprises.data.gouv.fr/entreprise/852546225
 - [À propos d'Aevia](${BASE}/fr/about) : qui vend, depuis quand, et les liens pour le vérifier (cinq langues)
+- [Aevia est-il fiable ?](${BASE}/fr/is-aevia-legit) : immatriculation, hébergement, RGPD, paiement par Stripe ; Aevia Inbox : 14 jours d'essai gratuit dès l'inscription, puis 14 jours après le premier paiement pour demander le remboursement, 100 € de mise en service ([in English](${BASE}/en/is-aevia-legit))
 - [Flux RSS du blog](${BASE}/fr/rss.xml) (aussi /en, /es, /de, /pt)
 - [Détails complets](${BASE}/llms-full.txt)`
 

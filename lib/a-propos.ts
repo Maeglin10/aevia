@@ -17,6 +17,7 @@
     légales), pas d'avis ni de chiffre de clientèle.
 */
 
+import { CHEMIN_FIABILITE, LIEN_FIABILITE } from "./fiabilite-court";
 import { FONDATEUR_ID, personneFondateur } from "./fondateur";
 
 export const LANGUES_A_PROPOS = ["fr", "en", "es", "de", "pt"] as const;
@@ -24,7 +25,7 @@ export type LangueAPropos = (typeof LANGUES_A_PROPOS)[number];
 
 export const CHEMIN_A_PROPOS = "about";
 /** Date du dernier changement de CONTENU de la page (sitemap, JSON-LD, ligne visible). */
-export const DATE_A_PROPOS = "2026-12-23";
+export const DATE_A_PROPOS = "2026-12-28";
 
 const BASE = "https://aevia.services";
 export const GITHUB = "https://github.com/Maeglin10";
@@ -38,7 +39,7 @@ export const estLangueAPropos = (l: string): l is LangueAPropos =>
 export const urlAPropos = (l: LangueAPropos) => `${BASE}/${l}/${CHEMIN_A_PROPOS}`;
 
 /** Inbox n'a pas d'allemand ; le portugais du hub est brésilien. */
-const LANGUE_INBOX: Record<LangueAPropos, string> = { fr: "fr", en: "en", es: "es", de: "en", pt: "pt-br" };
+export const LANGUE_INBOX: Record<LangueAPropos, string> = { fr: "fr", en: "en", es: "es", de: "en", pt: "pt-br" };
 
 export interface Lien {
   texte: string;
@@ -101,6 +102,7 @@ export function textesAPropos(l: LangueAPropos): TexteAPropos {
               { texte: "Annuaire des entreprises (data.gouv.fr)", href: ANNUAIRE },
               { texte: "Fiche d'établissement Google", href: FICHE_GOOGLE },
               { texte: "Mentions légales", href: legal("mentions") },
+              { texte: LIEN_FIABILITE[l], href: `/${l}/${CHEMIN_FIABILITE}` },
             ],
           },
           {
@@ -168,6 +170,7 @@ export function textesAPropos(l: LangueAPropos): TexteAPropos {
               { texte: "French business directory (data.gouv.fr)", href: ANNUAIRE },
               { texte: "Google Business Profile", href: FICHE_GOOGLE },
               { texte: "Legal notice", href: legal("mentions") },
+              { texte: LIEN_FIABILITE[l], href: `/${l}/${CHEMIN_FIABILITE}` },
             ],
           },
           {
@@ -235,6 +238,7 @@ export function textesAPropos(l: LangueAPropos): TexteAPropos {
               { texte: "Directorio de empresas de Francia (data.gouv.fr)", href: ANNUAIRE },
               { texte: "Perfil de Google Business", href: FICHE_GOOGLE },
               { texte: "Aviso legal", href: legal("mentions") },
+              { texte: LIEN_FIABILITE[l], href: `/${l}/${CHEMIN_FIABILITE}` },
             ],
           },
           {
@@ -302,6 +306,7 @@ export function textesAPropos(l: LangueAPropos): TexteAPropos {
               { texte: "Französisches Unternehmensverzeichnis (data.gouv.fr)", href: ANNUAIRE },
               { texte: "Google-Unternehmensprofil", href: FICHE_GOOGLE },
               { texte: "Impressum", href: legal("mentions") },
+              { texte: LIEN_FIABILITE[l], href: `/${l}/${CHEMIN_FIABILITE}` },
             ],
           },
           {
@@ -369,6 +374,7 @@ export function textesAPropos(l: LangueAPropos): TexteAPropos {
               { texte: "Diretório de empresas da França (data.gouv.fr)", href: ANNUAIRE },
               { texte: "Perfil da empresa no Google", href: FICHE_GOOGLE },
               { texte: "Avisos legais", href: legal("mentions") },
+              { texte: LIEN_FIABILITE[l], href: `/${l}/${CHEMIN_FIABILITE}` },
             ],
           },
           {
