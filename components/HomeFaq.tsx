@@ -1,8 +1,11 @@
 "use client";
 
+import { serialiserJsonLd } from "@/lib/json-ld";
 import { useLocale, useTranslations } from "next-intl";
 import { FAQ_CONFIANCE, LIBELLE_MIS_A_JOUR } from "@/lib/a-propos-court";
 import { DATES_PAR_FAMILLE } from "@/lib/dates-contenu";
+import { CHEMIN_FIABILITE, LIEN_FIABILITE } from "@/lib/fiabilite-court";
+import Link from "next/link";
 
 type Item = { q: string; a: string };
 
@@ -65,7 +68,7 @@ export function HomeFaq() {
     <section id="questions" className="px-6 py-16" aria-labelledby="faq-titre">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: serialiserJsonLd(faqSchema) }}
       />
       <div className="mx-auto max-w-3xl">
         <h2 id="faq-titre" className="text-2xl font-bold text-white mb-3">
@@ -88,6 +91,14 @@ export function HomeFaq() {
             </div>
           ))}
         </div>
+        <p className="mt-6 text-sm">
+          <Link
+            href={`/${langue}/${CHEMIN_FIABILITE}`}
+            className="text-red-400 underline underline-offset-4 hover:text-red-300"
+          >
+            {LIEN_FIABILITE[langue] ?? LIEN_FIABILITE.fr}
+          </Link>
+        </p>
       </div>
     </section>
   );

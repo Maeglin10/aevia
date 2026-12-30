@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ogLocale } from "@/lib/og-locale";
+import { carteTwitter, imageOg } from "@/lib/og-image";
 
 /*
   Métadonnées des pages juridiques traduites (revue Fable, point 8,
@@ -46,7 +47,8 @@ export function metadataLegale(
       description: descriptions[l],
       url: urlLegale(page, l),
       locale: ogLocale(l),
-      images: ["/og.png"],
+      images: [imageOg(l)],
     },
+    twitter: carteTwitter(titre, descriptions[l], imageOg(l)),
   };
 }

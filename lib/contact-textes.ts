@@ -43,7 +43,7 @@ export interface TextesContact {
 
 export const TEXTES_CONTACT: Record<LangueContact, TextesContact> = {
   fr: {
-    titreMeta: "Contact | Aevia",
+    titreMeta: "Contacter Aevia par email ou téléphone | Aevia",
     descriptionMeta: "Contactez Aevia : accueil client IA, site web ou audit de sécurité. Réponse sous 24 heures, par e-mail ou par téléphone.",
     titre: "Prendre contact",
     intro: "Un accueil client IA, un site web, un audit ou une simple question : réponse sous 24 heures.",
@@ -76,7 +76,7 @@ export const TEXTES_CONTACT: Record<LangueContact, TextesContact> = {
     ],
   },
   en: {
-    titreMeta: "Contact | Aevia",
+    titreMeta: "Contact Aevia by email or phone | Aevia",
     descriptionMeta: "Contact Aevia: AI customer reception, websites or security audits. We reply within 24 hours, by email or by phone.",
     titre: "Get in touch",
     intro: "AI customer reception, a website, an audit or a simple question: we reply within 24 hours.",
@@ -109,7 +109,7 @@ export const TEXTES_CONTACT: Record<LangueContact, TextesContact> = {
     ],
   },
   es: {
-    titreMeta: "Contacto | Aevia",
+    titreMeta: "Contactar con Aevia por email o teléfono | Aevia",
     descriptionMeta: "Contacta con Aevia: atención al cliente con IA, sitio web o auditoría de seguridad. Respuesta en 24 horas, por correo o por teléfono.",
     titre: "Contacto",
     intro: "Atención al cliente con IA, un sitio web, una auditoría o una simple pregunta: respuesta en 24 horas.",
@@ -142,7 +142,7 @@ export const TEXTES_CONTACT: Record<LangueContact, TextesContact> = {
     ],
   },
   de: {
-    titreMeta: "Kontakt | Aevia",
+    titreMeta: "Aevia per E-Mail oder Telefon erreichen | Aevia",
     descriptionMeta: "Kontaktieren Sie Aevia: KI-Kundenempfang, Website oder Sicherheitsaudit. Antwort innerhalb von 24 Stunden, per E-Mail oder Telefon.",
     titre: "Kontakt aufnehmen",
     intro: "KI-Kundenempfang, eine Website, ein Audit oder eine einfache Frage: Antwort innerhalb von 24 Stunden.",
@@ -175,7 +175,7 @@ export const TEXTES_CONTACT: Record<LangueContact, TextesContact> = {
     ],
   },
   pt: {
-    titreMeta: "Contacto | Aevia",
+    titreMeta: "Fale com a Aevia por e-mail ou telefone | Aevia",
     descriptionMeta: "Contacte a Aevia: atendimento ao cliente com IA, site ou auditoria de segurança. Resposta em 24 horas, por e-mail ou por telefone.",
     titre: "Entrar em contacto",
     intro: "Atendimento ao cliente com IA, um site, uma auditoria ou uma simples pergunta: resposta em 24 horas.",

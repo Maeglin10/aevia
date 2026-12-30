@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MessageSquare, Sparkles, Shield, ArrowRight } from "lucide-react";
+import { MessageSquare, Sparkles, Shield } from "lucide-react";
 import { ogLocale } from "@/lib/og-locale";
+import { carteTwitter, imageOg } from "@/lib/og-image";
+import { FilAriane } from "@/components/FilAriane";
 
 const BASE = "https://aevia.services";
 
@@ -33,7 +35,8 @@ export async function generateMetadata({
     title: "Documentation Aevia — les trois produits de la suite | Aevia",
     description:
       "Ce qu'est Aevia : Aevia Inbox pour les messages et les appels, Aevia Launch pour le site web, Aevia Security pour l'audit. Trois produits indépendants pour TPE et PME.",
-    alternates: { canonical: canonique },
+    // En français seulement : le français et l'x-default, jamais une traduction qui n'existe pas.
+    alternates: { canonical: canonique, languages: { fr: canonique, "x-default": `${BASE}/fr/docs` } },
     ...(locale === "fr" ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       title: "Documentation Aevia — les trois produits de la suite | Aevia",
@@ -41,8 +44,13 @@ export async function generateMetadata({
         "Ce qu'est Aevia : Aevia Inbox pour les messages et les appels, Aevia Launch pour le site web, Aevia Security pour l'audit.",
       url: canonique,
       locale: ogLocale("fr"),
-      images: ["/og.png"],
+      images: [imageOg("fr")],
     },
+    twitter: carteTwitter(
+      "Documentation Aevia — les trois produits de la suite | Aevia",
+      "Ce qu'est Aevia : Aevia Inbox pour les messages et les appels, Aevia Launch pour le site web, Aevia Security pour l'audit.",
+      imageOg("fr"),
+    ),
   };
 }
 
@@ -56,6 +64,7 @@ export default async function DocsOverviewPage({
 
   return (
     <main className="max-w-3xl mx-auto px-6 py-16 text-zinc-300 [&_p]:max-w-[60ch]">
+      <FilAriane locale="fr" etapes={[{ nom: "Documentation", chemin: "/docs" }]} />
       <p className="text-xs text-zinc-400 mb-2 uppercase tracking-wider font-medium">Documentation</p>
       <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4 tracking-tight">
         Qu&apos;est-ce qu&apos;Aevia ?
@@ -123,7 +132,6 @@ export default async function DocsOverviewPage({
                 téléphone, avec agents spécialisés pour qualifier, vendre, informer et réserver.
               </p>
             </div>
-            <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-inbox-light group-hover:translate-x-0.5 transition-all shrink-0 mt-1" />
           </Link>
 
           <Link
@@ -141,7 +149,6 @@ export default async function DocsOverviewPage({
                 sous 48 heures.
               </p>
             </div>
-            <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-red-400 group-hover:translate-x-0.5 transition-all shrink-0 mt-1" />
           </Link>
 
           <Link
@@ -159,7 +166,6 @@ export default async function DocsOverviewPage({
                 Core Web Vitals, SEO, accessibilité) avec rapport généré par IA.
               </p>
             </div>
-            <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-emerald-400 group-hover:translate-x-0.5 transition-all shrink-0 mt-1" />
           </Link>
         </div>
       </section>

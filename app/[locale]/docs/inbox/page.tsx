@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { ogLocale } from "@/lib/og-locale";
+import { carteTwitter, imageOg } from "@/lib/og-image";
+import { FilAriane } from "@/components/FilAriane";
 
 // Titre et description propres à cette page : sans ce bloc elle héritait
 // du titre du layout racine, et sept pages du Hub partageaient le même
@@ -33,7 +35,8 @@ export async function generateMetadata({
     title: "Documentation Aevia Inbox — agents IA, canaux, voix | Aevia",
     description:
       "Comment Aevia Inbox centralise WhatsApp, Instagram, email et appels dans une seule boîte, et y répond avec des agents IA spécialisés. Architecture, canaux, limites.",
-    alternates: { canonical: canonique },
+    // En français seulement : le français et l'x-default, jamais une traduction qui n'existe pas.
+    alternates: { canonical: canonique, languages: { fr: canonique, "x-default": `${BASE}/fr/docs/inbox` } },
     ...(locale === "fr" ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       title: "Documentation Aevia Inbox — agents IA, canaux, voix | Aevia",
@@ -41,14 +44,20 @@ export async function generateMetadata({
         "Comment Aevia Inbox centralise WhatsApp, Instagram, email et appels dans une seule boîte, et y répond avec des agents IA spécialisés. Architecture, canaux, limites.",
       url: canonique,
       locale: ogLocale("fr"),
-      images: ["/og.png"],
+      images: [imageOg("fr")],
     },
+    twitter: carteTwitter(
+      "Documentation Aevia Inbox — agents IA, canaux, voix | Aevia",
+      "Comment Aevia Inbox centralise WhatsApp, Instagram, email et appels dans une seule boîte, et y répond avec des agents IA spécialisés. Architecture, canaux, limites.",
+      imageOg("fr"),
+    ),
   };
 }
 
 export default function DocsInboxPage() {
   return (
     <main className="max-w-3xl mx-auto px-6 py-16 text-zinc-300 [&_p]:max-w-[60ch]">
+      <FilAriane locale="fr" etapes={[{ nom: "Documentation", chemin: "/docs" }, { nom: "Aevia Inbox", chemin: "/docs/inbox" }]} />
       <p className="text-xs text-zinc-400 mb-2 uppercase tracking-wider font-medium">Documentation · Aevia Inbox</p>
       <h1 className="text-3xl sm:text-4xl font-bold text-white mb-3 tracking-tight">
         Aevia Inbox
@@ -188,7 +197,7 @@ export default function DocsInboxPage() {
           <li><a href="https://inbox.aevia.services/fr/solutions/whatsapp-business" className="text-red-400 hover:text-red-300">WhatsApp Business — répondre sans y passer la journée</a></li>
           <li><a href="https://inbox.aevia.services/fr/solutions/reservation-restaurant" className="text-red-400 hover:text-red-300">Réservations de restaurant, sans standardiste</a></li>
           <li><a href="https://inbox.aevia.services/fr/solutions/boite-mail-partagee" className="text-red-400 hover:text-red-300">Boîte mail partagée, sans doublon</a></li>
-          <li><a href="https://inbox.aevia.services/fr/solutions" className="text-zinc-400 hover:text-zinc-300">Tous les cas d&apos;usage →</a></li>
+          <li><a href="https://inbox.aevia.services/fr/solutions" className="text-zinc-400 hover:text-zinc-300">Tous les cas d&apos;usage</a></li>
         </ul>
       </section>
     </main>

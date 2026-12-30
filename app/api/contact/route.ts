@@ -81,9 +81,12 @@ export async function POST(req: NextRequest) {
       const safeSubject = escapeHtml(String(subject || "No subject"));
       const safeMessage = escapeHtml(String(message)).replace(/\n/g, "<br>");
 
-      await resend.emails.send({
-        from: "Aevia Contact <onboarding@resend.dev>",
-        to: "v.milliand@gmail.com",
+      /* Expéditeur sur le domaine vérifié chez Resend (aevia.services) et
+         boîte de l'entreprise : jamais le domaine de test de Resend, jamais
+         une adresse personnelle. */
+      const { error: echec } = await resend.emails.send({
+        from: "Aevia Contact <no-reply@aevia.services>",
+        to: "valentinmilliand@aevia.services",
         // Reply goes straight to the prospect instead of the transactional
         // sender — one click to answer a lead. `email` is already validated above.
         replyTo: String(email),
@@ -95,6 +98,12 @@ export async function POST(req: NextRequest) {
           <p>${safeMessage}</p>
         `,
       });
+      /* Resend ne lève pas d'exception : il rend `error`. Sans ce contrôle,
+         un refus d'envoi répondait « envoyé » et le message était perdu. */
+      if (echec) {
+        console.error("[Contact Form] Resend a refusé l'envoi — lead NON transmis", echec.name);
+        return NextResponse.json({ error: "Envoi indisponible" }, { status: 502 });
+      }
     } else {
       /* Pas de clé d'envoi : dire « envoyé » serait un mensonge — le
          visiteur croirait son message parti alors qu'il n'existe plus

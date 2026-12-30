@@ -175,7 +175,7 @@ As otimizações básicas:
 - **Ative o cache** no servidor e no navegador
 - **Reduza ao mínimo os scripts de terceiros** — cada plugin, widget ou rastreador acrescenta peso
 
-Não tem certeza sobre a velocidade do seu site? Ferramentas como o Aevia Security dão a você, em poucos segundos, uma nota de desempenho e recomendações concretas para resolver os problemas.
+Não tem certeza sobre a velocidade do seu site? Ferramentas como o Aevia Security dão a você, em poucos segundos, uma nota de desempenho e, com uma conta gratuita, recomendações concretas para resolver os problemas.
 
 ---
 
@@ -249,8 +249,8 @@ A boa notícia: você não precisa ser especialista em segurança para ter uma v
 Ferramentas como o **Aevia Security** permitem, em menos de 60 segundos, escanear o seu domínio e obter:
 
 - Uma nota geral de segurança de 0 a 100
-- O detalhamento dos problemas identificados, por ordem de gravidade
-- Recomendações concretas para cada falha
+- Os principais problemas encontrados
+- Com uma conta gratuita, recomendações concretas para cada falha
 
 É um bom ponto de partida para saber onde você está antes de ir mais longe.
 

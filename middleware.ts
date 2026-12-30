@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import createMiddleware from 'next-intl/middleware';
 import { routing } from './i18n/routing';
+import { corrigerPrefixeLangue } from './lib/langue-url';
 
 const intlMiddleware = createMiddleware(routing);
 
@@ -14,6 +15,22 @@ export default function middleware(request: NextRequest) {
   // Skip locale redirect for pages that live at root (not under [locale])
   if (NON_LOCALE_PATHS.some(p => pathname === p || pathname.startsWith(p + '/'))) {
     return NextResponse.next();
+  }
+
+  /*
+    /it, /pt-br… : voir lib/langue-url.ts. La langue qui dépend du visiteur
+    reste en 307 (comme la racine, qui suit Accept-Language) ; /pt-br vers /pt
+    ne dépend de personne : 308.
+  */
+  const corrige = corrigerPrefixeLangue(pathname, routing.locales);
+  if (corrige) {
+    const cible = request.nextUrl.clone();
+    if (corrige.langue) {
+      cible.pathname = `/${corrige.langue}${corrige.reste === '/' ? '' : corrige.reste}`;
+      return NextResponse.redirect(cible, 308);
+    }
+    cible.pathname = corrige.reste;
+    return intlMiddleware(new NextRequest(cible, { headers: request.headers }));
   }
 
   return intlMiddleware(request);

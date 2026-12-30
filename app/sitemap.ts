@@ -5,7 +5,9 @@ import { BLOG_POSTS, blogIndexLocales, localesForPost } from '@/lib/blog-posts'
 import { LANGUES_OFFRE, DATE_ANNONCE, urlOffre } from '@/lib/offre-fondateur'
 import { DATE_MARKETPLACES, urlMarketplaces } from '@/lib/marketplaces'
 import { DATES_PAR_FAMILLE } from '@/lib/dates-contenu'
+import { avecXDefault } from '@/lib/plan-de-site'
 import { LANGUES_A_PROPOS, DATE_A_PROPOS, urlAPropos } from '@/lib/a-propos'
+import { LANGUES_FIABILITE, DATE_FIABILITE, urlFiabilite } from '@/lib/fiabilite'
 
 const BASE = 'https://aevia.services'
 
@@ -132,6 +134,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const docsPages: MetadataRoute.Sitemap = ['', '/inbox', '/launch', '/security'].map(
     (suffixe) => ({
       url: `${BASE}/fr/docs${suffixe}`,
+      alternates: { languages: { fr: `${BASE}/fr/docs${suffixe}` } },
       lastModified: date(DATES_PAR_FAMILLE.docs),
       changeFrequency: 'monthly' as const,
       priority: suffixe === '' ? 0.8 : 0.75,
@@ -182,7 +185,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ),
   ]
 
-  return [
+  return avecXDefault([
     ...localeHomes,
     ...blogIndex,
     ...blogPosts,
@@ -219,6 +222,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
         languages: Object.fromEntries(LANGUES_A_PROPOS.map((l) => [l, urlAPropos(l)])),
       },
     })),
+    // « Aevia est-il fiable ? » (2026-12-28), cinq langues.
+    ...LANGUES_FIABILITE.map((locale) => ({
+      url: urlFiabilite(locale),
+      lastModified: new Date(DATE_FIABILITE),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+      alternates: {
+        languages: Object.fromEntries(LANGUES_FIABILITE.map((l) => [l, urlFiabilite(l)])),
+      },
+    })),
     // Une page contact par langue (2026-11-24) — /contact n'existait qu'en français.
     ...routing.locales.map((locale) => ({
       url: `${BASE}/${locale}/contact`,
@@ -229,5 +242,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
         languages: Object.fromEntries(routing.locales.map((l) => [l, `${BASE}/${l}/contact`])),
       },
     })),
-  ]
+  ])
 }

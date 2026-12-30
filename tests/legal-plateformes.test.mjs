@@ -145,14 +145,15 @@ test("instructions de suppression Meta ouvertes à tous, avec l'adresse de suivi
 });
 
 test("la politique porte une date postérieure au 14 décembre 2026 (Amazon et Mercado Libre séparés)", () => {
-  // 14/12 : Amazon et Mercado Libre séparés ; 22/12 : mesure de nos propres publicités.
-  for (const l of LANGUES) assert.match(PRIVACY_CONTENT[l].lastUpdated, /22.*2026/, l);
+  // 14/12 : Amazon et Mercado Libre séparés ; 22/12 : mesure de nos propres publicités ;
+  // 23/12 : sous-traitants ajoutés.
+  for (const l of LANGUES) assert.match(PRIVACY_CONTENT[l].lastUpdated, /24.*2026/, l);
 });
 
 /*
   Amazon et Mercado Libre SÉPARÉS et alignés sur le code (revue Fable,
   point 2, arbitrage du 14/12/2026 ; skybot-inbox, branche
-  marketplace/2026-12-13, docs/chantiers/marketplace/etat-2026-12-13.md) :
+  marketplace/2026-12-13, docs/chantiers/marketplace-ecommerce/etat.md) :
   - Amazon : Listings + Orders SANS données personnelles restreintes (pas de
     RDT), aucune API de lecture des messages (relais e-mail seulement),
     réponse automatique refusée par le code (400, `relais_amazon`).

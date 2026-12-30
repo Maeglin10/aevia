@@ -102,7 +102,7 @@ Chaque outil a été ouvert sur son site officiel le 22 décembre 2026. Les cond
 
 | Outil | Ce qu'il vérifie | Inscription ? | Limite à connaître |
 |---|---|---|---|
-| [Aevia Security](https://security.aevia.services/) | Certificat SSL/TLS, DNS, en-têtes HTTP, fuites d'identifiants connues, Core Web Vitals, en un seul rapport | Non (un e-mail pour recevoir le rapport) | Résultat en 60 secondes environ ; c'est notre outil, gardez un œil critique |
+| [Aevia Security](https://security.aevia.services/) | Certificat SSL/TLS, DNS, en-têtes HTTP, fuites de données connues du domaine, Core Web Vitals | Non (un e-mail pour recevoir le résultat) | Sans compte : la note et les principaux problèmes ; rapport complet avec un compte gratuit. C'est notre outil, gardez un œil critique |
 | [Qualys SSL Labs](https://www.ssllabs.com/ssltest/) | Configuration HTTPS en profondeur : certificat, chaîne, protocoles, suites de chiffrement | Non | Ne regarde que le chiffrement ; une case évite d'afficher le résultat sur les tableaux publics du site |
 | [Mozilla HTTP Observatory](https://developer.mozilla.org/en-US/observatory) | En-têtes HTTP de sécurité et autres réglages clés | Non | Un nouveau résultat par site toutes les 60 secondes au plus ; l'historique des scans de chaque domaine est public ([FAQ](https://developer.mozilla.org/en-US/observatory/docs/faq)) |
 | [Sucuri SiteCheck](https://sitecheck.sucuri.net/) | Logiciel malveillant connu, listes noires, logiciels obsolètes, erreurs | Non | Scanner distant : ne voit rien côté serveur |
@@ -116,7 +116,7 @@ securityheaders.com, cité dans la plupart des listes d'outils, n'a pas pu être
 ## La méthode en 15 minutes, étape par étape
 
 1. **Notez l'adresse exacte de votre site**, avec et sans « www ». Testez les deux : une version mal configurée passe souvent inaperçue.
-2. **Lancez l'audit global** sur Aevia Security. En une minute, vous avez une carte : ce qui va, ce qui manque, domaine par domaine.
+2. **Lancez l'audit global** sur Aevia Security. En une minute environ, vous avez une note sur 100 et les principaux problèmes ; le rapport complet demande un compte gratuit.
 3. **Testez le chiffrement** sur SSL Labs. Regardez trois choses : la note, la date d'expiration du certificat, et la mention d'anciens protocoles encore acceptés.
 4. **Testez les en-têtes** sur Mozilla HTTP Observatory. La liste des en-têtes absents est plus utile que la note ; [notre guide des en-têtes HTTP](https://security.aevia.services/guides/en-tetes-http) explique chacun d'eux.
 5. **Cherchez un logiciel malveillant** avec Sucuri SiteCheck, puis vérifiez l'état du site chez Google Safe Browsing. Un signalement ici passe avant tout le reste.
@@ -180,7 +180,7 @@ L'audit est gratuit. Les corrections sont vendues au forfait, sans abonnement :
 
 | Prestation | Prix | Ce qu'elle règle |
 |---|---|---|
-| Audit de sécurité et de performance | Gratuit | Rapport en 60 secondes environ, sans inscription |
+| Audit de sécurité et de performance | Gratuit | Note sur 100 et principaux problèmes, sans inscription |
 | Correction SSL/TLS | 149 € | Certificat, chaîne, protocoles |
 | Activation HSTS | 99 € | HTTPS imposé au navigateur |
 | Durcissement des en-têtes | 199 € | En-têtes de sécurité manquants |
@@ -195,7 +195,7 @@ Les forfaits supposent un accès standard (DNS ou bureau d'enregistrement du dom
 
 Si le site est trop ancien pour être réparé proprement, le refaire peut coûter moins cher que les rustines : Aevia Launch met un site en ligne sous 48 heures, à partir de 399 € en paiement unique, avec hébergement et maintenance (certificat HTTPS, mises à jour de sécurité) à 20 €/mois en option, sans engagement ([tarifs Launch](https://launch.aevia.services/pricing)).
 
-**Lancez l'audit gratuit sur [security.aevia.services](https://security.aevia.services/)** : entrez votre adresse, le rapport arrive en 60 secondes environ, sans inscription. Il vous donnera la première ligne de votre tableau de priorités.`,
+**Lancez l'audit gratuit sur [security.aevia.services](https://security.aevia.services/)** : entrez l'adresse de votre site et votre e-mail : la note et les principaux problèmes arrivent en une à deux minutes, sans inscription. Vous aurez la première ligne de votre tableau de priorités.`,
   faq: [
     {
       q: "Peut-on vraiment tester la sécurité de son site web gratuitement ?",
@@ -203,7 +203,7 @@ Si le site est trop ancien pour être réparé proprement, le refaire peut coût
     },
     {
       q: "Combien de temps faut-il pour tester son site ?",
-      a: "Environ 15 minutes pour la méthode complète de ce guide. L'audit d'Aevia Security, à lui seul, rend son rapport en 60 secondes environ.",
+      a: "Environ 15 minutes pour la méthode complète de ce guide. L'audit d'Aevia Security, à lui seul, donne sa note en 60 secondes environ.",
     },
     {
       q: "Ai-je le droit de tester le site d'un concurrent ?",
@@ -262,7 +262,7 @@ Each tool was opened on its official website on December 22, 2026. Terms change:
 
 | Tool | What it checks | Sign-up? | Limit to know |
 |---|---|---|---|
-| [Aevia Security](https://security.aevia.services/) | SSL/TLS certificate, DNS, HTTP headers, known credential leaks, Core Web Vitals, in a single report | No (an email to receive the report) | Result in about 60 seconds; it is our own tool, so keep a critical eye |
+| [Aevia Security](https://security.aevia.services/) | SSL/TLS certificate, DNS, HTTP headers, known data breaches of the domain, Core Web Vitals | No (an email to receive the result) | Without an account: the score and the main issues; full report with a free account. It is our own tool, so keep a critical eye |
 | [Qualys SSL Labs](https://www.ssllabs.com/ssltest/) | In-depth HTTPS configuration: certificate, chain, protocols, cipher suites | No | Only looks at encryption; a checkbox keeps the result off the site's public boards |
 | [Mozilla HTTP Observatory](https://developer.mozilla.org/en-US/observatory) | HTTP security headers and other key settings | No | At most one new result per site every 60 seconds; each domain's scan history is public ([FAQ](https://developer.mozilla.org/en-US/observatory/docs/faq)) |
 | [Sucuri SiteCheck](https://sitecheck.sucuri.net/) | Known malware, blocklists, outdated software, errors | No | Remote scanner: sees nothing on the server side |
@@ -276,7 +276,7 @@ securityheaders.com, cited in most tool lists, could not be opened by our checki
 ## The 15-minute method, step by step
 
 1. **Write down your site's exact address**, with and without "www". Test both: a misconfigured version often goes unnoticed.
-2. **Run the overall audit** on Aevia Security. In one minute you get a map: what works and what is missing, area by area.
+2. **Run the overall audit** on Aevia Security. In about one minute you get a score out of 100 and the main issues; the full report needs a free account.
 3. **Test encryption** on SSL Labs. Look at three things: the grade, the certificate's expiry date, and any mention of old protocols still accepted.
 4. **Test the headers** on Mozilla HTTP Observatory. The list of missing headers is more useful than the grade; [our HTTP headers guide](https://security.aevia.services/guides/en-tetes-http) explains each one.
 5. **Look for malware** with Sucuri SiteCheck, then check the site's status on Google Safe Browsing. A flag here comes before everything else.
@@ -340,7 +340,7 @@ The audit is free. Fixes are sold as fixed-price packages, with no subscription:
 
 | Service | Price | What it fixes |
 |---|---|---|
-| Security and performance audit | Free | Report in about 60 seconds, no sign-up |
+| Security and performance audit | Free | Score out of 100 and main issues, no sign-up |
 | SSL/TLS fix | €149 | Certificate, chain, protocols |
 | HSTS activation | €99 | HTTPS enforced in the browser |
 | Header hardening | €199 | Missing security headers |
@@ -355,7 +355,7 @@ The packages assume standard access (DNS or domain registrar, hosting or CMS adm
 
 If the site is too old to be repaired properly, rebuilding it can cost less than patching: Aevia Launch puts a site online within 48 hours, from €399 as a one-time payment, with optional hosting and maintenance (HTTPS certificate, security updates) at €20/month, no commitment ([Launch pricing](https://launch.aevia.services/pricing)).
 
-**Run the free audit on [security.aevia.services](https://security.aevia.services/)**: enter your address, and the report arrives in about 60 seconds, no sign-up. It will give you the first row of your priority table.`,
+**Run the free audit on [security.aevia.services](https://security.aevia.services/)**: enter your website address and your email: the score and the main issues arrive in one to two minutes, no sign-up. You will have the first row of your priority table.`,
       faq: [
         {
           q: "Can you really test your website's security for free?",
@@ -363,7 +363,7 @@ If the site is too old to be repaired properly, rebuilding it can cost less than
         },
         {
           q: "How long does it take to test a website?",
-          a: "About 15 minutes for the full method in this guide. The Aevia Security audit alone returns its report in about 60 seconds.",
+          a: "About 15 minutes for the full method in this guide. The Aevia Security audit alone gives its score in about 60 seconds.",
         },
         {
           q: "Am I allowed to test a competitor's website?",
@@ -422,7 +422,7 @@ Cada herramienta se abrió en su sitio oficial el 22 de diciembre de 2026. Las c
 
 | Herramienta | Qué revisa | ¿Registro? | Límite que conviene saber |
 |---|---|---|---|
-| [Aevia Security](https://security.aevia.services/) | Certificado SSL/TLS, DNS, cabeceras HTTP, filtraciones de credenciales conocidas, Core Web Vitals, en un solo informe | No (un correo para recibir el informe) | Resultado en unos 60 segundos; es nuestra herramienta, mantén la mirada crítica |
+| [Aevia Security](https://security.aevia.services/) | Certificado SSL/TLS, DNS, cabeceras HTTP, filtraciones de datos conocidas del dominio, Core Web Vitals | No (un correo para recibir el resultado) | Sin cuenta: la nota y los principales problemas; informe completo con una cuenta gratuita. Es nuestra herramienta, mantén la mirada crítica |
 | [Qualys SSL Labs](https://www.ssllabs.com/ssltest/) | Configuración HTTPS a fondo: certificado, cadena, protocolos, conjuntos de cifrado | No | Solo mira el cifrado; una casilla evita mostrar el resultado en los tableros públicos del sitio |
 | [Mozilla HTTP Observatory](https://developer.mozilla.org/en-US/observatory) | Cabeceras HTTP de seguridad y otros ajustes clave | No | Como máximo un resultado nuevo por sitio cada 60 segundos; el historial de análisis de cada dominio es público ([FAQ](https://developer.mozilla.org/en-US/observatory/docs/faq)) |
 | [Sucuri SiteCheck](https://sitecheck.sucuri.net/) | Malware conocido, listas negras, software desactualizado, errores | No | Escáner remoto: no ve nada del lado del servidor |
@@ -436,7 +436,7 @@ securityheaders.com, citado en la mayoría de las listas de herramientas, no se 
 ## El método en 15 minutos, paso a paso
 
 1. **Anota la dirección exacta de tu sitio**, con y sin «www». Prueba las dos: una versión mal configurada suele pasar desapercibida.
-2. **Lanza la auditoría general** en Aevia Security. En un minuto tienes un mapa: lo que funciona y lo que falta, área por área.
+2. **Lanza la auditoría general** en Aevia Security. En un minuto aproximadamente tienes una nota sobre 100 y los principales problemas; el informe completo requiere una cuenta gratuita.
 3. **Prueba el cifrado** en SSL Labs. Mira tres cosas: la nota, la fecha de caducidad del certificado y cualquier mención de protocolos antiguos todavía aceptados.
 4. **Prueba las cabeceras** en Mozilla HTTP Observatory. La lista de cabeceras ausentes es más útil que la nota; [nuestra guía de cabeceras HTTP](https://security.aevia.services/guides/en-tetes-http) explica cada una.
 5. **Busca malware** con Sucuri SiteCheck y luego revisa el estado del sitio en Google Safe Browsing. Una alerta aquí va antes que todo lo demás.
@@ -500,7 +500,7 @@ La auditoría es gratuita. Las correcciones se venden por paquete cerrado, sin s
 
 | Servicio | Precio | Lo que resuelve |
 |---|---|---|
-| Auditoría de seguridad y rendimiento | Gratis | Informe en unos 60 segundos, sin registro |
+| Auditoría de seguridad y rendimiento | Gratis | Nota sobre 100 y principales problemas, sin registro |
 | Corrección SSL/TLS | 149 € | Certificado, cadena, protocolos |
 | Activación de HSTS | 99 € | HTTPS impuesto al navegador |
 | Refuerzo de cabeceras | 199 € | Cabeceras de seguridad que faltan |
@@ -515,7 +515,7 @@ Los paquetes suponen un acceso estándar (DNS o registrador del dominio, hosting
 
 Si el sitio es demasiado antiguo para repararlo bien, rehacerlo puede costar menos que los parches: Aevia Launch pone un sitio en línea en un plazo de 48 horas, desde 399 € en pago único, con hosting y mantenimiento opcionales (certificado HTTPS, actualizaciones de seguridad) a 20 €/mes, sin permanencia ([precios de Launch](https://launch.aevia.services/pricing)).
 
-**Lanza la auditoría gratuita en [security.aevia.services](https://security.aevia.services/)**: escribe tu dirección y el informe llega en unos 60 segundos, sin registro. Te dará la primera línea de tu tabla de prioridades.`,
+**Lanza la auditoría gratuita en [security.aevia.services](https://security.aevia.services/)**: escribe la dirección de tu web y tu correo: la nota y los principales problemas llegan en uno o dos minutos, sin registro. Tendrás la primera línea de tu tabla de prioridades.`,
       faq: [
         {
           q: "¿De verdad se puede probar la seguridad de un sitio web gratis?",
@@ -523,7 +523,7 @@ Si el sitio es demasiado antiguo para repararlo bien, rehacerlo puede costar men
         },
         {
           q: "¿Cuánto tiempo hace falta para probar un sitio?",
-          a: "Unos 15 minutos para el método completo de esta guía. La auditoría de Aevia Security, por sí sola, entrega su informe en unos 60 segundos.",
+          a: "Unos 15 minutos para el método completo de esta guía. La auditoría de Aevia Security, por sí sola, da su nota en unos 60 segundos.",
         },
         {
           q: "¿Puedo probar el sitio de un competidor?",
@@ -582,7 +582,7 @@ Jedes Werkzeug wurde am 22. Dezember 2026 auf seiner offiziellen Website geöffn
 
 | Werkzeug | Was es prüft | Registrierung? | Grenze, die Sie kennen sollten |
 |---|---|---|---|
-| [Aevia Security](https://security.aevia.services/) | SSL/TLS-Zertifikat, DNS, HTTP-Header, bekannte Lecks von Zugangsdaten, Core Web Vitals, in einem einzigen Bericht | Nein (eine E-Mail-Adresse, um den Bericht zu erhalten) | Ergebnis in etwa 60 Sekunden; es ist unser eigenes Werkzeug, bleiben Sie kritisch |
+| [Aevia Security](https://security.aevia.services/) | SSL/TLS-Zertifikat, DNS, HTTP-Header, bekannte Datenlecks der Domain, Core Web Vitals | Nein (eine E-Mail-Adresse, um das Ergebnis zu erhalten) | Ohne Konto: die Note und die wichtigsten Probleme; vollständiger Bericht mit einem kostenlosen Konto. Es ist unser eigenes Werkzeug, bleiben Sie kritisch |
 | [Qualys SSL Labs](https://www.ssllabs.com/ssltest/) | HTTPS-Konfiguration im Detail: Zertifikat, Kette, Protokolle, Cipher-Suites | Nein | Prüft nur die Verschlüsselung; ein Kästchen verhindert, dass das Ergebnis auf den öffentlichen Listen der Website erscheint |
 | [Mozilla HTTP Observatory](https://developer.mozilla.org/en-US/observatory) | Sicherheits-Header und weitere wichtige Einstellungen | Nein | Höchstens ein neues Ergebnis pro Website alle 60 Sekunden; der Scan-Verlauf jeder Domain ist öffentlich ([FAQ](https://developer.mozilla.org/en-US/observatory/docs/faq)) |
 | [Sucuri SiteCheck](https://sitecheck.sucuri.net/) | Bekannte Malware, Sperrlisten, veraltete Software, Fehler | Nein | Remote-Scanner: sieht nichts auf der Serverseite |
@@ -596,7 +596,7 @@ securityheaders.com, das in den meisten Werkzeuglisten steht, ließ sich am 22. 
 ## Die Methode in 15 Minuten, Schritt für Schritt
 
 1. **Notieren Sie die genaue Adresse Ihrer Website**, mit und ohne „www“. Testen Sie beide: Eine falsch konfigurierte Variante bleibt oft unbemerkt.
-2. **Starten Sie das Gesamtaudit** bei Aevia Security. In einer Minute haben Sie eine Übersicht: was funktioniert und was fehlt, Bereich für Bereich.
+2. **Starten Sie das Gesamtaudit** bei Aevia Security. In etwa einer Minute haben Sie eine Note von maximal 100 Punkten und die wichtigsten Probleme; für den vollständigen Bericht brauchen Sie ein kostenloses Konto.
 3. **Testen Sie die Verschlüsselung** bei SSL Labs. Achten Sie auf drei Dinge: die Note, das Ablaufdatum des Zertifikats und Hinweise auf alte, noch akzeptierte Protokolle.
 4. **Testen Sie die Header** beim Mozilla HTTP Observatory. Die Liste der fehlenden Header ist nützlicher als die Note; [unser Leitfaden zu HTTP-Headern](https://security.aevia.services/guides/en-tetes-http) erklärt jeden einzelnen.
 5. **Suchen Sie nach Malware** mit Sucuri SiteCheck und prüfen Sie dann den Status der Website bei Google Safe Browsing. Eine Markierung hier geht allem anderen vor.
@@ -660,7 +660,7 @@ Das Audit ist kostenlos. Korrekturen werden als Pauschalpakete verkauft, ohne Ab
 
 | Leistung | Preis | Was sie löst |
 |---|---|---|
-| Sicherheits- und Performance-Audit | Kostenlos | Bericht in etwa 60 Sekunden, ohne Registrierung |
+| Sicherheits- und Performance-Audit | Kostenlos | Note von maximal 100 Punkten und wichtigste Probleme, ohne Registrierung |
 | SSL/TLS-Korrektur | 149 € | Zertifikat, Kette, Protokolle |
 | HSTS-Aktivierung | 99 € | HTTPS für den Browser erzwungen |
 | Header-Härtung | 199 € | Fehlende Sicherheits-Header |
@@ -675,7 +675,7 @@ Die Pakete setzen einen Standardzugang voraus (DNS oder Domain-Registrar, Hostin
 
 Ist die Website zu alt für eine saubere Reparatur, kann ein Neuaufbau weniger kosten als Flickwerk: Aevia Launch stellt eine Website innerhalb von 48 Stunden online, ab 399 € als Einmalzahlung, mit optionalem Hosting und Wartung (HTTPS-Zertifikat, Sicherheitsupdates) für 20 €/Monat, ohne Mindestlaufzeit ([Preise von Launch](https://launch.aevia.services/pricing)).
 
-**Starten Sie das kostenlose Audit auf [security.aevia.services](https://security.aevia.services/)**: Geben Sie Ihre Adresse ein, der Bericht kommt in etwa 60 Sekunden, ohne Registrierung. Er liefert Ihnen die erste Zeile Ihrer Prioritätentabelle.`,
+**Starten Sie das kostenlose Audit auf [security.aevia.services](https://security.aevia.services/)**: Geben Sie die Adresse Ihrer Website und Ihre E-Mail-Adresse ein: Die Note und die wichtigsten Probleme kommen in ein bis zwei Minuten, ohne Registrierung. Damit haben Sie die erste Zeile Ihrer Prioritätentabelle.`,
       faq: [
         {
           q: "Kann man die Sicherheit einer Website wirklich kostenlos testen?",
@@ -683,7 +683,7 @@ Ist die Website zu alt für eine saubere Reparatur, kann ein Neuaufbau weniger k
         },
         {
           q: "Wie lange dauert der Test einer Website?",
-          a: "Etwa 15 Minuten für die vollständige Methode in diesem Leitfaden. Das Audit von Aevia Security allein liefert seinen Bericht in etwa 60 Sekunden.",
+          a: "Etwa 15 Minuten für die vollständige Methode in diesem Leitfaden. Das Audit von Aevia Security allein liefert seine Note in etwa 60 Sekunden.",
         },
         {
           q: "Darf ich die Website eines Mitbewerbers testen?",
@@ -742,7 +742,7 @@ Cada ferramenta foi aberta no site oficial em 22 de dezembro de 2026. As condiç
 
 | Ferramenta | O que verifica | Cadastro? | Limite a conhecer |
 |---|---|---|---|
-| [Aevia Security](https://security.aevia.services/) | Certificado SSL/TLS, DNS, cabeçalhos HTTP, vazamentos de credenciais conhecidos, Core Web Vitals, em um único relatório | Não (um e-mail para receber o relatório) | Resultado em cerca de 60 segundos; é a nossa ferramenta, mantenha o olhar crítico |
+| [Aevia Security](https://security.aevia.services/) | Certificado SSL/TLS, DNS, cabeçalhos HTTP, vazamentos de dados conhecidos do domínio, Core Web Vitals | Não (um e-mail para receber o resultado) | Sem conta: a nota e os principais problemas; relatório completo com uma conta gratuita. É a nossa ferramenta, mantenha o olhar crítico |
 | [Qualys SSL Labs](https://www.ssllabs.com/ssltest/) | Configuração HTTPS a fundo: certificado, cadeia, protocolos, conjuntos de cifras | Não | Só olha a criptografia; uma caixa evita mostrar o resultado nos quadros públicos do site |
 | [Mozilla HTTP Observatory](https://developer.mozilla.org/en-US/observatory) | Cabeçalhos HTTP de segurança e outras configurações importantes | Não | No máximo um resultado novo por site a cada 60 segundos; o histórico de análises de cada domínio é público ([FAQ](https://developer.mozilla.org/en-US/observatory/docs/faq)) |
 | [Sucuri SiteCheck](https://sitecheck.sucuri.net/) | Malware conhecido, listas de bloqueio, software desatualizado, erros | Não | Scanner remoto: não vê nada do lado do servidor |
@@ -756,7 +756,7 @@ O securityheaders.com, citado na maioria das listas de ferramentas, não pôde s
 ## O método em 15 minutos, passo a passo
 
 1. **Anote o endereço exato do seu site**, com e sem "www". Teste os dois: uma versão mal configurada costuma passar despercebida.
-2. **Rode a auditoria geral** no Aevia Security. Em um minuto você tem um mapa: o que funciona e o que falta, área por área.
+2. **Rode a auditoria geral** no Aevia Security. Em cerca de um minuto você tem uma nota de até 100 e os principais problemas; o relatório completo exige uma conta gratuita.
 3. **Teste a criptografia** no SSL Labs. Observe três coisas: a nota, a data de validade do certificado e qualquer menção a protocolos antigos ainda aceitos.
 4. **Teste os cabeçalhos** no Mozilla HTTP Observatory. A lista de cabeçalhos ausentes é mais útil que a nota; [nosso guia de cabeçalhos HTTP](https://security.aevia.services/guides/en-tetes-http) explica cada um.
 5. **Procure malware** com o Sucuri SiteCheck e depois confira o status do site no Google Safe Browsing. Um alerta aqui vem antes de todo o resto.
@@ -820,7 +820,7 @@ A auditoria é gratuita. As correções são vendidas em pacotes fechados, sem a
 
 | Serviço | Preço | O que resolve |
 |---|---|---|
-| Auditoria de segurança e desempenho | Grátis | Relatório em cerca de 60 segundos, sem cadastro |
+| Auditoria de segurança e desempenho | Grátis | Nota de até 100 e principais problemas, sem cadastro |
 | Correção SSL/TLS | 149 € | Certificado, cadeia, protocolos |
 | Ativação de HSTS | 99 € | HTTPS imposto ao navegador |
 | Reforço dos cabeçalhos | 199 € | Cabeçalhos de segurança ausentes |
@@ -835,7 +835,7 @@ Os pacotes pressupõem um acesso padrão (DNS ou registrador do domínio, hosped
 
 Se o site for antigo demais para ser consertado direito, refazê-lo pode custar menos que remendos: o Aevia Launch coloca um site no ar em até 48 horas, a partir de 399 € em pagamento único, com hospedagem e manutenção opcionais (certificado HTTPS, atualizações de segurança) por 20 €/mês, sem fidelidade ([preços do Launch](https://launch.aevia.services/pricing)).
 
-**Rode a auditoria gratuita em [security.aevia.services](https://security.aevia.services/)**: digite o seu endereço e o relatório chega em cerca de 60 segundos, sem cadastro. Ele vai dar a primeira linha da sua tabela de prioridades.`,
+**Rode a auditoria gratuita em [security.aevia.services](https://security.aevia.services/)**: digite o endereço do seu site e o seu e-mail: a nota e os principais problemas chegam em um a dois minutos, sem cadastro. Você terá a primeira linha da sua tabela de prioridades.`,
       faq: [
         {
           q: "Dá mesmo para testar a segurança de um site de graça?",
@@ -843,7 +843,7 @@ Se o site for antigo demais para ser consertado direito, refazê-lo pode custar 
         },
         {
           q: "Quanto tempo leva para testar um site?",
-          a: "Cerca de 15 minutos para o método completo deste guia. A auditoria do Aevia Security, sozinha, entrega o relatório em cerca de 60 segundos.",
+          a: "Cerca de 15 minutos para o método completo deste guia. A auditoria do Aevia Security, sozinha, dá a nota em cerca de 60 segundos.",
         },
         {
           q: "Posso testar o site de um concorrente?",

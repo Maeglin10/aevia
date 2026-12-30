@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { ogLocale } from "@/lib/og-locale";
+import { carteTwitter, imageOg } from "@/lib/og-image";
+import { FilAriane } from "@/components/FilAriane";
 
 // Titre et description propres à cette page : sans ce bloc elle héritait
 // du titre du layout racine, et sept pages du Hub partageaient le même
@@ -33,7 +35,8 @@ export async function generateMetadata({
     title: "Documentation Aevia Launch — site en ligne sous 48 h | Aevia",
     description:
       "Comment Aevia Launch construit un site professionnel à partir d'un formulaire : thèmes, contenu généré, domaine, Search Console et Analytics branchés.",
-    alternates: { canonical: canonique },
+    // En français seulement : le français et l'x-default, jamais une traduction qui n'existe pas.
+    alternates: { canonical: canonique, languages: { fr: canonique, "x-default": `${BASE}/fr/docs/launch` } },
     ...(locale === "fr" ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       title: "Documentation Aevia Launch — site en ligne sous 48 h | Aevia",
@@ -41,14 +44,20 @@ export async function generateMetadata({
         "Comment Aevia Launch construit un site professionnel à partir d'un formulaire : thèmes, contenu généré, domaine, Search Console et Analytics branchés.",
       url: canonique,
       locale: ogLocale("fr"),
-      images: ["/og.png"],
+      images: [imageOg("fr")],
     },
+    twitter: carteTwitter(
+      "Documentation Aevia Launch — site en ligne sous 48 h | Aevia",
+      "Comment Aevia Launch construit un site professionnel à partir d'un formulaire : thèmes, contenu généré, domaine, Search Console et Analytics branchés.",
+      imageOg("fr"),
+    ),
   };
 }
 
 export default function DocsLaunchPage() {
   return (
     <main className="max-w-3xl mx-auto px-6 py-16 text-zinc-300 [&_p]:max-w-[60ch]">
+      <FilAriane locale="fr" etapes={[{ nom: "Documentation", chemin: "/docs" }, { nom: "Aevia Launch", chemin: "/docs/launch" }]} />
       <p className="text-xs text-zinc-400 mb-2 uppercase tracking-wider font-medium">Documentation · Aevia Launch</p>
       <h1 className="text-3xl sm:text-4xl font-bold text-white mb-3 tracking-tight">
         Aevia Launch
@@ -161,7 +170,7 @@ export default function DocsLaunchPage() {
           <li><a href="https://launch.aevia.services/themes/modeles" className="text-red-400 hover:text-red-300">Tous les modèles, classés par métier</a></li>
           <li><a href="https://launch.aevia.services/themes" className="text-red-400 hover:text-red-300">La galerie filtrable</a></li>
           <li><a href="https://launch.aevia.services/showcase" className="text-red-400 hover:text-red-300">Réalisations</a></li>
-          <li><a href="https://launch.aevia.services/pricing" className="text-zinc-400 hover:text-zinc-300">Tarifs →</a></li>
+          <li><a href="https://launch.aevia.services/pricing" className="text-zinc-400 hover:text-zinc-300">Tarifs</a></li>
         </ul>
       </section>
     </main>

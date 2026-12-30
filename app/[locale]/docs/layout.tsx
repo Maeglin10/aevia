@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DocsNav } from "@/components/DocsNav";
+import { imageOg } from "@/lib/og-image";
 
 export const metadata: Metadata = {
   title: "Documentation",
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     type: "website",
     // Documentation écrite en français dans toutes les URL.
     locale: "fr_FR",
+    images: [imageOg("fr")],
   },
 };
 

@@ -744,7 +744,7 @@ Acesse **haveibeenpwned.com** e digite o seu endereço de e-mail profissional. E
 
 Se for o caso — e, para muitos endereços de e-mail ativos há vários anos, é o caso — troque imediatamente as senhas de todos os serviços ligados a esse endereço e ative o 2FA em tudo.
 
-Ferramentas como o **Aevia Security** também permitem auditar a segurança geral do seu domínio, incluindo a verificação dos seus registros de e-mail (SPF, DKIM, DMARC), que protegem o seu domínio contra falsificação.`,
+Ferramentas como o **Aevia Security** também permitem auditar a segurança geral do seu domínio, incluindo a verificação dos seus registros de e-mail (SPF e DMARC), que protegem o seu domínio contra falsificação.`,
   },
   "tunnel-conversion-landing-page": {
     title: "Funil de conversão: como transformar os seus visitantes em clientes",

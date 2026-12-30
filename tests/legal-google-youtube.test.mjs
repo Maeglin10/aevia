@@ -122,8 +122,10 @@ test("les deux pages portent la date de cette mise à jour", () => {
     // La politique a été remise à jour le 13/12 (clauses TikTok, Shopify,
     // Amazon, Meta… — voir legal-plateformes.test.mjs), puis le 14/12 (Amazon
     // et Mercado Libre séparés), puis le 22/12 (mesure de nos propres
-    // publicités, voir conversions-aevia.test.mjs) ; les CGU restent au 10/12.
-    assert.match(PRIVACY_CONTENT[l].lastUpdated, /22.*2026/, l);
-    assert.match(TERMS_CONTENT[l].lastUpdated, /10.*2026/, l);
+    // publicités, voir conversions-aevia.test.mjs), puis le 23/12
+    // (sous-traitants, voir legal-sous-traitants.test.mjs). Les CGU, du 10/12,
+    // passent au 23/12 : l'adresse du siège y renvoie aux mentions légales.
+    assert.match(PRIVACY_CONTENT[l].lastUpdated, /24.*2026/, l);
+    assert.match(TERMS_CONTENT[l].lastUpdated, /24.*2026/, l);
   }
 });

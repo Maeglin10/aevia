@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Compass } from "lucide-react";
+import { Compass } from "lucide-react";
 import { AeviaLogo } from "@/components/AeviaLogo";
 
 export default function NotFound() {
@@ -33,7 +33,6 @@ export default function NotFound() {
           href="/fr"
           className="inline-flex items-center gap-2 rounded-full bg-[#7c3aed] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#6d28d9]"
         >
-          <ArrowLeft className="h-4 w-4" />
           Retour à l&apos;accueil
         </Link>
       </div>

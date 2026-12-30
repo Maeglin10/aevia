@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, useTransition, useRef, useEffect } from "react";
-import { Menu, X, Shield, MessageSquare, ChevronDown, ExternalLink, Globe, LogIn } from "lucide-react";
+import { Menu, X, Shield, MessageSquare, ChevronDown, Globe, LogIn } from "lucide-react";
 import { AeviaLogo } from "@/components/AeviaLogo";
 
 const navLinks = [
@@ -234,7 +234,6 @@ export function Nav() {
                             {isLive ? (
                               <>
                                 <span className="bg-emerald-500/20 text-emerald-300 text-[11px] px-1.5 py-0.5 rounded-full font-medium">Live</span>
-                                <ExternalLink className="w-3 h-3 text-zinc-400 group-hover:text-zinc-400 transition-colors" />
                               </>
                             ) : (
                               <span className="bg-amber-500/20 text-amber-300 text-[11px] px-1.5 py-0.5 rounded-full font-medium">{t.soon}</span>
@@ -295,7 +294,6 @@ export function Nav() {
                       >
                         <Icon className="w-4 h-4 text-red-400 shrink-0" />
                         <span className="text-sm font-medium text-white group-hover:text-red-300 transition-colors">{l.name}</span>
-                        <ExternalLink className="w-3 h-3 text-zinc-400 group-hover:text-zinc-400 transition-colors ml-auto" />
                       </a>
                     );
                   })}

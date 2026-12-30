@@ -283,19 +283,19 @@ export const FAQ_AJOUTEES: Record<string, BlogFaqItem[]> = {
   "audit-securite-site-web-marseille-ia": [
     {
       q: "Que vérifie un audit de sécurité de site web ?",
-      a: "Quatre points : la configuration DNS (SPF, DKIM, DMARC), le certificat SSL/TLS, les en-têtes de sécurité HTTP, et la présence d'adresses e-mail dans des fuites de données connues.",
+      a: "Quatre points : la configuration DNS (SPF, DKIM, DMARC), le certificat SSL/TLS, les en-têtes de sécurité HTTP, et la présence du domaine dans des fuites de données connues. Celui d'Aevia Security contrôle SPF et DMARC, pas DKIM.",
     },
     {
       q: "Faut-il installer quelque chose pour utiliser Aevia Security ?",
-      a: "Non : aucun plugin, aucun agent, aucune ligne de code. Il suffit de saisir l'adresse du site.",
+      a: "Non : aucun plugin, aucun agent, aucune ligne de code. Il suffit de saisir l'adresse du site et un e-mail.",
     },
     {
       q: "Que contient le rapport ?",
-      a: "Une note globale (de A+ à F) et, pour chaque faille repérée, une explication de son impact.",
+      a: "Sans compte, une note sur 100 et les principaux problèmes. Avec un compte gratuit, le rapport complet rédigé par IA : les constats, leur impact et les points à améliorer.",
     },
     {
       q: "Pourquoi le DMARC est-il souvent en cause ?",
-      a: "Sans DMARC correctement configuré, il est plus facile d'envoyer des e-mails qui semblent venir de votre domaine. La correction consiste à ajouter des enregistrements DNS recommandés par l'outil.",
+      a: "Sans DMARC correctement configuré, il est plus facile d'envoyer des e-mails qui semblent venir de votre domaine. La correction consiste à ajouter un enregistrement DNS.",
     },
   ],
 };

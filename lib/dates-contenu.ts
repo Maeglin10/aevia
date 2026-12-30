@@ -28,22 +28,29 @@
 export const DATES_PAR_FAMILLE = {
   // app/[locale]/page.tsx : bloc e-commerce (Shopify mis en place au
   // démarrage), liens contact dans la langue. 22/12 : question « Aevia
-  // est-il fiable ? » dans la FAQ (lib/a-propos-court.ts).
-  accueil: '2026-12-22',
+  // est-il fiable ? » dans la FAQ (lib/a-propos-court.ts). 23/12 : ce que
+  // l'audit de sécurité donne sans compte. 28/12 : lien vers la page
+  // « Aevia est-il fiable ? » sous la FAQ, essai gratuit d'Inbox dans la FAQ.
+  accueil: '2026-12-28',
   // lib/vs-content.ts : prix relevés le 15/12, sources et réserves le 16/12.
   comparatifs: '2026-12-16',
-  // app/[locale]/docs/inbox : réserve HubRise.
-  docs: '2026-12-14',
+  // app/[locale]/docs/inbox : réserve HubRise. 23/12 : rapport complet et PDF
+  // de Security réservés au compte. 24/12 : les mêmes pages, liens sans flèche.
+  docs: '2026-12-24',
   // messages/*.json (registre du commerce), 07/12. 22/12 : SIRET, adresse
   // du répertoire SIRENE et téléphone de l'éditeur.
   mentions: '2026-12-22',
   // app/[locale]/legal/privacy : titres traduits, sous-traitants, marketplaces.
   // 22/12 : mesure de nos propres publicités (conversions vers les régies).
-  confidentialite: '2026-12-22',
-  // app/[locale]/legal/terms, 10/12.
-  cgv: '2026-12-10',
+  // 23/12 : ElevenLabs, Daily, Resend ; produits de chaque IA corrigés.
+  // 24/12 : ElevenLabs n'est plus dit voix de secours au téléphone (démos seulement).
+  confidentialite: '2026-12-24',
+  // app/[locale]/legal/terms, 10/12. 23/12 : adresse du siège renvoyée aux mentions légales (commité le 24/12).
+  cgv: '2026-12-24',
   // app/[locale]/legal/cookies, 07/12. 22/12 : mesure de nos propres publicités.
-  cookies: '2026-12-22',
-  // app/[locale]/contact : une page par langue, 24/11.
-  contact: '2026-11-24',
+  // 23/12 : cookie aevia_consentement, commun aux sites.
+  cookies: '2026-12-23',
+  // app/[locale]/contact : une page par langue, 24/11. 28/12 : un titre
+  // propre à chaque langue (fr = en et es = pt auparavant).
+  contact: '2026-12-28',
 } as const

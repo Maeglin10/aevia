@@ -4,7 +4,7 @@ import { use } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check, Info } from "lucide-react";
+import { Check, Info } from "lucide-react";
 import { getVsEntry, VS_LIBELLES, type Locale } from "@/lib/vs-content";
 
 export default function VsPage({
@@ -63,7 +63,6 @@ export default function VsPage({
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-inbox hover:bg-inbox-dark text-white text-sm font-semibold transition-colors"
             >
               {copy.ctaPrimary}
-              <ArrowRight size={16} />
             </a>
             <Link
               href={contact}
@@ -231,7 +230,6 @@ export default function VsPage({
                 className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-inbox hover:bg-inbox-dark text-white text-sm font-semibold transition-colors"
               >
                 {copy.ctaButton}
-                <ArrowRight size={16} />
               </Link>
             </div>
           </div>

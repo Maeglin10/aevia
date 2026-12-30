@@ -38,7 +38,7 @@ Deux espaces de routes coexistent dans le même projet :
 
 **Routes hors `[locale]`** (déclarées dans `middleware.ts`, non redirigées par la locale) : `/contact`, et les routes d'images de métadonnées `/icon`, `/apple-icon`, `/opengraph-image`.
 
-**Route handlers SEO/GEO :** `app/llms.txt/route.ts` et `app/llms-full.txt/route.ts` — servent une description structurée de l'offre (et des prix) aux LLM. À garder alignés sur les grilles canoniques (§5).
+**Route handlers SEO/GEO :** `app/llms.txt/route.ts` et `app/llms-full.txt/route.ts` — servent une description structurée de l'offre (et des prix) aux LLM. À garder alignés sur les grilles canoniques (§5). `robots.txt` vient de `app/robots.ts` **seul** : un `public/robots.txt` le masquerait (audit du 2026-07-31).
 
 ## 4. Internationalisation (i18n)
 
@@ -51,9 +51,9 @@ Deux espaces de routes coexistent dans le même projet :
 
 ## 5. Les trois grilles tarifaires canoniques (que le Hub affiche)
 
-Le Hub **affirme** les prix des produits ; ces affirmations doivent être identiques partout où elles apparaissent (page, JSON-LD du layout, `llms.txt` / `llms-full.txt`, docs produits). Un prix incohérent entre deux surfaces détruit la crédibilité ; un prix faux dans un texte engageant (CGV) est un risque de **prix trompeur**.
+Le Hub **affirme** les prix des produits ; ces affirmations doivent être identiques partout où elles apparaissent (page, JSON-LD du layout, `llms.txt` / `llms-full.txt`, docs produits, **CGV et confidentialité** `app/[locale]/legal/*/content.ts`, oubliées lors d'une correction passée : audit légal du 2026-08-10). Un prix incohérent entre deux surfaces détruit la crédibilité ; un prix faux dans un texte engageant (CGV) est un risque de **prix trompeur**.
 
-- **Inbox** — 5 paliers mensuels **49 / 99 / 199 / 399 / 999 €** (Starter → Scale) **+ 100 € de setup** unique.
+- **Inbox** — 5 paliers mensuels **79 / 99 / 199 / 399 / 999 €** (Starter → Scale ; Starter à 79 € depuis `3dccc57`) **+ 100 € de setup** unique.
 - **Launch** — paiement **unique** **399 / 599 / 899 / 1499 €** + **maintenance 20 €/mois**.
 - **Security** — **à la carte, prix fixe, sans abonnement** : scan gratuit, SSL 149 €, en-têtes 199 €, DNS SPF/DKIM/DMARC 349 €, CSP 499 €, Core Web Vitals 790 €, durcissement 1490–2490 €.
 
@@ -64,10 +64,14 @@ Le Hub **affirme** les prix des produits ; ces affirmations doivent être identi
 - `components/CookieBanner.tsx` — bannière opt-in, granulaire (essentiels / analytics / marketing), refus en un clic. Le choix est stocké dans `localStorage['aevia-consent']`. À l'enregistrement, elle émet l'événement `aevia-consent-updated` ; elle écoute aussi `aevia-consent-reopen` pour être **rouverte** depuis un lien « Gérer les cookies » (retrait du consentement, RGPD art. 7-3).
 - `components/ConsentAwareAnalytics.tsx` — ne charge Google Analytics 4 (`gtag`) **qu'après** consentement `analytics === true` ; écoute `aevia-consent-updated` et l'événement `storage`.
 - **CSP :** `next.config.ts` définit une Content-Security-Policy stricte (headers globaux). Toute nouvelle origine de script/connexion doit y être ajoutée explicitement, sinon elle est bloquée.
+- **Liens légaux et « Gérer les cookies » sur toutes les pages** : le pied de page (`components/SiteFooter.tsx`) vit dans le layout de locale, pas dans une page — accès permanent aux mentions (LCEN) et retrait du consentement (audit légal du 2026-08-10).
+- **Limite connue :** le choix « marketing » de la bannière ne pilote aucun script (même audit).
 
 ## 7. Sécurité & en-têtes
 
-`next.config.ts` pose des en-têtes de sécurité globaux : `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, HSTS, et une **CSP** stricte (`default-src 'self'`, sources d'images et de scripts en liste blanche). Le formulaire `app/api/contact/route.ts` est durci : rate-limit par IP, échappement HTML, garde-fous de longueur, envoi via Resend.
+`next.config.ts` pose des en-têtes de sécurité globaux : `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, HSTS, et une **CSP** stricte (`default-src 'self'`, sources d'images et de scripts en liste blanche). Le formulaire `app/api/contact/route.ts` est durci : rate-limit par IP, échappement HTML, garde-fous de longueur, envoi via Resend. **Limites connues** (audit du 2026-07-31) : le compteur par IP est en mémoire, donc propre à chaque instance Vercel ; l'expéditeur est le domaine de test de Resend et le destinataire n'est pas la boîte `@aevia.services`.
+
+**Mesure de référence** (accueil `/fr`, Chrome sans bridage, 2026-08-07) : LCP 1,96 s, dont TTFB 124 ms ; CLS 0.
 
 ## 8. Déploiement (MANUEL)
 

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { FormulaireContact } from "@/components/FormulaireContact";
 import { LANGUES_CONTACT, TEXTES_CONTACT, type LangueContact } from "@/lib/contact-textes";
 import { ogLocale } from "@/lib/og-locale";
+import { carteTwitter, imageOg } from "@/lib/og-image";
 
 /*
   La page contact, dans chacune des cinq langues du site (2026-11-24).
@@ -42,8 +43,9 @@ export async function generateMetadata({
       description: t.descriptionMeta,
       url: `${BASE}/${locale}/contact`,
       locale: ogLocale(locale),
-      images: [{ url: "/og.png", width: 1200, height: 630 }],
+      images: [imageOg(locale)],
     },
+    twitter: carteTwitter(t.titreMeta, t.descriptionMeta, imageOg(locale)),
   };
 }
 

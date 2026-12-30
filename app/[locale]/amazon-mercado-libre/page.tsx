@@ -1,7 +1,9 @@
+import { FilAriane } from "@/components/FilAriane";
+import { serialiserJsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check, ShieldCheck } from "lucide-react";
+import { Check, ShieldCheck } from "lucide-react";
 import { LANGUES_OFFRE, estLangueOffre, urlCgvInbox } from "@/lib/offre-fondateur";
 import {
   CHEMIN_MARKETPLACES,
@@ -11,6 +13,7 @@ import {
   urlMarketplaces,
 } from "@/lib/marketplaces";
 import { ogLocale } from "@/lib/og-locale";
+import { carteTwitter, imageOg } from "@/lib/og-image";
 
 /*
   Page publique « Amazon & Mercado Libre » (13/12/2026) : ce que fait
@@ -48,8 +51,9 @@ export async function generateMetadata({
       url: urlMarketplaces(locale),
       siteName: "Aevia",
       locale: ogLocale(locale),
-      images: [{ url: "/og.png", width: 1200, height: 630 }],
+      images: [imageOg(locale)],
     },
+    twitter: carteTwitter(t.titreMeta, t.descriptionMeta, imageOg(locale)),
     robots: { index: true, follow: true },
   };
 }
@@ -77,8 +81,9 @@ export default async function PageMarketplaces({ params }: { params: Promise<{ l
     <div className="min-h-screen" data-page={CHEMIN_MARKETPLACES}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdMarketplaces(locale)) }}
+        dangerouslySetInnerHTML={{ __html: serialiserJsonLd(jsonLdMarketplaces(locale)) }}
       />
+      <FilAriane locale={locale} etapes={[{ nom: t.titreMeta, chemin: `/${CHEMIN_MARKETPLACES}` }]} />
 
       <section className="relative pt-32 pb-10 px-6 overflow-hidden">
         <div className="absolute inset-0 -z-10">
@@ -104,7 +109,6 @@ export default async function PageMarketplaces({ params }: { params: Promise<{ l
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-inbox hover:bg-inbox-dark text-white text-sm font-semibold transition-colors"
           >
             {t.boutonContact}
-            <ArrowRight size={16} />
           </Link>
         </div>
       </section>

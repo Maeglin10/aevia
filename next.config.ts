@@ -42,6 +42,8 @@ const nextConfig: NextConfig = {
         destination: "https://aevia.services/:chemin*",
         permanent: true,
       })),
+      // L'ancienne image de partage (178 octets de texte), encore en cache chez les réseaux sociaux.
+      { source: "/og.png", destination: "/og/fr.png", permanent: true },
       ...redirectionsLegales(),
       ...redirectionsRss(),
     ];

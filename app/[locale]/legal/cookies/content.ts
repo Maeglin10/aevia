@@ -41,7 +41,7 @@ export interface CookiesContent {
 }
 
 const fr: CookiesContent = {
-  lastUpdated: "Dernière mise à jour : 22 décembre 2026",
+  lastUpdated: "Dernière mise à jour : 23 décembre 2026",
   title: 'Politique de Cookies',
   intro:
     "La présente Politique de Cookies explique comment Aevia utilise les cookies et traceurs sur l'ensemble de ses services numériques, conformément à la directive ePrivacy (2002/58/CE révisée), au Règlement Général sur la Protection des Données (RGPD) et aux recommandations de la Commission Nationale de l'Informatique et des Libertés (CNIL).",
@@ -68,6 +68,7 @@ const fr: CookiesContent = {
     h31: '3.1 Cookies strictement nécessaires',
     p31: "Ces cookies sont indispensables au fonctionnement de nos services. Ils ne peuvent pas être désactivés sans compromettre l'accès aux fonctionnalités essentielles. Conformément à la réglementation CNIL et ePrivacy, leur dépôt ne nécessite pas votre consentement.",
     rows31: [
+      { name: 'aevia_consentement', service: 'Tous', purpose: "Applique votre choix sur les cookies à tous les sites (domaine .aevia.services), avec ses témoins aevia_consentement_portee et aevia_consentement_detail. « Tout accepter » autorise la mesure d'audience et la publicité (Google Analytics, Google Ads, Meta, OpenAI), y compris l'envoi par nos serveurs.", duration: '6 mois' },
       { name: 'accessToken', service: 'Tous', purpose: "Authentification — stocke le jeton JWT de session de l'utilisateur connecté", duration: 'Session (fermeture navigateur)' },
       { name: '__Secure-session', service: 'Tous', purpose: 'Maintien de la session serveur (HttpOnly, Secure, SameSite=Strict)', duration: 'Session' },
       { name: 'csrf-token', service: 'Tous', purpose: 'Protection contre les attaques CSRF (Cross-Site Request Forgery)', duration: 'Session' },
@@ -167,7 +168,7 @@ const fr: CookiesContent = {
 };
 
 const en: CookiesContent = {
-  lastUpdated: "Last updated: 22 December 2026",
+  lastUpdated: "Last updated: 23 December 2026",
   title: 'Cookie Policy',
   intro:
     'This Cookie Policy explains how Aevia uses cookies and trackers across all its digital services, in accordance with the ePrivacy Directive (2002/58/EC as amended), the General Data Protection Regulation (GDPR) and the recommendations of the French Data Protection Authority (CNIL).',
@@ -194,6 +195,7 @@ const en: CookiesContent = {
     h31: '3.1 Strictly necessary cookies',
     p31: 'These cookies are essential for our services to work. They cannot be disabled without compromising access to core features. Under CNIL and ePrivacy rules, placing them does not require your consent.',
     rows31: [
+      { name: 'aevia_consentement', service: 'All', purpose: "Applies your cookie choice to all sites (domain .aevia.services), with its markers aevia_consentement_portee and aevia_consentement_detail. “Accept all” allows audience measurement and advertising (Google Analytics, Google Ads, Meta, OpenAI), including data sent by our servers.", duration: '6 months' },
       { name: 'accessToken', service: 'All', purpose: 'Authentication — stores the logged-in user\'s session JWT', duration: 'Session (browser close)' },
       { name: '__Secure-session', service: 'All', purpose: 'Server-session maintenance (HttpOnly, Secure, SameSite=Strict)', duration: 'Session' },
       { name: 'csrf-token', service: 'All', purpose: 'Protection against CSRF (Cross-Site Request Forgery) attacks', duration: 'Session' },
@@ -293,7 +295,7 @@ const en: CookiesContent = {
 };
 
 const es: CookiesContent = {
-  lastUpdated: "Última actualización: 22 de diciembre de 2026",
+  lastUpdated: "Última actualización: 23 de diciembre de 2026",
   title: 'Política de Cookies',
   intro:
     'La presente Política de Cookies explica cómo Aevia utiliza las cookies y rastreadores en todos sus servicios digitales, de conformidad con la Directiva ePrivacy (2002/58/CE revisada), el Reglamento General de Protección de Datos (RGPD) y las recomendaciones de la Autoridad Francesa de Protección de Datos (CNIL).',
@@ -320,6 +322,7 @@ const es: CookiesContent = {
     h31: '3.1 Cookies estrictamente necesarias',
     p31: 'Estas cookies son indispensables para el funcionamiento de nuestros servicios. No pueden desactivarse sin comprometer el acceso a las funcionalidades esenciales. Conforme a la normativa CNIL y ePrivacy, su depósito no requiere su consentimiento.',
     rows31: [
+      { name: 'aevia_consentement', service: 'Todos', purpose: "Aplica su elección de cookies a todos los sitios (dominio .aevia.services), con sus testigos aevia_consentement_portee y aevia_consentement_detail. «Aceptar todo» autoriza la medición de audiencia y la publicidad (Google Analytics, Google Ads, Meta, OpenAI), incluidos los envíos de nuestros servidores.", duration: '6 meses' },
       { name: 'accessToken', service: 'Todos', purpose: 'Autenticación — almacena el token JWT de sesión del usuario conectado', duration: 'Sesión (cierre del navegador)' },
       { name: '__Secure-session', service: 'Todos', purpose: 'Mantenimiento de la sesión del servidor (HttpOnly, Secure, SameSite=Strict)', duration: 'Sesión' },
       { name: 'csrf-token', service: 'Todos', purpose: 'Protección contra ataques CSRF (Cross-Site Request Forgery)', duration: 'Sesión' },
@@ -419,7 +422,7 @@ const es: CookiesContent = {
 };
 
 const de: CookiesContent = {
-  lastUpdated: "Zuletzt aktualisiert: 22. Dezember 2026",
+  lastUpdated: "Zuletzt aktualisiert: 23. Dezember 2026",
   title: 'Cookie-Richtlinie',
   intro:
     'Diese Cookie-Richtlinie erläutert, wie Aevia Cookies und Tracker in allen seinen digitalen Diensten verwendet, im Einklang mit der ePrivacy-Richtlinie (2002/58/EG in der geänderten Fassung), der Datenschutz-Grundverordnung (DSGVO) und den Empfehlungen der französischen Datenschutzbehörde (CNIL).',
@@ -446,6 +449,7 @@ const de: CookiesContent = {
     h31: '3.1 Unbedingt erforderliche Cookies',
     p31: 'Diese Cookies sind für den Betrieb unserer Dienste unerlässlich. Sie können nicht deaktiviert werden, ohne den Zugang zu den Kernfunktionen zu beeinträchtigen. Gemäß den CNIL- und ePrivacy-Vorschriften erfordert ihr Setzen nicht Ihre Einwilligung.',
     rows31: [
+      { name: 'aevia_consentement', service: 'Alle', purpose: "Wendet Ihre Cookie-Wahl auf alle Websites an (Domain .aevia.services), mit den Markern aevia_consentement_portee und aevia_consentement_detail. „Alle akzeptieren“ erlaubt Reichweitenmessung und Werbung (Google Analytics, Google Ads, Meta, OpenAI), auch Übermittlungen durch unsere Server.", duration: '6 Monate' },
       { name: 'accessToken', service: 'Alle', purpose: 'Authentifizierung — speichert das Sitzungs-JWT des angemeldeten Benutzers', duration: 'Sitzung (Browser schließen)' },
       { name: '__Secure-session', service: 'Alle', purpose: 'Aufrechterhaltung der Serversitzung (HttpOnly, Secure, SameSite=Strict)', duration: 'Sitzung' },
       { name: 'csrf-token', service: 'Alle', purpose: 'Schutz vor CSRF-Angriffen (Cross-Site Request Forgery)', duration: 'Sitzung' },
@@ -545,7 +549,7 @@ const de: CookiesContent = {
 };
 
 const pt: CookiesContent = {
-  lastUpdated: "Última atualização: 22 de dezembro de 2026",
+  lastUpdated: "Última atualização: 23 de dezembro de 2026",
   title: 'Política de Cookies',
   intro:
     'A presente Política de Cookies explica como a Aevia utiliza os cookies e rastreadores em todos os seus serviços digitais, em conformidade com a Diretiva ePrivacy (2002/58/CE revista), o Regulamento Geral sobre a Proteção de Dados (RGPD) e as recomendações da Autoridade Francesa de Proteção de Dados (CNIL).',
@@ -572,6 +576,7 @@ const pt: CookiesContent = {
     h31: '3.1 Cookies estritamente necessários',
     p31: 'Estes cookies são indispensáveis ao funcionamento dos nossos serviços. Não podem ser desativados sem comprometer o acesso às funcionalidades essenciais. Em conformidade com a regulamentação da CNIL e ePrivacy, a sua colocação não requer o seu consentimento.',
     rows31: [
+      { name: 'aevia_consentement', service: 'Todos', purpose: "Aplica a sua escolha de cookies a todos os sites (domínio .aevia.services), com os marcadores aevia_consentement_portee e aevia_consentement_detail. “Aceitar tudo” autoriza a medição de audiência e a publicidade (Google Analytics, Google Ads, Meta, OpenAI), incluindo os envios dos nossos servidores.", duration: '6 meses' },
       { name: 'accessToken', service: 'Todos', purpose: 'Autenticação — armazena o token JWT de sessão do utilizador autenticado', duration: 'Sessão (fecho do navegador)' },
       { name: '__Secure-session', service: 'Todos', purpose: 'Manutenção da sessão do servidor (HttpOnly, Secure, SameSite=Strict)', duration: 'Sessão' },
       { name: 'csrf-token', service: 'Todos', purpose: 'Proteção contra ataques CSRF (Cross-Site Request Forgery)', duration: 'Sessão' },

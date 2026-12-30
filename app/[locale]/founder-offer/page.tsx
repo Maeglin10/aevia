@@ -1,7 +1,9 @@
+import { FilAriane } from "@/components/FilAriane";
+import { serialiserJsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import {
   LANGUES_OFFRE,
   TEXTES_OFFRE,
@@ -14,6 +16,7 @@ import {
   urlCgvInbox,
 } from "@/lib/offre-fondateur";
 import { ogLocale } from "@/lib/og-locale";
+import { carteTwitter, imageOg } from "@/lib/og-image";
 
 /*
   Page publique de l'offre « Commerce fondateur » (13/12/2026), dans les cinq
@@ -52,8 +55,9 @@ export async function generateMetadata({
       url: urlOffre(locale),
       siteName: "Aevia",
       locale: ogLocale(locale),
-      images: [{ url: "/og.png", width: 1200, height: 630 }],
+      images: [imageOg(locale)],
     },
+    twitter: carteTwitter(t.titreMeta, t.descriptionMeta, imageOg(locale)),
     robots: { index: true, follow: true },
   };
 }
@@ -68,8 +72,9 @@ export default async function PageOffreFondateur({ params }: { params: Promise<{
     <div className="min-h-screen" data-page={CHEMIN_OFFRE}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdOffre(locale)) }}
+        dangerouslySetInnerHTML={{ __html: serialiserJsonLd(jsonLdOffre(locale)) }}
       />
+      <FilAriane locale={locale} etapes={[{ nom: t.nomOffre, chemin: `/${CHEMIN_OFFRE}` }]} />
 
       <section className="relative pt-32 pb-12 px-6 overflow-hidden">
         <div className="absolute inset-0 -z-10">
@@ -92,7 +97,6 @@ export default async function PageOffreFondateur({ params }: { params: Promise<{
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-inbox hover:bg-inbox-dark text-white text-sm font-semibold transition-colors"
             >
               {t.boutonContact}
-              <ArrowRight size={16} />
             </Link>
           </div>
         </div>
@@ -190,7 +194,6 @@ export default async function PageOffreFondateur({ params }: { params: Promise<{
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-inbox hover:bg-inbox-dark text-white text-sm font-semibold transition-colors"
           >
             {t.boutonContact}
-            <ArrowRight size={16} />
           </Link>
         </div>
       </section>

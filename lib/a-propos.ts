@@ -17,15 +17,17 @@
     légales), pas d'avis ni de chiffre de clientèle.
 */
 
+import { CHEMIN_FIABILITE, LIEN_FIABILITE } from "./fiabilite-court";
+import { FONDATEUR_ID, personneFondateur } from "./fondateur";
+
 export const LANGUES_A_PROPOS = ["fr", "en", "es", "de", "pt"] as const;
 export type LangueAPropos = (typeof LANGUES_A_PROPOS)[number];
 
 export const CHEMIN_A_PROPOS = "about";
 /** Date du dernier changement de CONTENU de la page (sitemap, JSON-LD, ligne visible). */
-export const DATE_A_PROPOS = "2026-12-22";
+export const DATE_A_PROPOS = "2026-12-28";
 
 const BASE = "https://aevia.services";
-export const PORTFOLIO = "https://valentinmilliand.vercel.app";
 export const GITHUB = "https://github.com/Maeglin10";
 export const LINKEDIN = "https://www.linkedin.com/in/valentin-milliand-16205a13b/";
 export const ANNUAIRE = "https://annuaire-entreprises.data.gouv.fr/entreprise/852546225";
@@ -37,7 +39,7 @@ export const estLangueAPropos = (l: string): l is LangueAPropos =>
 export const urlAPropos = (l: LangueAPropos) => `${BASE}/${l}/${CHEMIN_A_PROPOS}`;
 
 /** Inbox n'a pas d'allemand ; le portugais du hub est brésilien. */
-const LANGUE_INBOX: Record<LangueAPropos, string> = { fr: "fr", en: "en", es: "es", de: "en", pt: "pt-br" };
+export const LANGUE_INBOX: Record<LangueAPropos, string> = { fr: "fr", en: "en", es: "es", de: "en", pt: "pt-br" };
 
 export interface Lien {
   texte: string;
@@ -86,7 +88,6 @@ export function textesAPropos(l: LangueAPropos): TexteAPropos {
               "Valentin Milliand conçoit, code et exploite les trois produits, et il est joignable directement par email et par téléphone : il n'y a pas de centre d'appels entre vous et la personne qui a écrit le logiciel.",
             ],
             liens: [
-              { texte: "Portfolio de Valentin Milliand", href: PORTFOLIO },
               { texte: "GitHub", href: GITHUB },
               { texte: "LinkedIn", href: LINKEDIN },
             ],
@@ -101,6 +102,7 @@ export function textesAPropos(l: LangueAPropos): TexteAPropos {
               { texte: "Annuaire des entreprises (data.gouv.fr)", href: ANNUAIRE },
               { texte: "Fiche d'établissement Google", href: FICHE_GOOGLE },
               { texte: "Mentions légales", href: legal("mentions") },
+              { texte: LIEN_FIABILITE[l], href: `/${l}/${CHEMIN_FIABILITE}` },
             ],
           },
           {
@@ -154,7 +156,6 @@ export function textesAPropos(l: LangueAPropos): TexteAPropos {
               "Valentin Milliand designs, codes and runs all three products, and he can be reached directly by email and phone: there is no call centre between you and the person who wrote the software.",
             ],
             liens: [
-              { texte: "Valentin Milliand's portfolio", href: PORTFOLIO },
               { texte: "GitHub", href: GITHUB },
               { texte: "LinkedIn", href: LINKEDIN },
             ],
@@ -169,6 +170,7 @@ export function textesAPropos(l: LangueAPropos): TexteAPropos {
               { texte: "French business directory (data.gouv.fr)", href: ANNUAIRE },
               { texte: "Google Business Profile", href: FICHE_GOOGLE },
               { texte: "Legal notice", href: legal("mentions") },
+              { texte: LIEN_FIABILITE[l], href: `/${l}/${CHEMIN_FIABILITE}` },
             ],
           },
           {
@@ -222,7 +224,6 @@ export function textesAPropos(l: LangueAPropos): TexteAPropos {
               "Valentin Milliand diseña, programa y opera los tres productos, y se le puede contactar directamente por email y por teléfono: no hay un centro de llamadas entre usted y la persona que escribió el software.",
             ],
             liens: [
-              { texte: "Portfolio de Valentin Milliand", href: PORTFOLIO },
               { texte: "GitHub", href: GITHUB },
               { texte: "LinkedIn", href: LINKEDIN },
             ],
@@ -237,6 +238,7 @@ export function textesAPropos(l: LangueAPropos): TexteAPropos {
               { texte: "Directorio de empresas de Francia (data.gouv.fr)", href: ANNUAIRE },
               { texte: "Perfil de Google Business", href: FICHE_GOOGLE },
               { texte: "Aviso legal", href: legal("mentions") },
+              { texte: LIEN_FIABILITE[l], href: `/${l}/${CHEMIN_FIABILITE}` },
             ],
           },
           {
@@ -290,7 +292,6 @@ export function textesAPropos(l: LangueAPropos): TexteAPropos {
               "Valentin Milliand entwirft, programmiert und betreibt alle drei Produkte und ist direkt per E-Mail und Telefon erreichbar: Zwischen Ihnen und der Person, die die Software geschrieben hat, steht kein Callcenter.",
             ],
             liens: [
-              { texte: "Portfolio von Valentin Milliand", href: PORTFOLIO },
               { texte: "GitHub", href: GITHUB },
               { texte: "LinkedIn", href: LINKEDIN },
             ],
@@ -305,6 +306,7 @@ export function textesAPropos(l: LangueAPropos): TexteAPropos {
               { texte: "Französisches Unternehmensverzeichnis (data.gouv.fr)", href: ANNUAIRE },
               { texte: "Google-Unternehmensprofil", href: FICHE_GOOGLE },
               { texte: "Impressum", href: legal("mentions") },
+              { texte: LIEN_FIABILITE[l], href: `/${l}/${CHEMIN_FIABILITE}` },
             ],
           },
           {
@@ -358,7 +360,6 @@ export function textesAPropos(l: LangueAPropos): TexteAPropos {
               "Valentin Milliand projeta, programa e opera os três produtos, e pode ser contatado diretamente por e-mail e por telefone: não há central de atendimento entre você e a pessoa que escreveu o software.",
             ],
             liens: [
-              { texte: "Portfólio de Valentin Milliand", href: PORTFOLIO },
               { texte: "GitHub", href: GITHUB },
               { texte: "LinkedIn", href: LINKEDIN },
             ],
@@ -373,6 +374,7 @@ export function textesAPropos(l: LangueAPropos): TexteAPropos {
               { texte: "Diretório de empresas da França (data.gouv.fr)", href: ANNUAIRE },
               { texte: "Perfil da empresa no Google", href: FICHE_GOOGLE },
               { texte: "Avisos legais", href: legal("mentions") },
+              { texte: LIEN_FIABILITE[l], href: `/${l}/${CHEMIN_FIABILITE}` },
             ],
           },
           {
@@ -414,17 +416,6 @@ export function textesAPropos(l: LangueAPropos): TexteAPropos {
   }
 }
 
-/** La personne, une seule fois : même `@id` que le `founder` de app/layout.tsx. */
-export const PERSONNE_FONDATEUR = {
-  "@type": "Person",
-  "@id": `${PORTFOLIO}/#person`,
-  name: "Valentin Milliand",
-  jobTitle: "Fondateur, développeur fullstack",
-  url: PORTFOLIO,
-  worksFor: { "@id": `${BASE}/#organization` },
-  sameAs: [GITHUB, LINKEDIN],
-} as const;
-
 export function jsonLdAPropos(l: LangueAPropos) {
   const t = textesAPropos(l);
   const url = urlAPropos(l);
@@ -441,12 +432,12 @@ export function jsonLdAPropos(l: LangueAPropos) {
         isPartOf: { "@id": `${BASE}/#website` },
         about: { "@id": `${BASE}/#organization` },
         mainEntity: { "@id": `${BASE}/#organization` },
-        author: { "@id": PERSONNE_FONDATEUR["@id"] },
+        author: { "@id": FONDATEUR_ID },
         publisher: { "@id": `${BASE}/#organization` },
         dateModified: DATE_A_PROPOS,
         datePublished: DATE_A_PROPOS,
       },
-      PERSONNE_FONDATEUR,
+      personneFondateur(l),
       {
         "@type": "BreadcrumbList",
         itemListElement: [

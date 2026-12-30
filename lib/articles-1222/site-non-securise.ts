@@ -137,7 +137,7 @@ Un certificat est émis pour des noms précis. S'il couvre \`mon-restaurant.fr\`
 4. **Passez votre domaine dans [SSL Labs](https://www.ssllabs.com/ssltest/)**, l'outil gratuit de Qualys : il affiche le certificat, les noms couverts, la date d'expiration et la chaîne de confiance.
 5. **Ouvrez la console du navigateur** (touche F12 dans Chrome sous Windows, onglet Console) sur la page qui pose problème : chaque élément chargé en HTTP y est signalé comme contenu mixte.
 
-L'audit gratuit d'Aevia Security fait ces vérifications en une seule passe, sans inscription. Pour comparer les outils gratuits entre eux, voyez [notre guide pour tester la sécurité d'un site gratuitement](/fr/blog/tester-securite-site-web-gratuit).
+L'audit gratuit d'Aevia Security fait ces vérifications en une seule passe, sans compte : seul un e-mail est demandé. Pour comparer les outils gratuits entre eux, voyez [notre guide pour tester la sécurité d'un site gratuitement](/fr/blog/tester-securite-site-web-gratuit).
 
 ## La correction, cause par cause
 
@@ -202,7 +202,7 @@ Le certificat n'est qu'une partie de la sécurité d'un site : [notre guide de l
 
 ## Faire corriger, et à quel prix
 
-- **L'audit d'Aevia Security est gratuit**, sans inscription : en une minute environ, il vérifie le certificat SSL/TLS, le DNS, les en-têtes HTTP, les fuites d'identifiants et les Core Web Vitals.
+- **L'audit d'Aevia Security est gratuit**, sans inscription : en une minute environ, il vérifie le certificat SSL/TLS, le DNS, les en-têtes HTTP et les Core Web Vitals, et regarde si votre domaine apparaît dans des fuites de données connues.
 - **Correction SSL/TLS : 149 €**, au forfait et sans abonnement, pour remettre le certificat et le HTTPS en ordre.
 - **Activation HSTS : 99 €**, une fois que le HTTPS fonctionne partout.
 - **Les forfaits valent pour un accès standard** (DNS ou registrar, hébergement ou administration du site) ; sinon, c'est sur devis. Tous les prix sont sur [la page Tarifs d'Aevia Security](https://security.aevia.services/pricing).
@@ -301,7 +301,7 @@ A certificate is issued for specific names. If it covers \`my-restaurant.com\` b
 4. **Run your domain through [SSL Labs](https://www.ssllabs.com/ssltest/)**, Qualys's free tool: it shows the certificate, the names covered, the expiry date and the chain of trust.
 5. **Open the browser console** (F12 in Chrome on Windows, Console tab) on the problem page: every item loaded over HTTP is reported there as mixed content.
 
-The free Aevia Security audit runs these checks in a single pass, with no sign-up. To compare free tools with each other, see [our guide to testing a website's security for free](/en/blog/tester-securite-site-web-gratuit).
+The free Aevia Security audit runs these checks in a single pass, with no account: only an email is required. To compare free tools with each other, see [our guide to testing a website's security for free](/en/blog/tester-securite-site-web-gratuit).
 
 ## The fix, cause by cause
 
@@ -366,7 +366,7 @@ The certificate is only one part of a website's security: [our guide to website 
 
 ## Getting it fixed, and what it costs
 
-- **The Aevia Security audit is free**, with no sign-up: in about one minute, it checks the SSL/TLS certificate, DNS, HTTP headers, leaked credentials and Core Web Vitals.
+- **The Aevia Security audit is free**, with no sign-up: in about one minute, it checks the SSL/TLS certificate, DNS, HTTP headers and Core Web Vitals, and whether your domain appears in known data breaches.
 - **SSL/TLS fix: €149**, flat fee with no subscription, to put the certificate and HTTPS back in order.
 - **HSTS activation: €99**, once HTTPS works everywhere.
 - **Flat fees apply to standard access** (DNS or registrar, hosting or site admin); otherwise, it is quoted. All prices are on [the Aevia Security pricing page](https://security.aevia.services/pricing).
@@ -465,7 +465,7 @@ Un certificado se emite para nombres concretos. Si cubre \`mi-restaurante.com\` 
 4. **Analiza tu dominio en [SSL Labs](https://www.ssllabs.com/ssltest/)**, la herramienta gratuita de Qualys: muestra el certificado, los nombres cubiertos, la fecha de vencimiento y la cadena de confianza.
 5. **Abre la consola del navegador** (tecla F12 en Chrome en Windows, pestaña Console) en la página con problemas: cada elemento cargado por HTTP aparece ahí como contenido mixto.
 
-La auditoría gratuita de Aevia Security hace estas comprobaciones de una sola vez, sin registro. Para comparar las herramientas gratuitas entre sí, consulta [nuestra guía para probar gratis la seguridad de una web](/es/blog/tester-securite-site-web-gratuit).
+La auditoría gratuita de Aevia Security hace estas comprobaciones de una sola vez, sin cuenta: solo se pide un correo. Para comparar las herramientas gratuitas entre sí, consulta [nuestra guía para probar gratis la seguridad de una web](/es/blog/tester-securite-site-web-gratuit).
 
 ## La solución, causa por causa
 
@@ -530,7 +530,7 @@ El certificado es solo una parte de la seguridad de una web: [nuestra guía de l
 
 ## Hacer que lo corrijan, y a qué precio
 
-- **La auditoría de Aevia Security es gratuita**, sin registro: en un minuto aproximadamente, revisa el certificado SSL/TLS, el DNS, los encabezados HTTP, las filtraciones de credenciales y las Core Web Vitals.
+- **La auditoría de Aevia Security es gratuita**, sin registro: en un minuto aproximadamente, revisa el certificado SSL/TLS, el DNS, los encabezados HTTP y las Core Web Vitals, y comprueba si tu dominio aparece en filtraciones de datos conocidas.
 - **Corrección SSL/TLS: 149 €**, precio cerrado y sin suscripción, para poner en orden el certificado y el HTTPS.
 - **Activación de HSTS: 99 €**, una vez que el HTTPS funcione en todas partes.
 - **Los precios cerrados valen para un acceso estándar** (DNS o registrador, hosting o administración de la web); si no, es con presupuesto. Todos los precios están en [la página de precios de Aevia Security](https://security.aevia.services/pricing).
@@ -629,7 +629,7 @@ Ein Zertifikat wird für bestimmte Namen ausgestellt. Deckt es \`mein-restaurant
 4. **Prüfen Sie Ihre Domain mit [SSL Labs](https://www.ssllabs.com/ssltest/)**, dem kostenlosen Werkzeug von Qualys: Es zeigt das Zertifikat, die abgedeckten Namen, das Ablaufdatum und die Vertrauenskette.
 5. **Öffnen Sie die Browserkonsole** (Taste F12 in Chrome unter Windows, Reiter Console) auf der betroffenen Seite: Jedes über HTTP geladene Element wird dort als Mixed Content gemeldet.
 
-Das kostenlose Audit von Aevia Security erledigt diese Prüfungen in einem Durchgang, ohne Anmeldung. Einen Vergleich kostenloser Werkzeuge finden Sie in [unserem Leitfaden zum kostenlosen Testen der Website-Sicherheit](/de/blog/tester-securite-site-web-gratuit).
+Das kostenlose Audit von Aevia Security erledigt diese Prüfungen in einem Durchgang, ohne Konto: Nur eine E-Mail-Adresse wird verlangt. Einen Vergleich kostenloser Werkzeuge finden Sie in [unserem Leitfaden zum kostenlosen Testen der Website-Sicherheit](/de/blog/tester-securite-site-web-gratuit).
 
 ## Die Lösung, Ursache für Ursache
 
@@ -694,7 +694,7 @@ Das Zertifikat ist nur ein Teil der Sicherheit einer Website: [Unser Leitfaden z
 
 ## Beheben lassen, und zu welchem Preis
 
-- **Das Audit von Aevia Security ist kostenlos**, ohne Anmeldung: In etwa einer Minute prüft es das SSL/TLS-Zertifikat, das DNS, die HTTP-Header, geleakte Zugangsdaten und die Core Web Vitals.
+- **Das Audit von Aevia Security ist kostenlos**, ohne Anmeldung: In etwa einer Minute prüft es das SSL/TLS-Zertifikat, das DNS, die HTTP-Header und die Core Web Vitals und ob Ihre Domain in bekannten Datenlecks auftaucht.
 - **SSL/TLS-Korrektur: 149 €**, pauschal und ohne Abonnement, um Zertifikat und HTTPS in Ordnung zu bringen.
 - **HSTS-Aktivierung: 99 €**, sobald HTTPS überall funktioniert.
 - **Die Pauschalen gelten für einen Standardzugang** (DNS oder Registrar, Hosting oder Website-Verwaltung); sonst gibt es ein Angebot. Alle Preise stehen auf [der Preisseite von Aevia Security](https://security.aevia.services/pricing).
@@ -793,7 +793,7 @@ Um certificado é emitido para nomes específicos. Se ele cobre \`meu-restaurant
 4. **Passe o seu domínio no [SSL Labs](https://www.ssllabs.com/ssltest/)**, a ferramenta gratuita da Qualys: ela mostra o certificado, os nomes cobertos, a data de validade e a cadeia de confiança.
 5. **Abra o console do navegador** (tecla F12 no Chrome no Windows, aba Console) na página com problema: cada elemento carregado por HTTP aparece ali como conteúdo misto.
 
-A auditoria gratuita da Aevia Security faz essas verificações de uma vez só, sem cadastro. Para comparar as ferramentas gratuitas entre si, veja [nosso guia para testar a segurança de um site de graça](/pt/blog/tester-securite-site-web-gratuit).
+A auditoria gratuita da Aevia Security faz essas verificações de uma vez só, sem conta: só é pedido um e-mail. Para comparar as ferramentas gratuitas entre si, veja [nosso guia para testar a segurança de um site de graça](/pt/blog/tester-securite-site-web-gratuit).
 
 ## A solução, causa por causa
 
@@ -858,7 +858,7 @@ O certificado é só uma parte da segurança de um site: [nosso guia de auditori
 
 ## Mandar corrigir, e por quanto
 
-- **A auditoria da Aevia Security é gratuita**, sem cadastro: em cerca de um minuto, ela verifica o certificado SSL/TLS, o DNS, os cabeçalhos HTTP, os vazamentos de credenciais e as Core Web Vitals.
+- **A auditoria da Aevia Security é gratuita**, sem cadastro: em cerca de um minuto, ela verifica o certificado SSL/TLS, o DNS, os cabeçalhos HTTP e as Core Web Vitals, e se o seu domínio aparece em vazamentos de dados conhecidos.
 - **Correção SSL/TLS: 149 €**, preço fechado e sem assinatura, para colocar o certificado e o HTTPS em ordem.
 - **Ativação do HSTS: 99 €**, quando o HTTPS já funcionar em todo lugar.
 - **Os preços fechados valem para um acesso padrão** (DNS ou registrador, hospedagem ou administração do site); senão, é sob orçamento. Todos os preços estão na [página de preços da Aevia Security](https://security.aevia.services/pricing).
