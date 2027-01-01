@@ -62,3 +62,68 @@ test("article : une balise citée s'affiche, elle ne s'exécute pas", () => {
   assert.match(html, /href="https:\/\/a\.b\/c\?x=1&amp;y=2"/);
   assert.doesNotMatch(lire("app/[locale]/blog/[slug]/page.tsx"), /__html: (?!formaterLigne\()/);
 });
+
+/*
+  Maillage du 01/01/2027 : chaque langue est à un clic des autres, les pages
+  de documentation ne sont plus une île, les articles mènent à la page
+  d'Inbox qui traite leur sujet.
+*/
+const { liensLangues, LANGUES_PIED } = await import("../lib/liens-langues.ts");
+const PR = await import("../lib/articles-produit.ts");
+const { BLOG_POSTS, localizePost, localesForPost } = await import("../lib/blog-posts.ts");
+const { ressembleAuFrancais } = await import("./outils-langue.mjs");
+
+test("liens de langue : la même page quand elle est au plan de site, sinon l'accueil de la langue", () => {
+  const urls = new Set(sitemap().map((e) => new URL(e.url).pathname));
+  assert.deepEqual(LANGUES_PIED.map((l) => l.code), LANGUES);
+  for (const chemin of urls) {
+    const [, langue, ...suite] = chemin.split("/");
+    const obtenus = liensLangues(chemin, langue);
+    assert.equal(obtenus.length, LANGUES.length - 1, chemin);
+    for (const { code, href } of obtenus) {
+      const meme = ["", code, ...suite].join("/");
+      assert.equal(href, urls.has(meme) ? meme : `/${code}`, `${chemin} en ${code}`);
+    }
+  }
+});
+
+test("pied de page : liens de langue et documentation rendus en vrais liens", () => {
+  const pied = lire("components/SiteFooter.tsx");
+  assert.match(pied, /liensLangues\(chemin, langue\)\.map\(/);
+  assert.match(pied, /langue === "fr" && \(\s*<Link href="\/fr\/docs"/);
+});
+
+test("articles : la page d'Inbox du sujet, une fois, dans la langue du lecteur", () => {
+  for (const [slug, solutions] of Object.entries(PR.SOLUTIONS_PAR_ARTICLE)) {
+    const p = BLOG_POSTS.find((x) => x.slug === slug);
+    assert.ok(p, `${slug} n'existe pas`);
+    for (const l of localesForPost(p)) {
+      const liens = PR.liensProduitArticle(slug, l);
+      assert.ok(liens.length >= solutions.length && liens.length <= 3, `${slug} ${l}`);
+      for (const { href, texte } of liens) {
+        assert.ok(!localizePost(p, l).content.includes(href), `${slug} ${l} : ${href} déjà dans le texte`);
+        if (l !== "fr") {
+          assert.doesNotMatch(href, /\/fr\//);
+          assert.equal(ressembleAuFrancais(texte, { court: true }), false, texte);
+        }
+        if (l === "de" && href.includes("inbox.")) assert.match(texte, /\(auf Englisch\)$/);
+      }
+    }
+  }
+  assert.match(lire("app/[locale]/blog/[slug]/page.tsx"), /liensProduit\.map\(/);
+});
+
+test("comparatifs : chacun mène à une page solution ; Trengo et respond.io à l'article, et retour", () => {
+  for (const { slug } of VS_PAGES) {
+    for (const l of ["fr", "en"]) {
+      const hrefs = PR.liensSousComparatif(slug, l).map((x) => x.href);
+      assert.ok(hrefs.some((h) => h.startsWith(`https://inbox.aevia.services/${l}/solutions/`)), `${slug} ${l}`);
+    }
+  }
+  assert.ok(BLOG_POSTS.some((p) => p.slug === "alternatives-trengo-respond-io"));
+  for (const c of ["trengo", "respond-io"]) {
+    assert.ok(PR.liensSousComparatif(c, "fr").some((x) => x.href === "/fr/blog/alternatives-trengo-respond-io"));
+    assert.ok(PR.liensProduitArticle("alternatives-trengo-respond-io", "fr").some((x) => x.href === `/fr/vs/${c}`));
+  }
+  assert.match(lire("app/[locale]/vs/[competitor]/page.tsx"), /liensSousComparatif\(/);
+});

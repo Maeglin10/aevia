@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Clock, Tag, Calendar } from "lucide-react";
@@ -11,6 +12,7 @@ import {
 } from "@/lib/blog-posts";
 import { habillage, styleRubrique } from "@/lib/blog-habillage";
 import { articlesLies } from "@/lib/articles-lies";
+import { LIBELLE_ALLER_PLUS_LOIN, liensProduitArticle } from "@/lib/articles-produit";
 import { formaterLigne } from "@/lib/blog-format";
 import { contientSectionFaq } from "@/lib/blog-faq-visible";
 import { PAR_AUTEUR } from "@/lib/a-propos-court";
@@ -198,6 +200,7 @@ export default async function ArticlePage({
   const enFrancais = !estTraduit && locale !== "fr";
   const style = styleRubrique(post.categoryKey);
   // Les suggestions : des articles qui existent dans la langue de la page.
+  const liensProduit = liensProduitArticle(post.slug, locale);
   const relatedPosts = articlesLies(post.slug, locale).map((p) => localizePost(p, locale));
 
   return (
@@ -280,6 +283,21 @@ export default async function ArticlePage({
                 ))}
               </dl>
             </section>
+          )}
+          {/* La page d'Aevia Inbox qui traite le même sujet (01/01/2027). */}
+          {liensProduit.length > 0 && (
+            <p className="max-w-[62ch] mt-12 text-zinc-300 leading-relaxed">
+              {LIBELLE_ALLER_PLUS_LOIN[locale] ?? LIBELLE_ALLER_PLUS_LOIN.en}{" "}
+              {liensProduit.map((l, i) => (
+                <Fragment key={l.href}>
+                  {i > 0 && ", "}
+                  <a href={l.href} hrefLang={l.hrefLang} className="text-red-300 underline underline-offset-4 hover:text-red-200">
+                    {l.texte}
+                  </a>
+                </Fragment>
+              ))}
+              .
+            </p>
           )}
         </div>
       </article>

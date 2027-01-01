@@ -1,11 +1,12 @@
 "use client";
 
-import { use } from "react";
+import { Fragment, use } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { notFound } from "next/navigation";
 import { Check, Info } from "lucide-react";
 import { getVsEntry, VS_LIBELLES, type Locale } from "@/lib/vs-content";
+import { LIBELLE_A_LIRE, liensSousComparatif } from "@/lib/articles-produit";
 
 export default function VsPage({
   params,
@@ -25,6 +26,8 @@ export default function VsPage({
   // repli français garde des libellés français), et le contact reste dans la
   // langue de la page au lieu de laisser le middleware la deviner.
   const libelles = VS_LIBELLES[entry.copy[lang] ? lang : "fr"];
+  // Langue du texte affiché : /es, /de et /pt servent le français.
+  const langueTexte: Locale = entry.copy[lang] ? lang : "fr";
   const contact = `/${locale}/contact`;
   /*
     « Voir les tarifs Aevia » menait au formulaire de contact (relevé le
@@ -194,6 +197,18 @@ export default function VsPage({
           <p className="text-xs text-zinc-400 leading-relaxed max-w-[62ch] flex items-start gap-2">
             <Info size={13} className="mt-0.5 shrink-0" />
             {copy.pricingNote}
+          </p>
+          <p className="mt-6 text-sm text-zinc-300 leading-relaxed">
+            {LIBELLE_A_LIRE[langueTexte]}{" "}
+            {liensSousComparatif(entry.slug, langueTexte).map((l, i) => (
+              <Fragment key={l.href}>
+                {i > 0 && ", "}
+                <a href={l.href} className="text-inbox-light underline underline-offset-4 hover:text-white">
+                  {l.texte}
+                </a>
+              </Fragment>
+            ))}
+            .
           </p>
         </div>
       </section>

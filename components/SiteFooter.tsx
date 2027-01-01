@@ -5,8 +5,10 @@ import { LIEN_PIED_OFFRE } from "@/lib/offre-fondateur-lien";
 import { LIEN_TRUSTPILOT, TRUSTPILOT } from "@/lib/avis-trustpilot";
 import { LIBELLE_COMPARATIFS, LIEN_MARKETPLACES, liensComparatifs } from "@/lib/comparatifs-court";
 import { LIEN_PIED_A_PROPOS } from "@/lib/a-propos-court";
+import { LIBELLE_LANGUES, liensLangues } from "@/lib/liens-langues";
 import { Fragment } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { PHOTOS_HEROS, pagePhoto } from "@/lib/photos-heros";
 import { LinkedinIcon } from "@/components/LinkedinIcon";
@@ -75,6 +77,7 @@ import { GithubIcon } from "@/components/GithubIcon";
 export function SiteFooter() {
   const f = useTranslations("footer");
   const langue = useLocale();
+  const chemin = usePathname() ?? `/${langue}`;
   const produits = liensProduitsPied(langue).map(({ href, cle }) => ({ href, texte: f(cle) }));
 
   const juridique = [
@@ -161,6 +164,14 @@ export function SiteFooter() {
             {LIEN_MARKETPLACES.texte}
           </Link>
 
+          {/* 01/01/2027 : les quatre pages de documentation ne se liaient
+              qu'entre elles. En français seulement : ailleurs, `noindex`. */}
+          {langue === "fr" && (
+            <Link href="/fr/docs" className="transition-colors hover:text-white">
+              Documentation des produits
+            </Link>
+          )}
+
           <span aria-hidden className="hidden text-zinc-700 sm:inline">
             ·
           </span>
@@ -194,6 +205,27 @@ export function SiteFooter() {
             ))}
           </nav>
         )}
+
+        {/* De vrais liens : le sélecteur du haut est un bouton, qu'un robot ne
+            suit pas (lib/liens-langues.ts). */}
+        <nav
+          aria-label={LIBELLE_LANGUES[langue]}
+          className="flex w-full flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-zinc-400"
+        >
+          <span>{LIBELLE_LANGUES[langue]}</span>
+          {liensLangues(chemin, langue).map((l) => (
+            <Link
+              key={l.code}
+              href={l.href}
+              hrefLang={l.code}
+              lang={l.code}
+              prefetch={false}
+              className="transition-colors hover:text-white"
+            >
+              {l.libelle}
+            </Link>
+          ))}
+        </nav>
 
         <p className="text-center text-xs text-zinc-400">
           {f("copyright")} ·{" "}
