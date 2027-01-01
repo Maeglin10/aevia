@@ -52,7 +52,7 @@ function cellules(ligne: string): string[] {
   return ligne.replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
 }
 
-function renderContent(content: string) {
+function renderContent(content: string, langue: string) {
   const lines = content.split("\n");
   const elements: React.ReactNode[] = [];
   let listBuffer: string[] = [];
@@ -67,7 +67,7 @@ function renderContent(content: string) {
           {listBuffer.map((item, i) => (
             <li key={i} className="flex items-start gap-3 text-zinc-300 leading-relaxed">
               <span className="mt-2 w-1.5 h-1.5 rounded-full bg-red-400 shrink-0" />
-              <span dangerouslySetInnerHTML={{ __html: formaterLigne(item) }} />
+              <span dangerouslySetInnerHTML={{ __html: formaterLigne(item, langue) }} />
             </li>
           ))}
         </ul>
@@ -78,7 +78,7 @@ function renderContent(content: string) {
       elements.push(
         <ol key={key++} className="my-5 space-y-2 pl-6 list-decimal marker:text-red-300 marker:font-semibold">
           {olBuffer.map((item, i) => (
-            <li key={i} className="pl-1 text-zinc-300 leading-relaxed" dangerouslySetInnerHTML={{ __html: formaterLigne(item) }} />
+            <li key={i} className="pl-1 text-zinc-300 leading-relaxed" dangerouslySetInnerHTML={{ __html: formaterLigne(item, langue) }} />
           ))}
         </ol>
       );
@@ -98,7 +98,7 @@ function renderContent(content: string) {
               <thead className="bg-zinc-900/80 text-white">
                 <tr>
                   {entete.map((c, i) => (
-                    <th key={i} scope="col" className="px-4 py-3 font-semibold" dangerouslySetInnerHTML={{ __html: formaterLigne(c) }} />
+                    <th key={i} scope="col" className="px-4 py-3 font-semibold" dangerouslySetInnerHTML={{ __html: formaterLigne(c, langue) }} />
                   ))}
                 </tr>
               </thead>
@@ -107,7 +107,7 @@ function renderContent(content: string) {
               {corps.map((ligne, r) => (
                 <tr key={r}>
                   {ligne.map((c, i) => (
-                    <td key={i} className="px-4 py-3 align-top text-zinc-300" dangerouslySetInnerHTML={{ __html: formaterLigne(c) }} />
+                    <td key={i} className="px-4 py-3 align-top text-zinc-300" dangerouslySetInnerHTML={{ __html: formaterLigne(c, langue) }} />
                   ))}
                 </tr>
               ))}
@@ -166,7 +166,7 @@ function renderContent(content: string) {
         <p
           key={key++}
           className="text-zinc-400 leading-relaxed my-4"
-          dangerouslySetInnerHTML={{ __html: formaterLigne(line) }}
+          dangerouslySetInnerHTML={{ __html: formaterLigne(line, langue) }}
         />
       );
     }
@@ -263,7 +263,7 @@ export default async function ArticlePage({
       <article lang={enFrancais ? "fr" : undefined} className="px-6 py-12">
         <div className="mx-auto max-w-3xl">
           <div className="prose-custom max-w-[62ch]">
-            {renderContent(post.content)}
+            {renderContent(post.content, locale)}
           </div>
           {/* Les questions balisées FAQPage (layout.tsx) doivent être visibles :
               on les affiche ici quand le texte de l'article n'a pas sa propre

@@ -4,7 +4,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { HomeFaq } from "@/components/HomeFaq";
 import { HomeProductsSchema } from "@/components/HomeProductsSchema";
 import { HeroRotation } from "@/components/HeroRotation";
-import { BESOINS } from "@/lib/besoins";
+import { BESOINS, accueilInbox } from "@/lib/besoins";
 import { TEXTES_OFFRE, TEXTES_PRET, CHEMIN_OFFRE, estLangueOffre, urlTarifsInbox } from "@/lib/offre-fondateur";
 
 /*
@@ -147,7 +147,7 @@ export default function Home() {
       brand: "Aevia Inbox",
       tagline: p("inbox_tagline"),
       description: p("inbox_desc"),
-      href: "https://inbox.aevia.services",
+      href: accueilInbox(langue),
       status: "live" as const,
       bouton: "bg-inbox hover:bg-inbox-dark",
       filet: "bg-inbox",

@@ -36,7 +36,7 @@
     "inbox_f2": "Responde em segundos, dia e noite",
     "inbox_f3": "Destaca os clientes prontos para comprar",
     "inbox_f4": "Todo o histórico de conversas guardado",
-    "inbox_cta": "Conhecer o atendimento com IA",
+    "inbox_cta": "Conhecer o Aevia Inbox",
     "security_name": "Auditoria de segurança",
     "security_tagline": "Não sabe se o seu site está bem protegido?",
     "security_desc": "Digite o endereço do seu site: em 60 segundos você recebe grátis uma nota de 0 a 100 e os principais problemas encontrados. Com uma conta gratuita, o relatório completo também mostra como corrigi-los. Nada para instalar.",
@@ -77,6 +77,7 @@
     "blog": "Blog",
     "templateShort": "Modelos",
     "securityDns": "Segurança e DNS",
+    "inboxAccueil": "Aevia Inbox",
     "inboxSupport": "Suporte com IA",
     "cookiesPolicy": "Política de cookies",
     "photos": "Fotos:"

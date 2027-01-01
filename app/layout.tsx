@@ -165,6 +165,8 @@ const organizationSchema = (langue: string) => ({
     TRUSTPILOT,
     // Annuaires tiers, chacun lu avant d'entrer ici (lib/fiches-annuaires.ts).
     ...URLS_FICHES,
+    // Chaîne YouTube d'Aevia, lue le 01/01/2027 : elle porte la visite guidée d'Aevia Inbox.
+    'https://www.youtube.com/@aeviaservices',
     'https://github.com/Maeglin10',
     'https://launch.aevia.services',
     'https://inbox.aevia.services',
@@ -173,7 +175,7 @@ const organizationSchema = (langue: string) => ({
   makesOffer: [
     { '@type': 'Offer', name: 'Aevia Launch', url: 'https://launch.aevia.services' },
     { '@type': 'Offer', name: 'Aevia Security', url: 'https://security.aevia.services' },
-    { '@type': 'Offer', name: 'Aevia Inbox', url: 'https://inbox.aevia.services' },
+    { '@type': 'Offer', name: 'Aevia Inbox', url: 'https://inbox.aevia.services/fr' },
   ],
 })
 

@@ -32,7 +32,8 @@ export const DATES_PAR_FAMILLE = {
   // l'audit de sécurité donne sans compte. 28/12 : lien vers la page
   // « Aevia est-il fiable ? » sous la FAQ, essai gratuit d'Inbox dans la FAQ.
   // 31/12 : guide Meta Business Agent en tête des articles.
-  accueil: '2026-12-31',
+  // 01/01/2027 : liens vers l'accueil d'Aevia Inbox dans la langue, au nom du produit.
+  accueil: '2027-01-01',
   // lib/vs-content.ts : prix relevés le 15/12, sources et réserves le 16/12.
   // 01/01/2027 : agents vocaux de respond.io (Advanced) et de Trengo (prix à la minute).
   comparatifs: '2027-01-01',

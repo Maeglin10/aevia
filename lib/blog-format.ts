@@ -6,10 +6,15 @@
   suite de l'article, questions fréquentes comprises, disparaissait de la page
   dans les cinq langues. On échappe d'abord, on met en forme ensuite.
 */
+import { accueilInbox } from "./besoins";
+
+/* La racine d'Inbox écrite dans un article : elle répond 307, on pointe l'accueil de la langue. */
+const RACINE_INBOX = /\]\(https:\/\/inbox\.aevia\.services\/?\)/g;
 const LIEN = /\[([^\]]+)\]\(((?:https?:\/\/|\/)[^)\s"]+)\)/g;
 
-export function formaterLigne(texte: string): string {
+export function formaterLigne(texte: string, langue: string): string {
   return texte
+    .replace(RACINE_INBOX, `](${accueilInbox(langue)})`)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")

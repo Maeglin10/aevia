@@ -23,6 +23,15 @@
 export const LANGUE_INBOX: Record<string, string> = { fr: "fr", en: "en", es: "es", pt: "pt-br", de: "en" };
 /** La langue (code du hub) de la page Inbox vers laquelle on envoie. */
 const langueAtteinteInbox = (l: string) => (l === "de" ? "en" : l);
+/**
+ * L'accueil d'Aevia Inbox, dans la langue du lecteur (01/01/2027).
+ *
+ * Tous les liens du hub visaient la racine `https://inbox.aevia.services`, qui
+ * répond 307 vers une langue : Google la dit « inconnue » et n'avait pas relu
+ * l'accueil `/fr` depuis le 05/09. On vise la page qui doit sortir sur la
+ * requête « Aevia Inbox », sans saut.
+ */
+export const accueilInbox = (langue: string) => `https://inbox.aevia.services/${LANGUE_INBOX[langue] ?? "en"}`;
 const prefixe = (l: string) => (l === "fr" ? "" : `/${l}`);
 
 export type CibleBesoin = { href: string; langue: string };
@@ -42,8 +51,10 @@ export const BESOINS: ((langue: string) => CibleBesoin)[] = [
  * langue du lecteur. Ici et pas dans le composant : le contrôle des liens
  * externes (tests/liens-externes.test.mjs) les vérifie avec ceux de l'accueil.
  */
-export function liensProduitsPied(langue: string): { href: string; cle: "templateShort" | "securityDns" | "inboxSupport" }[] {
+export function liensProduitsPied(langue: string): { href: string; cle: "templateShort" | "securityDns" | "inboxSupport" | "inboxAccueil" }[] {
   return [
+    // Le nom du produit comme texte du lien, depuis chaque page du hub.
+    { href: accueilInbox(langue), cle: "inboxAccueil" },
     { href: "https://launch.aevia.services/themes/modeles", cle: "templateShort" },
     { href: `https://security.aevia.services${prefixe(langue)}/guides`, cle: "securityDns" },
     { href: `https://inbox.aevia.services/${LANGUE_INBOX[langue] ?? "en"}/solutions`, cle: "inboxSupport" },

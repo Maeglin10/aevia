@@ -61,7 +61,7 @@ Hébergement et maintenance : 20 €/mois après la livraison (offerts 3 mois av
 
 ## Aevia Inbox — Standard téléphonique IA + service client multicanal
 
-URL : https://inbox.aevia.services
+URL : https://inbox.aevia.services/fr
 
 Service client par IA disponible 24h/24. Deux briques pilotées par le même cerveau IA :
 
