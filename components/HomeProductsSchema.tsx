@@ -1,6 +1,7 @@
 "use client";
 
 import { serialiserJsonLd } from "@/lib/json-ld";
+import { accueilInbox } from "@/lib/besoins";
 import { useLocale, useTranslations } from "next-intl";
 import { DATES_PAR_FAMILLE } from "@/lib/dates-contenu";
 
@@ -92,7 +93,7 @@ export function HomeProductsSchema() {
         description: `${p("inbox_tagline")} ${p("inbox_desc")}`,
         featureList: [p("inbox_f1"), p("inbox_f2"), p("inbox_f3"), p("inbox_f4")],
         provider: ORG,
-        url: "https://inbox.aevia.services",
+        url: accueilInbox(langue),
         offers: {
           "@type": "AggregateOffer",
           lowPrice: "79",

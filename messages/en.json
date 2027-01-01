@@ -36,7 +36,7 @@
     "inbox_f2": "Answers within seconds, day and night",
     "inbox_f3": "Flags the customers ready to buy",
     "inbox_f4": "The full conversation history, kept",
-    "inbox_cta": "Discover the AI customer desk",
+    "inbox_cta": "Discover Aevia Inbox",
     "security_name": "Security check",
     "security_tagline": "Not sure your website is properly protected?",
     "security_desc": "Enter your website address: in 60 seconds you get a free score out of 100 and the main issues found. With a free account, the full report also tells you how to fix them. Nothing to install.",
@@ -77,6 +77,7 @@
     "blog": "Blog",
     "templateShort": "Templates",
     "securityDns": "Security and DNS",
+    "inboxAccueil": "Aevia Inbox",
     "inboxSupport": "AI customer support",
     "cookiesPolicy": "Cookie policy",
     "photos": "Photos:"

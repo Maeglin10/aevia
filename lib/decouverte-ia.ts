@@ -36,7 +36,7 @@ export const SERVICES = [
   },
   {
     name: 'Aevia Inbox',
-    url: 'https://inbox.aevia.services',
+    url: 'https://inbox.aevia.services/fr',
     description:
       "Service client par IA : un agent répond au téléphone, sur WhatsApp, Instagram, Messenger, par e-mail et sur le chat du site, prend les réservations et les commandes, et transfère à un humain tout ce qui doit l'être (réclamation, remboursement). De 79 € à 999 € par mois selon le volume, plus 100 € de mise en service ; sans engagement, 14 jours satisfait ou remboursé.",
   },

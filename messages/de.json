@@ -36,7 +36,7 @@
     "inbox_f2": "Antwortet in Sekunden, Tag und Nacht",
     "inbox_f3": "Zeigt Ihnen kaufbereite Kunden an",
     "inbox_f4": "Der gesamte Gesprächsverlauf bleibt erhalten",
-    "inbox_cta": "KI-Kundenservice entdecken",
+    "inbox_cta": "Aevia Inbox entdecken",
     "security_name": "Sicherheitscheck",
     "security_tagline": "Sie wissen nicht, ob Ihre Website gut geschützt ist?",
     "security_desc": "Geben Sie die Adresse Ihrer Website ein: In 60 Sekunden erhalten Sie kostenlos eine Note von 0 bis 100 und die wichtigsten gefundenen Probleme. Mit einem kostenlosen Konto zeigt der vollständige Bericht auch, wie Sie sie beheben. Keine Installation nötig.",
@@ -77,6 +77,7 @@
     "blog": "Blog",
     "templateShort": "Vorlagen",
     "securityDns": "Sicherheit und DNS",
+    "inboxAccueil": "Aevia Inbox",
     "inboxSupport": "KI-Kundensupport",
     "cookiesPolicy": "Cookie-Richtlinie",
     "photos": "Fotos:"

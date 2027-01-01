@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState, useTransition, useRef, useEffect } from "react";
 import { Menu, X, Shield, MessageSquare, ChevronDown, Globe, LogIn } from "lucide-react";
 import { AeviaLogo } from "@/components/AeviaLogo";
+import { accueilInbox } from "@/lib/besoins";
 
 const navLinks = [
   { href: "/blog", label: "Blog" },
@@ -58,14 +59,17 @@ type NavTrans = typeof NAV_T.fr;
 
 const products: Array<{
   name: string;
-  href: string;
+  href: string | ((langue: string) => string);
   descKey: keyof NavTrans;
   status: "live" | "soon";
 }> = [
   { name: "Aevia Launch",   href: "https://launch.aevia.services",    descKey: "descLaunch",    status: "live" },
   { name: "Aevia Security", href: "https://security.aevia.services",  descKey: "descSecurity",  status: "live" },
-  { name: "Aevia Inbox",    href: "https://inbox.aevia.services",     descKey: "descInbox",     status: "live" },
+  { name: "Aevia Inbox",    href: accueilInbox,                       descKey: "descInbox",     status: "live" },
 ];
+
+const lienProduit = (href: string | ((langue: string) => string), langue: string) =>
+  typeof href === "function" ? href(langue) : href;
 
 const LOCALES = [
   { code: "fr", label: "Français", flag: "🇫🇷" },
@@ -221,7 +225,7 @@ export function Nav() {
                     return (
                       <a
                         key={p.name}
-                        href={p.href}
+                        href={lienProduit(p.href, locale)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className={`block p-2.5 rounded-lg transition-colors group ${isLive ? "hover:bg-zinc-800/60 cursor-pointer" : "opacity-60 cursor-not-allowed pointer-events-none"}`}
@@ -364,7 +368,7 @@ export function Nav() {
               return (
                 <a
                   key={p.name}
-                  href={isLive ? p.href : "#"}
+                  href={isLive ? lienProduit(p.href, locale) : "#"}
                   target={isLive ? "_blank" : undefined}
                   rel={isLive ? "noopener noreferrer" : undefined}
                   onClick={() => setMobileOpen(false)}

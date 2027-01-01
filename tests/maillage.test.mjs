@@ -55,7 +55,7 @@ test("aucune page du hub ne porte un nom pris pour une langue", () => {
 });
 
 test("article : une balise citée s'affiche, elle ne s'exécute pas", () => {
-  const html = formaterLigne("**Chargez** avec `defer` sur `<script>` et `<img>`, [guide](https://a.b/c?x=1&y=2)");
+  const html = formaterLigne("**Chargez** avec `defer` sur `<script>` et `<img>`, [guide](https://a.b/c?x=1&y=2)", "fr");
   assert.doesNotMatch(html, /<script|<img/);
   assert.match(html, /&lt;script&gt;/);
   assert.match(html, /<strong[^>]*>Chargez<\/strong>/);
