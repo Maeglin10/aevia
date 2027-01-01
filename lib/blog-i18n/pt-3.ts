@@ -507,7 +507,7 @@ Uma empresa sediada na França pode hoje atender um cliente espanhol, canadense 
 
 - **O aplicativo WhatsApp Business é gratuito**, roda num celular e serve enquanto uma só pessoa responde
 - **A API do WhatsApp Business não tem interface**: é uma conexão técnica ligada a uma ferramenta, feita para o volume e para o trabalho em equipe
-- **Um número não pode estar nos dois ao mesmo tempo** — a migração para a API é um caminho sem volta fácil
+- **O mesmo número pode continuar no aplicativo e passar para a API** se o seu fornecedor oferecer a "coexistência" da Meta ([fonte: Meta](https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users/)); caso contrário, ele sai do aplicativo
 - **Enviar mensagens não solicitadas pelo aplicativo é a melhor maneira de ter o número bloqueado**
 
 ---
@@ -526,10 +526,10 @@ O WhatsApp oferece duas coisas muito diferentes sob a mesma marca.
 
 | Critério | Aplicativo | API |
 |---|---|---|
-| Preço | Gratuito | Cobrado por conversa, via um fornecedor |
+| Preço | Gratuito | Cobrado por mensagem pela Meta, depois de 1.000 respostas gratuitas por mês e por número ([fonte](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing)), mais o preço da ferramenta |
 | Interface | Sim, no celular | Nenhuma, passa por uma ferramenta |
 | Usuários simultâneos | 1 celular (+ 4 aparelhos vinculados) | Ilimitado |
-| Automação | Respostas rápidas básicas | Completa, agente de IA possível |
+| Automação | Mensagens automáticas, e o agente de IA da Meta se você tiver acesso | Completa, agente de IA à sua escolha |
 | Histórico compartilhado | Não | Sim |
 | Mensagens em massa | Muito limitado, risco de bloqueio | Autorizado via modelos aprovados |
 | Estatísticas | Mínimas | Completas |
@@ -556,7 +556,7 @@ A API existe justamente para isso: as mensagens enviadas a um cliente que não e
 
 ## O que é preciso saber antes de migrar
 
-**O número não pode estar nos dois.** Migrar um número para a API o remove do aplicativo. Planeje a migração para um momento tranquilo e avise a equipe.
+**Pergunte se o seu número pode continuar no aplicativo.** A Meta chama isso de coexistência: você continua escrevendo pelo celular, de graça, e a ferramenta responde pela API. É preciso uma versão recente do aplicativo. As listas de transmissão são desativadas e os aparelhos vinculados precisam ser reconectados, menos o WhatsApp para Windows ([fonte: Meta](https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users/)). Se o seu fornecedor não oferecer, o número sai do aplicativo: planeje a migração para um momento tranquilo e avise a equipe.
 
 **Você não trata diretamente com a Meta.** Você passa por um fornecedor que cuida da conexão e da cobrança. A escolha desse fornecedor determina o que você poderá fazer depois.
 
@@ -570,17 +570,17 @@ A API existe justamente para isso: as mensagens enviadas a um cliente que não e
 
 Uma só, com menos de cinco conversas por dia: o aplicativo gratuito é a escolha certa, e pagar pela API seria desperdício.
 
-Duas ou mais, ou mais de dez conversas por dia, ou a vontade de automatizar: você precisa da API e de uma ferramenta para usá-la.
+Duas ou mais, ou mais de dez conversas por dia, ou a vontade de conectar o agente de IA de um fornecedor que não seja a Meta: você precisa da API e de uma ferramenta para usá-la.
 
 É o que faz a [Aevia Inbox](https://inbox.aevia.services): a conexão com a API é gerenciada, o WhatsApp chega à mesma caixa de entrada que o Instagram e o e-mail, e o mesmo agente de IA pode responder nos três.`,
     faq: [
       {
         q: "A API do WhatsApp Business é paga?",
-        a: "Sim. A Meta cobra por conversa, com uma tarifa que varia conforme o país e o tipo de mensagem. É preciso somar o preço da ferramenta que usa a API. Já o aplicativo WhatsApp Business continua gratuito.",
+        a: "Sim. A Meta cobra por mensagem, e não mais por conversa, com uma tarifa que varia conforme o país e o tipo de mensagem. As primeiras 1.000 respostas do mês são gratuitas para cada número. É preciso somar o preço da ferramenta que usa a API. Já o aplicativo WhatsApp Business continua gratuito.",
       },
       {
         q: "Dá para manter o número atual ao migrar para a API?",
-        a: "Sim, na maioria dos casos, mas o número sai do aplicativo WhatsApp Business e não pode mais ser usado nele. A migração precisa ser preparada: histórico local salvo, equipe avisada.",
+        a: "Sim. Com a coexistência da Meta, o número funciona ao mesmo tempo no aplicativo e pela API, se o seu fornecedor oferecer. Sem ela, ele sai do aplicativo: salve o histórico e avise a equipe.",
       },
       {
         q: "Por que o meu número de WhatsApp foi bloqueado?",

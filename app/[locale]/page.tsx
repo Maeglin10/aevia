@@ -14,6 +14,12 @@ import { TEXTES_OFFRE, TEXTES_PRET, CHEMIN_OFFRE, estLangueOffre, urlTarifsInbox
 */
 const SLUGS_EN_AVANT = [
   /*
+    31/12 — « meta business agent » est la requête la plus demandée du lot du
+    31/12, et ce guide mène aux trois autres. `site-non-securise-que-faire`
+    passe derrière les deux pages piliers, qui restent parmi les neuf cartes.
+  */
+  "meta-business-agent-whatsapp",
+  /*
     22/12 — le lot d'articles écrits sur des requêtes à demande mesurée
     (saisie semi-automatique de Google, 22/12) : message d'absence WhatsApp,
     réponse automatique Instagram, prix d'un site de restaurant, menu en QR
@@ -29,7 +35,6 @@ const SLUGS_EN_AVANT = [
   "reponse-automatique-instagram-messenger-exemples",
   "repondeur-telephonique-ia-gratuit",
   "menu-restaurant-qr-code-gratuit",
-  "site-non-securise-que-faire",
   /*
     13/12 — les pages piliers (WhatsApp restaurant, Shopify, Instagram
     boutique) : les requêtes où l'on veut être cité par les IA. Depuis le
@@ -38,6 +43,7 @@ const SLUGS_EN_AVANT = [
   */
   "assistant-ia-whatsapp-restaurant",
   "chatbot-ia-shopify",
+  "site-non-securise-que-faire",
   "tester-securite-site-web-gratuit",
   "mails-arrivent-dans-les-spams",
   "site-pirate-que-faire",

@@ -507,7 +507,7 @@ Genau das macht [Aevia Inbox](https://inbox.aevia.services): fünf Sprachen nati
 
 - **Die WhatsApp Business App ist kostenlos**, läuft auf einem Smartphone und reicht, solange eine einzige Person antwortet
 - **Die WhatsApp Business API hat keine Oberfläche**: Sie ist eine technische Verbindung, die an ein Tool angeschlossen wird, gemacht für Volumen und Teamarbeit
-- **Eine Nummer kann nicht auf beiden gleichzeitig laufen** — der Wechsel zur API lässt sich nicht einfach rückgängig machen
+- **Dieselbe Nummer kann in der App bleiben und zusätzlich über die API laufen**, wenn Ihr Anbieter die „Koexistenz“ von Meta anbietet ([Quelle: Meta](https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users/)); andernfalls verlässt sie die App
 - **Unaufgeforderte Nachrichten aus der App zu verschicken, ist der sicherste Weg, die eigene Nummer sperren zu lassen**
 
 ---
@@ -526,10 +526,10 @@ WhatsApp bietet unter derselben Marke zwei sehr unterschiedliche Dinge an.
 
 | Kriterium | App | API |
 |---|---|---|
-| Preis | Kostenlos | Abrechnung pro Unterhaltung, über einen Anbieter |
+| Preis | Kostenlos | Meta rechnet pro Nachricht ab, nach 1.000 kostenlosen Antworten pro Monat und Nummer ([Quelle](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing)), plus Preis des Tools |
 | Oberfläche | Ja, auf dem Smartphone | Keine, läuft über ein Tool |
 | Gleichzeitige Nutzer | 1 Smartphone (+ 4 verknüpfte Geräte) | Unbegrenzt |
-| Automatisierung | Einfache Schnellantworten | Vollständig, KI-Agent möglich |
+| Automatisierung | Automatische Nachrichten und der KI-Agent von Meta, sofern Sie Zugang haben | Vollständig, KI-Agent Ihrer Wahl |
 | Geteilter Verlauf | Nein | Ja |
 | Massennachrichten | Stark eingeschränkt, Sperrrisiko | Erlaubt über freigegebene Vorlagen |
 | Statistiken | Minimal | Vollständig |
@@ -556,7 +556,7 @@ Genau dafür gibt es die API: Ausgehende Nachrichten an einen Kunden, der Ihnen 
 
 ## Was Sie vor dem Umstieg wissen sollten
 
-**Die Nummer kann nicht auf beiden laufen.** Wenn Sie eine Nummer zur API migrieren, wird sie aus der App entfernt. Planen Sie den Umstieg für einen ruhigen Moment und informieren Sie das Team.
+**Fragen Sie, ob Ihre Nummer in der App bleiben kann.** Meta nennt das Koexistenz: Sie schreiben weiter kostenlos vom Telefon aus, und das Tool antwortet über die API. Sie brauchen eine aktuelle Version der App. Broadcast-Listen werden abgeschaltet, und verknüpfte Geräte müssen neu verbunden werden, außer WhatsApp für Windows ([Quelle: Meta](https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users/)). Bietet Ihr Anbieter das nicht an, verlässt die Nummer die App: Planen Sie den Umstieg für einen ruhigen Moment und informieren Sie das Team.
 
 **Sie haben es nicht direkt mit Meta zu tun.** Sie gehen über einen Anbieter, der die Verbindung und die Abrechnung verwaltet. Die Wahl dieses Anbieters bestimmt, was Sie später machen können.
 
@@ -570,17 +570,17 @@ Genau dafür gibt es die API: Ausgehende Nachrichten an einen Kunden, der Ihnen 
 
 Eine einzige, mit weniger als fünf Unterhaltungen pro Tag: Die kostenlose App ist die richtige Wahl, und für die API zu zahlen wäre Verschwendung.
 
-Zwei oder mehr, oder mehr als zehn Unterhaltungen pro Tag, oder der Wunsch zu automatisieren: Sie brauchen die API und ein Tool, um sie zu nutzen.
+Zwei oder mehr, oder mehr als zehn Unterhaltungen pro Tag, oder der Wunsch, den KI-Agenten eines anderen Anbieters als Meta anzubinden: Sie brauchen die API und ein Tool, um sie zu nutzen.
 
 Genau das macht [Aevia Inbox](https://inbox.aevia.services): Die API-Anbindung wird für Sie verwaltet, WhatsApp landet im selben Posteingang wie Instagram und E-Mail, und derselbe KI-Agent kann auf allen drei Kanälen antworten.`,
     faq: [
       {
         q: "Ist die WhatsApp Business API kostenpflichtig?",
-        a: "Ja. Meta rechnet pro Unterhaltung ab, mit einem Tarif, der je nach Land und Nachrichtentyp variiert. Hinzu kommt der Preis des Tools, das die API nutzt. Die WhatsApp Business App bleibt dagegen kostenlos.",
+        a: "Ja. Meta rechnet pro Nachricht ab und nicht mehr pro Unterhaltung, mit einem Tarif, der je nach Land und Nachrichtentyp variiert. Die ersten 1.000 Antworten im Monat sind für jede Nummer kostenlos. Hinzu kommt der Preis des Tools, das die API nutzt. Die WhatsApp Business App bleibt dagegen kostenlos.",
       },
       {
         q: "Kann man beim Wechsel zur API die bisherige Nummer behalten?",
-        a: "In den meisten Fällen ja, aber die Nummer verlässt dann die WhatsApp Business App und kann dort nicht mehr verwendet werden. Der Umstieg will vorbereitet sein: lokalen Verlauf sichern, Team informieren.",
+        a: "Ja. Mit der Koexistenz von Meta funktioniert die Nummer gleichzeitig in der App und über die API, wenn Ihr Anbieter sie anbietet. Ohne sie verlässt die Nummer die App: Sichern Sie den Verlauf und informieren Sie das Team.",
       },
       {
         q: "Warum wurde meine WhatsApp-Nummer gesperrt?",

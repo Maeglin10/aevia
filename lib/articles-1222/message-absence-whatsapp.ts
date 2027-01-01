@@ -195,7 +195,7 @@ Pour le message « En plein service », le plus simple est de l'activer avec **T
 
 ## Quand l'application ne suffit plus
 
-Si vous recevez plus de messages que vous ne pouvez en lire pendant le service, le message d'absence ne fait que reporter le travail. Une IA ne se branche pas sur l'application du téléphone : elle passe par l'API officielle de WhatsApp. La différence est détaillée dans [notre guide application ou API](/fr/blog/whatsapp-business-api-ou-application-difference).
+Si vous recevez plus de messages que vous ne pouvez en lire pendant le service, le message d'absence ne fait que reporter le travail. À part [l'agent de Meta](/fr/blog/meta-business-agent-whatsapp), une IA ne se branche pas sur l'application du téléphone : elle passe par l'API officielle de WhatsApp. La différence est détaillée dans [notre guide application ou API](/fr/blog/whatsapp-business-api-ou-application-difference).
 
 Un assistant IA lit la question, répond avec vos informations (horaires, carte, règles de la maison), prend une réservation ou une commande, et passe à l'équipe ce qu'il ne sait pas. Ce qu'il doit faire et ne jamais faire est détaillé dans [notre article sur l'assistant IA WhatsApp pour restaurant](/fr/blog/assistant-ia-whatsapp-restaurant).
 
@@ -386,7 +386,7 @@ For the “In the middle of service” message, the simplest option is to turn i
 
 ## When the app is no longer enough
 
-If you get more messages than you can read during service, the away message only postpones the work. An AI does not plug into the app on the phone: it goes through the official WhatsApp API. The difference is explained in [our app or API guide](/en/blog/whatsapp-business-api-ou-application-difference).
+If you get more messages than you can read during service, the away message only postpones the work. Apart from [Meta's own agent](/en/blog/meta-business-agent-whatsapp), an AI does not plug into the app on the phone: it goes through the official WhatsApp API. The difference is explained in [our app or API guide](/en/blog/whatsapp-business-api-ou-application-difference).
 
 An AI assistant reads the question, answers with your information (hours, menu, house rules), takes a booking or an order, and passes to the team whatever it does not know. What it must do and must never do is detailed in [our article on the AI WhatsApp assistant for restaurants](/en/blog/assistant-ia-whatsapp-restaurant).
 
@@ -577,7 +577,7 @@ Para el mensaje «En pleno servicio», lo más sencillo es activarlo con **Envia
 
 ## Cuando la aplicación ya no alcanza
 
-Si recibes más mensajes de los que puedes leer durante el servicio, el mensaje de ausencia solo pospone el trabajo. Una IA no se conecta a la aplicación del teléfono: pasa por la API oficial de WhatsApp. La diferencia se explica en [nuestra guía aplicación o API](/es/blog/whatsapp-business-api-ou-application-difference).
+Si recibes más mensajes de los que puedes leer durante el servicio, el mensaje de ausencia solo pospone el trabajo. Aparte del [agente de Meta](/es/blog/meta-business-agent-whatsapp), una IA no se conecta a la aplicación del teléfono: pasa por la API oficial de WhatsApp. La diferencia se explica en [nuestra guía aplicación o API](/es/blog/whatsapp-business-api-ou-application-difference).
 
 Un asistente IA lee la pregunta, responde con tu información (horario, carta, reglas de la casa), toma una reserva o un pedido y pasa al equipo lo que no sabe. Lo que debe hacer y lo que nunca debe hacer se detalla en [nuestro artículo sobre el asistente IA de WhatsApp para restaurantes](/es/blog/assistant-ia-whatsapp-restaurant).
 
@@ -768,7 +768,7 @@ Für die Nachricht „Mitten im Service“ ist es am einfachsten, sie zu Beginn 
 
 ## Wenn die App nicht mehr reicht
 
-Wenn Sie mehr Nachrichten bekommen, als Sie während des Service lesen können, verschiebt die Abwesenheitsnachricht die Arbeit nur. Eine KI wird nicht an die App auf dem Telefon angeschlossen: Sie läuft über die offizielle WhatsApp-API. Den Unterschied erklärt [unser Leitfaden App oder API](/de/blog/whatsapp-business-api-ou-application-difference).
+Wenn Sie mehr Nachrichten bekommen, als Sie während des Service lesen können, verschiebt die Abwesenheitsnachricht die Arbeit nur. Abgesehen vom [Agenten von Meta](/de/blog/meta-business-agent-whatsapp) wird eine KI nicht an die App auf dem Telefon angeschlossen: Sie läuft über die offizielle WhatsApp-API. Den Unterschied erklärt [unser Leitfaden App oder API](/de/blog/whatsapp-business-api-ou-application-difference).
 
 Ein KI-Assistent liest die Frage, antwortet mit Ihren Informationen (Öffnungszeiten, Karte, Hausregeln), nimmt eine Reservierung oder Bestellung an und gibt an das Team weiter, was er nicht weiß. Was er tun muss und nie tun darf, steht in [unserem Artikel über den KI-Assistenten für WhatsApp im Restaurant](/de/blog/assistant-ia-whatsapp-restaurant).
 
@@ -959,7 +959,7 @@ Para a mensagem “No meio do serviço”, o mais simples é ativá-la com **Env
 
 ## Quando o aplicativo não dá mais conta
 
-Se você recebe mais mensagens do que consegue ler durante o serviço, a mensagem de ausência só adia o trabalho. Uma IA não se conecta ao aplicativo do celular: ela passa pela API oficial do WhatsApp. A diferença está explicada no [nosso guia aplicativo ou API](/pt/blog/whatsapp-business-api-ou-application-difference).
+Se você recebe mais mensagens do que consegue ler durante o serviço, a mensagem de ausência só adia o trabalho. Fora o [agente da Meta](/pt/blog/meta-business-agent-whatsapp), uma IA não se conecta ao aplicativo do celular: ela passa pela API oficial do WhatsApp. A diferença está explicada no [nosso guia aplicativo ou API](/pt/blog/whatsapp-business-api-ou-application-difference).
 
 Um assistente de IA lê a pergunta, responde com as suas informações (horário, cardápio, regras da casa), recebe uma reserva ou um pedido e passa para a equipe o que ele não sabe. O que ele deve fazer e o que nunca deve fazer está no [nosso artigo sobre o assistente de IA no WhatsApp para restaurantes](/pt/blog/assistant-ia-whatsapp-restaurant).
 
