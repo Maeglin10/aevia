@@ -135,8 +135,8 @@ const SOLUTION_PAR_COMPARATIF: Record<string, SolutionInbox> = {
 const ARTICLE_ALTERNATIVES = {
   slug: "alternatives-trengo-respond-io",
   texte: {
-    fr: "cinq alternatives à Trengo et respond.io comparées",
-    en: "five alternatives to Trengo and respond.io compared",
+    fr: "les alternatives à Trengo et respond.io comparées",
+    en: "alternatives to Trengo and respond.io compared",
   },
 };
 
