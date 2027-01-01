@@ -83,7 +83,7 @@ La différence entre un chatbot et un agent IA est détaillée dans [notre compa
 
 ## Les règles de WhatsApp à connaître
 
-- **API officielle** : une IA ne se branche pas sur l'application du téléphone, il faut l'API WhatsApp Business de Meta. La différence est expliquée dans [notre guide](/fr/blog/whatsapp-business-api-ou-application-difference).
+- **API officielle** : à part l'agent de Meta, une IA ne se branche pas sur l'application du téléphone, il faut l'API WhatsApp Business de Meta. La différence est expliquée dans [notre guide](/fr/blog/whatsapp-business-api-ou-application-difference).
 - **Fenêtre de 24 heures** : quand un client vous écrit, vous pouvez lui répondre librement pendant les 24 heures qui suivent son dernier message. Au-delà, ou pour écrire en premier, il faut un modèle de message validé par Meta.
 - **Frais de Meta** : Meta facture certains messages selon sa propre grille, par pays et par catégorie. Nous les détaillons, sources à l'appui, dans [notre article sur la prise de commande WhatsApp](/fr/blog/commande-whatsapp-restaurant-cout-meta).
 
@@ -199,7 +199,7 @@ The difference between a chatbot and an AI agent is detailed in [our comparison]
 
 ## The WhatsApp rules to know
 
-- **Official API**: an AI does not plug into the phone app; it needs Meta's WhatsApp Business API. The difference is explained in [our guide](/en/blog/whatsapp-business-api-ou-application-difference).
+- **Official API**: apart from Meta's own agent, an AI does not plug into the phone app; it needs Meta's WhatsApp Business API. The difference is explained in [our guide](/en/blog/whatsapp-business-api-ou-application-difference).
 - **24-hour window**: when a customer writes to you, you can reply freely during the 24 hours after their last message. Beyond that, or to write first, you need a message template approved by Meta.
 - **Meta's fees**: Meta charges some messages according to its own rate card, by country and by category. We detail them, with sources, in [our article on taking orders over WhatsApp](/en/blog/commande-whatsapp-restaurant-cout-meta).
 
@@ -315,7 +315,7 @@ La diferencia entre un chatbot y un agente IA se explica en [nuestra comparativa
 
 ## Las reglas de WhatsApp que hay que conocer
 
-- **API oficial**: una IA no se conecta a la aplicación del teléfono, necesita la API de WhatsApp Business de Meta. La diferencia se explica en [nuestra guía](/es/blog/whatsapp-business-api-ou-application-difference).
+- **API oficial**: aparte del agente de Meta, una IA no se conecta a la aplicación del teléfono, necesita la API de WhatsApp Business de Meta. La diferencia se explica en [nuestra guía](/es/blog/whatsapp-business-api-ou-application-difference).
 - **Ventana de 24 horas**: cuando un cliente te escribe, puedes responderle libremente durante las 24 horas siguientes a su último mensaje. Pasado ese plazo, o para escribir tú primero, necesitas una plantilla de mensaje aprobada por Meta.
 - **Tarifas de Meta**: Meta cobra algunos mensajes según su propia tarifa, por país y por categoría. Las detallamos, con fuentes, en [nuestro artículo sobre los pedidos por WhatsApp](/es/blog/commande-whatsapp-restaurant-cout-meta).
 
@@ -431,7 +431,7 @@ Den Unterschied zwischen einem Chatbot und einem KI-Agenten erklärt [unser Verg
 
 ## Die WhatsApp-Regeln, die Sie kennen sollten
 
-- **Offizielle API**: Eine KI wird nicht an die App auf dem Telefon angeschlossen, sie braucht die WhatsApp Business API von Meta. Den Unterschied erklärt [unser Leitfaden](/de/blog/whatsapp-business-api-ou-application-difference).
+- **Offizielle API**: Abgesehen vom Agenten von Meta wird eine KI nicht an die App auf dem Telefon angeschlossen, sie braucht die WhatsApp Business API von Meta. Den Unterschied erklärt [unser Leitfaden](/de/blog/whatsapp-business-api-ou-application-difference).
 - **24-Stunden-Fenster**: Wenn ein Gast Ihnen schreibt, können Sie während der 24 Stunden nach seiner letzten Nachricht frei antworten. Danach, oder um zuerst zu schreiben, brauchen Sie eine von Meta genehmigte Nachrichtenvorlage.
 - **Gebühren von Meta**: Meta berechnet manche Nachrichten nach eigener Preisliste, je Land und Kategorie. Wir beschreiben sie mit Quellen in [unserem Artikel über Bestellungen per WhatsApp](/de/blog/commande-whatsapp-restaurant-cout-meta).
 
@@ -547,7 +547,7 @@ A diferença entre um chatbot e um agente de IA está explicada no [nosso compar
 
 ## As regras do WhatsApp que você precisa conhecer
 
-- **API oficial**: uma IA não se conecta ao aplicativo do celular, ela precisa da API do WhatsApp Business da Meta. A diferença está explicada no [nosso guia](/pt/blog/whatsapp-business-api-ou-application-difference).
+- **API oficial**: fora o agente da Meta, uma IA não se conecta ao aplicativo do celular, ela precisa da API do WhatsApp Business da Meta. A diferença está explicada no [nosso guia](/pt/blog/whatsapp-business-api-ou-application-difference).
 - **Janela de 24 horas**: quando um cliente escreve para você, é possível responder livremente durante as 24 horas seguintes à última mensagem dele. Depois disso, ou para escrever primeiro, é preciso um modelo de mensagem aprovado pela Meta.
 - **Tarifas da Meta**: a Meta cobra algumas mensagens de acordo com a própria tabela, por país e por categoria. Nós as detalhamos, com fontes, no [nosso artigo sobre pedidos pelo WhatsApp](/pt/blog/commande-whatsapp-restaurant-cout-meta).
 

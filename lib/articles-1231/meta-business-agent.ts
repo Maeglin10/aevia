@@ -195,7 +195,7 @@ You do this on the phone, not from WhatsApp Web ([source: WhatsApp](https://faq.
 
 1. Tap **Tools**, then **Meta Business Agent**.
 2. Tap **Response settings**, then **Disconnect AI**.
-3. Choose to pause AI replies for a temporary stop, or to disconnect and delete your AI to stop it completely.
+3. Choose **Pause AI replies** for a temporary stop, or **Disconnect and delete my AI** to stop it completely.
 
 In a single chat, simply reply yourself: the agent pauses there until you turn it back on. After deleting it, you will have to set everything up again.
 
@@ -254,7 +254,7 @@ For the options in between, see [how to automate WhatsApp Business](/en/blog/aut
 
 - **Dos versiones llevan el mismo nombre**: una se configura en la aplicación del teléfono y la otra en la plataforma técnica que usan los programas.
 - **Para activarlo en la aplicación**: pestaña **Herramientas** y luego **Agente de IA**. Si la opción no aparece, tu empresa aún no tiene acceso.
-- **Para detenerlo**: **Herramientas**, **Meta Business Agent**, **Ajustes de respuesta**, **Desconectar la IA** y luego pausar o eliminar.
+- **Para detenerlo**: **Herramientas**, **Meta Business Agent**, **Ajustes de respuesta**, **Desconectar IA** y luego pausar o eliminar.
 - **Suele ser la opción más barata** si tus clientes solo escriben por WhatsApp. No cubre tu línea telefónica, ni tus correos, ni el chat de tu sitio.
 
 ---
@@ -300,8 +300,8 @@ La página de ayuda de WhatsApp avisa de varios efectos que muchos descubren dem
 Se hace en el teléfono, no desde WhatsApp Web ([fuente: WhatsApp](https://faq.whatsapp.com/1326310392254030)). En Android:
 
 1. Toca **Herramientas** y luego **Meta Business Agent**.
-2. Toca **Ajustes de respuesta** y luego **Desconectar la IA**.
-3. Elige pausar las respuestas de la IA para una parada temporal, o desconectar y eliminar tu IA para detenerla por completo.
+2. Toca **Ajustes de respuesta** y luego **Desconectar IA**.
+3. Elige **Pausar respuestas de la IA** para una parada temporal, o **Desconectar y eliminar mi IA** para detenerla por completo.
 
 En un solo chat basta con responder tú mismo: el agente se pausa ahí hasta que lo reactives. Si lo eliminas, tendrás que configurarlo todo de nuevo.
 
@@ -334,7 +334,7 @@ Para las opciones intermedias, mira [cómo automatizar WhatsApp Business](/es/bl
         },
         {
           q: "¿Cómo desactivar Meta Business Agent?",
-          a: "En el teléfono: Herramientas, Meta Business Agent, Ajustes de respuesta, Desconectar la IA, y luego pausar o eliminar. No se puede hacer desde WhatsApp Web.",
+          a: "En el teléfono: Herramientas, Meta Business Agent, Ajustes de respuesta, Desconectar IA, y luego pausar o eliminar. No se puede hacer desde WhatsApp Web.",
         },
         {
           q: "¿Meta Business Agent puede agendar citas?",
@@ -360,7 +360,7 @@ Para las opciones intermedias, mira [cómo automatizar WhatsApp Business](/es/bl
 
 - **Zwei Versionen tragen denselben Namen**: Die eine richten Sie in der App auf dem Telefon ein, die andere auf der technischen Plattform, an die Software angebunden wird.
 - **Aktivieren in der App**: Tab **Tools**, dann **KI-Agent**. Fehlt die Option, hat Ihr Unternehmen noch keinen Zugang.
-- **Stoppen**: **Tools**, **Meta Business Agent**, **Antworteinstellungen**, **KI trennen**, dann pausieren oder löschen.
+- **Stoppen**: **Tools**, **Meta Business Agent**, **Antwort-Einstellungen**, **Verbindung zu KI aufheben** oder **KI trennen**, dann pausieren oder löschen.
 - **Oft ist er die günstigste Wahl**, wenn Ihre Kunden nur über WhatsApp schreiben. Ihr Telefon, Ihre E-Mails und den Chat Ihrer Website deckt er nicht ab.
 
 ---
@@ -387,9 +387,9 @@ Auf der Plattform schließt Meta mehrere Branchen aus: Finanzen, Behörden, **Ge
 ## Den Agenten in der App aktivieren
 
 1. Öffnen Sie den Tab **Tools**, dann **KI-Agent** ([Quelle: WhatsApp](https://faq.whatsapp.com/1153795669452207)).
-2. Tippen Sie auf **Weiter**, dann auf **Akzeptieren**, und folgen Sie den Schritten.
+2. Tippen Sie auf **Weiter**, dann auf **Zustimmen**, und folgen Sie den Schritten.
 3. Geben Sie ihm Ihre Informationen: Website, Katalog, Öffnungszeiten, Adresse, Hausregeln.
-4. Legen Sie unter **Ihr KI-Agent** und **KI-Antworten** fest, wem er antwortet: allen neuen Chats, nur Nummern außerhalb Ihrer Kontakte oder nur Kunden, die über eine Anzeige kommen.
+4. Öffnen Sie im Tab **Tools** Ihren KI-Agenten und legen Sie unter **KI-Antworten** fest, wem er antwortet: allen neuen Chats, nur Nummern außerhalb Ihrer Kontakte oder nur Kunden, die über eine Anzeige kommen.
 5. Testen Sie ihn mit echten Kundenfragen, bevor er allein antwortet.
 
 ### Was sich mit der Aktivierung ändert
@@ -406,8 +406,8 @@ Die WhatsApp-Hilfe nennt mehrere Nebenwirkungen, die viele zu spät bemerken ([Q
 Das geht auf dem Telefon, nicht über WhatsApp Web ([Quelle: WhatsApp](https://faq.whatsapp.com/1326310392254030)). Auf Android:
 
 1. Tippen Sie auf **Tools**, dann auf **Meta Business Agent**.
-2. Tippen Sie auf **Antworteinstellungen**, dann auf **KI trennen**.
-3. Wählen Sie, ob Sie die KI-Antworten vorübergehend pausieren oder die KI trennen und löschen möchten.
+2. Tippen Sie auf **Antwort-Einstellungen**, dann auf **Verbindung zu KI aufheben**. Im Abschnitt zum Löschen nennt die Hilfe denselben Schritt **KI trennen**.
+3. Wählen Sie **KI-Antworten anhalten** für eine Pause oder **Meine KI trennen und löschen**, um den Agenten ganz zu stoppen.
 
 In einem einzelnen Chat genügt es, selbst zu antworten: Der Agent pausiert dort, bis Sie ihn wieder einschalten. Nach dem Löschen müssen Sie alles neu einrichten.
 
@@ -440,7 +440,7 @@ Zu den Lösungen dazwischen lesen Sie [WhatsApp Business automatisieren](/de/blo
         },
         {
           q: "Wie deaktiviere ich Meta Business Agent?",
-          a: "Auf dem Telefon: Tools, Meta Business Agent, Antworteinstellungen, KI trennen, dann pausieren oder löschen. Über WhatsApp Web geht es nicht.",
+          a: "Auf dem Telefon: Tools, Meta Business Agent, Antwort-Einstellungen, Verbindung zu KI aufheben, dann pausieren oder löschen. Über WhatsApp Web geht es nicht.",
         },
         {
           q: "Kann Meta Business Agent Termine buchen?",
@@ -513,7 +513,7 @@ Isso é feito no celular, não pelo WhatsApp Web ([fonte: WhatsApp](https://faq.
 
 1. Toque em **Ferramentas** e depois em **Meta Business Agent**.
 2. Toque em **Configurações de resposta** e depois em **Desconectar IA**.
-3. Escolha pausar as respostas da IA para uma parada temporária, ou desconectar e excluir a sua IA para parar de vez.
+3. Escolha **Pausar respostas da IA** para uma parada temporária, ou **Desconectar e apagar a IA** para parar de vez.
 
 Em uma única conversa, basta você mesmo responder: o agente pausa ali até você reativá-lo. Depois de excluir, será preciso configurar tudo de novo.
 

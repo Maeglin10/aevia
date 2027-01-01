@@ -11,13 +11,18 @@ import type { BlogPost } from "../blog-posts";
     sans agents IA ; Growth 159 $ (199 $), 10 utilisateurs, agents IA compris ;
     Advanced 279 $ (349 $). Facturation par contact actif du mois, à partir de
     1 000. Frais WhatsApp non compris. Essai 7 jours. Canal
-    « Calls » listé sans formule précisée ; campagnes à partir de Growth.
+    « Calls » listé ; campagnes à partir de Growth. Agent vocal IA (« Action:
+    Inbound Voice Calls ») coché pour Advanced et Enterprise seulement (relu le
+    01/01/2027).
   - trengo.com/pricing : Base 119 € en annuel (149 € au mois), 3 utilisateurs,
     1 200 conversations par an ; Boost 299 € (349 €), 10 utilisateurs, 6 000 ;
     Pro 499 € (599 €), 20 utilisateurs, 18 000. IA : 0,30 € par conversation.
-    Voix : 59 € par mois.
+    Voix : 59 € par mois. Agent vocal IA à la minute : 0,25 € sur
+    rates.trengo.com, 0,40 € dans help.trengo.com (mise à jour 10/11/2026) ; les
+    deux pages relues le 01/01/2027, on donne donc la fourchette.
   - crisp.chat/fr/pricing : Free 0 $, 2 places ; Mini 45 $, 4 places ;
-    Essentials 95 $, 10 places, WhatsApp, environ 450 conversations
+    Essentials 95 $, 10 places, WhatsApp et téléphone (appels entrants et
+    sortants), environ 450 conversations
     automatisées ; Plus 295 $, environ 1 350. Essai 14 jours.
   - eesel.ai/pricing : à partir de 299 $ par mois pour 500 crédits ; essai
     7 jours, 100 crédits. WhatsApp non mentionné sur cette page.
@@ -37,7 +42,7 @@ export const ALTERNATIVES_TRENGO: BlogPost = {
   date: "2026-12-31",
   readingTime: "7 min",
   category: "CRM & Support",
-  content: `Pour une petite entreprise, la meilleure alternative à Trengo ou respond.io dépend de ce qui vous gêne. Le prix : regardez Crisp, ou l'agent IA de Meta si tout passe par WhatsApp. Le téléphone : regardez Aevia Inbox. L'automatisation de tickets dans un outil existant : regardez eesel. Et si vous avez une équipe de support de dix personnes, l'original reste souvent le bon choix.
+  content: `Pour une petite entreprise, la meilleure alternative à Trengo ou respond.io dépend de ce qui vous gêne. Le prix : regardez Crisp, ou l'agent IA de Meta si tout passe par WhatsApp. Un agent IA qui décroche au téléphone : respond.io, Trengo et Aevia Inbox en proposent un, à des prix très différents. L'automatisation de tickets dans un outil existant : regardez eesel. Et si vous avez une équipe de support de dix personnes, l'original reste souvent le bon choix.
 
 **Nous éditons Aevia Inbox, l'un des outils comparés.** Nous citons donc la page de prix de chaque concurrent, pour que vous puissiez vérifier, et nous disons où ils font mieux que nous.
 
@@ -45,12 +50,12 @@ export const ALTERNATIVES_TRENGO: BlogPost = {
 
 | Outil | Premier prix | Agent IA | WhatsApp | Téléphone |
 |---|---|---|---|---|
-| [respond.io](https://respond.io/pricing) | 99 $ par mois, ou 79 $ en annuel, 5 utilisateurs | À partir de Growth : 199 $, ou 159 $ en annuel | Oui, frais de Meta en plus | Canal proposé, formule non précisée |
-| [Trengo](https://trengo.com/pricing) | 149 € par mois, ou 119 € en annuel, 3 utilisateurs | 0,30 € de plus par conversation | Oui | Option à 59 € par mois |
-| [Crisp](https://crisp.chat/fr/pricing/) | 0 $ pour 2 places | Crédits IA à partir de 45 $ | À partir de 95 $ | Non indiqué |
+| [respond.io](https://respond.io/pricing) | 99 $ par mois, ou 79 $ en annuel, 5 utilisateurs | À partir de Growth : 199 $, ou 159 $ en annuel | Oui, frais de Meta en plus | Oui ; agent vocal IA à partir d'Advanced : 349 $, ou 279 $ en annuel |
+| [Trengo](https://trengo.com/pricing) | 149 € par mois, ou 119 € en annuel, 3 utilisateurs | 0,30 € de plus par conversation | Oui | Option à 59 € par mois ; agent vocal IA en plus, [0,25 €](https://rates.trengo.com/) à [0,40 €](https://help.trengo.com/article/how-to-configure-and-set-up-an-ai-agent-for-voice) par minute selon la page de Trengo |
+| [Crisp](https://crisp.chat/fr/pricing/) | 0 $ pour 2 places | Crédits IA à partir de 45 $ | À partir de 95 $ | Appels entrants et sortants à partir de 95 $ ; pas d'agent vocal IA indiqué |
 | [eesel](https://www.eesel.ai/pricing) | 299 $ par mois pour 500 crédits | Oui | Non mentionné sur la page | Non indiqué |
 | Meta Business Agent | Gratuit dans l'application jusqu'à une limite | Oui | Oui | Non |
-| [Aevia Inbox](https://inbox.aevia.services/fr/pricing) | 79 € par mois, 1 utilisateur, plus 100 € de mise en service | Compris | Oui, frais de Meta en plus | Compris, selon la formule choisie |
+| [Aevia Inbox](https://inbox.aevia.services/fr/pricing) | 79 € par mois, 1 utilisateur, plus 100 € de mise en service | Compris | Oui, frais de Meta en plus | Agent vocal IA compris, dans la limite des minutes de la formule |
 
 « Non indiqué » veut dire que la page de prix n'en parle pas, pas que la fonction n'existe pas. Les prix changent : vérifiez avant de décider.
 
@@ -66,7 +71,7 @@ export const ALTERNATIVES_TRENGO: BlogPost = {
 
 ### Crisp : la moins chère pour commencer
 
-Il existe une formule gratuite pour 2 personnes, utile pour un chat sur votre site. WhatsApp arrive avec Essentials, à 95 $ par mois pour 10 places, avec des crédits IA pour environ 450 conversations automatisées. **Mieux que nous** pour une équipe qui travaille surtout par écrit : plus de places pour un prix voisin. **Limite** : sa page de prix ne décrit pas d'agent vocal qui décroche.
+Il existe une formule gratuite pour 2 personnes, utile pour un chat sur votre site. WhatsApp et les appels arrivent avec Essentials, à 95 $ par mois pour 10 places, avec des crédits IA pour environ 450 conversations automatisées. **Mieux que nous** pour une équipe qui travaille surtout par écrit : plus de places pour un prix voisin. **Limite** : sa page de prix ne décrit pas d'agent IA qui décroche à votre place.
 
 ### Meta Business Agent : la plus simple pour WhatsApp seul
 
@@ -78,13 +83,13 @@ eesel ajoute un agent IA à vos outils de support. À partir de 299 $ par mois, 
 
 ### Aevia Inbox : quand le téléphone compte autant que WhatsApp
 
-Un même agent répond sur WhatsApp, Instagram, Messenger, par e-mail, sur le chat du site **et au téléphone**. Il prend des réservations et note des commandes. La première formule, à 79 €, comprend 2 000 messages par mois, ou 200 minutes de téléphone, ou un partage des deux.
+Un même agent répond sur WhatsApp, Instagram, Messenger, par e-mail, sur le chat du site **et au téléphone**. Il prend des réservations et note des commandes. respond.io et Trengo ont aussi un agent vocal IA ; chez nous, il est compris dès la première formule, qui coûte 79 € et comprend 2 000 messages par mois, ou 200 minutes de téléphone, ou un partage des deux.
 
 **Nos limites, sans détour** :
 
 - nous sommes un petit éditeur, et nous n'avons pas encore d'avis de clients publics ;
-- pas de SMS, pas de TikTok, pas de campagnes WhatsApp en masse ;
-- la première formule ne prévoit qu'un utilisateur ;
+- pas de conversations par SMS (seuls des envois ponctuels, comme un rappel, peuvent être activés), pas de TikTok, pas de campagnes WhatsApp en masse ;
+- la première formule prévoit un seul utilisateur et 3 canaux de messagerie au maximum, en plus du chat du site ;
 - pour une grande équipe de support, respond.io ou Trengo sont mieux équipés.
 
 ## Quand garder Trengo ou respond.io
@@ -111,7 +116,7 @@ Pour comprendre les niveaux d'automatisation avant de choisir, lisez [comment au
     },
     {
       q: "Quel outil répond aussi au téléphone ?",
-      a: "respond.io propose les appels, Trengo une option à 59 € par mois. Aevia Inbox comprend un agent vocal qui décroche, dans la limite des minutes de la formule.",
+      a: "Trois d'entre eux ont un agent vocal IA : respond.io à partir d'Advanced (349 $ par mois, ou 279 $ en annuel), Trengo avec son option à 59 € par mois plus un prix à la minute, et Aevia Inbox dès la première formule, dans la limite de ses minutes. Crisp propose les appels, sans agent vocal IA indiqué.",
     },
     {
       q: "Ce comparatif est-il neutre ?",
@@ -127,7 +132,7 @@ Pour comprendre les niveaux d'automatisation avant de choisir, lisez [comment au
       excerpt:
         "Trengo and respond.io are good tools, designed for support teams. Prices taken from the official pages in December 2026, strengths and limits of each alternative, and when it is better to keep the original.",
       category: "CRM & Support",
-      content: `For a small business, the best alternative to Trengo or respond.io depends on what bothers you. The price: look at Crisp, or at Meta's AI agent if everything goes through WhatsApp. The phone: look at Aevia Inbox. Automating tickets in a tool you already have: look at eesel. And if you have a ten-person support team, the original is often still the right choice.
+      content: `For a small business, the best alternative to Trengo or respond.io depends on what bothers you. The price: look at Crisp, or at Meta's AI agent if everything goes through WhatsApp. An AI agent that answers the phone: respond.io, Trengo and Aevia Inbox all offer one, at very different prices. Automating tickets in a tool you already have: look at eesel. And if you have a ten-person support team, the original is often still the right choice.
 
 **We make Aevia Inbox, one of the tools compared here.** So we link to each competitor's pricing page for you to check, and we say where they do better than us.
 
@@ -135,12 +140,12 @@ Pour comprendre les niveaux d'automatisation avant de choisir, lisez [comment au
 
 | Tool | Entry price | AI agent | WhatsApp | Phone |
 |---|---|---|---|---|
-| [respond.io](https://respond.io/pricing) | $99 per month, or $79 billed yearly, 5 users | From Growth: $199, or $159 billed yearly | Yes, Meta's fees on top | Channel listed, plan not stated |
-| [Trengo](https://trengo.com/pricing) | €149 per month, or €119 billed yearly, 3 users | €0.30 extra per conversation | Yes | Add-on at €59 per month |
-| [Crisp](https://crisp.chat/fr/pricing/) | $0 for 2 seats | AI credits from $45 | From $95 | Not stated |
+| [respond.io](https://respond.io/pricing) | $99 per month, or $79 billed yearly, 5 users | From Growth: $199, or $159 billed yearly | Yes, Meta's fees on top | Yes; AI voice agent from Advanced: $349, or $279 billed yearly |
+| [Trengo](https://trengo.com/pricing) | €149 per month, or €119 billed yearly, 3 users | €0.30 extra per conversation | Yes | Add-on at €59 per month; AI voice agent on top, [€0.25](https://rates.trengo.com/) to [€0.40](https://help.trengo.com/article/how-to-configure-and-set-up-an-ai-agent-for-voice) per minute depending on the Trengo page |
+| [Crisp](https://crisp.chat/fr/pricing/) | $0 for 2 seats | AI credits from $45 | From $95 | Inbound and outbound calls from $95; no AI voice agent stated |
 | [eesel](https://www.eesel.ai/pricing) | $299 per month for 500 credits | Yes | Not mentioned on the page | Not stated |
 | Meta Business Agent | Free in the app up to a limit | Yes | Yes | No |
-| [Aevia Inbox](https://inbox.aevia.services/en/pricing) | €79 per month, 1 user, plus a €100 setup fee | Included | Yes, Meta's fees on top | Included, depending on the plan you pick |
+| [Aevia Inbox](https://inbox.aevia.services/en/pricing) | €79 per month, 1 user, plus a €100 setup fee | Included | Yes, Meta's fees on top | AI voice agent included, within the plan's minutes |
 
 "Not stated" means the pricing page does not mention it, not that the feature does not exist. Prices change: check before you decide.
 
@@ -156,7 +161,7 @@ Pour comprendre les niveaux d'automatisation avant de choisir, lisez [comment au
 
 ### Crisp: the cheapest way to start
 
-There is a free plan for 2 people, useful for a chat on your website. WhatsApp comes with Essentials, at $95 per month for 10 seats, with AI credits for about 450 automated conversations. **Better than us** for a team that mostly works in writing: more seats for a similar price. **Limit**: its pricing page does not describe a voice agent that picks up calls.
+There is a free plan for 2 people, useful for a chat on your website. WhatsApp and calls come with Essentials, at $95 per month for 10 seats, with AI credits for about 450 automated conversations. **Better than us** for a team that mostly works in writing: more seats for a similar price. **Limit**: its pricing page does not describe an AI agent that picks up calls for you.
 
 ### Meta Business Agent: the simplest for WhatsApp only
 
@@ -168,13 +173,13 @@ eesel adds an AI agent to your support tools. From $299 per month, it is aimed a
 
 ### Aevia Inbox: when the phone matters as much as WhatsApp
 
-One agent replies on WhatsApp, Instagram, Messenger, by email, on your website chat **and on the phone**. It takes bookings and notes orders. The first plan, at €79, includes 2,000 messages per month, or 200 phone minutes, or a mix of both.
+One agent replies on WhatsApp, Instagram, Messenger, by email, on your website chat **and on the phone**. It takes bookings and notes orders. respond.io and Trengo also have an AI voice agent; with us, it is included from the first plan, which costs €79 and includes 2,000 messages per month, or 200 phone minutes, or a mix of both.
 
 **Our limits, plainly**:
 
 - we are a small vendor, and we do not have public customer reviews yet;
-- no SMS, no TikTok, no WhatsApp bulk campaigns;
-- the first plan covers only one user;
+- no SMS conversations (only one-off messages, such as a reminder, can be enabled), no TikTok, no WhatsApp bulk campaigns;
+- the first plan covers only one user and up to 3 messaging channels, plus the website chat;
 - for a large support team, respond.io or Trengo are better equipped.
 
 ## When to keep Trengo or respond.io
@@ -201,7 +206,7 @@ To understand the levels of automation before you choose, read [how to automate 
         },
         {
           q: "Which tool also answers the phone?",
-          a: "respond.io offers calls, Trengo has an add-on at €59 per month. Aevia Inbox includes a voice agent that picks up, within the minutes of your plan.",
+          a: "Three of them have an AI voice agent: respond.io from Advanced ($349 per month, or $279 billed yearly), Trengo with its add-on at €59 per month plus a per-minute price, and Aevia Inbox from the first plan, within its minutes. Crisp offers calls, with no AI voice agent stated.",
         },
         {
           q: "Is this comparison neutral?",
@@ -217,7 +222,7 @@ To understand the levels of automation before you choose, read [how to automate 
       excerpt:
         "Trengo y respond.io son buenas herramientas, pensadas para equipos de soporte. Precios tomados de las páginas oficiales en diciembre de 2026, puntos fuertes y límites de cada alternativa, y cuándo conviene quedarse con el original.",
       category: "CRM y Atención",
-      content: `Para una pequeña empresa, la mejor alternativa a Trengo o respond.io depende de lo que te moleste. El precio: mira Crisp, o el agente de IA de Meta si todo pasa por WhatsApp. El teléfono: mira Aevia Inbox. Automatizar tickets en una herramienta que ya tienes: mira eesel. Y si tienes un equipo de soporte de diez personas, el original suele seguir siendo la buena elección.
+      content: `Para una pequeña empresa, la mejor alternativa a Trengo o respond.io depende de lo que te moleste. El precio: mira Crisp, o el agente de IA de Meta si todo pasa por WhatsApp. Un agente de IA que contesta el teléfono: respond.io, Trengo y Aevia Inbox ofrecen uno, a precios muy distintos. Automatizar tickets en una herramienta que ya tienes: mira eesel. Y si tienes un equipo de soporte de diez personas, el original suele seguir siendo la buena elección.
 
 **Nosotros hacemos Aevia Inbox, una de las herramientas comparadas.** Por eso enlazamos la página de precios de cada competidor, para que lo compruebes, y decimos en qué son mejores que nosotros.
 
@@ -225,12 +230,12 @@ To understand the levels of automation before you choose, read [how to automate 
 
 | Herramienta | Primer precio | Agente de IA | WhatsApp | Teléfono |
 |---|---|---|---|---|
-| [respond.io](https://respond.io/pricing) | 99 $ al mes, o 79 $ con pago anual, 5 usuarios | Desde Growth: 199 $, o 159 $ con pago anual | Sí, más las tarifas de Meta | Canal disponible, plan no indicado |
-| [Trengo](https://trengo.com/pricing) | 149 € al mes, o 119 € con pago anual, 3 usuarios | 0,30 € más por conversación | Sí | Opción de 59 € al mes |
-| [Crisp](https://crisp.chat/fr/pricing/) | 0 $ para 2 puestos | Créditos de IA desde 45 $ | Desde 95 $ | No indicado |
+| [respond.io](https://respond.io/pricing) | 99 $ al mes, o 79 $ con pago anual, 5 usuarios | Desde Growth: 199 $, o 159 $ con pago anual | Sí, más las tarifas de Meta | Sí; agente de voz con IA desde Advanced: 349 $, o 279 $ con pago anual |
+| [Trengo](https://trengo.com/pricing) | 149 € al mes, o 119 € con pago anual, 3 usuarios | 0,30 € más por conversación | Sí | Opción de 59 € al mes; agente de voz con IA aparte, de [0,25 €](https://rates.trengo.com/) a [0,40 €](https://help.trengo.com/article/how-to-configure-and-set-up-an-ai-agent-for-voice) por minuto según la página de Trengo |
+| [Crisp](https://crisp.chat/fr/pricing/) | 0 $ para 2 puestos | Créditos de IA desde 45 $ | Desde 95 $ | Llamadas entrantes y salientes desde 95 $; sin agente de voz con IA indicado |
 | [eesel](https://www.eesel.ai/pricing) | 299 $ al mes por 500 créditos | Sí | No se menciona en la página | No indicado |
 | Meta Business Agent | Gratis en la aplicación hasta un límite | Sí | Sí | No |
-| [Aevia Inbox](https://inbox.aevia.services/es/pricing) | 79 € al mes, 1 usuario, más 100 € de puesta en marcha | Incluido | Sí, más las tarifas de Meta | Incluido, según el plan elegido |
+| [Aevia Inbox](https://inbox.aevia.services/es/pricing) | 79 € al mes, 1 usuario, más 100 € de puesta en marcha | Incluido | Sí, más las tarifas de Meta | Agente de voz con IA incluido, dentro de los minutos del plan |
 
 "No indicado" quiere decir que la página de precios no lo menciona, no que la función no exista. Los precios cambian: compruébalos antes de decidir.
 
@@ -246,7 +251,7 @@ To understand the levels of automation before you choose, read [how to automate 
 
 ### Crisp: la más barata para empezar
 
-Tiene un plan gratuito para 2 personas, útil para un chat en tu sitio. WhatsApp llega con Essentials, a 95 $ al mes para 10 puestos, con créditos de IA para unas 450 conversaciones automatizadas. **Mejor que nosotros** para un equipo que trabaja sobre todo por escrito: más puestos por un precio parecido. **Límite**: su página de precios no describe un agente de voz que conteste llamadas.
+Tiene un plan gratuito para 2 personas, útil para un chat en tu sitio. WhatsApp y las llamadas llegan con Essentials, a 95 $ al mes para 10 puestos, con créditos de IA para unas 450 conversaciones automatizadas. **Mejor que nosotros** para un equipo que trabaja sobre todo por escrito: más puestos por un precio parecido. **Límite**: su página de precios no describe un agente de IA que conteste las llamadas por ti.
 
 ### Meta Business Agent: la más sencilla si solo usas WhatsApp
 
@@ -258,13 +263,13 @@ eesel añade un agente de IA a tus herramientas de soporte. Desde 299 $ al mes, 
 
 ### Aevia Inbox: cuando el teléfono importa tanto como WhatsApp
 
-Un mismo agente responde por WhatsApp, Instagram, Messenger, correo, chat del sitio **y teléfono**. Toma reservas y anota pedidos. El primer plan, de 79 €, incluye 2.000 mensajes al mes, o 200 minutos de teléfono, o un reparto de ambos.
+Un mismo agente responde por WhatsApp, Instagram, Messenger, correo, chat del sitio **y teléfono**. Toma reservas y anota pedidos. respond.io y Trengo también tienen un agente de voz con IA; con nosotros está incluido desde el primer plan, que cuesta 79 € e incluye 2.000 mensajes al mes, o 200 minutos de teléfono, o un reparto de ambos.
 
 **Nuestros límites, sin rodeos**:
 
 - somos un proveedor pequeño y aún no tenemos opiniones públicas de clientes;
-- sin SMS, sin TikTok, sin campañas masivas por WhatsApp;
-- el primer plan solo incluye un usuario;
+- sin conversaciones por SMS (solo se pueden activar envíos puntuales, como un recordatorio), sin TikTok, sin campañas masivas por WhatsApp;
+- el primer plan incluye un solo usuario y 3 canales de mensajería como máximo, además del chat del sitio;
 - para un gran equipo de soporte, respond.io o Trengo están mejor equipados.
 
 ## Cuándo quedarte con Trengo o respond.io
@@ -291,7 +296,7 @@ Para entender los niveles de automatización antes de elegir, lee [cómo automat
         },
         {
           q: "¿Qué herramienta también contesta el teléfono?",
-          a: "respond.io ofrece llamadas y Trengo una opción de 59 € al mes. Aevia Inbox incluye un agente de voz que contesta, dentro de los minutos del plan.",
+          a: "Tres de ellas tienen un agente de voz con IA: respond.io desde Advanced (349 $ al mes, o 279 $ con pago anual), Trengo con su opción de 59 € al mes más un precio por minuto, y Aevia Inbox desde el primer plan, dentro de sus minutos. Crisp ofrece llamadas, sin agente de voz con IA indicado.",
         },
         {
           q: "¿Esta comparación es neutral?",
@@ -307,7 +312,7 @@ Para entender los niveles de automatización antes de elegir, lee [cómo automat
       excerpt:
         "Trengo und respond.io sind gute Werkzeuge, gemacht für Supportteams. Preise von den offiziellen Seiten, Stand Dezember 2026, Stärken und Grenzen jeder Alternative und wann Sie besser beim Original bleiben.",
       category: "CRM & Support",
-      content: `Welche Alternative zu Trengo oder respond.io für ein kleines Unternehmen passt, hängt davon ab, was Sie stört. Der Preis: Sehen Sie sich Crisp an, oder den KI-Agenten von Meta, wenn alles über WhatsApp läuft. Das Telefon: Sehen Sie sich Aevia Inbox an. Tickets in einem vorhandenen Werkzeug automatisieren: Sehen Sie sich eesel an. Und mit einem Supportteam von zehn Personen bleibt das Original oft die richtige Wahl.
+      content: `Welche Alternative zu Trengo oder respond.io für ein kleines Unternehmen passt, hängt davon ab, was Sie stört. Der Preis: Sehen Sie sich Crisp an, oder den KI-Agenten von Meta, wenn alles über WhatsApp läuft. Ein KI-Agent, der ans Telefon geht: respond.io, Trengo und Aevia Inbox bieten einen an, zu sehr unterschiedlichen Preisen. Tickets in einem vorhandenen Werkzeug automatisieren: Sehen Sie sich eesel an. Und mit einem Supportteam von zehn Personen bleibt das Original oft die richtige Wahl.
 
 **Aevia Inbox, eines der verglichenen Werkzeuge, ist unser Produkt.** Deshalb verlinken wir die Preisseite jedes Wettbewerbers, damit Sie nachprüfen können, und wir sagen, wo andere besser sind als wir.
 
@@ -315,12 +320,12 @@ Para entender los niveles de automatización antes de elegir, lee [cómo automat
 
 | Werkzeug | Einstiegspreis | KI-Agent | WhatsApp | Telefon |
 |---|---|---|---|---|
-| [respond.io](https://respond.io/pricing) | 99 $ pro Monat oder 79 $ bei Jahreszahlung, 5 Nutzer | Ab Growth: 199 $ oder 159 $ bei Jahreszahlung | Ja, zuzüglich Gebühren von Meta | Kanal aufgeführt, Tarif nicht angegeben |
-| [Trengo](https://trengo.com/pricing) | 149 € pro Monat oder 119 € bei Jahreszahlung, 3 Nutzer | 0,30 € zusätzlich pro Gespräch | Ja | Zusatzoption für 59 € pro Monat |
-| [Crisp](https://crisp.chat/fr/pricing/) | 0 $ für 2 Plätze | KI-Guthaben ab 45 $ | Ab 95 $ | Nicht angegeben |
+| [respond.io](https://respond.io/pricing) | 99 $ pro Monat oder 79 $ bei Jahreszahlung, 5 Nutzer | Ab Growth: 199 $ oder 159 $ bei Jahreszahlung | Ja, zuzüglich Gebühren von Meta | Ja; KI-Sprachagent ab Advanced: 349 $ oder 279 $ bei Jahreszahlung |
+| [Trengo](https://trengo.com/pricing) | 149 € pro Monat oder 119 € bei Jahreszahlung, 3 Nutzer | 0,30 € zusätzlich pro Gespräch | Ja | Zusatzoption für 59 € pro Monat; KI-Sprachagent extra, [0,25 €](https://rates.trengo.com/) bis [0,40 €](https://help.trengo.com/article/how-to-configure-and-set-up-an-ai-agent-for-voice) pro Minute, je nach Trengo-Seite |
+| [Crisp](https://crisp.chat/fr/pricing/) | 0 $ für 2 Plätze | KI-Guthaben ab 45 $ | Ab 95 $ | Ein- und ausgehende Anrufe ab 95 $; kein KI-Sprachagent angegeben |
 | [eesel](https://www.eesel.ai/pricing) | 299 $ pro Monat für 500 Credits | Ja | Auf der Seite nicht erwähnt | Nicht angegeben |
 | Meta Business Agent | In der App kostenlos bis zu einem Limit | Ja | Ja | Nein |
-| [Aevia Inbox](https://inbox.aevia.services/en/pricing) | 79 € pro Monat, 1 Nutzer, plus 100 € Einrichtung | Enthalten | Ja, zuzüglich Gebühren von Meta | Enthalten, je nach gewähltem Tarif |
+| [Aevia Inbox](https://inbox.aevia.services/en/pricing) | 79 € pro Monat, 1 Nutzer, plus 100 € Einrichtung | Enthalten | Ja, zuzüglich Gebühren von Meta | KI-Sprachagent enthalten, im Rahmen der Minuten des Tarifs |
 
 „Nicht angegeben“ heißt, dass die Preisseite nichts dazu sagt, nicht, dass die Funktion fehlt. Preise ändern sich: Prüfen Sie sie vor Ihrer Entscheidung.
 
@@ -336,7 +341,7 @@ Para entender los niveles de automatización antes de elegir, lee [cómo automat
 
 ### Crisp: der günstigste Einstieg
 
-Es gibt einen kostenlosen Tarif für 2 Personen, praktisch für einen Chat auf Ihrer Website. WhatsApp kommt mit Essentials für 95 $ pro Monat und 10 Plätze, mit KI-Guthaben für etwa 450 automatisierte Gespräche. **Besser als wir** für ein Team, das vor allem schriftlich arbeitet: mehr Plätze zu einem ähnlichen Preis. **Grenze**: Die Preisseite beschreibt keinen Sprachagenten, der Anrufe annimmt.
+Es gibt einen kostenlosen Tarif für 2 Personen, praktisch für einen Chat auf Ihrer Website. WhatsApp und Anrufe kommen mit Essentials für 95 $ pro Monat und 10 Plätze, mit KI-Guthaben für etwa 450 automatisierte Gespräche. **Besser als wir** für ein Team, das vor allem schriftlich arbeitet: mehr Plätze zu einem ähnlichen Preis. **Grenze**: Die Preisseite beschreibt keinen KI-Agenten, der Anrufe für Sie annimmt.
 
 ### Meta Business Agent: am einfachsten, wenn Sie nur WhatsApp nutzen
 
@@ -348,13 +353,13 @@ eesel ergänzt Ihre Supportwerkzeuge um einen KI-Agenten. Ab 299 $ pro Monat ric
 
 ### Aevia Inbox: wenn das Telefon so wichtig ist wie WhatsApp
 
-Ein Agent antwortet auf WhatsApp, Instagram, Messenger, per E-Mail, im Website-Chat **und am Telefon**. Er nimmt Reservierungen an und notiert Bestellungen. Der erste Tarif für 79 € enthält 2.000 Nachrichten pro Monat oder 200 Telefonminuten oder eine Mischung aus beidem.
+Ein Agent antwortet auf WhatsApp, Instagram, Messenger, per E-Mail, im Website-Chat **und am Telefon**. Er nimmt Reservierungen an und notiert Bestellungen. Auch respond.io und Trengo haben einen KI-Sprachagenten; bei uns ist er ab dem ersten Tarif enthalten. Dieser kostet 79 € und umfasst 2.000 Nachrichten pro Monat oder 200 Telefonminuten oder eine Mischung aus beidem.
 
 **Unsere Grenzen, ganz offen**:
 
 - Wir sind ein kleiner Anbieter und haben noch keine öffentlichen Kundenbewertungen;
-- keine SMS, kein TikTok, keine WhatsApp-Massenkampagnen;
-- der erste Tarif gilt nur für einen Nutzer;
+- keine Unterhaltungen per SMS (nur einzelne Nachrichten wie eine Erinnerung lassen sich freischalten), kein TikTok, keine WhatsApp-Massenkampagnen;
+- der erste Tarif gilt nur für einen Nutzer und höchstens 3 Nachrichtenkanäle, dazu der Website-Chat;
 - für ein großes Supportteam sind respond.io oder Trengo besser ausgestattet.
 
 ## Wann Sie bei Trengo oder respond.io bleiben sollten
@@ -381,7 +386,7 @@ Um die Stufen der Automatisierung vor der Wahl zu verstehen, lesen Sie [WhatsApp
         },
         {
           q: "Welches Werkzeug nimmt auch Anrufe an?",
-          a: "respond.io bietet Anrufe an, Trengo eine Zusatzoption für 59 € pro Monat. Aevia Inbox enthält einen Sprachagenten, der abnimmt, im Rahmen der Minuten Ihres Tarifs.",
+          a: "Drei davon haben einen KI-Sprachagenten: respond.io ab Advanced (349 $ pro Monat oder 279 $ bei Jahreszahlung), Trengo mit der Zusatzoption für 59 € pro Monat plus Minutenpreis und Aevia Inbox ab dem ersten Tarif, im Rahmen seiner Minuten. Crisp bietet Anrufe an, ein KI-Sprachagent ist nicht angegeben.",
         },
         {
           q: "Ist dieser Vergleich neutral?",
@@ -397,7 +402,7 @@ Um die Stufen der Automatisierung vor der Wahl zu verstehen, lesen Sie [WhatsApp
       excerpt:
         "Trengo e respond.io são boas ferramentas, pensadas para equipes de suporte. Preços retirados das páginas oficiais em dezembro de 2026, pontos fortes e limites de cada alternativa, e quando vale mais a pena ficar com o original.",
       category: "CRM e Atendimento",
-      content: `Para uma pequena empresa, a melhor alternativa ao Trengo ou ao respond.io depende do que incomoda você. O preço: veja o Crisp, ou o agente de IA da Meta se tudo passa pelo WhatsApp. O telefone: veja o Aevia Inbox. Automatizar chamados em uma ferramenta que você já tem: veja o eesel. E, se você tem uma equipe de suporte de dez pessoas, o original muitas vezes continua sendo a escolha certa.
+      content: `Para uma pequena empresa, a melhor alternativa ao Trengo ou ao respond.io depende do que incomoda você. O preço: veja o Crisp, ou o agente de IA da Meta se tudo passa pelo WhatsApp. Um agente de IA que atende o telefone: respond.io, Trengo e Aevia Inbox oferecem um, a preços bem diferentes. Automatizar chamados em uma ferramenta que você já tem: veja o eesel. E, se você tem uma equipe de suporte de dez pessoas, o original muitas vezes continua sendo a escolha certa.
 
 **Nós fazemos o Aevia Inbox, uma das ferramentas comparadas.** Por isso colocamos o link da página de preços de cada concorrente, para você conferir, e dizemos onde eles são melhores do que nós.
 
@@ -405,12 +410,12 @@ Um die Stufen der Automatisierung vor der Wahl zu verstehen, lesen Sie [WhatsApp
 
 | Ferramenta | Primeiro preço | Agente de IA | WhatsApp | Telefone |
 |---|---|---|---|---|
-| [respond.io](https://respond.io/pricing) | US$ 99 por mês, ou US$ 79 no plano anual, 5 usuários | A partir do Growth: US$ 199, ou US$ 159 no plano anual | Sim, mais as tarifas da Meta | Canal disponível, plano não informado |
-| [Trengo](https://trengo.com/pricing) | 149 € por mês, ou 119 € no plano anual, 3 usuários | 0,30 € a mais por conversa | Sim | Opção de 59 € por mês |
-| [Crisp](https://crisp.chat/fr/pricing/) | US$ 0 para 2 lugares | Créditos de IA a partir de US$ 45 | A partir de US$ 95 | Não informado |
+| [respond.io](https://respond.io/pricing) | US$ 99 por mês, ou US$ 79 no plano anual, 5 usuários | A partir do Growth: US$ 199, ou US$ 159 no plano anual | Sim, mais as tarifas da Meta | Sim; agente de voz com IA a partir do Advanced: US$ 349, ou US$ 279 no plano anual |
+| [Trengo](https://trengo.com/pricing) | 149 € por mês, ou 119 € no plano anual, 3 usuários | 0,30 € a mais por conversa | Sim | Opção de 59 € por mês; agente de voz com IA à parte, de [0,25 €](https://rates.trengo.com/) a [0,40 €](https://help.trengo.com/article/how-to-configure-and-set-up-an-ai-agent-for-voice) por minuto, conforme a página do Trengo |
+| [Crisp](https://crisp.chat/fr/pricing/) | US$ 0 para 2 lugares | Créditos de IA a partir de US$ 45 | A partir de US$ 95 | Ligações recebidas e feitas a partir de US$ 95; nenhum agente de voz com IA informado |
 | [eesel](https://www.eesel.ai/pricing) | US$ 299 por mês para 500 créditos | Sim | Não mencionado na página | Não informado |
 | Meta Business Agent | Gratuito no aplicativo até um limite | Sim | Sim | Não |
-| [Aevia Inbox](https://inbox.aevia.services/pt-br/pricing) | 79 € por mês, 1 usuário, mais 100 € de implantação | Incluído | Sim, mais as tarifas da Meta | Incluído, conforme o plano escolhido |
+| [Aevia Inbox](https://inbox.aevia.services/pt-br/pricing) | 79 € por mês, 1 usuário, mais 100 € de implantação | Incluído | Sim, mais as tarifas da Meta | Agente de voz com IA incluído, dentro dos minutos do plano |
 
 "Não informado" quer dizer que a página de preços não fala do assunto, não que o recurso não exista. Os preços mudam: confira antes de decidir.
 
@@ -426,7 +431,7 @@ Um die Stufen der Automatisierung vor der Wahl zu verstehen, lesen Sie [WhatsApp
 
 ### Crisp: a mais barata para começar
 
-Existe um plano gratuito para 2 pessoas, útil para um chat no seu site. O WhatsApp chega com o Essentials, a US$ 95 por mês para 10 lugares, com créditos de IA para cerca de 450 conversas automatizadas. **Melhor do que nós** para uma equipe que trabalha principalmente por escrito: mais lugares por um preço parecido. **Limite**: a página de preços não descreve um agente de voz que atende ligações.
+Existe um plano gratuito para 2 pessoas, útil para um chat no seu site. O WhatsApp e as ligações chegam com o Essentials, a US$ 95 por mês para 10 lugares, com créditos de IA para cerca de 450 conversas automatizadas. **Melhor do que nós** para uma equipe que trabalha principalmente por escrito: mais lugares por um preço parecido. **Limite**: a página de preços não descreve um agente de IA que atende as ligações por você.
 
 ### Meta Business Agent: a mais simples para quem só usa WhatsApp
 
@@ -438,13 +443,13 @@ O eesel adiciona um agente de IA às suas ferramentas de suporte. A partir de US
 
 ### Aevia Inbox: quando o telefone importa tanto quanto o WhatsApp
 
-Um mesmo agente responde no WhatsApp, no Instagram, no Messenger, por e-mail, no chat do site **e no telefone**. Ele anota reservas e pedidos. O primeiro plano, de 79 €, inclui 2.000 mensagens por mês, ou 200 minutos de telefone, ou uma divisão dos dois.
+Um mesmo agente responde no WhatsApp, no Instagram, no Messenger, por e-mail, no chat do site **e no telefone**. Ele anota reservas e pedidos. O respond.io e o Trengo também têm um agente de voz com IA; com a gente, ele está incluído desde o primeiro plano, que custa 79 € e inclui 2.000 mensagens por mês, ou 200 minutos de telefone, ou uma divisão dos dois.
 
 **Os nossos limites, sem rodeios**:
 
 - somos um fornecedor pequeno e ainda não temos avaliações públicas de clientes;
-- sem SMS, sem TikTok, sem campanhas em massa no WhatsApp;
-- o primeiro plano só inclui um usuário;
+- sem conversas por SMS (só envios pontuais, como um lembrete, podem ser ativados), sem TikTok, sem campanhas em massa no WhatsApp;
+- o primeiro plano inclui um único usuário e no máximo 3 canais de mensagens, além do chat do site;
 - para uma grande equipe de suporte, o respond.io ou o Trengo são mais completos.
 
 ## Quando ficar com o Trengo ou o respond.io
@@ -471,7 +476,7 @@ Para entender os níveis de automação antes de escolher, leia [como automatiza
         },
         {
           q: "Qual ferramenta também atende o telefone?",
-          a: "O respond.io oferece ligações, e o Trengo tem uma opção de 59 € por mês. O Aevia Inbox inclui um agente de voz que atende, dentro dos minutos do plano.",
+          a: "Três delas têm um agente de voz com IA: o respond.io a partir do Advanced (US$ 349 por mês, ou US$ 279 no plano anual), o Trengo com a opção de 59 € por mês mais um preço por minuto, e o Aevia Inbox desde o primeiro plano, dentro dos seus minutos. O Crisp oferece ligações, sem agente de voz com IA informado.",
         },
         {
           q: "Este comparativo é neutro?",

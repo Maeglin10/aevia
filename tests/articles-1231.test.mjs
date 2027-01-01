@@ -12,7 +12,12 @@
     limites (aucun avis public) ;
   - une syntaxe que le rendu du blog ne connaît pas (« > ») revient ;
   - le plan de site oublie un guide ;
-  - l'accueil ne met plus en avant le guide d'entrée du lot.
+  - l'accueil ne met plus en avant le guide d'entrée du lot ;
+  - un FAIT clé change : agents vocaux des concurrents tus (publicité
+    comparative trompeuse), prix différents de lib/vs-content.ts (la grille
+    qui recopie la page Tarifs d'Inbox), limite de formule non appliquée par
+    le produit (rappels), coexistence application + API niée, facturation
+    « à la conversation », libellés de l'aide WhatsApp inexacts.
 
     npm test
 */
@@ -23,9 +28,11 @@ import { readFileSync } from "node:fs";
 
 const { BLOG_POSTS, localizePost, localesForPost } = await import("../lib/blog-posts.ts");
 const { default: sitemap } = await import("../app/sitemap.ts");
+const { VS_PAGES } = await import("../lib/vs-content.ts");
 
 const SOURCES = {
   "meta-business-agent-whatsapp": [
+    "https://faq.whatsapp.com/2112106596314330",
     "https://faq.whatsapp.com/1153795669452207",
     "https://faq.whatsapp.com/1326310392254030",
     "https://faq.whatsapp.com/291930066973116",
@@ -38,6 +45,8 @@ const SOURCES = {
   ],
   "prise-rendez-vous-whatsapp": ["https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview"],
   "alternatives-trengo-respond-io": [
+    "https://rates.trengo.com/",
+    "https://help.trengo.com/article/how-to-configure-and-set-up-an-ai-agent-for-voice",
     "https://respond.io/pricing",
     "https://trengo.com/pricing",
     "https://crisp.chat/fr/pricing/",
@@ -103,4 +112,87 @@ test("l'accueil met en avant le guide d'entrée du lot", () => {
   const debut = accueil.indexOf("const SLUGS_EN_AVANT = [");
   const premier = accueil.slice(debut).match(/^\s+"([a-z0-9-]+)",$/m)[1];
   assert.equal(premier, "meta-business-agent-whatsapp");
+});
+
+/* ── Faits ─────────────────────────────────────────────────────────────── */
+const texte = (slug, l) => {
+  const a = localizePost(BLOG_POSTS.find((x) => x.slug === slug), l);
+  return { contenu: a.content, faq: a.faq.map((f) => f.a).join("\n"), tout: a.content + "\n" + a.faq.map((f) => f.a).join("\n") };
+};
+const ligne = (contenu, debut) => contenu.split("\n").find((x) => x.startsWith(`| [${debut}]`)) ?? "";
+const montants = (lignes) => lignes.flatMap((x) => [...`${x.price} ${x.note}`.matchAll(/(\d+) [$€]/g)].map((m) => m[1]));
+const vs = (slug) => VS_PAGES.find((x) => x.slug === slug).copy.fr;
+const contient = (t, n) => new RegExp(`(?<![\\d.,])${n}(?![\\d]|[.,]\\d)`).test(t);
+const AGENT_VOCAL = { fr: /agent vocal IA/, en: /AI voice agent/, es: /agente de voz con IA/, de: /KI-Sprachagent/, pt: /agente de voz com IA/ };
+
+for (const l of LANGUES) {
+  test(`comparatif (${l}) : les agents vocaux de respond.io et Trengo sont dits partout`, () => {
+    const { contenu, faq } = texte("alternatives-trengo-respond-io", l);
+    const respond = ligne(contenu, "respond.io");
+    const trengo = ligne(contenu, "Trengo");
+    assert.match(respond, AGENT_VOCAL[l]);
+    assert.match(respond, /Advanced/);
+    assert.match(trengo, AGENT_VOCAL[l]);
+    assert.match(trengo, /0[.,]25/);
+    assert.match(trengo, /0[.,]40/);
+    assert.match(ligne(contenu, "Crisp").split("|")[5], /95/, "Crisp : appels dès 95 $");
+    // L'introduction ne présente jamais Aevia comme le seul à décrocher.
+    const intro = contenu.split("\n")[0];
+    for (const nom of ["respond.io", "Trengo", "Aevia Inbox"]) assert.ok(intro.split(/[.:] /).some((x) => x.includes(nom)), nom);
+    assert.match(intro, /respond\.io, Trengo (et|and|y|und|e) Aevia Inbox/);
+    const reponse = faq.split("\n").find((x) => AGENT_VOCAL[l].test(x)) ?? "";
+    for (const nom of ["respond.io", "Advanced", "Trengo", "Aevia Inbox"]) assert.ok(reponse.includes(nom), `FAQ : ${nom}`);
+  });
+
+  test(`comparatif (${l}) : prix identiques à lib/vs-content.ts`, () => {
+    const { contenu } = texte("alternatives-trengo-respond-io", l);
+    const respond = ligne(contenu, "respond.io");
+    for (const n of montants(vs("respond-io").pricingCompetitor)) assert.ok(contient(respond, n), `respond.io ${n}`);
+    const base = vs("trengo").pricingCompetitor.filter((x) => x.plan === "Base");
+    assert.equal(base.length, 1);
+    for (const n of montants(base)) assert.ok(contient(ligne(contenu, "Trengo"), n), `Trengo ${n}`);
+  });
+
+  test(`guides (${l}) : premier prix d'Aevia lu dans la grille, limite de 3 canaux, aucun autre palier inventé`, () => {
+    const premier = vs("trengo").pricingAevia[0];
+    const prix = premier.price.match(/\d+/)[0];
+    for (const slug of LOT) assert.ok(contient(texte(slug, l).contenu, prix), `${slug} : ${prix}`);
+    const { contenu } = texte("alternatives-trengo-respond-io", l);
+    assert.ok(contient(ligne(contenu, "Aevia Inbox"), prix));
+    assert.match(contenu, /2[. \u00a0\u202f,]000 [^.]*200/, "2 000 messages ou 200 minutes");
+    for (const slug of ["alternatives-trengo-respond-io", "automatiser-whatsapp-business"])
+      assert.match(texte(slug, l).contenu, /\b3 (canaux|messaging channels|canales|Nachrichtenkanäle|canais)/, slug);
+    // Le code des rappels n'applique aucune limite de formule : ne pas en vendre une.
+    assert.doesNotMatch(texte("prise-rendez-vous-whatsapp", l).tout, /\b199\b|\bPro\b/);
+  });
+
+  test(`application ou API (${l}) : coexistence dite, facturation au message, sources Meta`, () => {
+    const { contenu, faq } = texte("whatsapp-business-api-ou-application-difference", l);
+    assert.match(contenu, /coexist|Koexistenz/i);
+    assert.match(faq, /coexist|Koexistenz/i);
+    assert.ok(contenu.includes("whatsapp/embedded-signup/onboarding-business-app-users/"));
+    assert.ok(contenu.includes("whatsapp/pricing"));
+    assert.match(ligneTable(contenu, 1), /1[. \u00a0\u202f,]000/);
+    assert.doesNotMatch(
+      contenu + faq,
+      /ne peut pas être sur les deux|cannot be on both|no puede estar en las dos|kann nicht auf beiden|não pode estar nos dois|Facturé à la conversation|Billed per conversation|Facturada por conversación|Abrechnung pro Unterhaltung|Cobrado por conversa,/,
+    );
+  });
+}
+
+/** n-ième ligne de données du premier tableau. */
+function ligneTable(contenu, n) {
+  return contenu.split("\n").filter((x) => x.startsWith("|"))[n + 1] ?? "";
+}
+
+test("Meta Business Agent : libellés exacts de l'aide WhatsApp (relus dans chaque langue le 01/01/2027)", () => {
+  const libelles = {
+    fr: ["Paramètres de réponse", "Mettre en pause les réponses de l'IA", "Déconnecter et supprimer mon IA"],
+    en: ["Response settings", "Disconnect AI", "Pause AI replies", "Disconnect and delete my AI"],
+    es: ["Ajustes de respuesta", "Desconectar IA", "Pausar respuestas de la IA", "Desconectar y eliminar mi IA"],
+    de: ["Antwort-Einstellungen", "Verbindung zu KI aufheben", "KI-Antworten anhalten", "Meine KI trennen und löschen", "Zustimmen"],
+    pt: ["Configurações de resposta", "Desconectar IA", "Pausar respostas da IA", "Desconectar e apagar a IA"],
+  };
+  for (const [l, L] of Object.entries(libelles))
+    for (const x of L) assert.ok(texte("meta-business-agent-whatsapp", l).contenu.includes(`**${x}**`), `${l} : ${x}`);
 });

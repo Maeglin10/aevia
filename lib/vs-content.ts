@@ -829,7 +829,7 @@ export const VS_PAGES: VsEntry[] = [
         tableRows: [
           { label: "Canaux", aevia: INBOX_CANAUX, competitor: "WhatsApp, Instagram, Messenger, SMS, Telegram, email, Viber, LINE — tous déjà disponibles" },
           { label: "Agent IA", aevia: "Agents autonomes par rôle inclus dans le forfait, sur tous les canaux, dès l'entrée de gamme", competitor: "AI Agents inclus à partir de la formule Growth (159 $/mois en annuel), d'après la FAQ de la page tarifs" },
-          { label: "Voix / téléphone IA", aevia: "Agent vocal natif : disponibilité en temps réel, réservation avec sync calendrier, commande envoyée au POS — chaque minute décomptée du quota de la formule", competitor: "« AI Agents: Voice Calls » listé sur la page tarifs, sans formule précisée ; réservation et prise de commande non décrites" },
+          { label: "Voix / téléphone IA", aevia: "Agent vocal natif : disponibilité en temps réel, réservation avec sync calendrier, commande envoyée au POS — chaque minute décomptée du quota de la formule", competitor: "Agent vocal IA à partir de la formule Advanced (279 $/mois en annuel) : répond aux appels entrants, les transfère à une personne, passe des appels sortants et peut fixer des rendez-vous ; prise de commande non décrite" },
           { label: "Tarif d'entrée", aevia: INBOX_TARIF_ENTREE, competitor: "79 $/mois en annuel (Starter, 99 $ en mensuel, sans agents IA) ; agents IA à partir de 159 $/mois en annuel (Growth)" },
           { label: "Complexité de mise en place", aevia: "Compte unique, workflows métiers préconfigurés (réservation, qualification)", competitor: "Builder de workflows/actions IA à configurer — plus flexible mais plus de paramétrage nécessaire" },
         ],
@@ -865,7 +865,7 @@ export const VS_PAGES: VsEntry[] = [
           "Respond.io est bâti pour les équipes de messagerie à fort volume : tarification par contacts actifs mensuels, enregistrement et transcription des appels par IA, et des canaux qu'Aevia Inbox ne propose pas, comme TikTok. Sur ce terrain, Respond.io a une avance réelle.",
 
         sourcesNote:
-          "Source : respond.io/pricing (formules, FAQ AI Agents, liste des fonctions), relevée le 15 décembre 2026. Prix en dollars.",
+          "Source : respond.io/pricing (formules, FAQ AI Agents, liste des fonctions), relevée le 15 décembre 2026 ; agent vocal relu le 1er janvier 2027. Prix en dollars.",
         lastVerified: "Vérifié le 15 décembre 2026",
         prixVerifiesLe: "2026-12-15",
 
@@ -899,7 +899,7 @@ export const VS_PAGES: VsEntry[] = [
         tableRows: [
           { label: "Channels", aevia: INBOX_CANAUX_EN, competitor: "WhatsApp, Instagram, Messenger, SMS, Telegram, email, Viber, LINE — all available today" },
           { label: "AI agent", aevia: "Role-based autonomous agents included in the plan, across every channel, from the entry tier", competitor: "AI Agents included from the Growth plan ($159/month billed annually), per the pricing page FAQ" },
-          { label: "AI voice / phone", aevia: "Native voice agent: real-time availability, bookings synced to your calendar, orders sent to your POS — every minute counted against your plan's quota", competitor: "“AI Agents: Voice Calls” listed on the pricing page, with no plan specified; bookings and order taking not described" },
+          { label: "AI voice / phone", aevia: "Native voice agent: real-time availability, bookings synced to your calendar, orders sent to your POS — every minute counted against your plan's quota", competitor: "AI voice agent from the Advanced plan ($279/month billed annually): answers inbound calls, transfers them to a person, makes outbound calls and can schedule appointments; order taking not described" },
           { label: "Starting price", aevia: INBOX_TARIF_ENTREE_EN, competitor: "$79/month billed annually (Starter, $99 billed monthly, no AI agents); AI agents from $159/month billed annually (Growth)" },
           { label: "Setup complexity", aevia: "A single account, preconfigured business workflows (bookings, qualification)", competitor: "A workflow and AI-action builder to configure — more flexible, but more setup required" },
         ],
@@ -935,7 +935,7 @@ export const VS_PAGES: VsEntry[] = [
           "Respond.io is built for high-volume messaging teams: pricing by monthly active contacts, AI call recording and transcripts, and channels Aevia Inbox doesn't offer, such as TikTok. On that front, Respond.io has a real lead.",
 
         sourcesNote:
-          "Source: respond.io/pricing (plans, AI Agents FAQ, feature list), recorded on December 15, 2026. Prices in US dollars.",
+          "Source: respond.io/pricing (plans, AI Agents FAQ, feature list), recorded on December 15, 2026; voice agent rechecked on January 1, 2027. Prices in US dollars.",
         lastVerified: "Verified on December 15, 2026",
         prixVerifiesLe: "2026-12-15",
 
@@ -952,6 +952,8 @@ export const VS_PAGES: VsEntry[] = [
     euros, prix annuel/mensuel, add-ons), trengo.com/products/ai-voice-agent,
     help.trengo.com « how to configure and set up an AI agent for voice »
     (mis à jour le 10/11/2026 : 0,40 €/minute, canal Trengo Voice requis).
+    01/01/2027 : rates.trengo.com affiche 0,25 €/minute ; les deux pages sont
+    officielles et se contredisent, on donne la fourchette.
     Non écrit sur la page tarifs : ce que Boost et Pro incluent exactement en
     AI Agent (des icônes, pas de texte) — on le dit tel quel. Non décrits
     pour l'agent vocal : réservation, prise de commande, plafond de durée.
@@ -988,7 +990,7 @@ export const VS_PAGES: VsEntry[] = [
         tableRows: [
           { label: "Canaux", aevia: INBOX_CANAUX, competitor: "Email, WhatsApp (API officielle, incluse dans toutes les formules), Instagram, Messenger, chat du site, SMS, TikTok ; téléphone via l'add-on Voice" },
           { label: "Agent IA", aevia: "Agents autonomes par rôle inclus dans le forfait, sur tous les canaux", competitor: "AI Agent : « Playground only » sur Base ; chaque conversation traitée par l'IA ajoute 0,30 € (0,25 € en annuel) — la page tarifs ne dit pas en toutes lettres ce que Boost et Pro incluent" },
-          { label: "Voix / téléphone IA", aevia: "Agent vocal natif en production : disponibilité en temps réel, réservation avec sync calendrier, commande envoyée au POS — chaque minute décomptée du quota de la formule", competitor: "Agent vocal IA (marqué « New ») : répond aux appels entrants, FAQ, qualification, routage, passe la main à un humain, 70+ langues annoncées. Nécessite l'add-on Voice (59 €/mois) et coûte 0,40 €/minute ; réservation et prise de commande non décrites" },
+          { label: "Voix / téléphone IA", aevia: "Agent vocal natif en production : disponibilité en temps réel, réservation avec sync calendrier, commande envoyée au POS — chaque minute décomptée du quota de la formule", competitor: "Agent vocal IA (marqué « New ») : répond aux appels entrants, FAQ, qualification, routage, passe la main à un humain, 70+ langues annoncées. Nécessite l'add-on Voice (59 €/mois) et coûte 0,25 à 0,40 €/minute selon la page de Trengo ; réservation et prise de commande non décrites" },
           { label: "Tarif d'entrée", aevia: INBOX_TARIF_ENTREE, competitor: "119 €/mois en annuel (149 € en mensuel), formule Base : 3 utilisateurs, 1 200 conversations par an" },
           { label: "Complexité de mise en place", aevia: "Compte unique, workflows métiers préconfigurés (réservation, qualification)", competitor: "Boîte partagée d'équipe avec utilisateurs, règles et parcours IA à configurer ; essai gratuit proposé" },
         ],
@@ -996,7 +998,7 @@ export const VS_PAGES: VsEntry[] = [
         chooseTitle: "Comment choisir",
         chooseAeviaTitle: "Choisissez Aevia si…",
         chooseAeviaPoints: [
-          "Vous voulez la voix comprise dans le forfait, plutôt qu'un add-on à 59 €/mois plus 0,40 € par minute d'agent IA",
+          "Vous voulez la voix comprise dans le forfait, plutôt qu'un add-on à 59 €/mois plus 0,25 à 0,40 € par minute d'agent IA",
           "Vous voulez un agent vocal qui prend une réservation ou une commande, relié à l'agenda et au point de vente",
           "Vous êtes une petite structure : la formule d'entrée Aevia est à 79 €/mois (plus 100 € de mise en service unique), contre 119 €/mois en annuel chez Trengo",
         ],
@@ -1019,7 +1021,7 @@ export const VS_PAGES: VsEntry[] = [
           { plan: "Enterprise", price: "Sur devis", note: "prix non public" },
         ],
         pricingNote:
-          "Chez Trengo, plusieurs postes s'ajoutent à la formule : conversations supplémentaires (18 € les 100, 15 € en annuel), supplément IA de 0,30 € par conversation (0,25 € en annuel), add-on Voice à 59 €/mois, puis 0,40 € par minute d'agent vocal IA et le coût des appels selon le pays. Chez Aevia, IA et voix sont dans le forfait, dans la limite du quota.",
+          "Chez Trengo, plusieurs postes s'ajoutent à la formule : conversations supplémentaires (18 € les 100, 15 € en annuel), supplément IA de 0,30 € par conversation (0,25 € en annuel), add-on Voice à 59 €/mois, puis 0,25 € (rates.trengo.com) à 0,40 € (aide en ligne) par minute d'agent vocal IA et le coût des appels selon le pays. Chez Aevia, IA et voix sont dans le forfait, dans la limite du quota.",
 
         gapTitle: "Ce qu'Aevia ne fait pas (encore)",
         gapBody:
@@ -1060,7 +1062,7 @@ export const VS_PAGES: VsEntry[] = [
         tableRows: [
           { label: "Channels", aevia: INBOX_CANAUX_EN, competitor: "Email, WhatsApp (official API, included on every plan), Instagram, Messenger, website chat, SMS, TikTok; phone through the Voice add-on" },
           { label: "AI agent", aevia: "Role-based autonomous agents included in the plan, across every channel", competitor: "AI Agent: “Playground only” on Base; each conversation handled by AI adds €0.30 (€0.25 billed annually) — the pricing page doesn't spell out in words what Boost and Pro include" },
-          { label: "AI voice / phone", aevia: "Native voice agent in production: real-time availability, bookings synced to your calendar, orders sent to your POS — every minute counted against your plan's quota", competitor: "Voice AI agent (labeled “New”): answers inbound calls, FAQs, qualification, routing, hands off to a human, 70+ languages advertised. Requires the Voice add-on (€59/month) and costs €0.40/minute; bookings and order taking are not described" },
+          { label: "AI voice / phone", aevia: "Native voice agent in production: real-time availability, bookings synced to your calendar, orders sent to your POS — every minute counted against your plan's quota", competitor: "Voice AI agent (labeled “New”): answers inbound calls, FAQs, qualification, routing, hands off to a human, 70+ languages advertised. Requires the Voice add-on (€59/month) and costs €0.25 to €0.40/minute depending on the Trengo page; bookings and order taking are not described" },
           { label: "Starting price", aevia: INBOX_TARIF_ENTREE_EN, competitor: "€119/month billed annually (€149 monthly), Base plan: 3 users, 1,200 conversations per year" },
           { label: "Setup complexity", aevia: "A single account, preconfigured business workflows (bookings, qualification)", competitor: "A shared team inbox with users, rules and AI journeys to configure; free trial offered" },
         ],
@@ -1068,7 +1070,7 @@ export const VS_PAGES: VsEntry[] = [
         chooseTitle: "How to choose",
         chooseAeviaTitle: "Choose Aevia if…",
         chooseAeviaPoints: [
-          "You want voice included in your plan, rather than a €59/month add-on plus €0.40 per minute of AI agent",
+          "You want voice included in your plan, rather than a €59/month add-on plus €0.25 to €0.40 per minute of AI agent",
           "You want a voice agent that takes a booking or an order, connected to your calendar and point of sale",
           "You're a small business: Aevia's entry plan is €79/month (plus a one-time €100 setup fee), versus €119/month billed annually at Trengo",
         ],
@@ -1091,7 +1093,7 @@ export const VS_PAGES: VsEntry[] = [
           { plan: "Enterprise", price: "Custom quote", note: "price not public" },
         ],
         pricingNote:
-          "At Trengo, several items add up on top of the plan: extra conversations (€18 per 100, €15 billed annually), an AI surcharge of €0.30 per conversation (€0.25 billed annually), the Voice add-on at €59/month, then €0.40 per minute of voice AI agent plus call costs by country. At Aevia, AI and voice are included in the plan, up to its quota.",
+          "At Trengo, several items add up on top of the plan: extra conversations (€18 per 100, €15 billed annually), an AI surcharge of €0.30 per conversation (€0.25 billed annually), the Voice add-on at €59/month, then €0.25 (rates.trengo.com) to €0.40 (help center) per minute of voice AI agent plus call costs by country. At Aevia, AI and voice are included in the plan, up to its quota.",
 
         gapTitle: "What Aevia doesn't do (yet)",
         gapBody:

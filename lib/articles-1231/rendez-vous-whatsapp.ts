@@ -17,9 +17,9 @@ import type { BlogPost } from "../blog-posts";
   rapides) ; aide WhatsApp sur le calendrier de Meta Business Agent (un seul
   compte à la fois, lue dans l'aide, adresse non relevée).
 
-  Faits Aevia : inbox.aevia.services/fr/pricing (automatisations à partir de
-  Pro) et src/rappels/rappels-rendez-vous.service.ts (rappel activé par le
-  commerçant, jamais par défaut ; WhatsApp par modèle validé).
+  Faits Aevia : inbox.aevia.services/fr/pricing et src/rappels/rappels-rendez-vous.service.ts (rappel activé par le
+  commerçant, jamais par défaut ; WhatsApp par modèle validé). Aucune limite de
+  formule n'est écrite ici : le code des rappels n'en applique pas.
   Aucun taux d'absence cité : pas de source solide lue.
 */
 export const RENDEZ_VOUS_WHATSAPP: BlogPost = {
@@ -84,7 +84,7 @@ Demandez l'accord du client au moment de la réservation, et cessez les rappels 
 
 Nous éditons Aevia Inbox, un logiciel dont l'agent IA prend les rendez-vous sur WhatsApp, Instagram, Messenger, par e-mail, sur le chat du site et au téléphone. Avec un agenda Google connecté, le créneau est vérifié avant d'être proposé. Sans agenda, l'agent note la demande et vous la confirmez.
 
-Les rappels automatiques sont compris à partir de la formule Pro, à 199 € par mois. La première formule, à 79 €, prend les rendez-vous mais n'envoie pas ces rappels. Comptez aussi 100 € de mise en service et, au-delà de 1 000 réponses par mois, les frais de Meta. Tout est détaillé sur la [page Tarifs](https://inbox.aevia.services/fr/pricing).
+Aevia Inbox peut aussi envoyer les rappels automatiquement ; ils sont désactivés au départ, et c'est vous qui les activez. Les formules commencent à 79 € par mois. Comptez aussi 100 € de mise en service et, au-delà de 1 000 réponses par mois, les frais de Meta. Tout est détaillé sur la [page Tarifs](https://inbox.aevia.services/fr/pricing).
 
 Si vous avez un restaurant, lisez plutôt [les réservations reçues sur Instagram et WhatsApp](/fr/blog/reservations-restaurant-instagram-whatsapp) ou la [page réservation de restaurant](https://inbox.aevia.services/fr/solutions/reservation-restaurant). Pour un salon, voyez [comment répondre aux messages Instagram](/fr/blog/repondre-messages-instagram-salon-coiffure).`,
   faq: [
@@ -165,7 +165,7 @@ Ask for the customer's agreement when they book, and stop reminders if they ask 
 
 We make Aevia Inbox, software whose AI agent takes appointments on WhatsApp, Instagram, Messenger, by email, on your website chat and on the phone. With a Google Calendar connected, the slot is checked before it is offered. Without a calendar, the agent notes the request and you confirm it.
 
-Automatic reminders are included from the Pro plan, at €199 per month. The first plan, at €79, takes appointments but does not send these reminders. Also allow for a €100 setup fee and, beyond 1,000 replies a month, Meta's fees. Everything is on the [Pricing page](https://inbox.aevia.services/en/pricing).
+Aevia Inbox can also send reminders automatically; they are off at first, and you are the one who turns them on. Plans start at €79 per month. Also allow for a €100 setup fee and, beyond 1,000 replies a month, Meta's fees. Everything is on the [Pricing page](https://inbox.aevia.services/en/pricing).
 
 If you run a restaurant, read [handling bookings from Instagram and WhatsApp](/en/blog/reservations-restaurant-instagram-whatsapp) or the [restaurant booking page](https://inbox.aevia.services/en/solutions/reservation-restaurant) instead. For a salon, see [how to reply to Instagram messages](/en/blog/repondre-messages-instagram-salon-coiffure).`,
       faq: [
@@ -246,7 +246,7 @@ Pide el acuerdo del cliente al reservar, y deja de enviar recordatorios si te lo
 
 Nosotros hacemos Aevia Inbox, un programa cuyo agente de IA agenda citas por WhatsApp, Instagram, Messenger, correo, chat del sitio y teléfono. Con un Google Calendar conectado, el horario se comprueba antes de proponerlo. Sin calendario, el agente anota la solicitud y tú la confirmas.
 
-Los recordatorios automáticos están incluidos a partir del plan Pro, de 199 € al mes. El primer plan, de 79 €, agenda citas pero no envía esos recordatorios. Cuenta también 100 € de puesta en marcha y, por encima de 1.000 respuestas al mes, las tarifas de Meta. Todo está en la [página de Precios](https://inbox.aevia.services/es/pricing).
+Aevia Inbox también puede enviar los recordatorios de forma automática; al principio están desactivados y eres tú quien los activa. Los planes empiezan en 79 € al mes. Cuenta también 100 € de puesta en marcha y, por encima de 1.000 respuestas al mes, las tarifas de Meta. Todo está en la [página de Precios](https://inbox.aevia.services/es/pricing).
 
 Si tienes un restaurante, lee mejor [las reservas recibidas por Instagram y WhatsApp](/es/blog/reservations-restaurant-instagram-whatsapp) o la [página de reservas de restaurante](https://inbox.aevia.services/es/solutions/reservation-restaurant). Para una peluquería, mira [cómo responder los mensajes de Instagram](/es/blog/repondre-messages-instagram-salon-coiffure).`,
       faq: [
@@ -327,7 +327,7 @@ Holen Sie bei der Buchung die Zustimmung des Kunden ein, und beenden Sie die Eri
 
 Aevia Inbox ist unsere Software: Der KI-Agent vereinbart Termine über WhatsApp, Instagram, Messenger, E-Mail, den Website-Chat und am Telefon. Mit einem verbundenen Google Kalender wird die Zeit geprüft, bevor sie vorgeschlagen wird. Ohne Kalender notiert der Agent die Anfrage, und Sie bestätigen sie.
 
-Automatische Erinnerungen sind ab dem Tarif Pro für 199 € pro Monat enthalten. Der erste Tarif für 79 € vereinbart Termine, sendet aber keine solchen Erinnerungen. Dazu kommen 100 € für die Einrichtung und, ab mehr als 1.000 Antworten pro Monat, die Gebühren von Meta. Alles steht auf der [Preisseite](https://inbox.aevia.services/en/pricing) (auf Englisch).
+Aevia Inbox kann Erinnerungen auch automatisch senden; sie sind anfangs ausgeschaltet, und Sie schalten sie selbst ein. Die Tarife beginnen bei 79 € pro Monat. Dazu kommen 100 € für die Einrichtung und, ab mehr als 1.000 Antworten pro Monat, die Gebühren von Meta. Alles steht auf der [Preisseite](https://inbox.aevia.services/en/pricing) (auf Englisch).
 
 Für Restaurants lesen Sie besser [Reservierungen über Instagram und WhatsApp](/de/blog/reservations-restaurant-instagram-whatsapp) oder die [Seite zur Restaurantreservierung](https://inbox.aevia.services/en/solutions/reservation-restaurant). Für Salons zeigen wir, [wie Sie auf Instagram-Nachrichten antworten](/de/blog/repondre-messages-instagram-salon-coiffure).`,
       faq: [
@@ -408,7 +408,7 @@ Peça a autorização do cliente na hora de marcar, e pare os lembretes se ele p
 
 Nós fazemos o Aevia Inbox, um sistema cujo agente de IA marca horários pelo WhatsApp, Instagram, Messenger, e-mail, chat do site e telefone. Com um Google Agenda conectado, o horário é verificado antes de ser sugerido. Sem agenda, o agente anota o pedido e você confirma.
 
-Os lembretes automáticos estão incluídos a partir do plano Pro, de 199 € por mês. O primeiro plano, de 79 €, marca horários, mas não envia esses lembretes. Conte também 100 € de implantação e, acima de 1.000 respostas por mês, as tarifas da Meta. Está tudo na [página de Preços](https://inbox.aevia.services/pt-br/pricing).
+O Aevia Inbox também pode enviar os lembretes automaticamente; eles começam desativados, e é você quem ativa. Os planos começam em 79 € por mês. Conte também 100 € de implantação e, acima de 1.000 respostas por mês, as tarifas da Meta. Está tudo na [página de Preços](https://inbox.aevia.services/pt-br/pricing).
 
 Se você tem um restaurante, leia [as reservas recebidas pelo Instagram e WhatsApp](/pt/blog/reservations-restaurant-instagram-whatsapp) ou a [página de reservas para restaurantes](https://inbox.aevia.services/pt-br/solutions/reservation-restaurant). Para um salão, veja [como responder às mensagens do Instagram](/pt/blog/repondre-messages-instagram-salon-coiffure).`,
       faq: [

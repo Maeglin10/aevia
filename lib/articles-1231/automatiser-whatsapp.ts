@@ -88,7 +88,7 @@ Un outil comme n8n possède un module officiel pour envoyer des messages et des 
 
 Aevia Inbox, que nous éditons, se situe au niveau 3. Il réunit WhatsApp, Instagram, Messenger, e-mail, chat du site et téléphone, à partir de 79 € par mois plus 100 € de mise en service, avec 14 jours d'essai. Les réponses automatiques se règlent canal par canal, et un remboursement est toujours décidé par une personne.
 
-Ce qu'il ne fait pas : les campagnes WhatsApp en masse, les SMS et TikTok. Si votre besoin s'arrête à WhatsApp et à des questions simples, les niveaux 1 et 2 vous coûteront moins cher. Sinon, voyez la [page Tarifs](https://inbox.aevia.services/fr/pricing) et le [détail de la connexion WhatsApp](https://inbox.aevia.services/fr/solutions/whatsapp-business).
+Ce qu'il ne fait pas : les campagnes WhatsApp en masse, les conversations par SMS et TikTok. La formule à 79 € connecte 3 canaux de messagerie au maximum, en plus du chat du site. Si votre besoin s'arrête à WhatsApp et à des questions simples, les niveaux 1 et 2 vous coûteront moins cher. Sinon, voyez la [page Tarifs](https://inbox.aevia.services/fr/pricing) et le [détail de la connexion WhatsApp](https://inbox.aevia.services/fr/solutions/whatsapp-business).
 
 Pour aller plus loin : [prendre des rendez-vous sur WhatsApp](/fr/blog/prise-rendez-vous-whatsapp) et [application ou API, quelle différence](/fr/blog/whatsapp-business-api-ou-application-difference).`,
   faq: [
@@ -176,7 +176,7 @@ A tool such as n8n has an official module to send WhatsApp messages and template
 
 Aevia Inbox, which we make, sits at level 3. It brings together WhatsApp, Instagram, Messenger, email, website chat and phone, from €79 per month plus a €100 setup fee, with a 14-day trial. Automatic replies are set channel by channel, and a refund is always decided by a person.
 
-What it does not do: WhatsApp bulk campaigns, SMS and TikTok. If your need stops at WhatsApp and simple questions, levels 1 and 2 will cost you less. Otherwise, see the [Pricing page](https://inbox.aevia.services/en/pricing) and [how the WhatsApp connection works](https://inbox.aevia.services/en/solutions/whatsapp-business).
+What it does not do: WhatsApp bulk campaigns, SMS conversations and TikTok. The €79 plan connects up to 3 messaging channels, plus the website chat. If your need stops at WhatsApp and simple questions, levels 1 and 2 will cost you less. Otherwise, see the [Pricing page](https://inbox.aevia.services/en/pricing) and [how the WhatsApp connection works](https://inbox.aevia.services/en/solutions/whatsapp-business).
 
 Further reading: [taking appointments on WhatsApp](/en/blog/prise-rendez-vous-whatsapp) and [app or API, what is the difference](/en/blog/whatsapp-business-api-ou-application-difference).`,
       faq: [
@@ -264,7 +264,7 @@ Una herramienta como n8n tiene un módulo oficial para enviar mensajes y plantil
 
 Aevia Inbox, nuestro producto, está en el nivel 3. Reúne WhatsApp, Instagram, Messenger, correo, chat del sitio y teléfono, desde 79 € al mes más 100 € de puesta en marcha, con 14 días de prueba. Las respuestas automáticas se ajustan canal por canal, y un reembolso siempre lo decide una persona.
 
-Lo que no hace: campañas masivas por WhatsApp, SMS y TikTok. Si tu necesidad se limita a WhatsApp y a preguntas sencillas, los niveles 1 y 2 te costarán menos. Si no, mira la [página de Precios](https://inbox.aevia.services/es/pricing) y [cómo funciona la conexión con WhatsApp](https://inbox.aevia.services/es/solutions/whatsapp-business).
+Lo que no hace: campañas masivas por WhatsApp, conversaciones por SMS y TikTok. El plan de 79 € conecta 3 canales de mensajería como máximo, además del chat del sitio. Si tu necesidad se limita a WhatsApp y a preguntas sencillas, los niveles 1 y 2 te costarán menos. Si no, mira la [página de Precios](https://inbox.aevia.services/es/pricing) y [cómo funciona la conexión con WhatsApp](https://inbox.aevia.services/es/solutions/whatsapp-business).
 
 Para seguir leyendo: [agendar citas por WhatsApp](/es/blog/prise-rendez-vous-whatsapp) y [aplicación o API, cuál es la diferencia](/es/blog/whatsapp-business-api-ou-application-difference).`,
       faq: [
@@ -352,7 +352,7 @@ Ein Werkzeug wie n8n hat ein offizielles Modul, um WhatsApp-Nachrichten und Vorl
 
 Aevia Inbox, unser eigenes Produkt, gehört zu Stufe 3. Es vereint WhatsApp, Instagram, Messenger, E-Mail, Website-Chat und Telefon, ab 79 € pro Monat plus 100 € Einrichtung, mit 14 Tagen Test. Automatische Antworten stellen Sie Kanal für Kanal ein, und über eine Erstattung entscheidet immer ein Mensch.
 
-Was es nicht kann: WhatsApp-Massenkampagnen, SMS und TikTok. Wenn Sie nur WhatsApp und einfache Fragen abdecken möchten, sind die Stufen 1 und 2 günstiger. Andernfalls finden Sie Details auf der [Preisseite](https://inbox.aevia.services/en/pricing) (auf Englisch) und auf der [Seite zur WhatsApp-Anbindung](https://inbox.aevia.services/en/solutions/whatsapp-business).
+Was es nicht kann: WhatsApp-Massenkampagnen, Unterhaltungen per SMS und TikTok. Der Tarif für 79 € verbindet höchstens 3 Nachrichtenkanäle, dazu den Website-Chat. Wenn Sie nur WhatsApp und einfache Fragen abdecken möchten, sind die Stufen 1 und 2 günstiger. Andernfalls finden Sie Details auf der [Preisseite](https://inbox.aevia.services/en/pricing) (auf Englisch) und auf der [Seite zur WhatsApp-Anbindung](https://inbox.aevia.services/en/solutions/whatsapp-business).
 
 Zum Weiterlesen: [Termine über WhatsApp vereinbaren](/de/blog/prise-rendez-vous-whatsapp) und [App oder API, was ist der Unterschied](/de/blog/whatsapp-business-api-ou-application-difference).`,
       faq: [
@@ -440,7 +440,7 @@ Uma ferramenta como o n8n tem um módulo oficial para enviar mensagens e modelos
 
 O Aevia Inbox, que nós fazemos, fica no nível 3. Ele reúne WhatsApp, Instagram, Messenger, e-mail, chat do site e telefone, a partir de 79 € por mês mais 100 € de implantação, com 14 dias de teste. As respostas automáticas são ajustadas canal por canal, e um reembolso é sempre decidido por uma pessoa.
 
-O que ele não faz: campanhas em massa no WhatsApp, SMS e TikTok. Se a sua necessidade se limita ao WhatsApp e a perguntas simples, os níveis 1 e 2 vão custar menos. Caso contrário, veja a [página de Preços](https://inbox.aevia.services/pt-br/pricing) e [como funciona a conexão com o WhatsApp](https://inbox.aevia.services/pt-br/solutions/whatsapp-business).
+O que ele não faz: campanhas em massa no WhatsApp, conversas por SMS e TikTok. O plano de 79 € conecta no máximo 3 canais de mensagens, além do chat do site. Se a sua necessidade se limita ao WhatsApp e a perguntas simples, os níveis 1 e 2 vão custar menos. Caso contrário, veja a [página de Preços](https://inbox.aevia.services/pt-br/pricing) e [como funciona a conexão com o WhatsApp](https://inbox.aevia.services/pt-br/solutions/whatsapp-business).
 
 Para continuar: [agendar horários pelo WhatsApp](/pt/blog/prise-rendez-vous-whatsapp) e [aplicativo ou API, qual é a diferença](/pt/blog/whatsapp-business-api-ou-application-difference).`,
       faq: [
