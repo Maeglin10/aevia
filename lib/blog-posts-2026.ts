@@ -15,6 +15,10 @@ import { MENU_QR_CODE } from "./articles-1222/menu-qr-code";
 import { SITE_RESTAURANT_PRIX } from "./articles-1222/site-restaurant-prix";
 import { REPONDEUR_IA } from "./articles-1222/repondeur-ia";
 import { MENTIONS_CARTE } from "./articles-1222/mentions-carte";
+import { META_BUSINESS_AGENT } from "./articles-1231/meta-business-agent";
+import { AUTOMATISER_WHATSAPP } from "./articles-1231/automatiser-whatsapp";
+import { RENDEZ_VOUS_WHATSAPP } from "./articles-1231/rendez-vous-whatsapp";
+import { ALTERNATIVES_TRENGO } from "./articles-1231/alternatives-trengo";
 
 /**
  * Articles added from August 2026 onward.
@@ -4666,4 +4670,10 @@ Calcula medio día para definir la lista de motivos y sus duraciones, las reglas
   SITE_RESTAURANT_PRIX,
   REPONDEUR_IA,
   MENTIONS_CARTE,
+  // Lot du 31/12/2026 (lib/articles-1231/) : quatre guides d'achat pour Aevia Inbox,
+  // en cinq langues, sur des requêtes relevées dans la saisie de Google le 31/12.
+  META_BUSINESS_AGENT,
+  AUTOMATISER_WHATSAPP,
+  RENDEZ_VOUS_WHATSAPP,
+  ALTERNATIVES_TRENGO,
 ];

@@ -31,7 +31,8 @@ export const DATES_PAR_FAMILLE = {
   // est-il fiable ? » dans la FAQ (lib/a-propos-court.ts). 23/12 : ce que
   // l'audit de sécurité donne sans compte. 28/12 : lien vers la page
   // « Aevia est-il fiable ? » sous la FAQ, essai gratuit d'Inbox dans la FAQ.
-  accueil: '2026-12-28',
+  // 31/12 : guide Meta Business Agent en tête des articles.
+  accueil: '2026-12-31',
   // lib/vs-content.ts : prix relevés le 15/12, sources et réserves le 16/12.
   comparatifs: '2026-12-16',
   // app/[locale]/docs/inbox : réserve HubRise. 23/12 : rapport complet et PDF
